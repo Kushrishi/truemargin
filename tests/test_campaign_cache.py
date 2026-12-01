@@ -390,6 +390,112 @@ def test_outcome_blind_grid_cannot_describe_survivors(group):
         campaign.describe_campaign_group(group[:-1])
 
 
+def test_partial_pilot_reports_sparse_grid_and_independent_dense_differences(group, monkeypatch):
+    # A sparse subset catches accidental use of subset indices as frozen-grid indices.
+    selected = [group[0], group[2], group[7]]
+    monkeypatch.setattr(
+        campaign, "summarize_fields_blockwise", lambda *a, **k: pytest.fail("no survivor summary")
+    )
+    monkeypatch.setattr(
+        producer, "baseline_bspline_registration", lambda *a, **k: pytest.fail("must not register")
+    )
+    report = campaign.describe_campaign_pilot(list(reversed(selected)), block_voxels=5)
+    assert report["schema"] == "registration-pilot-feasibility/1"
+    assert report["observed_member_count"] == 3
+    assert report["expected_member_count"] == 9
+    assert report["grid_complete"] is False
+    assert report["ensemble_summary_computed"] is False
+    assert report["full_campaign_authorized"] is False
+    assert report["numerical_landmarks_opened"] is False
+    assert report["registration_executed"] is False
+    assert report["convergence"] == "not_established"
+    assert report["accuracy"] == "not_evaluated"
+    assert report["raw_field_payload_bytes"] == 3 * 72 * 8
+    assert "mean_spread_payload_bytes" not in report
+    assert [row["configuration_id"] for row in report["missing_configurations"]] == [
+        config_id(*config) for i, config in enumerate(CONFIGS) if i not in (0, 2, 7)
+    ]
+    assert all(
+        row["execution_status"] == "not_assessed" for row in report["missing_configurations"]
+    )
+    expected_ids = [member.expected_manifest["artifact_id"] for member in selected]
+    assert [row["member_id"] for row in report["members"]] == expected_ids
+    rows = report["pairwise_field_differences"]
+    assert [row["same_metric_bins"] for row in rows] == [True, False, False]
+    arrays = [np.load(member.directory / "field/field.npy") for member in selected]
+    for row, (left, right) in zip(rows, ((0, 1), (0, 2), (1, 2)), strict=True):
+        # Reference works directly on vector norms, independently of block reduction.
+        distances = np.linalg.norm(arrays[left] - arrays[right], axis=0)
+        assert row["left_member_id"] == expected_ids[left]
+        assert row["right_member_id"] == expected_ids[right]
+        np.testing.assert_allclose(
+            row["rms_vector_difference_mm"], np.linalg.norm(distances) / np.sqrt(distances.size)
+        )
+        np.testing.assert_allclose(row["maximum_vector_difference_mm"], distances.max())
+    # It is an ordinary finite JSON report, not a carrier for summary arrays.
+    json.dumps(report, allow_nan=False)
+
+
+@pytest.mark.parametrize("count", [2, 8])
+def test_partial_pilot_accepts_boundaries_but_never_completes_grid(group, count):
+    report = campaign.describe_campaign_pilot(group[:count], block_voxels=23)
+    assert len(report["missing_configurations"]) == 9 - count
+    assert len(report["pairwise_field_differences"]) == count * (count - 1) // 2
+    assert report["grid_complete"] is False
+    with pytest.raises(ValueError, match="exactly nine"):
+        campaign.summarize_campaign_group(group[:count])
+
+
+@pytest.mark.parametrize("count", [0, 1, 9, 10])
+def test_partial_pilot_rejects_wrong_count_before_field_io(group, count, monkeypatch):
+    monkeypatch.setattr(
+        campaign, "verify_campaign_member", lambda *a, **k: pytest.fail("must reject before I/O")
+    )
+    with pytest.raises(ValueError, match="two to eight"):
+        campaign.describe_campaign_pilot((group + [group[0]])[:count])
+
+
+@pytest.mark.parametrize("change", ["duplicate", "direction", "source", "packages", "spacing"])
+def test_partial_pilot_preserves_common_identity_gate(group, change, monkeypatch):
+    members = copy.deepcopy([group[0], group[-1]])
+    if change == "duplicate":
+        members[-1] = members[0]
+    else:
+        manifest = members[-1].expected_manifest
+        if change == "direction":
+            data = manifest["data_identity"]
+            data["fixed_image_id"], data["moving_image_id"] = "T00", "T50"
+            data["fixed"], data["moving"] = data["moving"], data["fixed"]
+        if change == "source":
+            manifest["code_hash"] = "0" * 64
+        if change == "packages":
+            manifest["parameters"]["packages"]["numpy"] = "other-version"
+        if change == "spacing":
+            manifest["parameters"]["registration"]["spacing"][0] = 2.0
+    monkeypatch.setattr(
+        campaign, "verify_campaign_member", lambda *a, **k: pytest.fail("must reject before I/O")
+    )
+    with pytest.raises(ValueError):
+        campaign.describe_campaign_pilot(members)
+
+
+@pytest.mark.parametrize("kind", ["tampered", "unknown", "failed", "wrong_receipt"])
+def test_partial_pilot_rejects_invalid_member_without_dropping_it(group, kind):
+    selected = [group[0], group[1], group[-1]]
+    member = selected[-1]
+    if kind == "tampered":
+        with (member.directory / "field/field.npy").open("ab") as handle:
+            handle.write(b"corruption")
+    if kind == "unknown":
+        (member.directory / "completed.json").unlink()
+    if kind == "failed":
+        (member.directory / "failed.json").write_text("{}")
+    if kind == "wrong_receipt":
+        member.receipt["files"]["field/field.npy"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError):
+        campaign.describe_campaign_pilot(selected)
+
+
 @pytest.mark.parametrize("collision", ["destination", "report", "existing", "dangling"])
 def test_transport_offline_collision_rejected_before_copy(packet, tmp_path, collision):
     path, pins, _ = packet
