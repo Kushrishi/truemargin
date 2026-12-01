@@ -102,6 +102,49 @@ Prospective representative forward/reverse measurements and final source,
 environment, storage, controller and study gates are still required. This helper
 does not authorize launches or changes to the frozen grid.
 
+## Outcome-blind diagnostics for a partial pilot
+
+`describe_campaign_pilot(members)` accepts two to eight retained members of the
+same frozen case/direction grid. This provides an inspectable way to compare a
+small retained pilot before a complete grid is available. For example:
+
+```python
+import json
+from truemargin.campaign_cache import describe_campaign_pilot
+
+# Each member still carries an independently reviewed manifest and receipt.
+# No registration is launched and no images or landmarks are read.
+report = describe_campaign_pilot(two_verified_members, block_voxels=65536)
+print(json.dumps(report, indent=2, allow_nan=False))
+```
+
+The report has the distinct schema `registration-pilot-feasibility/1`. It lists
+the supplied members in frozen-grid order, all missing configurations, and every
+pairwise full-volume vector RMS and maximum difference in millimetres. The RMS
+is the root mean square of three-dimensional vector lengths across voxels; it is
+not the component-normalized ensemble spread. It also retains optimizer stop
+records, wall/CPU time, and recorded producer RSS. A small or zero difference
+only describes these saved fields; it does not establish useful diversity,
+convergence, uncertainty calibration or registration accuracy.
+
+Missing configurations have `execution_status: "not_assessed"`: an absent
+record does not show that a worker never ran, failed, or is safe to rerun.
+`grid_complete`, `ensemble_summary_computed`, and `full_campaign_authorized`
+remain false. The report allocates no ensemble mean/spread and makes no
+full-campaign cost forecast. A complete nine-member grid must use
+`describe_campaign_group` instead. Neither diagnostic chooses new settings or
+relaxes the existing launch and study gates.
+
+The partial-pilot path uses the same source, image, direction, package, spacing,
+receipt and whole-field integrity checks as the full-grid path. Any invalid
+supplied member rejects the pilot; it is never silently dropped. Inputs must
+remain immutable during verification. Synthetic tests compare blockwise vector
+differences with independent dense calculations, exercise sparse grid ordering,
+and reject mixed identities, tampering, incomplete completion records and
+out-of-range member counts. Those tests establish implementation behavior, not a
+new result from the retained Case7 fields. The nine-member requirement for
+`summarize_campaign_group` is unchanged.
+
 The external-analysis aggregator also requires all comparator records before
 returning `primary_not_assessable`. Comparator failures remain explicit nulls;
 undefined target correlation is not permission to omit comparator evidence.

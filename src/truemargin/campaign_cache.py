@@ -15,7 +15,7 @@ import numpy as np
 
 from truemargin.ensemble import summarize_fields_blockwise
 from truemargin.field_cache import CachedField, open_verified_field_cache
-from truemargin.hyperparameter import CENTER_FIRST, CONFIGS, MAX_ITERATIONS, MESH_SIZE
+from truemargin.hyperparameter import CENTER_FIRST, CONFIGS, MAX_ITERATIONS, MESH_SIZE, config_id
 from truemargin.member_retention import retain_registration_member, verify_retained_member
 from truemargin.registration_member import RegistrationSettings
 
@@ -119,10 +119,14 @@ def recover_campaign_member(
     return recovered
 
 
-def _verified_group(members: Sequence[RetainedMember], block_voxels: int):
+def _verified_group(
+    members: Sequence[RetainedMember], block_voxels: int, *, require_complete: bool = True
+):
     _block_size(block_voxels)
-    if len(members) != len(CONFIGS):
+    if require_complete and len(members) != len(CONFIGS):
         raise ValueError("exactly nine frozen members required")
+    if not require_complete and not 2 <= len(members) < len(CONFIGS):
+        raise ValueError("two to eight frozen members required for a pilot")
     first = members[0].expected_manifest
     shape, _ = _geometry(first)
     by_config = {}
@@ -147,16 +151,15 @@ def _verified_group(members: Sequence[RetainedMember], block_voxels: int):
             raise ValueError("duplicate configuration or member identity")
         by_config[config] = member
         ids.add(member_id)
-    records = [
-        verify_campaign_member(by_config[config], block_voxels=block_voxels) for config in CONFIGS
-    ]
+    ordered = [by_config[config] for config in CONFIGS if config in by_config]
+    records = [verify_campaign_member(member, block_voxels=block_voxels) for member in ordered]
     fields = open_verified_field_cache(
         records,
         expected_member_ids=[record.member_id for record in records],
         expected_shape=shape,
         expected_dtype=np.dtype("<f8"),
     )
-    return [by_config[config] for config in CONFIGS], records, fields
+    return ordered, records, fields
 
 
 def summarize_campaign_group(
@@ -181,11 +184,34 @@ def describe_campaign_group(
     This describes retained execution; it neither selects settings nor authorizes
     a full campaign. Consumer memory is block-bounded apart from read-only maps.
     """
+    return _describe_group(members, block_voxels=block_voxels, require_complete=True)
+
+
+def describe_campaign_pilot(
+    members: Sequence[RetainedMember], *, block_voxels: int = 65536
+) -> dict:
+    """Describe two to eight verified members without estimating an ensemble.
+
+    A pilot can inspect retained field differences and optimizer records before
+    all nine frozen configurations exist. Missing configurations are explicitly
+    listed; their execution status is unknown. Identity, integrity and complete
+    field scans are the same as for a full grid. No registration, landmark
+    access, survivor-only mean/spread, convergence inference or launch approval
+    is performed. For a complete grid use ``describe_campaign_group``.
+    """
+    return _describe_group(members, block_voxels=block_voxels, require_complete=False)
+
+
+def _describe_group(
+    members: Sequence[RetainedMember], *, block_voxels: int, require_complete: bool
+) -> dict:
     from itertools import combinations
 
     from truemargin.member_retention import _json
 
-    ordered, records, fields = _verified_group(members, block_voxels)
+    ordered, records, fields = _verified_group(
+        members, block_voxels, require_complete=require_complete
+    )
     observations = []
     for member in ordered:
         completed = _json(member.directory / "completed.json")
@@ -224,14 +250,15 @@ def describe_campaign_group(
             {
                 "left_member_id": records[left].member_id,
                 "right_member_id": records[right].member_id,
-                "same_metric_bins": CONFIGS[left][0] == CONFIGS[right][0],
+                "same_metric_bins": observations[left]["metric_bins"]
+                == observations[right]["metric_bins"],
                 "exactly_equal_values": bool(equal),
                 "rms_vector_difference_mm": float(np.sqrt(total / flat[left].shape[1])),
                 "maximum_vector_difference_mm": float(np.sqrt(maximum)),
             }
         )
     manifest = ordered[0].expected_manifest
-    return {
+    report = {
         "schema": "registration-grid-feasibility/1",
         "producer_git_sha": manifest["git_sha"],
         "data_identity": manifest["data_identity"],
@@ -253,3 +280,29 @@ def describe_campaign_group(
         "accuracy": "not_evaluated",
         "full_campaign_authorized": False,
     }
+    if not require_complete:
+        supplied = {
+            (row["metric_bins"], row["gradient_convergence_tolerance"]) for row in observations
+        }
+        report.pop("mean_spread_payload_bytes")
+        report.update(
+            {
+                "schema": "registration-pilot-feasibility/1",
+                "observed_member_count": len(ordered),
+                "expected_member_count": len(CONFIGS),
+                "grid_complete": False,
+                "ensemble_summary_computed": False,
+                "missing_configurations": [
+                    {
+                        "configuration_id": config_id(bins, tolerance),
+                        "metric_bins": bins,
+                        "gradient_convergence_tolerance": tolerance,
+                        "execution_status": "not_assessed",
+                    }
+                    for bins, tolerance in CONFIGS
+                    if (bins, tolerance) not in supplied
+                ],
+                "measured_scope": "one incomplete case-direction pilot; no campaign forecast",
+            }
+        )
+    return report
