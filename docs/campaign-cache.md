@@ -145,6 +145,14 @@ out-of-range member counts. Those tests establish implementation behavior, not a
 new result from the retained Case7 fields. The nine-member requirement for
 `summarize_campaign_group` is unchanged.
 
+The common-source check includes the producer `git_sha`, in addition to
+`code_hash` and `source_files`. Members from different producer commits are
+rejected even when their recorded result-defining module hashes match. Historical
+cross-commit comparisons require a separately qualified comparison that preserves
+both producer identities. Do not rewrite manifests or substitute current-checkout
+identities for historical producers. This diagnostic does not resolve that
+historical comparison or change the frozen nine-member aggregation contract.
+
 The external-analysis aggregator also requires all comparator records before
 returning `primary_not_assessable`. Comparator failures remain explicit nulls;
 undefined target correlation is not permission to omit comparator evidence.

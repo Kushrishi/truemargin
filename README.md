@@ -4,7 +4,7 @@ TrueMargin tests whether differences between image registrations help identify s
 
 **Question:** Does registration disagreement track known error better than a forward-and-back consistency check?
 
-The controlled studies are complete. External landmark validation was not completed. This is research software, not a clinical product.
+The controlled studies are complete; the software is maintained. External landmark validation remains deferred. This is research software, not a clinical product.
 
 [Technical report](docs/technical_report.md) · [Reproduction](docs/reproduction.md) · [Study records](research/README.md)
 
@@ -61,7 +61,9 @@ This matches the dependency groups used by CI. Full experiments also require the
 
 ## External study
 
-A lung-CT protocol and initial image checks were prepared. Two saved Case7 displacement fields were almost identical after a tolerance change, and both runs reached the iteration limit. These checks did not establish convergence or alignment accuracy. Numerical landmarks remain unopened.
+A lung-CT protocol and initial image checks were prepared. The published Case7 pilot describes two saved displacement fields that were almost identical after a tolerance change; both runs reached the iteration limit. These checks did not establish convergence or alignment accuracy. Numerical landmarks remain unopened.
+
+A later retained image-only pilot record is under reconciliation with the original artifacts. The next step is artifact recovery and a qualified historical comparison that preserves each producer's identity. No fresh field-byte verification or external accuracy result is reported here; historical probe proposals must not trigger an automatic rerun.
 
 The [protocol](docs/external_lung_validation_protocol.md) and [study status](research/STATE.md) document where this work stopped. No external landmark results are available.
 
