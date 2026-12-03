@@ -90,6 +90,17 @@ def test_assert_same_grid_rejects_invalid_tolerance(tol):
         io_utils.assert_same_grid(_grid(), _grid(), tol=tol)
 
 
+@pytest.mark.parametrize("attribute", ["spacing", "origin", "direction"])
+@pytest.mark.parametrize("value", [np.inf, np.nan])
+def test_assert_same_grid_rejects_matching_nonfinite_properties(attribute, value):
+    image = _grid()
+    values = list(getattr(image, f"_{attribute}"))
+    values[0] = value
+    setattr(image, f"_{attribute}", tuple(values))
+    with pytest.raises(ValueError, match=f"finite {attribute}"):
+        io_utils.assert_same_grid(image, image)
+
+
 def test_load_landmark_pairs_roundtrip(tmp_path):
     fixed = np.array([[1.0, 2.0], [3.0, 4.0]])
     moving = np.array([[1.5, 2.5], [3.5, 4.5]])

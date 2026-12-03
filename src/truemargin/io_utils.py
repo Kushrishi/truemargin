@@ -37,7 +37,7 @@ def load_volume(path: str) -> np.ndarray:
 def assert_same_grid(
     img_a, img_b, name_a: str = "image A", name_b: str = "image B", tol: float = 1e-3
 ) -> None:
-    """Require matching image size, spacing, origin and direction.
+    """Require matching image size and finite spacing, origin and direction.
 
     ``tol`` is a finite, nonnegative absolute tolerance for each physical-grid
     value. It does not grow with distance from the coordinate origin. Check this
@@ -54,6 +54,8 @@ def assert_same_grid(
     for attr, label in [("GetSpacing", "spacing"), ("GetOrigin", "origin")]:
         val_a = np.array(getattr(img_a, attr)())
         val_b = np.array(getattr(img_b, attr)())
+        if not np.all(np.isfinite(val_a)) or not np.all(np.isfinite(val_b)):
+            raise ValueError(f"{name_a} and {name_b} must have finite {label} values")
         if not np.allclose(val_a, val_b, atol=tol, rtol=0.0):
             raise ValueError(
                 f"{name_a} and {name_b} have mismatched {label} "
@@ -64,6 +66,8 @@ def assert_same_grid(
             )
     dir_a = np.array(img_a.GetDirection())
     dir_b = np.array(img_b.GetDirection())
+    if not np.all(np.isfinite(dir_a)) or not np.all(np.isfinite(dir_b)):
+        raise ValueError(f"{name_a} and {name_b} must have finite direction values")
     if not np.allclose(dir_a, dir_b, atol=tol, rtol=0.0):
         raise ValueError(
             f"{name_a} and {name_b} have mismatched direction cosines "
