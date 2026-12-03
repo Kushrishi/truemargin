@@ -1,6 +1,6 @@
 # Research status
 
-The controlled known-deformation study and held-out calibration study are complete. Further external validation is deferred. No external landmark-based result or peer-reviewed publication is available.
+The controlled known-deformation study and held-out calibration study are complete; the software is maintained. Further external validation is deferred. No external landmark-based result or peer-reviewed publication is available.
 
 ## Research question
 
@@ -39,7 +39,11 @@ A later calibration-only development analysis found source-dependent effects. It
 
 A lung-CT protocol, source audit and image-only preflight were prepared. The original Learn2Reg path had unresolved landmark access/provenance; ten DIR-Lab fallback archives were subsequently inventoried with numerical landmarks sealed.
 
-Two Case7 image-only fields were retained. The first passed cross-host recovery. Changing tolerance produced only a microscopic field difference, while both runs reached the configured iteration cap. These checks establish recovery of the saved fields, not convergence, useful ensemble diversity or landmark accuracy. No complete external ensemble or landmark evaluation has been reported.
+The published Case7 pilot covers two retained image-only fields. The first passed cross-host recovery. Changing tolerance produced only a microscopic field difference, while both runs reached the configured iteration cap. These checks establish recovery of the saved fields, not convergence, useful ensemble diversity or landmark accuracy. No complete external ensemble or landmark evaluation has been reported.
+
+**Current reconciliation, 3 December 2026:** a later retained image-only pilot record is being reconciled with its original source, configuration, producer, terminal and field artifacts. Reviewing that record is distinct from independently recovering or recomputing the field bytes; this update reports neither a fresh field readback nor an external accuracy result. Recover the original artifacts before considering further execution. Earlier probe proposals do not establish that a new run is needed.
+
+The [partial-pilot diagnostic](../docs/campaign-cache.md#outcome-blind-diagnostics-for-a-partial-pilot) requires a common producer commit as well as matching result-defining source identities. Historical members from different commits require a separately qualified comparison preserving both producers; their manifests must not be rewritten to make them pass. The nine-member aggregation requirement and frozen studies remain unchanged.
 
 Earlier disconnected runs retain unknown terminal outcomes. Preserve their records rather than inferring completion or automatically restarting them.
 

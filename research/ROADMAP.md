@@ -1,6 +1,6 @@
 # TrueMargin roadmap
 
-Updated 1 November 2026 (licensing only). [Current evidence](STATE.md) · [Claims](CLAIMS.md)
+Updated 3 December 2026 (retained-record reconciliation). [Current evidence](STATE.md) · [Claims](CLAIMS.md)
 
 ## Purpose
 
@@ -18,20 +18,25 @@ outside the present scope.
 | Milestone | Status | Work and completion evidence | Decision afterward |
 | --- | --- | --- | --- |
 | Controlled studies | Complete | Known-deformation ranking, failure analysis and separate calibration/evaluation results are retained in the [technical report](../docs/technical_report.md). | Preserve the positive associations, case reversals, conservative bounds and failed comparator runs together. |
-| Recover real-image members | Two Case7 fields independently recovered | The first field passed [cross-host recovery](CASE7_CROSS_HOST_RECOVERY_2026_10_10.md). The matched `1e-4`/`1e-5` tolerance pair differed by only `4.10e-12 mm` vector RMS; both reached the 15-iteration cap. Earlier disconnected outcomes remain unknown. | Preserve the negative diversity result. Two members are not a complete nine-member ensemble, convergence or accuracy validation. |
-| Establish an affordable external study | Archive inventory and Mac identity preflight passed; RAM/launcher gate open | The owner verified ten original DIR-Lab archives and paired 300-landmark entry metadata. The prospective cohort is distinct from Learn2Reg. Resource feasibility and the prospective freeze still require review before outcome access. | A single image-only probe requires separate approval after the RAM/launcher gate; no full campaign is authorized. |
+| Recover real-image members | Published tolerance-pair recovery; later retained pilot record under reconciliation | The first field passed [cross-host recovery](CASE7_CROSS_HOST_RECOVERY_2026_10_10.md). The matched `1e-4`/`1e-5` tolerance pair differed by only `4.10e-12 mm` vector RMS; both reached the 15-iteration cap. The [current reconciliation](STATE.md#where-external-validation-stopped) reports no fresh field-byte verification. | Recover original artifacts and qualify the historical comparison while preserving producer identities. Preserve the published tolerance result and unknown disconnected outcomes. No automatic probe rerun. |
+| Establish an affordable external study | Deferred pending artifact reconciliation, study definition and host qualification | The owner previously verified ten original DIR-Lab archives and paired 300-landmark entry metadata. That inventory is not a current-host availability or campaign-feasibility result. The prospective cohort is distinct from Learn2Reg. | Resolve original-artifact recovery, then qualify the actual host, retention plan and prospective study before further execution or outcome access. |
 | Evaluate external error ranking | Not started | Run the frozen sensitivity signal and declared inverse-consistency, image-residual and Jacobian comparators on the prescribed eligible cases. Retain failures, missingness, patient-level summaries and all denominators. | Assess informativeness, blind spots and comparative cost. Do not select only successful registrations or treat landmarks as independent patients. |
 | Deliver the evaluator and research report | Conditional on complete evidence | One documented supported-input workflow, explicit geometry/units, saved numerical outputs, reproducible figures, environment and data-access instructions. Contribution review against related work precedes a submission-ready manuscript. | A useful comparative or failure-analysis result may justify a paper. If novelty is insufficient, release a clearly bounded technical study rather than claiming a new method. |
 
 ## Current gate
 
-The latest owner-performed Mac preflight passed original archive, reference field,
-candidate configuration and frozen source identities. Review available RAM and
-launcher readiness next. Any single image-only `bins32`/`tol1e-5` probe requires a
-separate authorization; the roadmap does not authorize execution.
+Reconcile the later retained image-only pilot record with its original artifacts.
+The earlier future-probe wording is superseded by this recovery task; it must not
+be used to relaunch a historical probe. This update does not claim an independent
+field-byte readback, convergence or external accuracy.
 
-The ten-case archive/entry inventory is complete, while numerical landmarks remain
-sealed. Freeze any prospective DIR-Lab external analysis before outcome access,
+The current [partial-pilot verifier](../docs/campaign-cache.md#outcome-blind-diagnostics-for-a-partial-pilot)
+requires the same producer commit. A historical comparison across commits must
+preserve and independently qualify both producer identities; do not edit old
+manifests or relax the frozen nine-member aggregator to force acceptance.
+
+The historical ten-case archive/entry inventory is complete, while numerical landmarks remain
+sealed. Qualify the current host and retention plan, and freeze any prospective DIR-Lab external analysis before outcome access,
 without relabeling the original Learn2Reg study or changing accepted outcomes.
 Full-cohort resources, scientific usefulness and landmark validation remain open.
 
