@@ -45,6 +45,54 @@ def test_current_git_sha_env_override(monkeypatch: pytest.MonkeyPatch, tmp_path)
     assert provenance.current_git_sha(repo) == TEST_SHA_B
 
 
+@pytest.mark.parametrize("layout", ["loose", "packed", "detached"])
+@pytest.mark.parametrize("absolute_common_dir", [False, True])
+def test_current_git_sha_reads_linked_worktree(tmp_path, monkeypatch, layout, absolute_common_dir):
+    monkeypatch.delenv("TRUEMARGIN_GIT_SHA", raising=False)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+
+    def git(directory, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(directory), *args], text=True, stderr=subprocess.STDOUT
+        ).strip()
+
+    def commit(directory, text):
+        (directory / "fixture.txt").write_text(text, encoding="utf-8")
+        git(directory, "add", "fixture.txt")
+        git(
+            directory,
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-m",
+            "generated provenance fixture",
+        )
+
+    git(repo, "init", "-b", "main")
+    commit(repo, "main checkout\n")
+    main_sha = git(repo, "rev-parse", "HEAD")
+    linked = tmp_path / "linked"
+    git(repo, "worktree", "add", "-b", "linked", str(linked))
+    commit(linked, "linked checkout\n")
+    expected = git(linked, "rev-parse", "HEAD")
+    assert expected != main_sha
+    if layout == "packed":
+        git(repo, "pack-refs", "--all", "--prune")
+    elif layout == "detached":
+        git(linked, "checkout", "--detach")
+    if absolute_common_dir:
+        git_dir = Path(git(linked, "rev-parse", "--absolute-git-dir"))
+        (git_dir / "commondir").write_text(str(repo / ".git") + "\n", encoding="utf-8")
+
+    assert provenance.current_git_sha(repo) == main_sha
+    assert provenance.current_git_sha(linked) == expected
+
+
 def test_matching_checkpoint_round_trip(tmp_path, capsys: pytest.CaptureFixture[str]) -> None:
     repo = _make_repo(tmp_path)
     manifest = _manifest(repo)
