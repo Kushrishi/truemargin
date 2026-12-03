@@ -18,25 +18,10 @@ def _center_moving_on_fixed(f, m, sitk):
     mass of the actual image CONTENT) lines up with `f`'s, before any
     B-spline optimization starts.
 
-    Why this exists: found while debugging a real crash on patient aaa0051
-    (scripts/08_curvature_vs_ensemble.py, see docs/roadmap.md) --
-    "MattesMutualInformationImageToImageMetricv4: All samples map outside
-    moving image buffer. The images do not sufficiently overlap." This error
-    was shown (via scripts/_debug_aaa0051_overlap.py) to be STOCHASTIC: the
-    exact same registration call, run multiple times on the same patient's
-    same crop, sometimes converges fine and sometimes fails. That points to
-    the multi-threaded LBFGSB optimizer occasionally wandering far enough
-    during its search that the transform pushes sampled points entirely
-    outside the moving image's valid region -- more likely when the fixed
-    and moving crops aren't well-aligned to begin with, so translation and
-    deformation both have to be found from scratch simultaneously.
-
-    ITK's own error message suggests the fix directly: "you can align the
-    image centers by translation." That's exactly what this does -- a cheap,
-    deterministic rigid pre-alignment step so the B-spline optimizer starts
-    much closer to a valid overlap and has a much smaller/easier basin to
-    search, rather than being asked to discover a possibly-large translation
-    purely through 1500+ free deformation parameters.
+    This optional initialization was introduced during private exploratory
+    work on insufficient-overlap errors. Matching intensity centroids can
+    reduce an initial translation, but does not guarantee valid overlap or
+    correct registration. The promoted study uses center_first=False.
 
     Returns the translated moving image (resampled onto f's grid) plus the
     translation transform used, in case a caller wants to compose it back in.
@@ -83,8 +68,7 @@ def _center_moving_on_fixed(f, m, sitk):
             idx_grids = np.indices(arr.shape, dtype=np.float64)
             centroid_numpy_order = [float((g * weights).sum() / total) for g in idx_grids]
         # SimpleITK's continuous-index convention is (x, y, z, ...), the
-        # reverse of numpy's array-axis order -- same flip used everywhere
-        # else in this codebase (e.g. scripts/04's idx_zyx = idx[:, ::-1]).
+        # reverse of numpy's array-axis order.
         center_idx = centroid_numpy_order[::-1]
         return np.array(img.TransformContinuousIndexToPhysicalPoint(center_idx))
 
@@ -165,10 +149,7 @@ def baseline_bspline_registration(
     try:
         import SimpleITK as sitk
     except ImportError as e:
-        raise ImportError(
-            "SimpleITK not installed. `pip install SimpleITK`. "
-            "(Not needed for the synthetic week-one plot.)"
-        ) from e
+        raise ImportError("SimpleITK not installed. `pip install SimpleITK`.") from e
 
     f = sitk.GetImageFromArray(fixed.astype(np.float32))
     m = sitk.GetImageFromArray(moving.astype(np.float32))
@@ -243,23 +224,12 @@ def curvature_uncertainty(
     ensemble_uncertainty), ask "if I nudge the found answer slightly, how much
     worse does the alignment get?"
 
-    Why this exists: docs/real_data_findings.md (results 3-4) found real
-    evidence that ensemble_uncertainty conflates REPEATABILITY with
-    CORRECTNESS -- an optimizer that converges to the same weak, shallow
-    answer every time looks maximally confident (zero disagreement) even
-    though a weak/shallow alignment score is itself evidence the answer
-    shouldn't be trusted. Curvature-based uncertainty measures the thing
-    ensemble disagreement misses directly: how sharply defined the found
-    optimum actually is.
-
-    This is the same idea as the Fisher information matrix / Laplace
-    approximation in classical statistics: the curvature (second derivative)
-    of a likelihood/objective function at its optimum is inversely related to
-    how confident you should be in that optimum -- steep curvature (small
-    nudges cost a lot) means a precise, well-supported answer; flat curvature
-    (small nudges cost almost nothing) means an imprecise, poorly-supported
-    one. Concretely here: sigma^2 is set proportional to 1/curvature at each
-    B-spline control point.
+    Repeated optimizer agreement does not establish alignment accuracy. This
+    historical alternative measures local objective curvature and sets a
+    parameter variance proportional to its floored reciprocal. That heuristic
+    does not establish a probabilistic error model, correct alignment or
+    calibrated confidence. It is excluded from the completed confirmatory
+    comparator set; see research/COMPARATOR_AUDIT.md.
 
     How the spatial variation comes for free: a B-spline transform is built
     from a grid of control points, each of which only influences a small
@@ -270,8 +240,7 @@ def curvature_uncertainty(
     externally-imposed binning scheme) is done via Monte Carlo sampling of
     the actual transform -- see the implementation below and the note on
     why this replaced an earlier, mathematically incorrect approach that
-    directly interpolated raw sigma values through the B-spline basis
-    (found via independent adversarial review; docs/paper.tex Appendix D).
+    directly interpolated raw sigma values through the B-spline basis.
 
     Args:
         spacing: real voxel spacing in SimpleITK (x, y, z) order -- see
@@ -299,10 +268,7 @@ def curvature_uncertainty(
     try:
         import SimpleITK as sitk
     except ImportError as e:
-        raise ImportError(
-            "SimpleITK not installed. `pip install SimpleITK`. "
-            "(Not needed for the synthetic week-one plot.)"
-        ) from e
+        raise ImportError("SimpleITK not installed. `pip install SimpleITK`.") from e
 
     f = sitk.GetImageFromArray(fixed.astype(np.float32))
     m = sitk.GetImageFromArray(moving.astype(np.float32))
@@ -393,9 +359,7 @@ def curvature_uncertainty(
 
     # Turn the per-parameter sigma values into a smooth per-voxel sigma map.
     #
-    # HISTORY (found via independent adversarial review, not caught by any
-    # prior audit in this project -- see docs/paper.tex Appendix D): an
-    # earlier version of this step built a "sigma transform" on the same
+    # An earlier version of this step built a "sigma transform" on the same
     # mesh, loaded param_sigma directly as ITS parameters, and read off the
     # resulting field -- i.e. it computed, at each voxel x with B-spline
     # basis weights B_j(x), the quantity sum_j B_j(x) * sigma_j. That is
@@ -455,7 +419,7 @@ def curvature_uncertainty(
         # an earlier test used exactly that kind of proxy and it turned out
         # to encode a false assumption about which synthetic case would
         # produce sharper curvature (found by actually running the test
-        # suite; see docs/roadmap.md). Default False so existing call sites
+        # suite). Default False so existing call sites
         # unpacking exactly (u_mean, sigma) are unaffected.
         return u_mean, sigma, curvature
     return u_mean, sigma
@@ -472,7 +436,7 @@ def ensemble_uncertainty(
     spacing=None,
     center_first=False,
 ):
-    """A first, cheap uncertainty estimate: register several perturbed inputs and
+    """Register several perturbed inputs and
     take the per-voxel spread of the resulting displacement fields as sigma.
 
     This is the historical absolute-intensity perturbation baseline. Explicit
@@ -483,21 +447,12 @@ def ensemble_uncertainty(
     real 3D volumes (spacing in particular: without it, results are computed
     against an assumed-isotropic grid, not real millimeters).
 
-    IMPORTANT CAVEAT on `jitter`: this perturbs raw voxel INTENSITY values
-    (fixed/moving + N(0, jitter)), not the registration's initial transform
-    parameters, despite "perturbed starting point" language used loosely
-    elsewhere in this project's write-ups -- that's an intensity perturbation,
-    not a starting-position perturbation. Its default (0.02) is calibrated
-    for roughly-normalized intensities; if `fixed`/`moving` are raw,
-    unnormalized DICOM values (which commonly range into the hundreds or
-    thousands), a jitter of 0.02 is negligible relative to the signal and may
-    not meaningfully perturb anything, which would make ensemble spread
-    trivially near-zero for reasons having nothing to do with a genuinely
-    weak/shallow registration optimum -- an unresolved confound flagged by
-    independent code audit (see docs/roadmap.md milestone 3c). If your
-    images are not normalized to a comparable intensity range, consider
-    scaling jitter relative to each image's own intensity std rather than
-    using the raw default.
+    `jitter` is the standard deviation of additive raw-intensity noise; it
+    does not perturb the initial transform. A fixed value of 0.02 can be
+    negligible for unnormalized image intensities, so near-zero spread alone
+    is not evidence of accuracy. The later relative-intensity mechanism failed
+    its prospective promotion gate (docs/ensemble_gate_a_result.md). The promoted
+    hyperparameter ensemble is a separate estimator; see research/STATE.md.
     """
     rng = np.random.default_rng(seed)
     fields = []
@@ -523,8 +478,7 @@ def ensemble_uncertainty(
     # variance sigma^2 -- so the correct single-number summary of D possibly
     # unequal per-axis variances is the ROOT-MEAN-SQUARE across axes,
     # sqrt(mean_d sigma_d(x)^2), not the plain sum sqrt(sum_d sigma_d(x)^2)
-    # (a vector magnitude) used by an earlier version of this line. Found via
-    # independent adversarial review (see docs/paper.tex Appendix D): if the
+    # (a vector magnitude) used by an earlier version of this line. If the
     # true per-axis sigmas are all equal to s, the vector-magnitude sum equals
     # s*sqrt(ndim), which is too large by exactly that factor relative to what
     # the chi-squared(ndim) model expects -- confirmed by direct simulation. A

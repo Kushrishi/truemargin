@@ -45,8 +45,10 @@ mypy
 pytest
 ```
 
-These checks do not require the TCIA imaging dataset. They test the software;
-they do not rerun the completed imaging studies.
+These checks do not require the TCIA imaging dataset. Alongside synthetic
+fixtures, the suite checks retained records and replays their specified numerical
+calculations, including exploratory affine-scale fits and calibration-only
+folds. It does not run a new imaging study or overwrite accepted results.
 
 ## Verify completed results without registration
 
@@ -79,7 +81,19 @@ The remaining commands describe the original controlled-study execution. Use
 its pinned source and protocol when reproducing it; editing a run request is not
 an installation step. The external study has a separate design.
 
-## Historical Phase A input-access boundary
+## Historical M6 input-access boundaries
+
+The completed [input identity audit](../research/M6_INPUT_IDENTITY_AUDIT_COMPLETE.json)
+hashed label payloads from all 80 official subjects, including the 20 reserved
+leaderboard/test subjects. Its executed source,
+`0542b1c724692c642a93e7369849b1942d37db53`, calls `archive.read()` in
+`label_records()` for every partition. The recorded
+[successful workflow run](https://github.com/Kushrishi/truemargin/actions/runs/36944145013)
+therefore establishes label-byte access, not a metadata-only inspection. That
+code hashes bytes without interpreting label voxels or computing registration
+outcomes. The 20 reserved subjects were not used in the completed M6
+registration, calibration or evaluation; describing their labels as unopened
+would still be inaccurate.
 
 The Phase A runner and workflow call `label_members()` on the full 60-subject
 training-label archive before selecting a calibration subject. That helper
