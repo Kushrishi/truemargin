@@ -1,8 +1,10 @@
 # Research guide
 
 Start with the [technical report](../docs/technical_report.md) and [current status](STATE.md).
-The controlled studies are complete; external validation is deferred. The older
-[roadmap](ROADMAP.md) and dated execution records describe past plans, not active work.
+The controlled studies are complete; external validation is deferred. The
+[roadmap](ROADMAP.md) records current reconciliation requirements and conditional
+study steps. Dated execution records preserve earlier plans and outcomes; they
+do not authorize a new campaign.
 
 | Question | Where to look |
 | --- | --- |
