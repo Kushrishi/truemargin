@@ -1,6 +1,6 @@
 # Claims ledger
 
-**Updated:** 2026-10-03
+**Updated:** 2026-12-03
 
 | Claim | Status | Current boundary |
 | --- | --- | --- |
@@ -27,12 +27,11 @@
 | M6 supports useful finite 95% radii. | **False** | The frozen 15-group HCP thresholds are infinite at 95%; the resulting 100% empirical coverage is vacuous for finite-radius usefulness. |
 | M6 establishes calibrated sigma superiority over ICE. | **Unsupported** | 3T ICE calibration is incomplete and Diagnosis ICE evaluation is incomplete. Neither full-cohort calibrated comparison is assessable. |
 | The M6 calibration protocol guarantees 90% coverage for every anatomy or every voxel. | **False** | The frozen target is source-specific marginal coverage for a randomly sampled eligible ROI location in a new exchangeable anatomy under the stated hierarchical assumptions. It is not simultaneous whole-volume, arbitrary-voxel, or per-anatomy guaranteed coverage. |
-| The 20 official leaderboard/test subjects constitute an independent external-validation dataset. | **False** | They belong to the same challenge and source collections. They remain untouched for a separately frozen M7 robustness study. |
+| The 20 official leaderboard/test subjects constitute an independent external-validation dataset. | **False** | They belong to the same challenge and source collections. Their label payloads were read for identity hashes in the completed 80-subject audit; they were not used for M6 registration, calibration or evaluation. A future M7 study remains separate and unexecuted. See the [input-access boundaries](../docs/reproduction.md#historical-m6-input-access-boundaries). |
 | The promoted estimator is clinically useful or clinically validated. | **Unsupported** | No clinical-performance study supports this claim. |
 | TrueMargin is externally validated. | **False** | M4 and the current M6 design do not establish independent external-dataset validation. |
 | Registration uncertainty generally predicts registration error. | **Unsupported** | The positive M4 result is conditional on one frozen estimator, registration regime, anatomy source, deformation design, and sampling rule. M5 also shows deformation-specific inversions. |
 | TrueMargin has a completed paper, preprint, or peer-reviewed publication. | **False** | No current manuscript or preprint has been completed or submitted. Historical drafts are superseded. |
-
 | M6 establishes an efficiency advantage for spatially adaptive sigma radii over a constant radius. | **Unsupported** | A post-outcome exploratory check gives smaller constant radii with different achieved coverage. It is not coverage-matched, does not establish statistical superiority, and does not change accepted M6 thresholds or endpoints. |
 
 ## Public-use rule

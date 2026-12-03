@@ -1,8 +1,8 @@
 """
 io_utils.py
 -----------
-Loaders for the real TCIA prostate data step. None of this is needed for the
-synthetic week-one plot; it's here so the repo is ready when you download data.
+Medical-image loaders, DICOM phase selection, grid checks and field sampling.
+The controlled-study runners use these helpers with their frozen input geometry.
 """
 
 from __future__ import annotations
@@ -98,10 +98,10 @@ def _select_dce_phase_files(
     whole folder to sitk.ImageSeriesReader, which stacked ALL phases
     together as if they were consecutive z-slices -- confirmed via direct
     file-count inspection (13 of 15 patients had 480-720 DCE files against
-    20-32 for the matching T2 series) and via scripts/_inspect_dce_phases.py
+    20-32 for the matching T2 series) in the private exploratory work
     (aaa0086: exactly 36 real slice positions x 20 time-phases = 720 files,
     a clean grid, each position re-scanned every ~19 seconds for ~6
-    minutes). See docs/roadmap.md milestone 3d.
+    minutes). Those private diagnostics are not part of this public repository.
 
     This groups files by exact position, sorts each position's repeats by
     acquisition time, and returns the filenames for ONE phase per position
@@ -170,8 +170,7 @@ def _select_dce_phase_files(
             f"(ratio {n_max / max(n_min, 1):.2f} > max_repeat_ratio="
             f"{max_repeat_ratio}) across {len(by_pos)} distinct positions "
             f"and {len(filenames)} total files. Needs manual inspection "
-            "(see scripts/_inspect_dce_phases.py) before it's safe to "
-            "auto-select a phase."
+            "before it's safe to auto-select a phase."
         )
 
     def z_of(pos_str: str) -> float:
@@ -197,8 +196,7 @@ def load_dce_single_phase(series_dir: str, phase_fraction: float = 0.5):
     ALL repeated time-phases together as if they were consecutive z-slices,
     producing an anatomically meaningless pseudo-volume for any series with
     more than one phase (13 of 15 patients in this project's real-data
-    cohort, found via independent review + direct verification -- see
-    docs/roadmap.md milestone 3d).
+    cohort, recorded in the private exploratory work).
 
     This reuses SimpleITK's own geometry inference (the same
     ImageSeriesReader code path already used successfully for T2 and for
@@ -308,9 +306,10 @@ def crop_to_mask_bbox(
     over the ENTIRE volume (e.g. 320x320x28 voxels), even though real cases
     typically only care about a small tumor region with a handful of
     landmarks in it. Registration cost scales with volume size, so cropping
-    down to just the region of interest (plus a safety margin) before
-    registering is the single biggest speedup available without changing the
-    registration algorithm or losing accuracy where it matters.
+    down to a region of interest reduces the volume processed. Cropping and
+    padding also change the optimization context; they do not guarantee
+    unchanged registration accuracy. Study-specific crop rules remain fixed
+    by the applicable protocol.
 
     Args:
         fixed, moving: arrays shaped (z, y, x), same shape.

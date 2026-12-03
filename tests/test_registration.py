@@ -1,7 +1,7 @@
 """Synthetic regression tests for spacing, centering and uncertainty calculations.
 
 SimpleITK-dependent tests are skipped when the package is unavailable.
-Historical method corrections are documented in docs/paper.tex, Appendices B–D."""
+The current study boundaries are documented in research/CLAIMS.md."""
 
 import numpy as np
 import pytest
