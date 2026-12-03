@@ -37,24 +37,14 @@ def load_volume(path: str) -> np.ndarray:
 def assert_same_grid(
     img_a, img_b, name_a: str = "image A", name_b: str = "image B", tol: float = 1e-3
 ) -> None:
-    """Raise a clear error if two SimpleITK images do not share the same
-    physical grid (size, spacing, origin, direction).
+    """Require matching image size, spacing, origin and direction.
 
-    Found via independent adversarial audit: scripts/04 and scripts/08 both
-    convert a mask-image voxel index to a physical point using the MASK
-    image, then convert that same physical point to a voxel index using the
-    T2 image -- silently assuming both images share an identical physical
-    grid, on the strength of a file-naming convention (e.g.
-    "<patient>-T2-AXIAL-SM-FOV_HECaP.mha" is assumed to already be aligned to
-    that patient's T2 series) rather than a checked fact. A gross mismatch
-    (wrong patient, wrong series) would already crash downstream when
-    mask_arr.shape has to match t2_arr.shape for cropping -- but a SUBTLE
-    mismatch (same size, slightly different origin or spacing, e.g. from a
-    resampling step upstream in how the HECaP release was produced) would not
-    crash anything; it would silently bias every landmark's assumed physical
-    location by a fraction of a voxel, without a single loud error anywhere.
-    This makes that assumption explicit and checked rather than assumed.
+    ``tol`` is a finite, nonnegative absolute tolerance for each physical-grid
+    value. It does not grow with distance from the coordinate origin. Check this
+    before using mask coordinates to sample an image on an assumed shared grid.
     """
+    if not np.isfinite(tol) or tol < 0:
+        raise ValueError("tol must be finite and nonnegative")
     size_a, size_b = img_a.GetSize(), img_b.GetSize()
     if size_a != size_b:
         raise ValueError(
@@ -64,7 +54,7 @@ def assert_same_grid(
     for attr, label in [("GetSpacing", "spacing"), ("GetOrigin", "origin")]:
         val_a = np.array(getattr(img_a, attr)())
         val_b = np.array(getattr(img_b, attr)())
-        if not np.allclose(val_a, val_b, atol=tol):
+        if not np.allclose(val_a, val_b, atol=tol, rtol=0.0):
             raise ValueError(
                 f"{name_a} and {name_b} have mismatched {label} "
                 f"({val_a.tolist()} vs {val_b.tolist()}, tolerance={tol}) -- physical "
@@ -74,7 +64,7 @@ def assert_same_grid(
             )
     dir_a = np.array(img_a.GetDirection())
     dir_b = np.array(img_b.GetDirection())
-    if not np.allclose(dir_a, dir_b, atol=tol):
+    if not np.allclose(dir_a, dir_b, atol=tol, rtol=0.0):
         raise ValueError(
             f"{name_a} and {name_b} have mismatched direction cosines "
             f"({dir_a.tolist()} vs {dir_b.tolist()}) -- the two images are not "
@@ -354,13 +344,32 @@ def sample_field_at_points(field: np.ndarray, points: np.ndarray) -> np.ndarray:
             (...) for scalar fields (e.g. sigma), where `...` is the spatial
             grid (ndim dims, row-major to match `points` ordering).
         points: Array shaped (N, ndim) of coordinates in the same grid/index
-            space as `field`'s spatial dims.
+            space as `field`'s spatial dims. Coordinates must be finite and
+            between zero and the final voxel index on each axis. They are
+            rounded to the nearest index with NumPy's round-to-even rule.
 
     Returns:
         Array shaped (D, N) for vector fields or (N,) for scalar fields.
+
+    Raises:
+        ValueError: if points are malformed, outside the spatial grid, or
+            incompatible with the field dimensions. No clipping or wrapping
+            is performed. An empty (0, ndim) point array is supported.
     """
-    idx = tuple(np.round(points[:, d]).astype(int) for d in range(points.shape[1]))
-    is_vector = field.ndim == points.shape[1] + 1
+    points = np.asarray(points)
+    if points.ndim != 2 or points.shape[1] == 0 or points.dtype.kind not in "iuf":
+        raise ValueError("points must be a real numeric array shaped (N, ndim)")
+    if not np.isfinite(points).all():
+        raise ValueError("points must contain only finite coordinates")
+    field = np.asarray(field)
+    ndim = points.shape[1]
+    if field.ndim not in (ndim, ndim + 1) or any(size == 0 for size in field.shape):
+        raise ValueError("field dimensions must match the scalar or component-first spatial grid")
+    spatial_shape = np.asarray(field.shape[-ndim:])
+    if np.any(points < 0) or np.any(points > spatial_shape - 1):
+        raise ValueError("points fall outside the field spatial grid")
+    idx = tuple(np.round(points[:, d]).astype(np.intp) for d in range(ndim))
+    is_vector = field.ndim == ndim + 1
     if is_vector:
         vector_idx: tuple[slice | np.ndarray, ...] = (slice(None), *idx)
         return field[vector_idx]
