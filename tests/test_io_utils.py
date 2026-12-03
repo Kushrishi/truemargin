@@ -76,6 +76,31 @@ def test_assert_same_grid_tolerates_tiny_floating_point_noise():
     io_utils.assert_same_grid(a, b)  # should not raise
 
 
+def test_assert_same_grid_uses_absolute_tolerance_at_large_origins():
+    a = _grid(origin=(1000.0, 0.0, 0.0))
+    b = _grid(origin=(1000.005, 0.0, 0.0))
+    with pytest.raises(ValueError, match="origin"):
+        io_utils.assert_same_grid(a, b, tol=0.001)
+    io_utils.assert_same_grid(a, _grid(origin=(1000.000001, 0.0, 0.0)), tol=0.001)
+
+
+@pytest.mark.parametrize("tol", [-0.001, np.inf, np.nan])
+def test_assert_same_grid_rejects_invalid_tolerance(tol):
+    with pytest.raises(ValueError, match="tol"):
+        io_utils.assert_same_grid(_grid(), _grid(), tol=tol)
+
+
+@pytest.mark.parametrize("attribute", ["spacing", "origin", "direction"])
+@pytest.mark.parametrize("value", [np.inf, np.nan])
+def test_assert_same_grid_rejects_matching_nonfinite_properties(attribute, value):
+    image = _grid()
+    values = list(getattr(image, f"_{attribute}"))
+    values[0] = value
+    setattr(image, f"_{attribute}", tuple(values))
+    with pytest.raises(ValueError, match=f"finite {attribute}"):
+        io_utils.assert_same_grid(image, image)
+
+
 def test_load_landmark_pairs_roundtrip(tmp_path):
     fixed = np.array([[1.0, 2.0], [3.0, 4.0]])
     moving = np.array([[1.5, 2.5], [3.5, 4.5]])
@@ -108,6 +133,63 @@ def test_sample_field_at_points_vector():
     assert got.shape == (2, 2)
     np.testing.assert_allclose(got[:, 0], field[:, 1, 1])
     np.testing.assert_allclose(got[:, 1], field[:, 3, 2])
+
+
+@pytest.mark.parametrize("vector", [False, True])
+@pytest.mark.parametrize(
+    "shape, points, expected",
+    [
+        ((4, 5), [[0, 0], [1.49, 2.5], [3, 4]], [0, 7, 19]),
+        ((4, 5, 6), [[0, 0, 0], [1.49, 2.5, 3.51], [3, 4, 5]], [0, 46, 119]),
+    ],
+)
+def test_sample_field_at_points_preserves_nearest_neighbor_values(vector, shape, points, expected):
+    field = np.arange(np.prod(shape), dtype=float).reshape(shape)
+    if vector:
+        field = np.stack([field, -field])
+        expected = np.stack([expected, -np.asarray(expected)])
+    np.testing.assert_array_equal(
+        io_utils.sample_field_at_points(field, np.asarray(points)), expected
+    )
+
+
+@pytest.mark.parametrize("vector", [False, True])
+@pytest.mark.parametrize("point", [[-1, 1], [-0.1, 1], [3, 1], [2.1, 1], [1, 1e300]])
+def test_sample_field_at_points_rejects_outside_grid(vector, point):
+    field = np.arange(9.0).reshape(3, 3)
+    if vector:
+        field = np.stack([field, -field])
+    with pytest.raises(ValueError, match="outside"):
+        io_utils.sample_field_at_points(field, np.array([point]))
+
+
+@pytest.mark.parametrize(
+    "points",
+    [
+        np.array([1, 1]),
+        np.empty((1, 0)),
+        np.zeros((1, 1, 2)),
+        np.array([[np.nan, 1]]),
+        np.array([[np.inf, 1]]),
+        np.array([[1 + 1j, 1]]),
+        np.array([["1", "1"]]),
+    ],
+)
+def test_sample_field_at_points_rejects_malformed_points(points):
+    with pytest.raises(ValueError, match="points"):
+        io_utils.sample_field_at_points(np.zeros((3, 3)), points)
+
+
+@pytest.mark.parametrize("field", [np.zeros(3), np.zeros((2, 2, 2, 2)), np.zeros((0, 3))])
+def test_sample_field_at_points_rejects_incompatible_field(field):
+    with pytest.raises(ValueError, match="field"):
+        io_utils.sample_field_at_points(field, np.array([[0, 0]]))
+
+
+def test_sample_field_at_points_accepts_empty_point_sets():
+    points = np.empty((0, 2))
+    assert io_utils.sample_field_at_points(np.zeros((3, 3)), points).shape == (0,)
+    assert io_utils.sample_field_at_points(np.zeros((2, 3, 3)), points).shape == (2, 0)
 
 
 # ----------------------------------------------------------------------
