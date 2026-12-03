@@ -81,11 +81,22 @@ def current_git_sha(repo_root: str | os.PathLike[str]) -> str:
         sha = head.lower()
     else:
         ref_name = head.split(":", 1)[1].strip()
-        loose_ref = git_dir / ref_name
+        # Linked worktrees keep HEAD locally but share ordinary refs and packed-refs.
+        ref_dir = git_dir
+        common_file = git_dir / "commondir"
+        worktree_ref = ref_name.startswith(("refs/bisect/", "refs/rewritten/", "refs/worktree/"))
+        if common_file.is_file() and not worktree_ref:
+            common_path = common_file.read_text(encoding="utf-8").strip()
+            if not common_path:
+                raise CheckpointProvenanceError(f"Empty Git common-directory path at {common_file}")
+            ref_dir = Path(common_path)
+            if not ref_dir.is_absolute():
+                ref_dir = (git_dir / ref_dir).resolve()
+        loose_ref = ref_dir / ref_name
         if loose_ref.exists():
             sha = loose_ref.read_text(encoding="utf-8").strip().lower()
         else:
-            packed_refs = git_dir / "packed-refs"
+            packed_refs = ref_dir / "packed-refs"
             sha = ""
             if packed_refs.exists():
                 for line in packed_refs.read_text(encoding="utf-8").splitlines():
@@ -97,7 +108,7 @@ def current_git_sha(repo_root: str | os.PathLike[str]) -> str:
                         break
             if not sha:
                 raise CheckpointProvenanceError(
-                    f"Cannot resolve Git ref {ref_name!r} under {git_dir}."
+                    f"Cannot resolve Git ref {ref_name!r} under {ref_dir}."
                 )
 
     if len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
