@@ -1,4 +1,4 @@
-# TrueMargin
+# Image Registration Error Study (TrueMargin)
 
 TrueMargin tests whether differences between image registrations help identify spatial alignment error. Image registration aligns corresponding structures across scans, but several alignments can agree and still be wrong.
 
