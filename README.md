@@ -1,4 +1,6 @@
-# Image Registration Error Study (TrueMargin)
+# TrueMargin
+
+**Image registration error and uncertainty**
 
 TrueMargin tests whether differences between image registrations help identify spatial alignment error. Image registration aligns corresponding structures across scans, but several alignments can agree and still be wrong.
 
@@ -6,7 +8,7 @@ TrueMargin tests whether differences between image registrations help identify s
 
 The controlled studies are complete; the software is maintained. External landmark validation remains deferred. This is research software, not a clinical product.
 
-[Technical report](docs/technical_report.md) · [Reproduction](docs/reproduction.md) · [Study records](research/README.md)
+[Study overview](https://kushrishi.com/research/truemargin) · [Technical report](docs/technical_report.md) · [Reproduction](docs/reproduction.md) · [Study records](research/README.md)
 
 ![Controlled associations, failure cases and calibrated error bounds](docs/figures/m4_m6_evidence.png)
 
