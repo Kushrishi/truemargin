@@ -2,21 +2,17 @@
 
 **Image registration error and uncertainty**
 
-TrueMargin tests whether differences between image registrations help identify spatial alignment error. Image registration aligns corresponding structures across scans, but several alignments can agree and still be wrong.
-
-**Question:** Does registration disagreement track known error better than a forward-and-back consistency check?
-
-The controlled studies are complete; the software is maintained. External landmark validation remains deferred. This is research software, not a clinical product.
+I tested whether image registrations that agree with each other also place structures in the right location. Controlled deformations gave me a known displacement to compare with the estimated alignment. I compared disagreement across nine registration settings with the error from aligning forward and then back.
 
 [Study overview](https://kushrishi.com/research/truemargin) · [Technical report](docs/technical_report.md) · [Reproduction](docs/reproduction.md) · [Study records](research/README.md)
 
-![Controlled associations, failure cases and calibrated error bounds](docs/figures/m4_m6_evidence.png)
+![Registration disagreement and known error, examples of low disagreement with high error, and the coverage and width of calibrated bounds](docs/figures/m4_m6_evidence.png)
 
 ## Findings
 
-The variation between repeated alignments is called **ensemble spread**. **Inverse-consistency error** checks whether aligning forward and then backward returns to the starting location. Spearman correlation measures whether larger signal values tend to accompany larger known errors; it is not a percentage accuracy.
+**Ensemble spread** measures how much the nine alignments disagree at a location. **Inverse-consistency error** measures how far a location ends up from its starting point after a forward and backward alignment. A higher Spearman correlation means that a signal tends to rank larger errors higher.
 
-A nine-setting registration ensemble was evaluated on 30 synthetic-deformation cases across 10 anatomies. Results were summarized by anatomy rather than treating all 1,500 sampled locations as independent subjects.
+Three synthetic deformations per anatomy produced 30 cases across ten anatomies. The 1,500 sampled locations are repeated measurements. The table summarizes correlations by anatomy.
 
 | Signal | Median anatomy-level Spearman correlation with known error |
 | --- | ---: |
@@ -29,7 +25,7 @@ Spread contained useful information, but did not show an advantage over inverse-
 
 Calibration uses separate examples to set an error-bound radius. Coverage is the fraction of sampled errors within that radius; high coverage can still require an unhelpfully large radius. A separate study used 30 calibration and 30 evaluation anatomies. At nominal 90% coverage, observed mean anatomy-level coverage was 97.73% and 99.73% for the two sources, with median anatomy radii of 3.93 mm and 4.36 mm. One anatomy had a 70.69 mm median radius. The bounds were conservative, and the 95% thresholds were infinite under the finite-sample construction. Reverse-registration failures prevented the full-cohort calibrated comparison with inverse-consistency error.
 
-A later calibration-only analysis found source-dependent effects, not a consistent improvement. These controlled results do not establish clinical validity or external generalization.
+In a later calibration-only analysis, results varied by data source. Clinical validity and generalization to external data remain untested.
 
 ## Check the saved results
 
@@ -63,11 +59,9 @@ This matches the dependency groups used by CI. Full experiments also require the
 
 ## External study
 
-A lung-CT protocol and initial image checks were prepared. The published Case7 pilot describes two saved displacement fields that were almost identical after a tolerance change; both runs reached the iteration limit. These checks did not establish convergence or alignment accuracy. Numerical landmarks remain unopened.
+The external lung-CT study is unfinished. In the published Case7 image-only pilot, two saved displacement fields changed very little when the optimizer tolerance changed. Both runs reached the iteration limit, leaving convergence uncertain. The numerical landmarks remain unopened, so there is no landmark accuracy result.
 
-A later retained image-only pilot record is under reconciliation with the original artifacts. The next step is artifact recovery and a qualified historical comparison that preserves each producer's identity. No fresh field-byte verification or external accuracy result is reported here; historical probe proposals must not trigger an automatic rerun.
-
-The [protocol](docs/external_lung_validation_protocol.md) and [study status](research/STATE.md) document where this work stopped. No external landmark results are available.
+A later pilot record still needs to be matched to the original files and the software revision that produced each field. The [study record](research/STATE.md) explains what has been recovered and what remains uncertain. The [protocol](docs/external_lung_validation_protocol.md) describes the planned landmark comparison.
 
 ## Code and licensing
 

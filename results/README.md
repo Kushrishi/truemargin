@@ -1,9 +1,6 @@
 # Results
 
-Only compact, reviewed scientific evidence belongs here.
-
-Raw images and transient registration state remain outside Git. Durable result records identify
-their protocol, source revision, configuration, provenance, and interpretation boundary.
+This directory contains the numerical results and their source records. Each study identifies its protocol, software revision and configuration. Raw images and intermediate registration files are stored separately.
 
 ## Known-ground-truth geometry preflight
 

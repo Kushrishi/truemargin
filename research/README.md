@@ -1,10 +1,6 @@
 # Research guide
 
-Start with the [technical report](../docs/technical_report.md) and [current status](STATE.md).
-The controlled studies are complete; external validation is deferred. The
-[roadmap](ROADMAP.md) records current reconciliation requirements and conditional
-study steps. Dated execution records preserve earlier plans and outcomes; they
-do not authorize a new campaign.
+The [technical report](../docs/technical_report.md) covers the two completed controlled studies. For the unfinished lung-CT study, the [status record](STATE.md) explains which image-only pilot files were recovered and why no landmark accuracy is available. The [roadmap](ROADMAP.md) records the conditions for any further work.
 
 | Question | Where to look |
 | --- | --- |
