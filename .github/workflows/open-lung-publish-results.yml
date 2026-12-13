@@ -1,0 +1,57 @@
+name: TrueMargin open lung publish results
+
+# Copies the artifacts of one finished open-lung-landmark-study run onto a new
+# branch, unchanged, so they can be reviewed and merged through a pull request.
+# Nothing is recomputed here except a re-run of the frozen aggregation, whose
+# output must match the uploaded summary byte for byte.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of a completed open-lung-landmark-study run"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: open-lung-summary
+          path: downloaded
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-run frozen aggregation and compare
+        run: |
+          python scripts/open_lung_analyze.py downloaded/case-records --out recheck.json
+          cmp recheck.json downloaded/summary/open_lung_summary.json
+          echo "OPEN_LUNG_SUMMARY_REPRODUCED"
+      - name: Commit to a results branch
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p results/open_lung/cases
+          cp downloaded/case-records/*.json results/open_lung/cases/
+          cp downloaded/summary/open_lung_summary.json results/open_lung/summary.json
+          printf '{"workflow": "open-lung-landmark-study.yml", "run_id": "%s", "source_sha": "%s"}\n' \
+            "$RUN_ID" "$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq .head_sha)" \
+            > results/open_lung/RUN.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "open-lung-results-$RUN_ID"
+          git add results/open_lung
+          git commit -m "Add open lung landmark study records from run $RUN_ID"
+          git push origin "open-lung-results-$RUN_ID"
