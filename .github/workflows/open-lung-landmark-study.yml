@@ -1,0 +1,111 @@
+name: TrueMargin open lung landmark study
+
+# Protocol: docs/open_lung_landmark_protocol.md (frozen before outcomes).
+# Started by hand only. Each case downloads its own public data, runs the frozen
+# nine-member estimator forward and in reverse on a 2 mm grid, and uploads one
+# per-landmark record. The final job aggregates under the frozen analysis.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Comma-separated cohort:case list, or 'all'"
+        required: true
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truemargin-open-lung-landmark-study
+  cancel-in-progress: false
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      include: ${{ steps.build.outputs.include }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - id: build
+        env:
+          CASES: ${{ inputs.cases }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          sys.path.insert(0, "src")
+          from truemargin.open_lung import LDQ_CASES, POPI_CASES
+          frozen = [("popi", c) for c in POPI_CASES] + [("ldq", c) for c in LDQ_CASES]
+          requested = os.environ["CASES"].strip()
+          if requested == "all":
+              chosen = frozen
+          else:
+              chosen = [tuple(item.strip().split(":", 1)) for item in requested.split(",") if item.strip()]
+              unknown = [c for c in chosen if c not in frozen]
+              if unknown:
+                  raise SystemExit(f"not in the frozen cohorts: {unknown}")
+          print("include=" + json.dumps([{"cohort": a, "case": b} for a, b in chosen]))
+          PY
+
+  case:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.include) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+      - name: Re-run the protocol's synthetic checks
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov tests/test_open_lung.py
+      - name: Run and score one case
+        run: |
+          python scripts/open_lung_run_case.py --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --out case-records --workdir "$RUNNER_TEMP/open-lung"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: open-lung-${{ matrix.cohort }}-${{ matrix.case }}
+          path: case-records/
+          if-no-files-found: error
+          retention-days: 90
+
+  aggregate:
+    needs: case
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: open-lung-*
+          path: case-records
+          merge-multiple: true
+      - name: Frozen analysis
+        run: python scripts/open_lung_analyze.py case-records --out summary/open_lung_summary.json
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: open-lung-summary
+          path: |
+            summary/
+            case-records/
+          retention-days: 90
