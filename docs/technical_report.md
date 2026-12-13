@@ -19,7 +19,7 @@ The local-error ranking study evaluates 10 held-out anatomies with three deforma
 
 ### Local ranking is informative but not uniform
 
-The ranking study’s median patient-level spread/error Spearman association is 0.6841, with an anatomy-bootstrap 95% interval [0.3048, 0.8284]. All ten anatomy summaries are positive. ICE's median is 0.7203; the paired spread-minus-ICE interval [-0.0903, 0.0736] does not establish spread superiority. Spread has stronger paired evidence than the residual and Jacobian-deviation baselines within this study.
+The ranking study’s median anatomy-level spread/error Spearman association is 0.6841, with an anatomy-bootstrap 95% interval [0.3048, 0.8284]. All ten anatomy summaries are positive. ICE's median is 0.7203; the paired spread-minus-ICE interval [-0.0903, 0.0736] does not establish spread superiority. Spread has stronger paired evidence than the residual and Jacobian-deviation baselines within this study.
 
 The failure analysis reveals variation hidden by anatomy summaries: six of 30 case associations are negative, including one at -0.9020. The study-specific high-error/low-spread rule identifies 39 of 1,500 sampled locations, across seven of ten anatomies. ICE has its own invalid cases and blind spots; the denominators differ and must be retained. These characterizations do not establish a universal failure frequency.
 

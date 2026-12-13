@@ -4,19 +4,19 @@ Raw images, segmentation labels and external landmarks are excluded from Git.
 The repository retains code, acquisition instructions and small numerical result
 records. The completed studies use two different data sources:
 
-- **M4–M5:** Prostate Fused-MRI-Pathology, with ten held-out anatomies and
+- **Ranking study and its failure analysis** (file code `m4`/`m5`): Prostate Fused-MRI-Pathology, with ten held-out anatomies and
   three synthetic deformations per anatomy. The collection and layout below
   describe this study.
-- **M6:** the NCI-ISBI 2013 Prostate Challenge training partition, drawn from
+- **Calibration study** (file code `m6`): the NCI-ISBI 2013 Prostate Challenge training partition, drawn from
   Prostate-3T and Prostate-Diagnosis. Its 60 anatomies were split into 30 for
-  calibration and 30 for evaluation. See the [M6 protocol](../docs/m6_calibration_protocol.md)
+  calibration and 30 for evaluation. See the [calibration protocol](../docs/m6_calibration_protocol.md)
   and [evaluation result](../docs/m6_phase_b_evaluation_result.md).
 
 External lung validation remains incomplete; see [current status](../research/STATE.md).
 
-## M4–M5 collection
+## Ranking-study collection
 
-The M4–M5 study uses the public, de-identified TCIA
+The ranking study uses the public, de-identified TCIA
 **Prostate Fused-MRI-Pathology** collection:
 
 - 28 subjects with prostate MRI;
@@ -34,7 +34,7 @@ Current TCIA collection page:
 
 `https://www.cancerimagingarchive.net/collection/prostate-fused-mri-pathology/`
 
-The M4–M5 experiment does **not** require the ~76.8 GB whole-slide pathology
+The ranking study does **not** require the ~76.8 GB whole-slide pathology
 download. It uses the radiology image download (~4.7 GB) plus the small fused
 rad-path MHA/MATLAB resource containing the HECaP cancer-extent masks.
 
@@ -71,7 +71,7 @@ Earlier exploratory scripts sampled HECaP voxels while comparing T2/DCE
 registration against a zero-displacement reference assumption. Those analyses
 are retained only as historical development evidence.
 
-The M4 known-ground-truth study instead:
+The ranking study instead:
 
 1. loads a real T2 anatomy and its matching HECaP ROI;
 2. creates a synthetic fixed image using a known B-spline transform;
@@ -79,7 +79,7 @@ The M4 known-ground-truth study instead:
 4. samples deterministic fixed-domain ROI locations; and
 5. evaluates estimated displacement against the exact known transform.
 
-## M4 cohort split
+## Ranking-study cohort split
 
 The registration-hyperparameter mechanism was promoted on five frozen subjects:
 
