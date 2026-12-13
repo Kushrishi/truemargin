@@ -254,6 +254,12 @@ def _group(rows):
             "spread": _summary(paired, "spread"),
             "ice": _summary(paired, "ice"),
             "comparison": _paired(paired),
+            "oracle_mean_kept_error_ratio": {
+                fraction: statistics.fmean(
+                    row["oracle_kept_error_ratio"][fraction] for row in paired
+                )
+                for fraction in paired[0]["oracle_kept_error_ratio"]
+            },
         },
     }
 
@@ -269,6 +275,10 @@ def analyze(root):
             "source": record["source"],
             "mean_error_mm": math.fsum(errors) / len(errors),
             "oracle_aurc_mm": aurc(errors, errors),
+            "oracle_kept_error_ratio": {
+                f"{fraction:.2f}": kept_error_ratio(errors, errors, fraction)
+                for fraction in SPARSIFICATION_FRACTIONS
+            },
             "spread": signal_metrics(errors, record["sigma_mm"]),
         }
         if record["ice_mm"] is not None:
