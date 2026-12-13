@@ -57,13 +57,16 @@ From the repository root, using Python 3.12:
 ```bash
 python scripts/verify_m6_phase_a_result.py results/m6_phase_a
 python scripts/verify_m6_phase_b_result.py results/m6_phase_b
+python scripts/ranking_metrics.py . --check
 ```
 
 These standard-library verifiers check saved records, hashes, cohort identities
 and numerical summaries. They do not download images, execute registration,
 refit thresholds or access external landmarks. The first command checks the
 30-anatomy calibration record; the second checks the separate 30-anatomy
-evaluation record against the saved thresholds. A mismatch exits nonzero.
+evaluation record against the saved thresholds. The third recomputes the
+post-hoc ranking metrics from those saved records and compares them with
+`results/m6_exploratory/ranking_metrics.json`. A mismatch exits nonzero.
 
 To redraw the descriptive figure from committed outputs:
 
@@ -81,7 +84,9 @@ The remaining commands describe the original controlled-study execution. Use
 its pinned source and protocol when reproducing it; editing a run request is not
 an installation step. The external study has a separate design.
 
-## Historical M6 input-access boundaries
+<a id="historical-m6-input-access-boundaries"></a>
+
+## Historical input-access limits in the calibration study
 
 The completed [input identity audit](../research/M6_INPUT_IDENTITY_AUDIT_COMPLETE.json)
 hashed label payloads from all 80 official subjects, including the 20 reserved
@@ -91,11 +96,11 @@ leaderboard/test subjects. Its executed source,
 [successful workflow run](https://github.com/Kushrishi/truemargin/actions/runs/36944145013)
 therefore establishes label-byte access, not a metadata-only inspection. That
 code hashes bytes without interpreting label voxels or computing registration
-outcomes. The 20 reserved subjects were not used in the completed M6
+outcomes. The 20 reserved subjects were not used in the completed calibration-study
 registration, calibration or evaluation; describing their labels as unopened
 would still be inaccurate.
 
-The Phase A runner and workflow call `label_members()` on the full 60-subject
+The calibration runner and workflow call `label_members()` on the full 60-subject
 training-label archive before selecting a calibration subject. That helper
 decompresses all label payloads, including those assigned to evaluation. The
 separate staging helper verifies only calibration payloads, but that narrower
