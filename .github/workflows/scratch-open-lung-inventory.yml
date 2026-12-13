@@ -5,33 +5,81 @@ on:
 permissions:
   contents: read
 jobs:
-  inventory:
+  metadata:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"
-      - run: pip install remotezip==0.12.3 requests
-      - name: POPI listings (names only)
-        run: |
-          for p in bl ng dx gt mm2 bh; do
-            for k in mhd pts; do
-              echo "=== $p/$k"
-              curl -sSL "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/$k/" | grep -oE 'href="[^"?/][^"]*"' | head -60
-            done
-          done
-      - name: Lung-DIR-QA zip member names (no payload read)
+      - run: pip install remotezip==0.12.3 requests openpyxl==3.1.5 numpy
+      - name: Image headers and landmark shapes only (no coordinate values printed)
         run: |
           python - <<'PY'
-          import requests
+          import io, struct, requests, numpy as np, openpyxl, hashlib
           from remotezip import RemoteZip
-          rec = requests.get("https://zenodo.org/api/records/8200423", timeout=60).json()
-          for f in rec["files"]:
-              print(f["key"], f["size"], f["checksum"], f["links"]["self"])
-          url = rec["files"][0]["links"]["self"]
+          url = "https://zenodo.org/api/records/8200423/files/lung_landmarks.zip/content"
+          base = "zenodo_zip/images_and_landmarks/"
           with RemoteZip(url) as z:
-              for i in z.infolist():
-                  print(i.filename, i.file_size, i.compress_size)
-          print("license", rec.get("metadata", {}).get("license"))
+              wb = openpyxl.load_workbook(io.BytesIO(z.read(base + "data_parameters.xlsx")))
+              for ws in wb:
+                  print("SHEET", ws.title)
+                  for row in ws.iter_rows(values_only=True):
+                      print("ROW", row)
+              for c in range(1, 31):
+                  for k in (1, 2):
+                      with z.open(f"{base}nii-txt/case{c}_image{k}.nii") as fh:
+                          h = fh.read(352)
+                      dim = struct.unpack("<8h", h[40:56]); pix = struct.unpack("<8f", h[76:108])
+                      dt = struct.unpack("<h", h[70:72])[0]; qf, sf = struct.unpack("<hh", h[252:256])
+                      qform = struct.unpack("<6f", h[256:280]); srow = struct.unpack("<12f", h[280:328])
+                      print(f"HDR case{c} image{k} dim={dim[1:4]} pix={tuple(round(p,4) for p in pix[1:4])} dtype={dt} qform_code={qf} sform_code={sf} qparams={tuple(round(q,3) for q in qform)} srow={tuple(round(s,3) for s in srow)}")
+                      raw = z.read(f"{base}nii-txt/case{c}_landmarks{k}.txt").decode()
+                      lines = [l for l in raw.splitlines() if l.strip()]
+                      cols = {len(l.replace(",", " ").split()) for l in lines}
+                      print(f"LMK case{c} landmarks{k} rows={len(lines)} cols={cols} sha256={hashlib.sha256(raw.encode()).hexdigest()}")
+          PY
+  popi-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install SimpleITK==2.5.6 numpy==2.5.3
+      - name: Fetch POPI bl phases 00 and 50 and header-only inventory
+        run: |
+          mkdir popi && cd popi
+          for p in bl ng dx gt mm2 bh; do
+            curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/mhd/00.mhd" | sed "s/^/$p 00.mhd: /"
+            curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/mhd/50.mhd" | sed "s/^/$p 50.mhd: /"
+            for ph in 00 50; do
+              n=$(curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/pts/$ph.pts" | grep -c .)
+              echo "$p $ph.pts nonblank_lines=$n"
+            done
+          done
+          for ph in 00 50; do
+            curl -sSfO "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/bl/mhd/$ph.mhd"
+            curl -sSfO "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/bl/mhd/$ph.raw"
+          done
+          sha256sum *.mhd *.raw; nproc; free -g
+      - name: One frozen member, image-only, native grid vs 2 mm isotropic
+        run: |
+          python - <<'PY'
+          import time, SimpleITK as sitk, numpy as np
+          sitk.ProcessObject.SetGlobalDefaultNumberOfThreads(4)
+          f = sitk.ReadImage("popi/50.mhd", sitk.sitkFloat32); m = sitk.ReadImage("popi/00.mhd", sitk.sitkFloat32)
+          print("native", f.GetSize(), f.GetSpacing(), f.GetOrigin(), f.GetDirection())
+          def iso(img, s):
+              size = [int(round(sz*sp/s)) for sz, sp in zip(img.GetSize(), img.GetSpacing())]
+              return sitk.Resample(img, size, sitk.Transform(), sitk.sitkLinear, img.GetOrigin(), (s,)*3, img.GetDirection(), -1000.0, sitk.sitkFloat32)
+          for label, (F, M) in {"iso2": (iso(f,2.0), iso(m,2.0)), "native": (f, m)}.items():
+              tx = sitk.BSplineTransformInitializer(F, [3,3,3])
+              r = sitk.ImageRegistrationMethod(); r.SetMetricAsMattesMutualInformation(50)
+              r.SetOptimizerAsLBFGSB(gradientConvergenceTolerance=1e-5, numberOfIterations=15)
+              r.SetInterpolator(sitk.sitkLinear); r.SetInitialTransform(tx, inPlace=True)
+              t0 = time.time(); ev = []
+              r.AddCommand(sitk.sitkIterationEvent, lambda: ev.append(round(time.time()-t0,1)))
+              r.Execute(F, M)
+              print(label, F.GetSize(), "seconds", round(time.time()-t0,1), "iters", r.GetOptimizerIteration(), "stop", r.GetOptimizerStopConditionDescription(), "events", ev, flush=True)
           PY
