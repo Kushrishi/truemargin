@@ -6,5 +6,9 @@ version: "0.1.0"
 authors:
   - family-names: Rishi
     given-names: Kush
+    orcid: "https://orcid.org/0009-0005-5799-1268"
 repository-code: "https://github.com/Kushrishi/truemargin"
 url: "https://kushrishi.com"
+abstract: >-
+  Research code for evaluating whether deformable image-registration uncertainty is informative about spatial error.
+license: MIT
