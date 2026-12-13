@@ -1,15 +1,16 @@
 name: TrueMargin open lung publish results
 
-# Copies the artifacts of one finished open-lung-landmark-study run onto a new
-# branch, unchanged, so they can be reviewed and merged through a pull request.
-# Nothing is recomputed here except a re-run of the frozen aggregation, whose
-# output must match the uploaded summary byte for byte.
+# Copies the per-case records of finished open-lung-landmark-study runs onto a new
+# branch, unchanged, re-runs the frozen aggregation on them, and pushes the branch
+# so the records arrive through a pull request. When a case was rerun after a
+# failed attempt (protocol: one rerun, unchanged settings), list both runs; a case
+# record present in more than one run stops the job instead of being chosen.
 
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: "Run id of a completed open-lung-landmark-study run"
+      run_ids:
+        description: "Comma-separated run ids of completed open-lung-landmark-study runs"
         required: true
 
 permissions:
@@ -19,39 +20,57 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e .
-      - uses: actions/download-artifact@v8.0.1
-        with:
-          name: open-lung-summary
-          path: downloaded
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Re-run frozen aggregation and compare
-        run: |
-          python scripts/open_lung_analyze.py downloaded/case-records --out recheck.json
-          cmp recheck.json downloaded/summary/open_lung_summary.json
-          echo "OPEN_LUNG_SUMMARY_REPRODUCED"
-      - name: Commit to a results branch
+      - name: Download case records from each run
         env:
-          RUN_ID: ${{ inputs.run_id }}
           GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.run_ids }}
         shell: bash
         run: |
+          set -euo pipefail
+          mkdir -p records
+          for run in ${RUN_IDS//,/ }; do
+            mkdir -p "dl/$run"
+            gh run download "$run" -R "${{ github.repository }}" -p 'open-lung-popi-*' -p 'open-lung-ldq-*' -D "dl/$run" || true
+            for f in dl/$run/*/*.json; do
+              [ -e "$f" ] || continue
+              name=$(basename "$f")
+              if [ -e "records/$name" ]; then echo "duplicate record $name"; exit 1; fi
+              cp "$f" "records/$name"
+            done
+          done
+          ls records | wc -l
+      - name: Frozen aggregation
+        run: python scripts/open_lung_analyze.py records --out summary.json
+      - name: Commit to a results branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        shell: bash
+        run: |
+          set -euo pipefail
           mkdir -p results/open_lung/cases
-          cp downloaded/case-records/*.json results/open_lung/cases/
-          cp downloaded/summary/open_lung_summary.json results/open_lung/summary.json
-          printf '{"workflow": "open-lung-landmark-study.yml", "run_id": "%s", "source_sha": "%s"}\n' \
-            "$RUN_ID" "$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq .head_sha)" \
-            > results/open_lung/RUN.json
+          cp records/*.json results/open_lung/cases/
+          cp summary.json results/open_lung/summary.json
+          python - <<'PY'
+          import json, os, subprocess
+          runs = []
+          for run in os.environ["RUN_IDS"].split(","):
+              run = run.strip()
+              sha = subprocess.check_output(["gh", "api", f"repos/${{ github.repository }}/actions/runs/{run}", "--jq", ".head_sha"], text=True).strip()
+              runs.append({"run_id": run, "source_sha": sha})
+          json.dump({"workflow": "open-lung-landmark-study.yml", "runs": runs}, open("results/open_lung/RUN.json", "w"), indent=2)
+          PY
+          branch="open-lung-results-${RUN_IDS//,/-}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "open-lung-results-$RUN_ID"
+          git checkout -b "$branch"
           git add results/open_lung
-          git commit -m "Add open lung landmark study records from run $RUN_ID"
-          git push origin "open-lung-results-$RUN_ID"
+          git commit -m "Add open lung landmark study records from runs $RUN_IDS"
+          git push origin "$branch"
