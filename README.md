@@ -90,7 +90,9 @@ File and record names use short study codes (for example `m4`, `m5`, `m6_phase_a
 
 ## External lung-CT study
 
-Unfinished. An image-only pilot on one DIR-Lab lung CT case saved two displacement fields that changed very little when the optimizer tolerance changed, but both runs hit the iteration limit, so convergence is uncertain. The landmark files have not been opened, so there is no landmark accuracy result. A later pilot record still has to be matched to its original files and software version. The [status record](research/STATE.md) and [protocol](docs/external_lung_validation_protocol.md) describe what was recovered and what is planned.
+**Open-data landmark study: protocol frozen, not yet run.** Two lung-CT landmark datasets that need no access request (POPI/CREATIS, 6 cases; Lung-DIR-QA, 30 cases, CC BY 4.0) make the real-landmark step possible. The [protocol](docs/open_lung_landmark_protocol.md) and scoring code were merged before any landmark error was computed.
+
+Earlier DIR-Lab work: unfinished. An image-only pilot on one DIR-Lab lung CT case saved two displacement fields that changed very little when the optimizer tolerance changed, but both runs hit the iteration limit, so convergence is uncertain. The landmark files have not been opened, so there is no landmark accuracy result. A later pilot record still has to be matched to its original files and software version. The [status record](research/STATE.md) and [protocol](docs/external_lung_validation_protocol.md) describe what was recovered and what is planned.
 
 ## Code and licensing
 
