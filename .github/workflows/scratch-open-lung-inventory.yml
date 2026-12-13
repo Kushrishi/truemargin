@@ -5,75 +5,88 @@ on:
 permissions:
   contents: read
 jobs:
-  metadata:
+  ldq-structure:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"
-      - run: pip install remotezip==0.12.3 requests openpyxl==3.1.5 numpy
-      - name: Image headers and landmark shapes only (no coordinate values printed)
+      - run: pip install remotezip==0.12.3 requests numpy==2.5.3 scipy==1.18.1 h5py SimpleITK==2.5.6
+      - name: Structural landmark checks (bounds, integrality, mat/txt axis order) and runtime probe
         run: |
           python - <<'PY'
-          import io, struct, requests, numpy as np, openpyxl, hashlib
+          import io, time, numpy as np, scipy.io, h5py, SimpleITK as sitk
           from remotezip import RemoteZip
           url = "https://zenodo.org/api/records/8200423/files/lung_landmarks.zip/content"
           base = "zenodo_zip/images_and_landmarks/"
           with RemoteZip(url) as z:
-              wb = openpyxl.load_workbook(io.BytesIO(z.read(base + "data_parameters.xlsx")))
-              for ws in wb:
-                  print("SHEET", ws.title)
-                  for row in ws.iter_rows(values_only=True):
-                      print("ROW", row)
               for c in range(1, 31):
+                  out = []
                   for k in (1, 2):
-                      with z.open(f"{base}nii-txt/case{c}_image{k}.nii") as fh:
-                          h = fh.read(352)
-                      dim = struct.unpack("<8h", h[40:56]); pix = struct.unpack("<8f", h[76:108])
-                      dt = struct.unpack("<h", h[70:72])[0]; qf, sf = struct.unpack("<hh", h[252:256])
-                      qform = struct.unpack("<6f", h[256:280]); srow = struct.unpack("<12f", h[280:328])
-                      print(f"HDR case{c} image{k} dim={dim[1:4]} pix={tuple(round(p,4) for p in pix[1:4])} dtype={dt} qform_code={qf} sform_code={sf} qparams={tuple(round(q,3) for q in qform)} srow={tuple(round(s,3) for s in srow)}")
                       raw = z.read(f"{base}nii-txt/case{c}_landmarks{k}.txt").decode()
-                      lines = [l for l in raw.splitlines() if l.strip()]
-                      cols = {len(l.replace(",", " ").split()) for l in lines}
-                      print(f"LMK case{c} landmarks{k} rows={len(lines)} cols={cols} sha256={hashlib.sha256(raw.encode()).hexdigest()}")
+                      a = np.array([[float(v) for v in l.replace(",", " ").split()] for l in raw.splitlines() if l.strip()])
+                      with z.open(f"{base}nii-txt/case{c}_image{k}.nii") as fh:
+                          import struct; h = fh.read(352); dim = np.array(struct.unpack("<8h", h[40:56])[1:4])
+                      integral = float(np.mean(np.all(np.abs(a - np.round(a)) < 1e-6, axis=1)))
+                      below1 = int(np.sum(a < 1)); below0 = int(np.sum(a < 0)); atdim = int(np.sum(np.isclose(a, dim))); above = int(np.sum(a > dim))
+                      out.append(f"img{k}: integral_rows={integral:.3f} lt1={below1} lt0={below0} eq_dim={atdim} gt_dim={above}")
+                  print(f"STRUCT case{c}", " | ".join(out), flush=True)
+              # mat vs txt axis order on case 3 (smallest)
+              b = z.read(f"{base}mat/case3.mat")
+              try:
+                  m = scipy.io.loadmat(io.BytesIO(b)); keys = {k: (v.shape if hasattr(v, "shape") else None) for k, v in m.items() if not k.startswith("__")}
+              except NotImplementedError:
+                  f = h5py.File(io.BytesIO(b), "r"); m = {k: np.array(f[k]).T for k in f.keys()}; keys = {k: v.shape for k, v in m.items()}
+              print("MATKEYS", keys)
+              t1 = np.array([[float(v) for v in l.replace(",", " ").split()] for l in z.read(f"{base}nii-txt/case3_landmarks1.txt").decode().splitlines() if l.strip()])
+              for k, v in m.items():
+                  if k.startswith("__") or not hasattr(v, "shape"): continue
+                  if v.ndim == 2 and v.shape == t1.shape:
+                      for perm in ([0,1,2],[1,0,2]):
+                          print("MATCMP", k, perm, bool(np.allclose(v[:, perm], t1)))
+              with open("case3_image1.nii", "wb") as fh: fh.write(z.read(f"{base}nii-txt/case3_image1.nii"))
+              with open("case3_image2.nii", "wb") as fh: fh.write(z.read(f"{base}nii-txt/case3_image2.nii"))
+              arr = sitk.GetArrayFromImage(sitk.ReadImage("case3_image1.nii"))
+              for k, v in m.items():
+                  if hasattr(v, "ndim") and v.ndim == 3:
+                      print("IMGCMP", k, v.shape, arr.shape, "mat[r,c,s]==nii[k,j,i]^T(c,r,s)?", bool(np.array_equal(np.transpose(arr, (1, 2, 0)), v)) if v.shape == (arr.shape[1], arr.shape[2], arr.shape[0]) else "shape-mismatch")
+          img = sitk.ReadImage("case3_image1.nii"); print("SITK", img.GetSize(), img.GetSpacing(), img.GetOrigin(), img.GetDirection(), sitk.GetArrayViewFromImage(img).min(), sitk.GetArrayViewFromImage(img).max())
           PY
   popi-runtime:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"
       - run: pip install SimpleITK==2.5.6 numpy==2.5.3
-      - name: Fetch POPI bl phases 00 and 50 and header-only inventory
+      - name: POPI headers, landmark line shapes (digits masked)
         run: |
-          mkdir popi && cd popi
+          B=https://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11
           for p in bl ng dx gt mm2 bh; do
-            curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/mhd/00.mhd" | sed "s/^/$p 00.mhd: /"
-            curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/mhd/50.mhd" | sed "s/^/$p 50.mhd: /"
             for ph in 00 50; do
-              n=$(curl -sSf "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/pts/$ph.pts" | grep -c .)
-              echo "$p $ph.pts nonblank_lines=$n"
+              curl -sSf "$B/$p/mhd/$ph.mhd" | sed "s/^/HDR $p $ph: /"
+              curl -sSf "$B/$p/pts/$ph.pts" > pts.txt
+              echo "PTS $p $ph lines=$(grep -c . pts.txt) sha256=$(sha256sum pts.txt | cut -c1-64)"
+              head -3 pts.txt | sed 's/[0-9]/9/g; s/^/PTSFMT /'
             done
           done
-          for ph in 00 50; do
-            curl -sSfO "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/bl/mhd/$ph.mhd"
-            curl -sSfO "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/bl/mhd/$ph.raw"
-          done
-          sha256sum *.mhd *.raw; nproc; free -g
-      - name: One frozen member, image-only, native grid vs 2 mm isotropic
+          mkdir popi
+          for ph in 00 50; do curl -sSf -o popi/$ph.mhd "$B/bl/mhd/$ph.mhd"; curl -sSf -o popi/$ph.raw "$B/bl/mhd/$ph.raw"; done
+          nproc
+      - name: One frozen member, image-only, 2 mm isotropic then native
         run: |
           python - <<'PY'
-          import time, SimpleITK as sitk, numpy as np
+          import time, SimpleITK as sitk
           sitk.ProcessObject.SetGlobalDefaultNumberOfThreads(4)
           f = sitk.ReadImage("popi/50.mhd", sitk.sitkFloat32); m = sitk.ReadImage("popi/00.mhd", sitk.sitkFloat32)
-          print("native", f.GetSize(), f.GetSpacing(), f.GetOrigin(), f.GetDirection())
+          print("native", f.GetSize(), f.GetSpacing(), f.GetOrigin(), f.GetDirection(), flush=True)
           def iso(img, s):
               size = [int(round(sz*sp/s)) for sz, sp in zip(img.GetSize(), img.GetSpacing())]
               return sitk.Resample(img, size, sitk.Transform(), sitk.sitkLinear, img.GetOrigin(), (s,)*3, img.GetDirection(), -1000.0, sitk.sitkFloat32)
-          for label, (F, M) in {"iso2": (iso(f,2.0), iso(m,2.0)), "native": (f, m)}.items():
+          for label, s in (("iso2", 2.0), ("iso1.5", 1.5), ("native", None)):
+              F, M = (iso(f, s), iso(m, s)) if s else (f, m)
               tx = sitk.BSplineTransformInitializer(F, [3,3,3])
               r = sitk.ImageRegistrationMethod(); r.SetMetricAsMattesMutualInformation(50)
               r.SetOptimizerAsLBFGSB(gradientConvergenceTolerance=1e-5, numberOfIterations=15)
@@ -81,5 +94,5 @@ jobs:
               t0 = time.time(); ev = []
               r.AddCommand(sitk.sitkIterationEvent, lambda: ev.append(round(time.time()-t0,1)))
               r.Execute(F, M)
-              print(label, F.GetSize(), "seconds", round(time.time()-t0,1), "iters", r.GetOptimizerIteration(), "stop", r.GetOptimizerStopConditionDescription(), "events", ev, flush=True)
+              print("RUN", label, F.GetSize(), "seconds", round(time.time()-t0,1), "iters", r.GetOptimizerIteration(), "stop", r.GetOptimizerStopConditionDescription(), "events", ev, flush=True)
           PY
