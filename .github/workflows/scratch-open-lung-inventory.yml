@@ -1,0 +1,37 @@
+name: scratch open lung inventory
+on:
+  push:
+    branches: ["scratch/open-lung-inventory"]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install remotezip==0.12.3 requests
+      - name: POPI listings (names only)
+        run: |
+          for p in bl ng dx gt mm2 bh; do
+            for k in mhd pts; do
+              echo "=== $p/$k"
+              curl -sSL "http://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11/$p/$k/" | grep -oE 'href="[^"?/][^"]*"' | head -60
+            done
+          done
+      - name: Lung-DIR-QA zip member names (no payload read)
+        run: |
+          python - <<'PY'
+          import requests
+          from remotezip import RemoteZip
+          rec = requests.get("https://zenodo.org/api/records/8200423", timeout=60).json()
+          for f in rec["files"]:
+              print(f["key"], f["size"], f["checksum"], f["links"]["self"])
+          url = rec["files"][0]["links"]["self"]
+          with RemoteZip(url) as z:
+              for i in z.infolist():
+                  print(i.filename, i.file_size, i.compress_size)
+          print("license", rec.get("metadata", {}).get("license"))
+          PY
