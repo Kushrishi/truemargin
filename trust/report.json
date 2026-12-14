@@ -80,6 +80,82 @@
       "details": "docs/open_lung_elastix_result.md"
     },
     {
+      "id": "lung-ai-registration",
+      "question": "With a pretrained AI registration, does disagreement beat the round-trip check?",
+      "status": "shown",
+      "answer": "Yes, with this network. Using the uniGradICON foundation model, disagreement ranked landmark error better than mapping each point there and back, and was positive in all 30 cases.",
+      "measure": "median paired difference in correlation, disagreement minus round-trip check",
+      "value": {
+        "from": "results/open_lung_unigradicon/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_median",
+        "shown": 0.15,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/open_lung_unigradicon/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_95/0",
+          "shown": 0.08,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/open_lung_unigradicon/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_95/1",
+          "shown": 0.18,
+          "digits": 2
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 expert landmarks; the network was used as published, without retraining or tuning",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "The network is trained to be inverse consistent, which may make its round-trip check less informative; with elastix the two signals were level",
+        "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
+        "Ranking is not accuracy"
+      ],
+      "details": "docs/open_lung_learned_result.md"
+    },
+    {
+      "id": "lung-trained-combination",
+      "question": "Does a trained model of all the signals beat disagreement alone?",
+      "status": "unclear",
+      "answer": "Not established. A random forest trained on half the cases ranked error slightly better than disagreement alone on the other half, but the interval includes no gain. It did estimate the error in millimetres better than a fixed guess.",
+      "measure": "median paired difference in correlation on held-out cases, forest minus disagreement (uniGradICON registration)",
+      "value": {
+        "from": "results/open_lung_learned/unigradicon.json#/cohorts/ldq/learned_minus_spread_rho/median",
+        "shown": 0.04,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/open_lung_learned/unigradicon.json#/cohorts/ldq/learned_minus_spread_rho/median_95/0",
+          "shown": -0.01,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/open_lung_learned/unigradicon.json#/cohorts/ldq/learned_minus_spread_rho/median_95/1",
+          "shown": 0.12,
+          "digits": 2
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind",
+        "Five hand-made features; not the published models of Sokooti et al.",
+        "Trained and tested on one dataset"
+      ],
+      "details": "docs/open_lung_learned_result.md"
+    },
+    {
       "id": "known-answer-ranking",
       "question": "Does disagreement rank error when the true error is known exactly?",
       "status": "shown",

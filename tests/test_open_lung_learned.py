@@ -343,3 +343,34 @@ def test_forest_is_fit_on_training_rows_only(monkeypatch, tmp_path):
     monkeypatch.setattr(RandomForestRegressor, "fit", spy)
     result = learned.evaluate(tmp_path / "r")
     assert seen["rows"] == result["training_landmarks"] == 15 * 120
+
+
+def test_learned_result_document_matches_saved_files():
+    """Fails if a table in the learned-methods result document drifts from its files."""
+    ugi = ROOT / "results" / "open_lung_unigradicon"
+    learned = ROOT / "results" / "open_lung_learned"
+    if not (ugi / "summary.json").exists() or not (learned / "elastix.json").exists():
+        pytest.skip("no published learned-methods results on this commit")
+    doc = str(ROOT / "docs" / "open_lung_learned_result.md")
+    report = _load_script("open_lung_report")
+    argv = [
+        str(ugi / "summary.json"),
+        "--doc",
+        doc,
+        "--backbone",
+        "uniGradICON",
+        "--compare",
+        str(ugi / "compare_baseline.json"),
+        "--names",
+        "baseline",
+        "unigradicon",
+        "--extra-compare",
+        str(ugi / "compare_elastix.json"),
+        "elastix",
+        "unigradicon",
+        "--check",
+        "--no-figure",
+    ]
+    assert report.main(argv) == 0
+    table = _load_script("open_lung_learned_table")
+    assert table.main([str(learned), "--doc", doc, "--check"]) == 0
