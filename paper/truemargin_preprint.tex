@@ -31,8 +31,9 @@ need a local signal of where it is wrong. We test one cheap, model-agnostic
 signal, the spread of a nine-member registration ensemble, against real landmark
 error on two open lung CT datasets: Lung-DIR-QA (30 breath-hold pairs) and
 POPI (6 4DCT cases). For each of three backbones, the protocol and code were
-committed to the project's public repository before any landmark error was
-computed with that backbone. With a coarse B-spline hyperparameter ensemble,
+committed to the project's public repository (not an external registry) before
+any landmark error was computed with that backbone; the later studies were
+designed after the earlier results were known. With a coarse B-spline hyperparameter ensemble,
 the median within-case Spearman correlation between spread and landmark error on
 Lung-DIR-QA was \BaseLdqRho{} (95\% case-bootstrap interval \BaseLdqRhoLo{} to
 \BaseLdqRhoHi{}; \BaseLdqPos{} of \BaseLdqCases{} cases positive). With
@@ -107,8 +108,8 @@ forests on registration features, including the spread of a random-initializatio
 ensemble, to predict error magnitude on chest CT, reporting mean absolute errors of
 about 1--2~mm~\cite{sokooti2016forest,sokooti2019forest}. Eppenhof and Pluim
 trained a convolutional network to predict lung registration error, including on
-the POPI cases~\cite{eppenhof2018error}. We found no released trained model
-for either, and both were evaluated on registrations far more accurate than our
+the POPI cases~\cite{eppenhof2018error}. Sokooti et al.\ released code
+(RegUn), which we did not run, and both were evaluated on registrations far more accurate than our
 baseline. We read both papers only in part. Section~\ref{sec:learned}
 trains a predictor of the same kind on our own features.
 
@@ -123,7 +124,8 @@ a registration can be consistently wrong.
 \paragraph{Learned registration and its uncertainty.} Foundation registration
 networks such as uniGradICON~\cite{tian2024unigradicon} register many anatomies
 without retraining. Tian, Hu and Iglesias~\cite{tian2025equivariance}
-estimate the uncertainty of such networks, including uniGradICON on lung data,
+estimate the uncertainty of such networks (uniGradICON among them, lung among the
+anatomies)
 from the variance of predictions under spatial perturbations of the input
 (abstract read). Our uniGradICON offset ensemble is close to that idea; we
 evaluate it on landmarks under a fixed protocol, and claim nothing about their
@@ -205,8 +207,9 @@ two-sided sign test for five of five is 0.0625; POPI verdicts are therefore weak
 \subsection{Pre-registration and execution}\label{sec:prereg}
 Each study's protocol, code, tests and workflow were committed to the public
 repository before any of its runs computed a landmark error, and the git history
-records the order. Each case runs as a separate GitHub Actions job; a job that
-fails for an infrastructure reason may be rerun once, unchanged. What was known
+records the order. Each case runs as a separate GitHub Actions job, and a failed
+job may be rerun once, unchanged (the baseline protocol allows this for any
+failure or timeout; the later protocols for infrastructure failures). What was known
 before each freeze is stated in its protocol: the elastix study was designed after
 the baseline results on 33 of 36 cases were known, and the forest's inputs for the
 two classical backbones were already-published records.
@@ -237,7 +240,7 @@ the five paired POPI cases elastix was more accurate (\UcePopiErrElx{} against
 \UcePopiErrUgi{}~mm; \UcePopiErrDiff{}, \UcePopiErrLo{} to \UcePopiErrHi{}). A
 uniGradICON member, one network call giving both directions, took a median of 30~s
 on a GitHub-hosted CPU runner with four threads; an elastix member took about 200~s
-for each direction. The network completed the two cases that the classical
+for each direction. The network completed the two cases that one or both classical
 backbones could not.
 
 \subsection{Spread ranks landmark error}
@@ -256,7 +259,7 @@ established on the paired Lung-DIR-QA cases. Figure~\ref{fig:cases} shows the ca
 \centering
 \caption{Median within-case Spearman correlation with landmark error.
 Interval: 95\% case bootstrap of the spread median. Lung-DIR-QA primary reading.
-Case sets differ between rows (assessable cases in brackets), so rows are not paired.}
+Assessable cases are in parentheses; case sets differ between rows, so rows are not paired.}
 \label{tab:ranking}
 \begin{tabular}{llrrrr}
 \toprule
@@ -372,9 +375,9 @@ with confidence.
 \section{Limitations}\label{sec:limits}
 All work uses a 2~mm grid, which limits every backbone's accuracy. Lung-DIR-QA
 landmarks are registration-assisted, so agreement with them is agreement with that
-pipeline. POPI has at most six cases; its largest case exceeded the runners' time or
-memory limits with both classical backbones, as did one Lung-DIR-QA case with
-elastix. uniGradICON ran without its optional instance optimization, so its
+pipeline. POPI has at most six cases; its largest case could not be completed with
+either classical backbone (a time limit for the baseline; for elastix, and for one
+Lung-DIR-QA case, a runner shutdown we attribute to memory by inference). uniGradICON ran without its optional instance optimization, so its
 accuracy here is not its best published setting. Many comparisons were made
 without multiplicity correction. The learned predictor uses only five hand-crafted
 features. The forest was evaluated on the primary landmark reading only. Correlation ranks
