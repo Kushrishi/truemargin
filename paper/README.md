@@ -14,6 +14,7 @@ cd paper && pdflatex truemargin_preprint && bibtex truemargin_preprint \
 
 Before posting:
 
-- [ ] The author adds affiliation and funding, and confirms the AI-use statement (the orange `\todo` markers).
+- [x] Affiliation (independent) and funding (none) filled in.
+- [ ] The AI-use statement is settled. arXiv asks authors to report significant use of generative AI, and Springer (MIUA's publisher) requires it to be declared in the manuscript.
 - [ ] Every `TODO-VERIFY` entry in `refs.bib` is checked against the publisher record.
 - [ ] Two separate Claude sessions have read the draft against the result files. These were in-project readings, not outside review, and all must-fix findings have been addressed. Any later change gets one more such reading.
