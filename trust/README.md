@@ -2,7 +2,7 @@
 
 **When several ways of aligning two scans agree, is the alignment right?**
 
-Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs in CI, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The format is shared by all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
+Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Evidence levels
 
-The same five levels are used in every project. Higher levels are harder to reach.
+Every project uses these five levels. Higher levels are harder to reach.
 
 1. **Simulated:** the right answer was made by a program.
 2. **Development data:** real data used while building or tuning the method.
