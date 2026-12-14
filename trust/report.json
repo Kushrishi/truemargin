@@ -1,0 +1,157 @@
+{
+  "format": "trust-report/1",
+  "project": "TrueMargin",
+  "question": "When several ways of aligning two scans agree, is the alignment right?",
+  "next_check": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
+  "claims": [
+    {
+      "id": "lung-landmarks",
+      "question": "Does disagreement point to where a lung alignment is wrong?",
+      "status": "shown",
+      "answer": "Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.",
+      "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
+      "value": {
+        "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho",
+        "shown": 0.61,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho_95/0",
+          "shown": 0.56,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho_95/1",
+          "shown": 0.7,
+          "digits": 2
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Ranking is not accuracy: it says where errors are larger, not how large",
+        "One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory",
+        "The same cases were analysed earlier with a coarser registration",
+        "Landmark error is not a clinical outcome"
+      ],
+      "details": "docs/open_lung_elastix_result.md"
+    },
+    {
+      "id": "lung-vs-simple-check",
+      "question": "Does it beat a simpler round-trip check?",
+      "status": "unclear",
+      "answer": "No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.",
+      "measure": "median paired difference in correlation, disagreement minus round-trip check",
+      "value": {
+        "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_median",
+        "shown": -0.02,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_95/0",
+          "shown": -0.05,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_95/1",
+          "shown": 0.01,
+          "digits": 2
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "the same 29 Lung-DIR-QA cases",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "The interval rules out a large advantage either way, not a small one"
+      ],
+      "details": "docs/open_lung_elastix_result.md"
+    },
+    {
+      "id": "known-answer-ranking",
+      "question": "Does disagreement rank error when the true error is known exactly?",
+      "status": "shown",
+      "answer": "Yes. On prostate MRI warped by a known amount, disagreement ranked error in all 10 held-out anatomies.",
+      "measure": "median, across anatomies, of the Spearman correlation between disagreement and true error",
+      "value": {
+        "from": "research/KNOWN_GT_M4_RESULT.json#/primary/median_anatomy_spearman",
+        "shown": 0.68,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "research/KNOWN_GT_M4_RESULT.json#/primary/bootstrap_95_ci/0",
+          "shown": 0.3,
+          "digits": 2
+        },
+        "high": {
+          "from": "research/KNOWN_GT_M4_RESULT.json#/primary/bootstrap_95_ci/1",
+          "shown": 0.83,
+          "digits": 2
+        },
+        "method": "anatomy bootstrap"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "30 synthetic deformations of 10 held-out prostate MRI anatomies",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Synthetic warps are smoother and simpler than real anatomy changes"
+      ],
+      "details": "docs/hyperparameter_known_gt_result.md"
+    },
+    {
+      "id": "error-radius",
+      "question": "Can it give a usable error radius in millimetres?",
+      "status": "not shown",
+      "answer": "Only a loose one. Radii set for 90% coverage on separate anatomies covered 97.7% of errors, so they are wider than needed, and one anatomy got a 70.7 mm radius.",
+      "measure": "median radius at a 90% coverage target, Prostate-3T held-out anatomies",
+      "unit": "mm",
+      "value": {
+        "from": "results/m6_phase_b/outputs/m6_phase_b/m6_phase_b_evaluation.json#/sources/prostate_3t/methods/sigma/levels/0.90/radius_efficiency/median_of_anatomy_medians_mm",
+        "shown": 3.9,
+        "digits": 1
+      },
+      "range": {
+        "kind": "spread",
+        "label": "Middle half of anatomies",
+        "low": {
+          "from": "results/m6_phase_b/outputs/m6_phase_b/m6_phase_b_evaluation.json#/sources/prostate_3t/methods/sigma/levels/0.90/radius_efficiency/iqr_of_anatomy_medians_mm/0",
+          "shown": 3.2,
+          "digits": 1
+        },
+        "high": {
+          "from": "results/m6_phase_b/outputs/m6_phase_b/m6_phase_b_evaluation.json#/sources/prostate_3t/methods/sigma/levels/0.90/radius_efficiency/iqr_of_anatomy_medians_mm/1",
+          "shown": 4.8,
+          "digits": 1
+        },
+        "method": "interquartile range of per-anatomy median radii"
+      },
+      "evidence": {
+        "level": 1,
+        "data": "known synthetic warps; 30 calibration and 30 held-out prostate MRI anatomies",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Coverage was checked only on synthetic warps",
+        "Not tested on real landmarks"
+      ],
+      "details": "docs/m6_phase_b_evaluation_result.md"
+    }
+  ]
+}
