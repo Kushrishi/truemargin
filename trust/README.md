@@ -26,7 +26,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.61: median, across cases, of the Spearman correlation between disagreement and landmark error |
 | Uncertainty | 95% interval: 0.56 to 0.70 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here. Plan fixed before the result was seen. |
-| Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analysed earlier with a coarser registration. Landmark error is not a clinical outcome. |
+| Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analyzed earlier with a coarser registration. Landmark error is not a clinical outcome. |
 | Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
 
 <a id="lung-vs-simple-check"></a>
