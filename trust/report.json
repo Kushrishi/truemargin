@@ -38,7 +38,7 @@
       "limits": [
         "Ranking is not accuracy: it says where errors are larger, not how large",
         "One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory",
-        "The same cases were analysed earlier with a coarser registration",
+        "The same cases were analyzed earlier with a coarser registration",
         "Landmark error is not a clinical outcome"
       ],
       "details": "docs/open_lung_elastix_result.md"
@@ -154,6 +154,31 @@
         "Trained and tested on one dataset"
       ],
       "details": "docs/open_lung_learned_result.md"
+    },
+    {
+      "id": "lung-error-bar",
+      "question": "Is disagreement a usable error bar, scored like the newest published method?",
+      "status": "shown",
+      "answer": "Yes, on lung CT. Scaled once on other patients, it beat a constant error bar on held-out likelihood in 19 of 21 Lung-DIR-QA cases, and its calibration error was 0.97 mm against 1.26 mm for the constant.",
+      "measure": "landmark calibration error on held-out patients (Smolders et al. 2023), elastix, cases with RMS error up to 10 mm",
+      "unit": "mm",
+      "value": {
+        "from": "results/open_lung_calibration/summary.json#/results/elastix_ldq/rms_at_most_10mm/signals/spread/heldout_lece_mm",
+        "shown": 0.97,
+        "digits": 2
+      },
+      "no_range_because": "The analysis reports one held-out calibration error per engine and dataset; no interval was computed for it.",
+      "evidence": {
+        "level": 3,
+        "data": "Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Naccarato et al. 2026",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "Exploratory: chosen after the lung results were known",
+        "The published method's numbers come from its abstract; its code was not run here",
+        "Lung CT only"
+      ],
+      "details": "docs/open_lung_calibration_result.md"
     },
     {
       "id": "known-answer-ranking",

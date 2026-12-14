@@ -10,6 +10,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does it beat a simpler round-trip check?](#lung-vs-simple-check) | Unclear | Level 4, independent data |
 | [With a pretrained AI registration, does disagreement beat the round-trip check?](#lung-ai-registration) | Shown | Level 4, independent data |
 | [Does a trained model of all the signals beat disagreement alone?](#lung-trained-combination) | Unclear | Level 4, independent data |
+| [Is disagreement a usable error bar, scored like the newest published method?](#lung-error-bar) | Shown | Level 3, held-out data |
 | [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
 
@@ -26,7 +27,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.61: median, across cases, of the Spearman correlation between disagreement and landmark error |
 | Uncertainty | 95% interval: 0.56 to 0.70 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here. Plan fixed before the result was seen. |
-| Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analysed earlier with a coarser registration. Landmark error is not a clinical outcome. |
+| Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analyzed earlier with a coarser registration. Landmark error is not a clinical outcome. |
 | Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
 
 <a id="lung-vs-simple-check"></a>
@@ -70,6 +71,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases. Plan fixed before the result was seen. |
 | Does not show | With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind. Five hand-made features; not the published models of Sokooti et al. Trained and tested on one dataset. |
 | Details | [docs/open_lung_learned_result.md](../docs/open_lung_learned_result.md) |
+
+<a id="lung-error-bar"></a>
+
+## Is disagreement a usable error bar, scored like the newest published method?
+
+**Shown.** Yes, on lung CT. Scaled once on other patients, it beat a constant error bar on held-out likelihood in 19 of 21 Lung-DIR-QA cases, and its calibration error was 0.97 mm against 1.26 mm for the constant.
+
+| | |
+| --- | --- |
+| Number | 0.97 mm: landmark calibration error on held-out patients (Smolders et al. 2023), elastix, cases with RMS error up to 10 mm |
+| Uncertainty | None given: The analysis reports one held-out calibration error per engine and dataset; no interval was computed for it. |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Naccarato et al. 2026. Plan not fixed in advance. |
+| Does not show | Exploratory: chosen after the lung results were known. The published method's numbers come from its abstract; its code was not run here. Lung CT only. |
+| Details | [docs/open_lung_calibration_result.md](../docs/open_lung_calibration_result.md) |
 
 <a id="known-answer-ranking"></a>
 
