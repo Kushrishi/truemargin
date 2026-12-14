@@ -57,7 +57,7 @@ def _case_values(record: dict[str, Any]) -> tuple[float, float | None] | None:
     return float(np.mean(error[np.isfinite(error)])), rho
 
 
-def _paired(differences: list[float], elastix_better: int) -> dict[str, Any]:
+def _paired(differences: list[float], elastix_better: int, second: str) -> dict[str, Any]:
     from scipy.stats import binomtest
 
     if not differences:
@@ -69,14 +69,18 @@ def _paired(differences: list[float], elastix_better: int) -> dict[str, Any]:
         "cases": len(differences),
         "median_difference": float(np.median(differences)),
         "median_difference_95": interval,
-        "elastix_better_cases": elastix_better,
+        f"{second}_better_cases": elastix_better,
         "sign_test_two_sided_p": (
             float(binomtest(elastix_better, len(nonzero), 0.5).pvalue) if nonzero else None
         ),
     }
 
 
-def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
+def compare(
+    baseline_dir: Path, elastix_dir: Path, names: tuple[str, str] = ("baseline", "elastix")
+) -> dict[str, Any]:
+    """Paired comparison; ``names`` label the first and second study in every key."""
+    first, second = names
     baseline, elastix = _records(baseline_dir), _records(elastix_dir)
     out: dict[str, Any] = {}
     for cohort, expected in (("popi", open_lung.POPI_CASES), ("ldq", open_lung.LDQ_CASES)):
@@ -95,10 +99,10 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
                 continue
             paired_cases.append(case)
             per_case[case] = {
-                "baseline_mean_error_mm": bv[0],
-                "elastix_mean_error_mm": ev[0],
-                "baseline_spread_rho": bv[1],
-                "elastix_spread_rho": ev[1],
+                f"{first}_mean_error_mm": bv[0],
+                f"{second}_mean_error_mm": ev[0],
+                f"{first}_spread_rho": bv[1],
+                f"{second}_spread_rho": ev[1],
             }
             error_diff.append(ev[0] - bv[0])
             error_better += int(ev[0] < bv[0])
@@ -107,27 +111,27 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
                 rho_better += int(ev[1] > bv[1])
             else:
                 rho_undefined.append(case)
-        accuracy = _paired(error_diff, error_better)
-        ranking = _paired(rho_diff, rho_better)
+        accuracy = _paired(error_diff, error_better, second)
+        ranking = _paired(rho_diff, rho_better, second)
         if accuracy["status"] == "complete":
             low, high = accuracy["median_difference_95"]
             accuracy["verdict"] = (
-                "elastix_more_accurate"
+                f"{second}_more_accurate"
                 if high < 0
-                else "baseline_more_accurate" if low > 0 else "no_established_difference"
+                else f"{first}_more_accurate" if low > 0 else "no_established_difference"
             )
-            accuracy["baseline_median_case_mean_error_mm"] = float(
-                np.median([per_case[c]["baseline_mean_error_mm"] for c in paired_cases])
+            accuracy[f"{first}_median_case_mean_error_mm"] = float(
+                np.median([per_case[c][f"{first}_mean_error_mm"] for c in paired_cases])
             )
-            accuracy["elastix_median_case_mean_error_mm"] = float(
-                np.median([per_case[c]["elastix_mean_error_mm"] for c in paired_cases])
+            accuracy[f"{second}_median_case_mean_error_mm"] = float(
+                np.median([per_case[c][f"{second}_mean_error_mm"] for c in paired_cases])
             )
         if ranking["status"] == "complete":
             low, high = ranking["median_difference_95"]
             ranking["verdict"] = (
-                "elastix_spread_ranks_better"
+                f"{second}_spread_ranks_better"
                 if low > 0
-                else "baseline_spread_ranks_better" if high < 0 else "no_established_difference"
+                else f"{first}_spread_ranks_better" if high < 0 else "no_established_difference"
             )
         out[cohort] = {
             "paired_cases": len(paired_cases),
@@ -144,9 +148,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("elastix", type=Path)
+    parser.add_argument("--names", nargs=2, default=("baseline", "elastix"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    result = compare(args.baseline, args.elastix)
+    result = compare(args.baseline, args.elastix, tuple(args.names))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for cohort, part in result.items():
