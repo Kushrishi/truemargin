@@ -242,6 +242,35 @@ def test_register_then_score_end_to_end(monkeypatch, tmp_path):
     assert all(v is not None and v > 0 for v in values["spread_mm"])
     assert all(v is not None and v < 0.2 for v in values["ice_mm"])
 
+    # A missing reverse direction leaves ICE not assessable but keeps the record.
+    only_forward = tmp_path / "only_forward"
+    only_forward.mkdir()
+    for suffix in ("json", "npz"):
+        (only_forward / f"popi_bl_forward.{suffix}").write_bytes(
+            (fields / f"popi_bl_forward.{suffix}").read_bytes()
+        )
+    assert (
+        script.main(
+            [
+                "score",
+                "--cohort",
+                "popi",
+                "--case",
+                "bl",
+                "--fields",
+                str(only_forward),
+                "--out",
+                str(tmp_path / "out2"),
+                "--workdir",
+                str(work),
+            ]
+        )
+        == 0
+    )
+    partial = json.loads((tmp_path / "out2" / "popi_bl.json").read_text())
+    assert partial["status"] == "complete" and partial["reverse"]["missing"]
+    assert partial["readings"]["primary"]["values"]["ice_mm"] is None
+
     meta_path = fields / "popi_bl_forward.json"
     meta = json.loads(meta_path.read_text())
     meta["files_sha256"] = {"synthetic": "1"}
@@ -296,6 +325,7 @@ def test_backbone_compare_verdicts(tmp_path):
     assert result["accuracy_mean_error"]["median_difference"] == pytest.approx(-5.0)
     assert result["accuracy_mean_error"]["elastix_better_cases"] == 6
     assert result["ranking_spread_rho"]["verdict"] == "elastix_spread_ranks_better"
+    assert result["ranking_spread_rho"]["sign_test_two_sided_p"] == pytest.approx(2 / 64)
     reverse = compare.compare(elx_dir, base_dir)["popi"]
     assert reverse["accuracy_mean_error"]["verdict"] == "baseline_more_accurate"
     assert reverse["ranking_spread_rho"]["verdict"] == "baseline_spread_ranks_better"

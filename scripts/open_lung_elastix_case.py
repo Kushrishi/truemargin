@@ -138,7 +138,11 @@ def score(cohort: str, case: str, fields: Path, out: Path, workdir: Path) -> dic
     forward = _load_direction(fields, cohort, case, "forward")
     reverse = _load_direction(fields, cohort, case, "reverse")
     for name, part in (("forward", forward), ("reverse", reverse)):
-        record[name] = part.meta if part.meta is not None else {"complete": False, "missing": True}
+        record[name] = (
+            part.meta
+            if part.meta is not None
+            else {"complete": False, "missing": True, "member_reasons": []}
+        )
         if part.meta is not None and part.meta["files_sha256"] != record["files_sha256"]:
             raise RuntimeError(f"{name} fields were computed from different source files")
         if part.meta is not None and part.meta["grid_size_xyz"] != list(prepared["grid"].size_xyz):

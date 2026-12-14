@@ -62,8 +62,8 @@ The code path is shared: `open_lung_elastix_case.py` calls `prepare_case` and
   1,000 iterations per resolution, final control-point spacing 5 mm, 2,000 random
   samples per iteration. The workflow downloads the file and stops if its hash
   differs.
-* **Only these entries are set by the code:** `RandomSeed` (per member, below) and
-  `WriteResultImage "false"`. elastix runs with 4 threads. No lung mask is used
+* **Only one entry is changed by the code:** `RandomSeed` (per member, below). The
+  code also sets `WriteResultImage "false"`, which the file already sets. elastix runs with 4 threads. No lung mask is used
   (the file does not refer to one). Nothing is tuned on any landmark.
 * **Software.** `itk-elastix==0.25.4`, `SimpleITK==2.5.6`, the numeric pins in
   `requirements-m6.txt`, Python 3.12.14, GitHub-hosted `ubuntu-latest` runners.
@@ -107,6 +107,12 @@ The code path is shared: `open_lung_elastix_case.py` calls `prepare_case` and
    and a two-sided sign test. The verdict reads only the interval: below zero (for
    error) or above zero (for rho) favours elastix, the reverse favours the
    baseline, and an interval that contains zero is "no established difference".
+   A paired case whose rho is undefined in either study is left out of the
+   ranking comparison and listed.
+
+   The baseline records must be on the commit the workflow runs from. The study is
+   dispatched only after the baseline results are merged, and the workflow fails
+   if the comparison could not be made.
 
 ## What will be claimed, and what will not
 
@@ -123,6 +129,11 @@ The code path is shared: `open_lung_elastix_case.py` calls `prepare_case` and
   predictions; that would need their trained model and features.
 
 ## Execution
+
+Runtime: the probe took about 15 minutes per registration on POPI `bl`
+(250 × 250 × 141 grid), so one direction of nine members takes about 2.3 hours
+there. The largest grid (Lung-DIR-QA `case28`, 250 × 250 × 229) was not timed;
+the 355-minute limit allows about 2.5 times the probe rate.
 
 Started by hand with `workflow_dispatch` on
 `.github/workflows/open-lung-elastix-study.yml` with `cases=all`. Each

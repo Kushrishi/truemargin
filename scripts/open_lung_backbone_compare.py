@@ -15,7 +15,9 @@ landmark reading),
 
 Each comparison reports the median paired difference, its case-bootstrap 95%
 interval (the frozen bootstrap), the count of cases where elastix is better and
-a two-sided sign test. The verdict reads only the interval.
+a two-sided sign test. The verdict reads only the interval. A paired case whose
+rho is undefined in either study (constant values, or fewer than four landmarks
+with both values) is left out of the ranking comparison and listed.
 """
 
 from __future__ import annotations
@@ -49,8 +51,8 @@ def _case_values(record: dict[str, Any]) -> tuple[float, float | None] | None:
     error = np.asarray([np.nan if v is None else v for v in values["error_mm"]], dtype=float)
     spread = np.asarray([np.nan if v is None else v for v in values["spread_mm"]], dtype=float)
     keep = np.isfinite(error) & np.isfinite(spread)
-    metrics = open_lung.case_metrics(error[keep], spread[keep])
-    return float(np.mean(error[np.isfinite(error)])), metrics["rho"]
+    rho = open_lung.case_metrics(error[keep], spread[keep])["rho"] if int(keep.sum()) >= 4 else None
+    return float(np.mean(error[np.isfinite(error)])), rho
 
 
 def _paired(differences: list[float], elastix_better: int) -> dict[str, Any]:
@@ -79,6 +81,7 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
         paired_cases, missing = [], []
         error_diff, rho_diff = [], []
         error_better = rho_better = 0
+        rho_undefined: list[str] = []
         per_case: dict[str, Any] = {}
         for case in expected:
             b = baseline.get((cohort, case))
@@ -100,6 +103,8 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
             if bv[1] is not None and ev[1] is not None:
                 rho_diff.append(ev[1] - bv[1])
                 rho_better += int(ev[1] > bv[1])
+            else:
+                rho_undefined.append(case)
         accuracy = _paired(error_diff, error_better)
         ranking = _paired(rho_diff, rho_better)
         if accuracy["status"] == "complete":
@@ -131,6 +136,7 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
             "not_paired_case_ids": missing,
             "accuracy_mean_error": accuracy,
             "ranking_spread_rho": ranking,
+            "ranking_rho_undefined_case_ids": rho_undefined,
             "cases": per_case,
         }
     return out
