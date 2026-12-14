@@ -1,6 +1,6 @@
 # Research status
 
-The controlled known-deformation study and held-out calibration study are complete; the software is maintained. Further external validation is deferred. No external landmark-based result or peer-reviewed publication is available.
+The controlled known-deformation study and held-out calibration study are complete; the software is maintained. An open-data real-landmark study on lung CT (POPI and Lung-DIR-QA, 35 of 36 cases scored) is complete under a pre-registered protocol; see `docs/open_lung_landmark_result.md`. A second study with a stronger elastix backbone is pre-registered (`docs/open_lung_elastix_protocol.md`). No peer-reviewed publication is available.
 
 ## Research question
 
