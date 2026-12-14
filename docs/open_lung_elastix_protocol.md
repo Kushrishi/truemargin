@@ -132,14 +132,15 @@ The code path is shared: `open_lung_elastix_case.py` calls `prepare_case` and
 
 Runtime: the probe took about 15 minutes per registration on POPI `bl`
 (250 × 250 × 141 grid), so one direction of nine members takes about 2.3 hours
-there. The largest grid (Lung-DIR-QA `case28`, 250 × 250 × 229) was not timed;
-the 355-minute limit allows about 2.5 times the probe rate.
+there. The largest grid (Lung-DIR-QA `case28`, 250 × 250 × 229, 1.6 times the
+voxels) was not timed; scaled by voxel count it would take about 3.7 hours, under
+the 355-minute limit.
 
 Started by hand with `workflow_dispatch` on
 `.github/workflows/open-lung-elastix-study.yml` with `cases=all`. Each
 (case, direction) job runs on its own runner with a 355-minute limit; each case is
 then scored in its own job; the last job runs both analyses and pushes the records
-to a branch `open-lung-elastix-results-<run id>` for a pull request.
+to a branch `open-lung-elastix-results-<run id>-<attempt>` for a pull request.
 
 **One rerun rule.** A (case, direction) job that fails for an infrastructure
 reason (runner lost, download failure, time limit) may be run once more with the

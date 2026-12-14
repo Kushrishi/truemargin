@@ -50,6 +50,8 @@ def _case_values(record: dict[str, Any]) -> tuple[float, float | None] | None:
     values = record["readings"]["primary"]["values"]
     error = np.asarray([np.nan if v is None else v for v in values["error_mm"]], dtype=float)
     spread = np.asarray([np.nan if v is None else v for v in values["spread_mm"]], dtype=float)
+    if not np.isfinite(error).any():
+        return None
     keep = np.isfinite(error) & np.isfinite(spread)
     rho = open_lung.case_metrics(error[keep], spread[keep])["rho"] if int(keep.sum()) >= 4 else None
     return float(np.mean(error[np.isfinite(error)])), rho

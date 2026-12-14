@@ -329,3 +329,22 @@ def test_backbone_compare_verdicts(tmp_path):
     reverse = compare.compare(elx_dir, base_dir)["popi"]
     assert reverse["accuracy_mean_error"]["verdict"] == "baseline_more_accurate"
     assert reverse["ranking_spread_rho"]["verdict"] == "baseline_spread_ranks_better"
+
+
+def test_backbone_compare_undefined_rho_is_listed(tmp_path):
+    """Fails if a case with fewer than four usable landmarks crashes or vanishes."""
+    compare = _load_script("open_lung_backbone_compare")
+    base_dir, elx_dir = tmp_path / "b", tmp_path / "e"
+    base_dir.mkdir()
+    elx_dir.mkdir()
+    for case in open_lung.POPI_CASES:
+        error = [1.0, 2.0, 3.0, 4.0, 5.0]
+        spread = [0.1, 0.2, 0.3, 0.4, 0.5] if case != "bl" else [0.1, 0.2, 0.3, None, None]
+        for directory in (base_dir, elx_dir):
+            (directory / f"popi_{case}.json").write_text(
+                json.dumps(_record("popi", case, error, spread))
+            )
+    result = compare.compare(base_dir, elx_dir)["popi"]
+    assert result["paired_cases"] == 6
+    assert result["ranking_rho_undefined_case_ids"] == ["bl"]
+    assert result["ranking_spread_rho"]["cases"] == 5
