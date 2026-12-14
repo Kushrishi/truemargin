@@ -1,0 +1,3778 @@
+{
+  "cohorts": {
+    "ldq": {
+      "calibration": {
+        "calibration_cases": [
+          "case1",
+          "case3",
+          "case5",
+          "case7",
+          "case9",
+          "case11",
+          "case13",
+          "case15",
+          "case17",
+          "case19",
+          "case21",
+          "case23",
+          "case25",
+          "case27",
+          "case29"
+        ],
+        "displacement": {
+          "90": {
+            "finite": true,
+            "max_case_median_radius_mm": 102.15847275068361,
+            "mean_case_coverage": 0.8734982466580652,
+            "median_of_case_median_radius_mm": 22.320086393141477,
+            "min_case_coverage": 0.45313601127554615,
+            "threshold": 1.8095651926894885
+          },
+          "95": {
+            "finite": false,
+            "max_case_median_radius_mm": null,
+            "mean_case_coverage": 1.0,
+            "median_of_case_median_radius_mm": null,
+            "min_case_coverage": 1.0,
+            "threshold": null
+          },
+          "calibration_cases_used": 14,
+          "evaluation_cases_used": 14,
+          "missing_cases": [
+            "case11",
+            "case18"
+          ],
+          "status": "complete"
+        },
+        "evaluation_cases": [
+          "case2",
+          "case4",
+          "case6",
+          "case8",
+          "case10",
+          "case12",
+          "case14",
+          "case16",
+          "case18",
+          "case20",
+          "case22",
+          "case24",
+          "case26",
+          "case28",
+          "case30"
+        ],
+        "ice": {
+          "90": {
+            "finite": true,
+            "max_case_median_radius_mm": 431.3362692979587,
+            "mean_case_coverage": 0.9316222624047645,
+            "median_of_case_median_radius_mm": 45.07497177994657,
+            "min_case_coverage": 0.4652173913043478,
+            "threshold": 6.8323388144837445
+          },
+          "95": {
+            "finite": false,
+            "max_case_median_radius_mm": null,
+            "mean_case_coverage": 1.0,
+            "median_of_case_median_radius_mm": null,
+            "min_case_coverage": 1.0,
+            "threshold": null
+          },
+          "calibration_cases_used": 14,
+          "evaluation_cases_used": 14,
+          "missing_cases": [
+            "case11",
+            "case18"
+          ],
+          "status": "complete"
+        },
+        "spread": {
+          "90": {
+            "finite": true,
+            "max_case_median_radius_mm": 602.6054830979629,
+            "mean_case_coverage": 0.9512864944214554,
+            "median_of_case_median_radius_mm": 62.878523018678735,
+            "min_case_coverage": 0.4811594202898551,
+            "threshold": 41.229993438768275
+          },
+          "95": {
+            "finite": false,
+            "max_case_median_radius_mm": null,
+            "mean_case_coverage": 1.0,
+            "median_of_case_median_radius_mm": null,
+            "min_case_coverage": 1.0,
+            "threshold": null
+          },
+          "calibration_cases_used": 14,
+          "evaluation_cases_used": 14,
+          "missing_cases": [
+            "case11",
+            "case18"
+          ],
+          "status": "complete"
+        }
+      },
+      "missing_records": [
+        "case11",
+        "case18"
+      ],
+      "primary": {
+        "accuracy_context": {
+          "case1": {
+            "mean_error_mm": 2.1382539865319865,
+            "mean_initial_error_mm": 5.062537446689112,
+            "median_error_mm": 1.781868,
+            "p90_error_mm": 3.990265
+          },
+          "case10": {
+            "mean_error_mm": 5.5979275512715345,
+            "mean_initial_error_mm": 14.024773003281378,
+            "median_error_mm": 4.460757,
+            "p90_error_mm": 11.848132600000001
+          },
+          "case12": {
+            "mean_error_mm": 16.200847400220507,
+            "mean_initial_error_mm": 27.18641312679162,
+            "median_error_mm": 10.866001,
+            "p90_error_mm": 37.9868512
+          },
+          "case13": {
+            "mean_error_mm": 6.536591736363636,
+            "mean_initial_error_mm": 11.031348061157024,
+            "median_error_mm": 5.746254,
+            "p90_error_mm": 10.324180900000002
+          },
+          "case14": {
+            "mean_error_mm": 7.738809993442624,
+            "mean_initial_error_mm": 12.494282180796255,
+            "median_error_mm": 6.682253,
+            "p90_error_mm": 14.699186000000001
+          },
+          "case15": {
+            "mean_error_mm": 9.70901386555024,
+            "mean_initial_error_mm": 12.959056200478468,
+            "median_error_mm": 8.6319315,
+            "p90_error_mm": 17.5972248
+          },
+          "case16": {
+            "mean_error_mm": 8.473291006191952,
+            "mean_initial_error_mm": 19.546064675696595,
+            "median_error_mm": 7.125723,
+            "p90_error_mm": 16.028721900000004
+          },
+          "case17": {
+            "mean_error_mm": 7.869456705669481,
+            "mean_initial_error_mm": 14.29535306694813,
+            "median_error_mm": 6.4656005,
+            "p90_error_mm": 15.3321426
+          },
+          "case19": {
+            "mean_error_mm": 7.203593690514469,
+            "mean_initial_error_mm": 18.81634720257235,
+            "median_error_mm": 5.452373,
+            "p90_error_mm": 13.924585600000002
+          },
+          "case2": {
+            "mean_error_mm": 3.445376188914027,
+            "mean_initial_error_mm": 10.641938134615385,
+            "median_error_mm": 3.1697805,
+            "p90_error_mm": 5.7765518
+          },
+          "case20": {
+            "mean_error_mm": 12.583201375928677,
+            "mean_initial_error_mm": 23.05106080832095,
+            "median_error_mm": 11.645004,
+            "p90_error_mm": 22.216664800000014
+          },
+          "case21": {
+            "mean_error_mm": 4.551637570666666,
+            "mean_initial_error_mm": 9.534389695111113,
+            "median_error_mm": 3.427175,
+            "p90_error_mm": 10.481431
+          },
+          "case22": {
+            "mean_error_mm": 3.374097274637681,
+            "mean_initial_error_mm": 3.990827844927537,
+            "median_error_mm": 1.9996740000000002,
+            "p90_error_mm": 7.807654000000003
+          },
+          "case23": {
+            "mean_error_mm": 9.056753251708429,
+            "mean_initial_error_mm": 17.0952974738041,
+            "median_error_mm": 9.1414975,
+            "p90_error_mm": 14.5664072
+          },
+          "case24": {
+            "mean_error_mm": 7.503731678646934,
+            "mean_initial_error_mm": 8.600986395348837,
+            "median_error_mm": 5.817839,
+            "p90_error_mm": 16.2420158
+          },
+          "case25": {
+            "mean_error_mm": 4.925798586148649,
+            "mean_initial_error_mm": 15.069219488175674,
+            "median_error_mm": 3.91348,
+            "p90_error_mm": 8.0484216
+          },
+          "case26": {
+            "mean_error_mm": 7.067602639662447,
+            "mean_initial_error_mm": 21.491330886919833,
+            "median_error_mm": 6.09214,
+            "p90_error_mm": 13.079135000000004
+          },
+          "case27": {
+            "mean_error_mm": 6.267946589954338,
+            "mean_initial_error_mm": 19.357676263926937,
+            "median_error_mm": 5.449473,
+            "p90_error_mm": 11.296045200000002
+          },
+          "case28": {
+            "mean_error_mm": 29.47144727133479,
+            "mean_initial_error_mm": 70.26712504266958,
+            "median_error_mm": 31.721572000000002,
+            "p90_error_mm": 42.8036517
+          },
+          "case29": {
+            "mean_error_mm": 4.752273885124404,
+            "mean_initial_error_mm": 37.70810661249338,
+            "median_error_mm": 4.252776,
+            "p90_error_mm": 7.945673
+          },
+          "case3": {
+            "mean_error_mm": 5.5304428045171345,
+            "mean_initial_error_mm": 10.529951316199378,
+            "median_error_mm": 4.79003,
+            "p90_error_mm": 10.742057800000001
+          },
+          "case30": {
+            "mean_error_mm": 4.09756911023622,
+            "mean_initial_error_mm": 35.36642027344309,
+            "median_error_mm": 3.726423,
+            "p90_error_mm": 6.8246896
+          },
+          "case4": {
+            "mean_error_mm": 6.907483171341926,
+            "mean_initial_error_mm": 14.128152571645186,
+            "median_error_mm": 6.296572,
+            "p90_error_mm": 12.387026
+          },
+          "case5": {
+            "mean_error_mm": 5.024329890800299,
+            "mean_initial_error_mm": 11.656867151832461,
+            "median_error_mm": 4.172853,
+            "p90_error_mm": 9.785778200000005
+          },
+          "case6": {
+            "mean_error_mm": 10.509876126131953,
+            "mean_initial_error_mm": 9.7306624152652,
+            "median_error_mm": 10.501893500000001,
+            "p90_error_mm": 17.4987375
+          },
+          "case7": {
+            "mean_error_mm": 10.963195246394985,
+            "mean_initial_error_mm": 20.484126931034485,
+            "median_error_mm": 9.61702,
+            "p90_error_mm": 20.438849800000003
+          },
+          "case8": {
+            "mean_error_mm": 14.066359427455357,
+            "mean_initial_error_mm": 17.962985845982143,
+            "median_error_mm": 13.126942,
+            "p90_error_mm": 24.679783
+          },
+          "case9": {
+            "mean_error_mm": 7.567465880692168,
+            "mean_initial_error_mm": 19.512098018214935,
+            "median_error_mm": 6.9462565000000005,
+            "p90_error_mm": 13.6523538
+          }
+        },
+        "cases": {
+          "case1": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 26,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7600478837543776,
+                "rho": 0.14287216397358987,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.1549012183405905,
+                "rho": 0.8439770133779303,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 6,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.322933208239792,
+                "rho": 0.6682299727795155,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 12,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.46268678161607785,
+                "rho": 0.511159647396862,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 5,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.402697716477838,
+                "rho": 0.566838995080039,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case10": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 51,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6430355171452519,
+                "rho": 0.3482391945761453,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.22269221446478574,
+                "rho": 0.7584745188027608,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 1,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.31706296882554036,
+                "rho": 0.6518924157245282,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 46,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6152814436743521,
+                "rho": 0.4031168495164234,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 71,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9882328452581405,
+                "rho": 0.20016270487054214,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case11": {
+            "status": "missing_record"
+          },
+          "case12": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 130,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.7354017533578583,
+                "rho": -0.6129623179261481,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 36,
+                "landmarks": 869,
+                "landmarks_undefined": 38,
+                "normalized_aurc": 0.9098095735418442,
+                "rho": -0.046539225548251045,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 123,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.678579976173351,
+                "rho": -0.3602309401985963,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 45,
+                "landmarks": 869,
+                "landmarks_undefined": 38,
+                "normalized_aurc": 0.8634023678769424,
+                "rho": 0.10791896744643116,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 21,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4453158506505717,
+                "rho": 0.4840375314429537,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case13": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 85,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0668954563177557,
+                "rho": -0.21762571502032116,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 28,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.48851572876092675,
+                "rho": 0.4442114603045006,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 5,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4114901066340414,
+                "rho": 0.4640947952425586,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 57,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.775220310752333,
+                "rho": 0.2132766458872946,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 22,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5595720673287997,
+                "rho": 0.39068596719504456,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case14": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 117,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7678635172446887,
+                "rho": 0.24160543261999173,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.03534493754060964,
+                "rho": 0.9675178790822537,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 9,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.15252461046828814,
+                "rho": 0.8282393400115553,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 86,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6645392461893223,
+                "rho": 0.2986719010813555,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 27,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.49589157484229784,
+                "rho": 0.46286889228717487,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case15": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 174,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1771539526301884,
+                "rho": -0.06920552766140346,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 26,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.27642187722828077,
+                "rho": 0.7901934284002983,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 44,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6035426030261057,
+                "rho": 0.37886344932002475,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 99,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7859287178745281,
+                "rho": 0.21781204437118795,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 136,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1160218494559007,
+                "rho": -0.14163082965170018,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case16": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 149,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.444769231787351,
+                "rho": -0.40568794872524055,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 124,
+                "landmarks": 1283,
+                "landmarks_undefined": 9,
+                "normalized_aurc": 1.2983795849031954,
+                "rho": -0.2862001985269495,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 42,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6292392400680029,
+                "rho": 0.4337116138632194,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 61,
+                "landmarks": 1283,
+                "landmarks_undefined": 9,
+                "normalized_aurc": 0.766885528938517,
+                "rho": 0.22095380825015853,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 88,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1368567091060497,
+                "rho": -0.18354747397164983,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case17": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 142,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.344837974688914,
+                "rho": -0.08988154128050761,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 142,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0897069519760971,
+                "rho": -0.0512420381167382,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 26,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5227425708160486,
+                "rho": 0.4057866023843981,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 72,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.70670596110436,
+                "rho": 0.22718986379724976,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 50,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6766436169073861,
+                "rho": 0.32214560579547963,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case18": {
+            "status": "missing_record"
+          },
+          "case19": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 2,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6916313253992362,
+                "rho": 0.14359885704344438,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 13,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3725427691277285,
+                "rho": 0.6142114276394562,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 56,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9953397171611855,
+                "rho": -0.20042410450332548,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 57,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7707719904179268,
+                "rho": 0.19859062452363696,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 0,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.2939501962065571,
+                "rho": 0.6759045962079079,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case2": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 44,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8778993323678583,
+                "rho": 0.06096733755524089,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 11,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5302629651805045,
+                "rho": 0.46350150697832454,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 47,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.81954276731356,
+                "rho": 0.19616085101260378,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 40,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7452677064713432,
+                "rho": 0.2712620740444404,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 33,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7046579237123537,
+                "rho": 0.2671247528740755,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case20": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 74,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.5407629224975414,
+                "rho": -0.4351080746053652,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.11719265004395696,
+                "rho": 0.9102604580352694,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 30,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.762726497834984,
+                "rho": 0.29816874447447433,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 37,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7444015272547296,
+                "rho": 0.2551741788112549,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 1,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.23073099651436496,
+                "rho": 0.7766939488173081,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case21": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 23,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5289193588640401,
+                "rho": 0.46670132256236185,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 67,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6828070519123273,
+                "rho": 0.3435009197044303,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 87,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9829431775825873,
+                "rho": 0.056321781615127936,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 32,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6109396249729669,
+                "rho": 0.3987778234293914,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 40,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5977526561390035,
+                "rho": 0.4114702604100228,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case22": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 1,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3582165194604047,
+                "rho": 0.6137218687068616,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 25,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.608883611553265,
+                "rho": 0.36565843424709804,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 85,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.095690287225768,
+                "rho": 0.02395459072413935,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 24,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.41578732123279016,
+                "rho": 0.5570690075291813,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 31,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.37759364656582206,
+                "rho": 0.5262111408779933,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case23": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 40,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8985361023594544,
+                "rho": 0.19864082615765086,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 11,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5334307330653225,
+                "rho": 0.49130903009053273,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 84,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1272752200804743,
+                "rho": -0.0950733609153179,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 47,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8625147138387494,
+                "rho": 0.10663021383841172,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 58,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0215370330549476,
+                "rho": 0.09124224005419292,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case24": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 97,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8878234126332133,
+                "rho": 0.01905200711591058,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 111,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9703539227465838,
+                "rho": 0.07881582742158273,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 36,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6501984083315383,
+                "rho": 0.2963416068191901,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 44,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.553181576399896,
+                "rho": 0.42581785137360656,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 15,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.41987043767823695,
+                "rho": 0.5281697994573535,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case25": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 10,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5691874031037262,
+                "rho": 0.33259483150127805,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 41,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7729456585399875,
+                "rho": 0.13180276731992605,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 23,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9300828412420149,
+                "rho": 0.08748910412122946,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 18,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6804317369874039,
+                "rho": 0.33863942224382554,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 9,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.43143774627002685,
+                "rho": 0.43326166366330376,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case26": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 26,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5063268186749323,
+                "rho": 0.534384019802243,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 4,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.24504334628766242,
+                "rho": 0.8421477131709376,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 80,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9831828069067847,
+                "rho": -0.06366755158625122,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 59,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7273590849881675,
+                "rho": 0.25544630911783556,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 4,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.16184348534586382,
+                "rho": 0.875040096022763,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case27": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 90,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1605734667069676,
+                "rho": -0.09731542385066794,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 41,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7414202255285133,
+                "rho": 0.14702158668959428,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 46,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6928081301744363,
+                "rho": 0.3966696547667193,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 49,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7524151465870224,
+                "rho": 0.22827530775258853,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 58,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.020227472869316,
+                "rho": 0.10229296083188756,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case28": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 112,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.2055440700204347,
+                "rho": -0.25215855710390433,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 15,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.42519534986231394,
+                "rho": 0.40072519318060507,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 88,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.3357454763051033,
+                "rho": -0.4491823395222189,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 52,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9587125262690561,
+                "rho": -0.010702412384932542,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 7,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.42166823986402174,
+                "rho": 0.39744742404446753,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case29": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 56,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5771579166558582,
+                "rho": 0.4826003594290779,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 11,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4344185720292829,
+                "rho": 0.5120925410597553,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 76,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9567731421257349,
+                "rho": -0.03013718470131534,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 82,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7218483889301957,
+                "rho": 0.20861216253765447,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 14,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4040995309794538,
+                "rho": 0.5561988573382595,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case3": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 49,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7997164714738811,
+                "rho": -0.01089640416882445,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.034574393926553565,
+                "rho": 0.9671019043463011,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 2,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.37987262766198976,
+                "rho": 0.5709124692093953,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 49,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6456049277980038,
+                "rho": 0.2950528322194781,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 118,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.4149534429612032,
+                "rho": -0.32922133610073595,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case30": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 168,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.3109405050175598,
+                "rho": -0.10724705716818336,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 20,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6537149109769996,
+                "rho": 0.262722400273613,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 70,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9694547181389305,
+                "rho": 0.0367476771337553,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 64,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6613704719663765,
+                "rho": 0.2857037952576856,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 108,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.053776322962866,
+                "rho": 0.00043741035398760854,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case4": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 85,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8463435238607242,
+                "rho": -0.03947651245927519,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.07410007554068912,
+                "rho": 0.9243099803784602,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 68,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9413678750221972,
+                "rho": 0.12663162358558894,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 72,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.77739156248014,
+                "rho": 0.1707325922239046,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 62,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8187740281482571,
+                "rho": 0.017075012098084486,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case5": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 160,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.5489885015442728,
+                "rho": -0.23149368922772778,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 34,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6333555538957318,
+                "rho": 0.38143090374431765,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 60,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8176358015840278,
+                "rho": 0.18524028889091168,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 41,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5699594308361865,
+                "rho": 0.41599201674462993,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 30,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6900138002997735,
+                "rho": 0.31859096875932574,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case6": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 95,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9765181687061678,
+                "rho": 0.05794555852949865,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.051636834045715514,
+                "rho": 0.9525088330134125,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 103,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.844622968314047,
+                "rho": 0.2871398198605892,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 85,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8596223364816484,
+                "rho": 0.1790906616809095,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 185,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.2484674973581777,
+                "rho": -0.14073719400069107,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case7": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 101,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9717404157435474,
+                "rho": -0.007272167746450846,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 78,
+                "landmarks": 1593,
+                "landmarks_undefined": 2,
+                "normalized_aurc": 0.9494112756231726,
+                "rho": -0.04714664205630725,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 29,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.571261606803381,
+                "rho": 0.44843121818336135,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 72,
+                "landmarks": 1593,
+                "landmarks_undefined": 2,
+                "normalized_aurc": 0.7878612835591168,
+                "rho": 0.16831292913159512,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 231,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.4715120017519383,
+                "rho": -0.3206167575349022,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case8": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 3,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6111639775954452,
+                "rho": 0.34392689985506353,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.11494534335908232,
+                "rho": 0.8909377026907995,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 49,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.75025739808856,
+                "rho": 0.20954943173819882,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 49,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8918258519591843,
+                "rho": 0.12059867355136968,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 0,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3712624647746608,
+                "rho": 0.5846298649128379,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case9": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 95,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.302132210639611,
+                "rho": -0.3719049844993107,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 83,
+                "landmarks": 1095,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 1.3416181812304013,
+                "rho": -0.29812109282673194,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 21,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5303445239428571,
+                "rho": 0.43496060018688193,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 48,
+                "landmarks": 1095,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 0.7274982437078024,
+                "rho": 0.24080151399850871,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 89,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1878591175258195,
+                "rho": -0.18633872888817216,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          }
+        },
+        "exclusions": {
+          "case1": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 891
+          },
+          "case10": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1219
+          },
+          "case12": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 907
+          },
+          "case13": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1210
+          },
+          "case14": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 2135
+          },
+          "case15": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 2090
+          },
+          "case16": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1292
+          },
+          "case17": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1658
+          },
+          "case19": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1244
+          },
+          "case2": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 884
+          },
+          "case20": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 673
+          },
+          "case21": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1125
+          },
+          "case22": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1380
+          },
+          "case23": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 878
+          },
+          "case24": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1419
+          },
+          "case25": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 592
+          },
+          "case26": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1185
+          },
+          "case27": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1095
+          },
+          "case28": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 914
+          },
+          "case29": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1889
+          },
+          "case3": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1284
+          },
+          "case30": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1397
+          },
+          "case4": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1319
+          },
+          "case5": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1337
+          },
+          "case6": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1546
+          },
+          "case7": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1595
+          },
+          "case8": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 896
+          },
+          "case9": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1098
+          }
+        },
+        "summary": {
+          "assessable_cases": 28,
+          "bootstrap": {
+            "replicates": 10000,
+            "seed": 20261213
+          },
+          "comparators": {
+            "displacement": {
+              "assessable_cases": 28,
+              "blind_spots": 2205,
+              "median_normalized_aurc": 0.8931797574963338,
+              "median_rho": 0.005889919684729867,
+              "not_assessable_case_ids": [],
+              "positive_cases": 14,
+              "spread_better_cases": 20,
+              "spread_minus_comparator_95": [
+                0.06507501123327061,
+                0.37634161164825364
+              ],
+              "spread_minus_comparator_median": 0.20288290000069503,
+              "verdict": "spread_better"
+            },
+            "ice": {
+              "assessable_cases": 28,
+              "blind_spots": 921,
+              "median_normalized_aurc": 0.5093893469707156,
+              "median_rho": 0.45385648364141257,
+              "not_assessable_case_ids": [],
+              "positive_cases": 23,
+              "spread_better_cases": 11,
+              "spread_minus_comparator_95": [
+                -0.27530406688824316,
+                0.05289974242347789
+              ],
+              "spread_minus_comparator_median": -0.05818271404722397,
+              "verdict": "no_established_difference"
+            },
+            "jacobian": {
+              "assessable_cases": 28,
+              "blind_spots": 1396,
+              "median_normalized_aurc": 0.7901811497095059,
+              "median_rho": 0.24834462579939398,
+              "not_assessable_case_ids": [],
+              "positive_cases": 22,
+              "spread_better_cases": 14,
+              "spread_minus_comparator_95": [
+                -0.2019666527111681,
+                0.3504605191684846
+              ],
+              "spread_minus_comparator_median": 0.017326817540852017,
+              "verdict": "no_established_difference"
+            },
+            "residual": {
+              "assessable_cases": 28,
+              "blind_spots": 1499,
+              "median_normalized_aurc": 0.735949885481266,
+              "median_rho": 0.2345384108755486,
+              "not_assessable_case_ids": [],
+              "positive_cases": 27,
+              "spread_better_cases": 14,
+              "spread_minus_comparator_95": [
+                -0.13981996352326054,
+                0.13327446964478318
+              ],
+              "spread_minus_comparator_median": 0.004277557905133261,
+              "verdict": "no_established_difference"
+            }
+          },
+          "expected_cases": 30,
+          "landmarks": 35152,
+          "not_assessable_case_ids": [
+            "case11",
+            "case18"
+          ],
+          "spread_blind_spots": 1513,
+          "spread_cases_with_blind_spots": 26,
+          "spread_median_normalized_aurc": 0.6371981365231948,
+          "spread_median_rho": 0.35641578649526207,
+          "spread_median_rho_95": [
+            0.09676760044304024,
+            0.4734532118650643
+          ],
+          "spread_positive_cases": 22,
+          "spread_sign_test_one_sided_p": 0.0018595829606056213,
+          "status": "complete_with_exclusions"
+        }
+      },
+      "sensitivity_all_zero_based": {
+        "accuracy_context": {
+          "case1": {
+            "mean_error_mm": 2.129712630751964,
+            "mean_initial_error_mm": 5.062537446689112,
+            "median_error_mm": 1.772489,
+            "p90_error_mm": 3.959274
+          },
+          "case10": {
+            "mean_error_mm": 5.60011811730927,
+            "mean_initial_error_mm": 14.024773003281378,
+            "median_error_mm": 4.481744,
+            "p90_error_mm": 11.849078800000001
+          },
+          "case12": {
+            "mean_error_mm": 16.28971780705623,
+            "mean_initial_error_mm": 27.18641312679162,
+            "median_error_mm": 10.972588,
+            "p90_error_mm": 38.0943876
+          },
+          "case13": {
+            "mean_error_mm": 6.496150338842975,
+            "mean_initial_error_mm": 11.031348061157024,
+            "median_error_mm": 5.7200305,
+            "p90_error_mm": 10.232864700000007
+          },
+          "case14": {
+            "mean_error_mm": 7.723989699765808,
+            "mean_initial_error_mm": 12.494282180796255,
+            "median_error_mm": 6.688555,
+            "p90_error_mm": 14.731802200000002
+          },
+          "case15": {
+            "mean_error_mm": 9.709223581339714,
+            "mean_initial_error_mm": 12.959056200478468,
+            "median_error_mm": 8.641538,
+            "p90_error_mm": 17.5743398
+          },
+          "case16": {
+            "mean_error_mm": 8.519504780959753,
+            "mean_initial_error_mm": 19.546064675696595,
+            "median_error_mm": 7.1149385,
+            "p90_error_mm": 16.104064400000002
+          },
+          "case17": {
+            "mean_error_mm": 7.90774853920386,
+            "mean_initial_error_mm": 14.29535306694813,
+            "median_error_mm": 6.5322925000000005,
+            "p90_error_mm": 15.408299
+          },
+          "case19": {
+            "mean_error_mm": 7.228915691318328,
+            "mean_initial_error_mm": 18.81634720257235,
+            "median_error_mm": 5.4689425,
+            "p90_error_mm": 13.944174000000002
+          },
+          "case2": {
+            "mean_error_mm": 3.4524349174208147,
+            "mean_initial_error_mm": 10.641938134615385,
+            "median_error_mm": 3.1725515,
+            "p90_error_mm": 5.7773414
+          },
+          "case20": {
+            "mean_error_mm": 12.578244977711737,
+            "mean_initial_error_mm": 23.05106080832095,
+            "median_error_mm": 11.630021,
+            "p90_error_mm": 22.218198200000014
+          },
+          "case21": {
+            "mean_error_mm": 4.562749011555556,
+            "mean_initial_error_mm": 9.534389695111113,
+            "median_error_mm": 3.425033,
+            "p90_error_mm": 10.5138354
+          },
+          "case22": {
+            "mean_error_mm": 3.3741625239130437,
+            "mean_initial_error_mm": 3.990827844927537,
+            "median_error_mm": 2.0045225,
+            "p90_error_mm": 7.8071782000000045
+          },
+          "case23": {
+            "mean_error_mm": 9.034250670842825,
+            "mean_initial_error_mm": 17.0952974738041,
+            "median_error_mm": 9.111473,
+            "p90_error_mm": 14.438489700000003
+          },
+          "case24": {
+            "mean_error_mm": 7.512705289640591,
+            "mean_initial_error_mm": 8.600986395348837,
+            "median_error_mm": 5.8275,
+            "p90_error_mm": 16.2606918
+          },
+          "case25": {
+            "mean_error_mm": 4.9134125270270275,
+            "mean_initial_error_mm": 15.069219488175674,
+            "median_error_mm": 3.905436,
+            "p90_error_mm": 7.989594799999998
+          },
+          "case26": {
+            "mean_error_mm": 7.056875953586498,
+            "mean_initial_error_mm": 21.491330886919833,
+            "median_error_mm": 6.121863,
+            "p90_error_mm": 12.963930600000003
+          },
+          "case27": {
+            "mean_error_mm": 6.256824848401826,
+            "mean_initial_error_mm": 19.357676263926937,
+            "median_error_mm": 5.425117,
+            "p90_error_mm": 11.290550800000002
+          },
+          "case28": {
+            "mean_error_mm": 29.56716383916849,
+            "mean_initial_error_mm": 70.26712504266958,
+            "median_error_mm": 31.7355485,
+            "p90_error_mm": 42.879815900000004
+          },
+          "case29": {
+            "mean_error_mm": 4.7642393223928,
+            "mean_initial_error_mm": 37.70810661249338,
+            "median_error_mm": 4.259023,
+            "p90_error_mm": 8.0081944
+          },
+          "case3": {
+            "mean_error_mm": 5.563482366043614,
+            "mean_initial_error_mm": 10.529951316199378,
+            "median_error_mm": 4.8076085,
+            "p90_error_mm": 10.846615600000002
+          },
+          "case30": {
+            "mean_error_mm": 4.153797179670723,
+            "mean_initial_error_mm": 35.36642027344309,
+            "median_error_mm": 3.771265,
+            "p90_error_mm": 6.958211400000001
+          },
+          "case4": {
+            "mean_error_mm": 6.9237881501137215,
+            "mean_initial_error_mm": 14.128152571645186,
+            "median_error_mm": 6.328893,
+            "p90_error_mm": 12.4034574
+          },
+          "case5": {
+            "mean_error_mm": 5.039505408376963,
+            "mean_initial_error_mm": 11.656867151832461,
+            "median_error_mm": 4.190498,
+            "p90_error_mm": 9.8064534
+          },
+          "case6": {
+            "mean_error_mm": 10.48583161125485,
+            "mean_initial_error_mm": 9.7306624152652,
+            "median_error_mm": 10.437998499999999,
+            "p90_error_mm": 17.4708855
+          },
+          "case7": {
+            "mean_error_mm": 10.990255922257052,
+            "mean_initial_error_mm": 20.484126931034485,
+            "median_error_mm": 9.678809,
+            "p90_error_mm": 20.447822000000002
+          },
+          "case8": {
+            "mean_error_mm": 14.097535133928572,
+            "mean_initial_error_mm": 17.962985845982143,
+            "median_error_mm": 13.138912999999999,
+            "p90_error_mm": 24.854536
+          },
+          "case9": {
+            "mean_error_mm": 7.554967029143898,
+            "mean_initial_error_mm": 19.512098018214935,
+            "median_error_mm": 6.9215885,
+            "p90_error_mm": 13.7046726
+          }
+        },
+        "cases": {
+          "case1": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 26,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7663331539987682,
+                "rho": 0.13695876146120511,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.15844845322922455,
+                "rho": 0.8419710617876586,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 6,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3252166103805949,
+                "rho": 0.6629930076193994,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 23,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5340154876114374,
+                "rho": 0.4469510272100084,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 5,
+                "landmarks": 891,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4049210153961657,
+                "rho": 0.5659249487535878,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case10": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 52,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6420625954883725,
+                "rho": 0.3474400553247304,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.2231253947454536,
+                "rho": 0.7578151779573957,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 1,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3215094879820767,
+                "rho": 0.6471181756683378,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 43,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5873865301918092,
+                "rho": 0.4173604925697638,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 70,
+                "landmarks": 1219,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.967880811983352,
+                "rho": 0.2104014891939828,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case11": {
+            "status": "missing_record"
+          },
+          "case12": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 133,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.7434747664755663,
+                "rho": -0.6215535221045456,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 40,
+                "landmarks": 867,
+                "landmarks_undefined": 40,
+                "normalized_aurc": 0.9421839893027443,
+                "rho": -0.07485140065290284,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 124,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.6748616108996213,
+                "rho": -0.35723392907751783,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 40,
+                "landmarks": 867,
+                "landmarks_undefined": 40,
+                "normalized_aurc": 0.8063431843479891,
+                "rho": 0.15658883946144336,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 24,
+                "landmarks": 907,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.45319174612042123,
+                "rho": 0.47851774371189987,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case13": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 85,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.069195210476531,
+                "rho": -0.21674993086177463,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 29,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4986356620848711,
+                "rho": 0.4348975689948348,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 6,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.417036434628266,
+                "rho": 0.45491582800572306,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 61,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7400627984461577,
+                "rho": 0.2050761368883858,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 24,
+                "landmarks": 1210,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.568199246048139,
+                "rho": 0.38093736206487955,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case14": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 117,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7682339937106455,
+                "rho": 0.24165071834584362,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.034490928005667214,
+                "rho": 0.9683962774013724,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 9,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.15180017310533736,
+                "rho": 0.8288706580987366,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 86,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6476642280158226,
+                "rho": 0.3076361467640263,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 25,
+                "landmarks": 2135,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4962585336469849,
+                "rho": 0.4623270266355949,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case15": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 174,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1814171500376105,
+                "rho": -0.07065442157684364,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 27,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.27871302347281524,
+                "rho": 0.7891030987299809,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 46,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6070702227514712,
+                "rho": 0.3764637703780832,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 95,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7473660266161881,
+                "rho": 0.24792438832711278,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 135,
+                "landmarks": 2090,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1170259438791306,
+                "rho": -0.14038368732500028,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case16": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 151,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.4494676404463427,
+                "rho": -0.4117134940193263,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 122,
+                "landmarks": 1283,
+                "landmarks_undefined": 9,
+                "normalized_aurc": 1.3005896285490435,
+                "rho": -0.2906105246329593,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 38,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6156106540579614,
+                "rho": 0.442737195016896,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 64,
+                "landmarks": 1283,
+                "landmarks_undefined": 9,
+                "normalized_aurc": 0.7753874604575609,
+                "rho": 0.2296535133234643,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 90,
+                "landmarks": 1292,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1488409152423804,
+                "rho": -0.19719480676431148,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case17": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 144,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.3485996025099982,
+                "rho": -0.09153060703653598,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 147,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0916897726946213,
+                "rho": -0.051702818991145864,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 26,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5229820887825513,
+                "rho": 0.4032098261676525,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 68,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7410227607487879,
+                "rho": 0.2025007897626659,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 52,
+                "landmarks": 1658,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6791284219894234,
+                "rho": 0.32199536382778543,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case18": {
+            "status": "missing_record"
+          },
+          "case19": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 1,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6925414905724194,
+                "rho": 0.14433926490107282,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 14,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3779325392333997,
+                "rho": 0.6099959922780216,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 57,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.996796253630012,
+                "rho": -0.20142025046884918,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 53,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7722157127561162,
+                "rho": 0.2323894247876436,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 1,
+                "landmarks": 1244,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.2961440438540395,
+                "rho": 0.6742360272953886,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case2": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 44,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8804685586328617,
+                "rho": 0.05901659078865849,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 12,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5272330371006911,
+                "rho": 0.4670600620822435,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 47,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8247463533001419,
+                "rho": 0.19529238220163767,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 34,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7351574641059888,
+                "rho": 0.26719284606325633,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 33,
+                "landmarks": 884,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7041827380555599,
+                "rho": 0.2671854807560939,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case20": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 74,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.5379136024521476,
+                "rho": -0.43000558387560656,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.11744208315057875,
+                "rho": 0.9101790748412852,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 30,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7541126219026637,
+                "rho": 0.29621271196209137,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 32,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7517732390369528,
+                "rho": 0.27989062312020546,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 1,
+                "landmarks": 673,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.22861983983762416,
+                "rho": 0.7781899503466538,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case21": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 23,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5351961016385669,
+                "rho": 0.4617711421401617,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 67,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6881717540758191,
+                "rho": 0.34199005918556113,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 86,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9781155457966351,
+                "rho": 0.06373033000046563,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 28,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.580325391256802,
+                "rho": 0.39371481788166685,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 42,
+                "landmarks": 1125,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6008828509159068,
+                "rho": 0.40967665259124175,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case22": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 1,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3564802093530012,
+                "rho": 0.6148559934816364,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 26,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6142588235619812,
+                "rho": 0.36224554422361765,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 85,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0913954421439243,
+                "rho": 0.024498813438207763,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 28,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.44440686233444987,
+                "rho": 0.5365502210134674,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 29,
+                "landmarks": 1380,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3766235897220079,
+                "rho": 0.5263246976699064,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case23": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 41,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9124293681071759,
+                "rho": 0.18357934164051856,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 10,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5309348086527648,
+                "rho": 0.49119837982912223,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 83,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1213891579183453,
+                "rho": -0.09051958307757502,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 46,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8529091719938289,
+                "rho": 0.12401166609410488,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 59,
+                "landmarks": 878,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0278393132933503,
+                "rho": 0.0860405777255634,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case24": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 97,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8851223260196931,
+                "rho": 0.021285603271552486,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 111,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9673957440772754,
+                "rho": 0.08108944409870364,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 35,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6435048415958905,
+                "rho": 0.303028403105048,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 53,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5672054421168173,
+                "rho": 0.4289762807740684,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 15,
+                "landmarks": 1419,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4194323977386244,
+                "rho": 0.5299634860424336,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case25": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 10,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5699539155950232,
+                "rho": 0.32927044540538686,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 40,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7717790168483633,
+                "rho": 0.14030381894036545,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 24,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9268552780020544,
+                "rho": 0.09443707404620987,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 18,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6599199308163268,
+                "rho": 0.32273492108624485,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 10,
+                "landmarks": 592,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.43190903147052023,
+                "rho": 0.43551297121930826,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case26": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 26,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5188252035364722,
+                "rho": 0.5211335390826607,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 5,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.24143330949611427,
+                "rho": 0.8440322695098881,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 81,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9846724241044638,
+                "rho": -0.06121214636828911,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 57,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7109566631900722,
+                "rho": 0.28558327309314563,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 4,
+                "landmarks": 1185,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.16110780809997194,
+                "rho": 0.8760809700237518,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case27": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 88,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1612103865478647,
+                "rho": -0.09819348046913774,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 40,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7448051811059601,
+                "rho": 0.14284307401069765,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 43,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.690767362416632,
+                "rho": 0.3948230478242604,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 50,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7668438249326611,
+                "rho": 0.21360044982704654,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 58,
+                "landmarks": 1095,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0188136220145583,
+                "rho": 0.1021099354920768,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case28": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 110,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.2117592118090996,
+                "rho": -0.25613862900558193,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 16,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4283670696606014,
+                "rho": 0.3965184802383149,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 86,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.3417000450246626,
+                "rho": -0.4459589889334272,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 52,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9524574018677638,
+                "rho": -0.009031451375293147,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 6,
+                "landmarks": 914,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4254601032702484,
+                "rho": 0.39271610962269277,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case29": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 54,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.569927388193653,
+                "rho": 0.48811904851279536,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 11,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.43140723600363606,
+                "rho": 0.5160586642763619,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 75,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9577438506009267,
+                "rho": -0.029195236544603077,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 74,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7202609195890305,
+                "rho": 0.22109272477504383,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 14,
+                "landmarks": 1889,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.40025700823561833,
+                "rho": 0.5594154994855081,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case3": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 49,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7983014557934688,
+                "rho": -0.010899964136724647,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.03299235753874537,
+                "rho": 0.9684289065198629,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 1,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3756058467105884,
+                "rho": 0.5751448649368227,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 45,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6704728731682399,
+                "rho": 0.2702520210683208,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 118,
+                "landmarks": 1284,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.4208352794194576,
+                "rho": -0.3343640191526897,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case30": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 164,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.297195971788123,
+                "rho": -0.0888800081063488,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 19,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6600406612351915,
+                "rho": 0.2543995987177764,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 70,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9627460304147015,
+                "rho": 0.03699459631756988,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 67,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.761446535861594,
+                "rho": 0.20540301070294556,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 104,
+                "landmarks": 1397,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0473055600009524,
+                "rho": 0.015419723418183989,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case4": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 85,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8481555878731429,
+                "rho": -0.03902067065065889,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.07486593053285455,
+                "rho": 0.9233329090593241,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 69,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9378620622456227,
+                "rho": 0.1300589067688603,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 71,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8582802998738377,
+                "rho": 0.12288186255802089,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 62,
+                "landmarks": 1319,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8158806744991334,
+                "rho": 0.02002119507532554,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case5": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 162,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.556900507960569,
+                "rho": -0.23655220658695691,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 35,
+                "landmarks": 1336,
+                "landmarks_undefined": 1,
+                "normalized_aurc": 0.627599548288589,
+                "rho": 0.3884640479134308,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 60,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8081008739340112,
+                "rho": 0.19552772002380428,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 49,
+                "landmarks": 1336,
+                "landmarks_undefined": 1,
+                "normalized_aurc": 0.5973100168909954,
+                "rho": 0.364741502682868,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 28,
+                "landmarks": 1337,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6816075439189061,
+                "rho": 0.32918083054984587,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case6": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 94,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9808771787220307,
+                "rho": 0.05498859131091462,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.05204961257007119,
+                "rho": 0.9521961934534163,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 104,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8552876438841278,
+                "rho": 0.2808626610439804,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 89,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8297514054494112,
+                "rho": 0.19056906058737574,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 184,
+                "landmarks": 1546,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.2416230088674012,
+                "rho": -0.13157996589588553,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case7": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 102,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9714268564241348,
+                "rho": -0.008455935486975208,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 79,
+                "landmarks": 1592,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 0.953361936593596,
+                "rho": -0.0522627555030405,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 29,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5666613763532411,
+                "rho": 0.4521394164792579,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 66,
+                "landmarks": 1592,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 0.78107801125097,
+                "rho": 0.16376114498971592,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 230,
+                "landmarks": 1595,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.4754783918383774,
+                "rho": -0.32551098149501545,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case8": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 3,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6052860534231105,
+                "rho": 0.350340070119339,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 0,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.11199429230944821,
+                "rho": 0.8934611447575984,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 49,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7472362206187899,
+                "rho": 0.21288023381376434,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 50,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8725192002512422,
+                "rho": 0.12269166041633857,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 0,
+                "landmarks": 896,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.365765391585283,
+                "rho": 0.5911531721860844,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "case9": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 97,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.3221213277441513,
+                "rho": -0.3876045367470547,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 85,
+                "landmarks": 1095,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 1.3572071699508894,
+                "rho": -0.30920097731817536,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 21,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5224557274860178,
+                "rho": 0.4424095050039309,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 46,
+                "landmarks": 1095,
+                "landmarks_undefined": 3,
+                "normalized_aurc": 0.7407635947237071,
+                "rho": 0.2366792896502838,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 90,
+                "landmarks": 1098,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.1898281357802076,
+                "rho": -0.19196361292093325,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          }
+        },
+        "exclusions": {
+          "case1": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 891
+          },
+          "case10": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1219
+          },
+          "case12": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 907
+          },
+          "case13": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1210
+          },
+          "case14": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 2135
+          },
+          "case15": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 2090
+          },
+          "case16": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1292
+          },
+          "case17": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1658
+          },
+          "case19": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1244
+          },
+          "case2": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 884
+          },
+          "case20": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 673
+          },
+          "case21": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1125
+          },
+          "case22": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1380
+          },
+          "case23": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 878
+          },
+          "case24": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1419
+          },
+          "case25": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 592
+          },
+          "case26": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1185
+          },
+          "case27": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1095
+          },
+          "case28": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 914
+          },
+          "case29": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1889
+          },
+          "case3": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1284
+          },
+          "case30": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1397
+          },
+          "case4": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1319
+          },
+          "case5": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1337
+          },
+          "case6": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1546
+          },
+          "case7": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1595
+          },
+          "case8": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 896
+          },
+          "case9": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 1098
+          }
+        },
+        "summary": {
+          "assessable_cases": 28,
+          "bootstrap": {
+            "replicates": 10000,
+            "seed": 20261213
+          },
+          "comparators": {
+            "displacement": {
+              "assessable_cases": 28,
+              "blind_spots": 2207,
+              "median_normalized_aurc": 0.8987758470634345,
+              "median_rho": 0.006414833892288639,
+              "not_assessable_case_ids": [],
+              "positive_cases": 14,
+              "spread_better_cases": 20,
+              "spread_minus_comparator_95": [
+                0.06516915834934855,
+                0.3842367009027063
+              ],
+              "spread_minus_comparator_median": 0.20423615296432496,
+              "verdict": "spread_better"
+            },
+            "ice": {
+              "assessable_cases": 28,
+              "blind_spots": 935,
+              "median_normalized_aurc": 0.5129343495927812,
+              "median_rho": 0.45097881553853914,
+              "not_assessable_case_ids": [],
+              "positive_cases": 23,
+              "spread_better_cases": 11,
+              "spread_minus_comparator_95": [
+                -0.27464716951302287,
+                0.05379843511325655
+              ],
+              "spread_minus_comparator_median": -0.05662171214677009,
+              "verdict": "no_established_difference"
+            },
+            "jacobian": {
+              "assessable_cases": 28,
+              "blind_spots": 1391,
+              "median_normalized_aurc": 0.7811067479183375,
+              "median_rho": 0.24687144742887235,
+              "not_assessable_case_ids": [],
+              "positive_cases": 22,
+              "spread_better_cases": 14,
+              "spread_minus_comparator_95": [
+                -0.2013754120128592,
+                0.3435111098819372
+              ],
+              "spread_minus_comparator_median": 0.025159112827535166,
+              "verdict": "no_established_difference"
+            },
+            "residual": {
+              "assessable_cases": 28,
+              "blind_spots": 1488,
+              "median_normalized_aurc": 0.7408931777362475,
+              "median_rho": 0.2345343572189637,
+              "not_assessable_case_ids": [],
+              "positive_cases": 27,
+              "spread_better_cases": 14,
+              "spread_minus_comparator_95": [
+                -0.10717559090883255,
+                0.13709272696834407
+              ],
+              "spread_minus_comparator_median": 0.007977234701206232,
+              "verdict": "no_established_difference"
+            }
+          },
+          "expected_cases": 30,
+          "landmarks": 35152,
+          "not_assessable_case_ids": [
+            "case11",
+            "case18"
+          ],
+          "spread_blind_spots": 1513,
+          "spread_cases_with_blind_spots": 27,
+          "spread_median_normalized_aurc": 0.6400056364526651,
+          "spread_median_rho": 0.3550590963073627,
+          "spread_median_rho_95": [
+            0.0940752566088201,
+            0.47042238517374735
+          ],
+          "spread_positive_cases": 22,
+          "spread_sign_test_one_sided_p": 0.0018595829606056213,
+          "status": "complete_with_exclusions"
+        }
+      }
+    },
+    "popi": {
+      "missing_records": [
+        "bh"
+      ],
+      "primary": {
+        "accuracy_context": {
+          "bl": {
+            "mean_error_mm": 3.9673718199999994,
+            "mean_initial_error_mm": 5.725644689999999,
+            "median_error_mm": 3.6053205,
+            "p90_error_mm": 6.9895426
+          },
+          "dx": {
+            "mean_error_mm": 6.790477410000001,
+            "mean_initial_error_mm": 7.67076914,
+            "median_error_mm": 4.903979,
+            "p90_error_mm": 13.51644680000001
+          },
+          "gt": {
+            "mean_error_mm": 7.077540100000001,
+            "mean_initial_error_mm": 7.332583539999999,
+            "median_error_mm": 5.9314420000000005,
+            "p90_error_mm": 12.43782260000001
+          },
+          "mm2": {
+            "mean_error_mm": 6.588536242990655,
+            "mean_initial_error_mm": 7.090756560747662,
+            "median_error_mm": 4.21193,
+            "p90_error_mm": 13.552232200000002
+          },
+          "ng": {
+            "mean_error_mm": 13.917155679999999,
+            "mean_initial_error_mm": 14.04449701,
+            "median_error_mm": 12.4935005,
+            "p90_error_mm": 23.688675900000018
+          }
+        },
+        "cases": {
+          "bh": {
+            "status": "missing_record"
+          },
+          "bl": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 7,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.629116913445114,
+                "rho": 0.225034503450345,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 5,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.865785801332499,
+                "rho": 0.11336367645918548,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 10,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.031830131868008,
+                "rho": -0.15585958595859584,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 6,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5709938893225593,
+                "rho": 0.36280828082808275,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 5,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8802085319731706,
+                "rho": 0.10366636663666365,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "dx": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 2,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4554319851733857,
+                "rho": 0.4893129312931293,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 1,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.4858330686214359,
+                "rho": 0.4663426342634263,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 5,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.9292832020537877,
+                "rho": -0.030099009900990095,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 3,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5844676818919377,
+                "rho": 0.4059165916591659,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 1,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.3975878792288753,
+                "rho": 0.5622442244224422,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "gt": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 5,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6403286442573058,
+                "rho": 0.24726072607260724,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 3,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6012284875829951,
+                "rho": 0.27585958595859583,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 4,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.534055899428581,
+                "rho": 0.373382458394895,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 6,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7535515307113672,
+                "rho": 0.28448844884488445,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 4,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5991319110357817,
+                "rho": 0.35649071854561454,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "mm2": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 0,
+                "landmarks": 107,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.16520000758408068,
+                "rho": 0.7815298105370403,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 4,
+                "landmarks": 107,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7750864454812766,
+                "rho": 0.13699327964889596,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 18,
+                "landmarks": 107,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.8613810654407161,
+                "rho": -0.5770783126628657,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 2,
+                "landmarks": 107,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.5298569958536373,
+                "rho": 0.4025157232704402,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 0,
+                "landmarks": 107,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.18414911505108314,
+                "rho": 0.7859284076882384,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          },
+          "ng": {
+            "signals": {
+              "displacement": {
+                "blind_spots": 5,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 1.0724042838777423,
+                "rho": 0.060642064206420626,
+                "status": "complete"
+              },
+              "ice": {
+                "blind_spots": 2,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7526339362246607,
+                "rho": 0.3766456645664566,
+                "status": "complete"
+              },
+              "jacobian": {
+                "blind_spots": 2,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.8416576244990216,
+                "rho": -0.04939693969396938,
+                "status": "complete"
+              },
+              "residual": {
+                "blind_spots": 7,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.7668111662066968,
+                "rho": 0.2353195319531953,
+                "status": "complete"
+              },
+              "spread": {
+                "blind_spots": 2,
+                "landmarks": 100,
+                "landmarks_undefined": 0,
+                "normalized_aurc": 0.6719841101804204,
+                "rho": 0.47786378637863786,
+                "status": "complete"
+              }
+            },
+            "status": "complete"
+          }
+        },
+        "exclusions": {
+          "bl": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 100
+          },
+          "dx": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 100
+          },
+          "gt": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 100
+          },
+          "mm2": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 107
+          },
+          "ng": {
+            "landmarks_outside_grid": 0,
+            "landmarks_total": 100
+          }
+        },
+        "summary": {
+          "assessable_cases": 5,
+          "bootstrap": {
+            "replicates": 10000,
+            "seed": 20261213
+          },
+          "comparators": {
+            "displacement": {
+              "assessable_cases": 5,
+              "blind_spots": 19,
+              "median_normalized_aurc": 0.629116913445114,
+              "median_rho": 0.24726072607260724,
+              "not_assessable_case_ids": [],
+              "positive_cases": 5,
+              "spread_better_cases": 4,
+              "spread_minus_comparator_95": [
+                -0.12136813681368136,
+                0.4172217221722172
+              ],
+              "spread_minus_comparator_median": 0.07293129312931285,
+              "verdict": "no_established_difference"
+            },
+            "ice": {
+              "assessable_cases": 5,
+              "blind_spots": 15,
+              "median_normalized_aurc": 0.7526339362246607,
+              "median_rho": 0.27585958595859583,
+              "not_assessable_case_ids": [],
+              "positive_cases": 5,
+              "spread_better_cases": 4,
+              "spread_minus_comparator_95": [
+                -0.00969730982252183,
+                0.6489351280393424
+              ],
+              "spread_minus_comparator_median": 0.09590159015901584,
+              "verdict": "no_established_difference"
+            },
+            "jacobian": {
+              "assessable_cases": 5,
+              "blind_spots": 39,
+              "median_normalized_aurc": 0.9292832020537877,
+              "median_rho": -0.04939693969396938,
+              "not_assessable_case_ids": [],
+              "positive_cases": 1,
+              "spread_better_cases": 4,
+              "spread_minus_comparator_95": [
+                -0.01689173984928044,
+                1.363006720351104
+              ],
+              "spread_minus_comparator_median": 0.5272607260726072,
+              "verdict": "no_established_difference"
+            },
+            "residual": {
+              "assessable_cases": 5,
+              "blind_spots": 24,
+              "median_normalized_aurc": 0.5844676818919377,
+              "median_rho": 0.36280828082808275,
+              "not_assessable_case_ids": [],
+              "positive_cases": 5,
+              "spread_better_cases": 4,
+              "spread_minus_comparator_95": [
+                -0.2591419141914191,
+                0.38341268441779813
+              ],
+              "spread_minus_comparator_median": 0.15632763276327627,
+              "verdict": "no_established_difference"
+            }
+          },
+          "expected_cases": 6,
+          "landmarks": 507,
+          "not_assessable_case_ids": [
+            "bh"
+          ],
+          "spread_blind_spots": 12,
+          "spread_cases_with_blind_spots": 4,
+          "spread_median_normalized_aurc": 0.5991319110357817,
+          "spread_median_rho": 0.47786378637863786,
+          "spread_median_rho_95": [
+            0.10366636663666365,
+            0.7859284076882384
+          ],
+          "spread_positive_cases": 5,
+          "spread_sign_test_one_sided_p": 0.03125,
+          "status": "complete_with_exclusions"
+        }
+      }
+    }
+  },
+  "protocol": "docs/open_lung_landmark_protocol.md"
+}
