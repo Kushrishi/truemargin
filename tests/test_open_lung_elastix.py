@@ -348,3 +348,23 @@ def test_backbone_compare_undefined_rho_is_listed(tmp_path):
     assert result["paired_cases"] == 6
     assert result["ranking_rho_undefined_case_ids"] == ["bl"]
     assert result["ranking_spread_rho"]["cases"] == 5
+
+
+def test_elastix_result_document_matches_saved_files():
+    """Fails if a table in the elastix result document drifts from its result files."""
+    base = ROOT / "results" / "open_lung_elastix"
+    if not (base / "summary.json").exists():
+        pytest.skip("no published elastix summary on this commit")
+    report = _load_script("open_lung_report")
+    argv = [
+        str(base / "summary.json"),
+        "--doc",
+        str(ROOT / "docs" / "open_lung_elastix_result.md"),
+        "--compare",
+        str(base / "compare.json"),
+        "--backbone",
+        "the elastix backbone",
+        "--check",
+        "--no-figure",
+    ]
+    assert report.main(argv) == 0
