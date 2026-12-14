@@ -1,0 +1,80 @@
+# How far to trust TrueMargin
+
+**When several ways of aligning two scans agree, is the alignment right?**
+
+Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
+
+| Question | Answer | Checked on |
+| --- | --- | --- |
+| [Does disagreement point to where a lung alignment is wrong?](#lung-landmarks) | Shown | Level 4, independent data |
+| [Does it beat a simpler round-trip check?](#lung-vs-simple-check) | Unclear | Level 4, independent data |
+| [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
+| [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
+
+**Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
+
+<a id="lung-landmarks"></a>
+
+## Does disagreement point to where a lung alignment is wrong?
+
+**Shown.** Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.
+
+| | |
+| --- | --- |
+| Number | 0.61: median, across cases, of the Spearman correlation between disagreement and landmark error |
+| Uncertainty | 95% interval: 0.56 to 0.70 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here. Plan fixed before the result was seen. |
+| Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analysed earlier with a coarser registration. Landmark error is not a clinical outcome. |
+| Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
+
+<a id="lung-vs-simple-check"></a>
+
+## Does it beat a simpler round-trip check?
+
+**Unclear.** No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.
+
+| | |
+| --- | --- |
+| Number | −0.02: median paired difference in correlation, disagreement minus round-trip check |
+| Uncertainty | 95% interval: −0.05 to 0.01 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 29 Lung-DIR-QA cases. Plan fixed before the result was seen. |
+| Does not show | The interval rules out a large advantage either way, not a small one. |
+| Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
+
+<a id="known-answer-ranking"></a>
+
+## Does disagreement rank error when the true error is known exactly?
+
+**Shown.** Yes. On prostate MRI warped by a known amount, disagreement ranked error in all 10 held-out anatomies.
+
+| | |
+| --- | --- |
+| Number | 0.68: median, across anatomies, of the Spearman correlation between disagreement and true error |
+| Uncertainty | 95% interval: 0.30 to 0.83 (anatomy bootstrap) |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): 30 synthetic deformations of 10 held-out prostate MRI anatomies. Plan fixed before the result was seen. |
+| Does not show | Synthetic warps are smoother and simpler than real anatomy changes. |
+| Details | [docs/hyperparameter_known_gt_result.md](../docs/hyperparameter_known_gt_result.md) |
+
+<a id="error-radius"></a>
+
+## Can it give a usable error radius in millimetres?
+
+**Not shown.** Only a loose one. Radii set for 90% coverage on separate anatomies covered 97.7% of errors, so they are wider than needed, and one anatomy got a 70.7 mm radius.
+
+| | |
+| --- | --- |
+| Number | 3.9 mm: median radius at a 90% coverage target, Prostate-3T held-out anatomies |
+| Uncertainty | Middle half of anatomies: 3.2 to 4.8 mm (interquartile range of per-anatomy median radii) |
+| Checked on | Level 1 of 5, simulated (the right answer was made by a program): known synthetic warps; 30 calibration and 30 held-out prostate MRI anatomies. Plan fixed before the result was seen. |
+| Does not show | Coverage was checked only on synthetic warps. Not tested on real landmarks. |
+| Details | [docs/m6_phase_b_evaluation_result.md](../docs/m6_phase_b_evaluation_result.md) |
+
+## Evidence levels
+
+Every project uses these five levels. Higher levels are harder to reach.
+
+1. **Simulated:** the right answer was made by a program.
+2. **Development data:** real data used while building or tuning the method.
+3. **Held-out data:** real data from the same source, kept aside until the method was fixed.
+4. **Independent data:** real data from a different source, kept aside until the method was fixed.
+5. **Outside use:** someone else ran it on their own data.
