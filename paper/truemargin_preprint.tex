@@ -44,8 +44,13 @@ residual, but showed no established difference from inverse-consistency error
 (paired difference \ElxLdqIceDiff{}, \ElxLdqIceLo{} to \ElxLdqIceHi{}).
 Split-conformal 90\% radii from the spread covered \ElxLdqCovMean{} of held-out
 landmarks on average and \ElxLdqCovMin{} in the worst case, with a median
-radius of \ElxLdqRadius{}~mm. \pending{learned-methods results: uniGradICON
-ensemble and trained error forest}. We release the code, per-landmark records
+radius of \ElxLdqRadius{}~mm. With the pretrained uniGradICON network, used
+without tuning, accuracy was similar to elastix (median \UgiLdqErr{}~mm), the
+spread's correlation was \UgiLdqRho{} (\UgiLdqRhoLo{} to \UgiLdqRhoHi{}), and the
+spread beat inverse consistency (\UgiLdqIceDiff{}, \UgiLdqIceLo{} to
+\UgiLdqIceHi{}). A random forest combining five signals, tested on held-out cases,
+beat both spread and inverse consistency with elastix (by \LeLdqVsSpread{} and
+\LeLdqVsIce{}) but did not establish a gain over spread with uniGradICON. We release the code, per-landmark records
 and scoring scripts, and propose them as a starting point for a public benchmark
 of registration-error prediction, which no current challenge scores.
 \end{abstract}
@@ -86,7 +91,8 @@ consistency, image residual, Jacobian deviation and displacement size against
 classical backbones and one learned backbone. (2) Evidence that the usefulness of
 spread depends on the backbone: on Lung-DIR-QA its median correlation nearly
 doubled when the registration improved, though not on the five POPI cases. (3) A held-out test of
-whether a trained combination of signals beats the best single signal.
+whether a trained combination of signals beats the best single signal: it did
+by a small margin with one backbone, not with the other two.
 (4) Open records and scoring code, proposed as the basis for a benchmark of
 registration-error prediction. We do not claim that any of these
 signals is new, and searches for prior work were limited (Section~\ref{sec:limits}).
@@ -188,7 +194,15 @@ Lung-DIR-QA and \CmpPopiErrBase{}~mm on POPI over the paired cases. Elastix redu
 these to \CmpLdqErrElx{}~mm (paired difference \CmpLdqErrDiff{}~mm, \CmpLdqErrLo{}
 to \CmpLdqErrHi{}; better in \CmpLdqErrBetter{} of \CmpLdqCases{} cases) and
 \CmpPopiErrElx{}~mm (\CmpPopiErrDiff{}~mm, \CmpPopiErrLo{} to \CmpPopiErrHi{}; all
-\CmpPopiCases{} cases better). \pending{uniGradICON accuracy}.
+\CmpPopiCases{} cases better). uniGradICON, without instance optimization,
+reached \UgiLdqErr{}~mm on all \UgiLdqCases{} Lung-DIR-QA cases. Against elastix on
+the \UceLdqCases{} paired cases no difference was established (\UceLdqErrUgi{}
+against \UceLdqErrElx{}~mm; \UceLdqErrDiff{}, \UceLdqErrLo{} to \UceLdqErrHi{}); on
+the five paired POPI cases elastix was more accurate (\UcePopiErrElx{} against
+\UcePopiErrUgi{}~mm; \UcePopiErrDiff{}, \UcePopiErrLo{} to \UcePopiErrHi{}). A
+uniGradICON member took a median of 30~s on a four-core CPU runner, against about
+200~s for elastix, and the network completed the two cases that exceeded the
+classical backbones' limits.
 
 \subsection{Spread ranks landmark error, more so with a better backbone}
 Table~\ref{tab:ranking} gives the primary endpoint. With the baseline, spread
@@ -211,7 +225,8 @@ Baseline & LDQ (\BaseLdqCases) & \BaseLdqRho{} [\BaseLdqRhoLo, \BaseLdqRhoHi] & 
 Baseline & POPI (\BasePopiCases) & \BasePopiRho{} [\BasePopiRhoLo, \BasePopiRhoHi] & \BasePopiIceRho & \BasePopiResRho & \BasePopiJacRho \\
 Elastix & LDQ (\ElxLdqCases) & \ElxLdqRho{} [\ElxLdqRhoLo, \ElxLdqRhoHi] & \ElxLdqIceRho & \ElxLdqResRho & \ElxLdqJacRho \\
 Elastix & POPI (\ElxPopiCases) & \ElxPopiRho{} [\ElxPopiRhoLo, \ElxPopiRhoHi] & \ElxPopiIceRho & \ElxPopiResRho & \ElxPopiJacRho \\
-uniGradICON & LDQ & \pending{} & & & \\
+uniGradICON & LDQ (\UgiLdqCases) & \UgiLdqRho{} [\UgiLdqRhoLo, \UgiLdqRhoHi] & \UgiLdqIceRho & \UgiLdqResRho & \UgiLdqJacRho \\
+uniGradICON & POPI (\UgiPopiCases) & \UgiPopiRho{} [\UgiPopiRhoLo, \UgiPopiRhoHi] & \UgiPopiIceRho & \UgiPopiResRho & \UgiPopiJacRho \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -225,21 +240,63 @@ one column per case, ordered by the spread correlation.}
 \end{figure}
 
 \subsection{Spread against inverse consistency}
-Across both backbones and both cohorts, no difference between spread and ICE was
-established. With elastix on Lung-DIR-QA the medians were \ElxLdqRho{} and
+With the two classical backbones, no difference between spread and ICE was
+established in either cohort. With elastix on Lung-DIR-QA the medians were \ElxLdqRho{} and
 \ElxLdqIceRho{}, with paired difference \ElxLdqIceDiff{} (\ElxLdqIceLo{} to
 \ElxLdqIceHi{}). Spread beat image residual (\ElxLdqResDiff{}, \ElxLdqResLo{} to
 \ElxLdqResHi{}) and Jacobian deviation. ICE needs reverse registrations; spread
 needs extra forward ones. Which is cheaper depends on the backbone.
 
+With uniGradICON the picture changed: spread beat ICE on Lung-DIR-QA
+(\UgiLdqRho{} against \UgiLdqIceRho{}; paired difference \UgiLdqIceDiff{},
+\UgiLdqIceLo{} to \UgiLdqIceHi{}), and on POPI the difference was not established
+(\UgiPopiIceDiff{}, \UgiPopiIceLo{} to \UgiPopiIceHi{}). A plausible reason, which
+we did not test, is that the network is trained with an inverse-consistency
+penalty and produces both directions in one pass, so its round-trip error is
+small wherever it is confident, right or wrong.
+
 \subsection{Does a trained predictor do better?}\label{sec:learned}
-\pending{held-out forest vs spread and ICE, and MAE vs constant, for each backbone}
+Table~\ref{tab:forest} gives the held-out results. With elastix the forest
+ranked error better than both spread and ICE on the even Lung-DIR-QA cases, in
+every one of the \LeLdqCases{} cases against spread, though by small margins. With
+uniGradICON, the only backbone for which this part was blind, it beat ICE in both
+cohorts but its gain over spread was not established (\LuLdqVsSpread{},
+\LuLdqVsSpreadLo{} to \LuLdqVsSpreadHi{}). With the coarse baseline it beat
+neither. On Lung-DIR-QA the forest's millimetre estimates beat a constant guess for
+every backbone, for example \LeLdqMae{} against \LeLdqMaeConst{}~mm mean absolute
+error with elastix. The forest is in the style of Sokooti et
+al.~\cite{sokooti2019forest} but is not their model, and these numbers say nothing
+about how their model would do.
+
+\begin{table}[t]
+\centering
+\caption{Held-out random forest against single signals: median within-case
+Spearman correlation, paired difference with 95\% case-bootstrap interval, and
+median mean absolute error (MAE) of the forest against a constant prediction.
+Lung-DIR-QA rows use the even-numbered cases; the forest was trained on the odd ones.}
+\label{tab:forest}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrllrr}
+\toprule
+Backbone & Cohort & Forest & Spread & ICE & Forest$-$spread & Forest$-$ICE & MAE & Const. \\
+\midrule
+Baseline & LDQ & \LbLdqRho & \LbLdqSpreadRho & \LbLdqIceRho & \LbLdqVsSpread{} [\LbLdqVsSpreadLo, \LbLdqVsSpreadHi] & \LbLdqVsIce{} [\LbLdqVsIceLo, \LbLdqVsIceHi] & \LbLdqMae & \LbLdqMaeConst \\
+Baseline & POPI & \LbPopiRho & \LbPopiSpreadRho & \LbPopiIceRho & \LbPopiVsSpread{} [\LbPopiVsSpreadLo, \LbPopiVsSpreadHi] & \LbPopiVsIce{} [\LbPopiVsIceLo, \LbPopiVsIceHi] & \LbPopiMae & \LbPopiMaeConst \\
+Elastix & LDQ & \LeLdqRho & \LeLdqSpreadRho & \LeLdqIceRho & \LeLdqVsSpread{} [\LeLdqVsSpreadLo, \LeLdqVsSpreadHi] & \LeLdqVsIce{} [\LeLdqVsIceLo, \LeLdqVsIceHi] & \LeLdqMae & \LeLdqMaeConst \\
+Elastix & POPI & \LePopiRho & \LePopiSpreadRho & \LePopiIceRho & \LePopiVsSpread{} [\LePopiVsSpreadLo, \LePopiVsSpreadHi] & \LePopiVsIce{} [\LePopiVsIceLo, \LePopiVsIceHi] & \LePopiMae & \LePopiMaeConst \\
+uniGradICON & LDQ & \LuLdqRho & \LuLdqSpreadRho & \LuLdqIceRho & \LuLdqVsSpread{} [\LuLdqVsSpreadLo, \LuLdqVsSpreadHi] & \LuLdqVsIce{} [\LuLdqVsIceLo, \LuLdqVsIceHi] & \LuLdqMae & \LuLdqMaeConst \\
+uniGradICON & POPI & \LuPopiRho & \LuPopiSpreadRho & \LuPopiIceRho & \LuPopiVsSpread{} [\LuPopiVsSpreadLo, \LuPopiVsSpreadHi] & \LuPopiVsIce{} [\LuPopiVsIceLo, \LuPopiVsIceHi] & \LuPopiMae & \LuPopiMaeConst \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Calibrated radii}
 With the baseline, the 90\% spread radius covered \BaseLdqCovMean{} of held-out
 landmarks on average but only \BaseLdqCovMin{} in the worst case, with a median
 radius of \BaseLdqRadius{}~mm, which is not useful. With elastix the figures were
-\ElxLdqCovMean{}, \ElxLdqCovMin{} and \ElxLdqRadius{}~mm. ICE gave tighter radii
+\ElxLdqCovMean{}, \ElxLdqCovMin{} and \ElxLdqRadius{}~mm, and with uniGradICON
+\UgiLdqCovMean{}, \UgiLdqCovMin{} and \UgiLdqRadius{}~mm. ICE gave tighter radii
 (median \ElxLdqIceRadius{}~mm) with a lower worst case (\ElxLdqIceCovMin{}). At 95\%
 every threshold was infinite with 15 calibration cases.
 
@@ -267,16 +324,19 @@ with confidence.
 \section{Limitations}\label{sec:limits}
 All work uses a 2~mm grid, which limits every backbone's accuracy. Lung-DIR-QA
 landmarks are registration-assisted, so agreement with them is agreement with that
-pipeline. POPI has only five assessable cases (the largest, \texttt{bh}, exceeded
-the runners' time or memory limits in every study), and one Lung-DIR-QA case
-exceeded memory with elastix. The learned predictor uses only five hand-crafted
+pipeline. POPI has at most six cases; its largest case exceeded the runners' time or
+memory limits with both classical backbones, as did one Lung-DIR-QA case with
+elastix. uniGradICON ran without its optional instance optimization, so its
+accuracy here is not its best published setting. Many comparisons were made
+without multiplicity correction. The learned predictor uses only five hand-crafted
 features. Correlation ranks error but does not measure it in millimetres. No
 clinical outcome was studied. Prior-work searches were not exhaustive; some
 publisher pages could not be opened, and several references were read only in
 part (noted in the repository).
 
 \section{Not claimed}
-That spread is a better signal than inverse consistency; that these results
+That spread is generally a better signal than inverse consistency (it was
+better with one of three backbones); that these results
 transfer to other anatomy or other backbones; that the calibrated radii are
 safe for clinical use; that any signal here is new.
 
