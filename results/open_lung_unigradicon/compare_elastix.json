@@ -1,0 +1,276 @@
+{
+  "ldq": {
+    "accuracy_mean_error": {
+      "cases": 29,
+      "elastix_median_case_mean_error_mm": 3.317255027484144,
+      "median_difference": -0.09983339691289927,
+      "median_difference_95": [
+        -1.3009761504132231,
+        0.37589624533333343
+      ],
+      "sign_test_two_sided_p": 1.0,
+      "status": "complete",
+      "unigradicon_better_cases": 15,
+      "unigradicon_median_case_mean_error_mm": 2.213644751111111,
+      "verdict": "no_established_difference"
+    },
+    "cases": {
+      "case1": {
+        "elastix_mean_error_mm": 0.5568216184062851,
+        "elastix_spread_rho": 0.5339027443266133,
+        "unigradicon_mean_error_mm": 0.6716602121212122,
+        "unigradicon_spread_rho": 0.2513131283999843
+      },
+      "case10": {
+        "elastix_mean_error_mm": 0.5353968170631664,
+        "elastix_spread_rho": 0.4594081699977566,
+        "unigradicon_mean_error_mm": 1.880829046759639,
+        "unigradicon_spread_rho": 0.7514800443799584
+      },
+      "case11": {
+        "elastix_mean_error_mm": 14.406827734,
+        "elastix_spread_rho": 0.6451126991611997,
+        "unigradicon_mean_error_mm": 7.319990116,
+        "unigradicon_spread_rho": 0.8212351806756095
+      },
+      "case12": {
+        "elastix_mean_error_mm": 18.055455449834618,
+        "elastix_spread_rho": 0.5622675743204908,
+        "unigradicon_mean_error_mm": 17.95562205292172,
+        "unigradicon_spread_rho": 0.477365297029968
+      },
+      "case13": {
+        "elastix_mean_error_mm": 3.236661573553719,
+        "elastix_spread_rho": 0.7976919471586537,
+        "unigradicon_mean_error_mm": 1.9356854231404959,
+        "unigradicon_spread_rho": 0.6364125679742944
+      },
+      "case14": {
+        "elastix_mean_error_mm": 0.9844891311475409,
+        "elastix_spread_rho": 0.5604481249096279,
+        "unigradicon_mean_error_mm": 1.5078983114754096,
+        "unigradicon_spread_rho": 0.7639450752700379
+      },
+      "case15": {
+        "elastix_mean_error_mm": 2.434334338755981,
+        "elastix_spread_rho": 0.782870518336129,
+        "unigradicon_mean_error_mm": 1.7393692397129186,
+        "unigradicon_spread_rho": 0.6437378387795605
+      },
+      "case16": {
+        "elastix_mean_error_mm": 11.52600635371517,
+        "elastix_spread_rho": 0.6980236021143599,
+        "unigradicon_mean_error_mm": 7.893117659442724,
+        "unigradicon_spread_rho": 0.55512638309814
+      },
+      "case17": {
+        "elastix_mean_error_mm": 8.410583030156815,
+        "elastix_spread_rho": 0.6181079860992239,
+        "unigradicon_mean_error_mm": 4.389468716525935,
+        "unigradicon_spread_rho": 0.770979398022346
+      },
+      "case18": {
+        "elastix_mean_error_mm": 7.781325325020783,
+        "elastix_spread_rho": 0.3708403553819649,
+        "unigradicon_mean_error_mm": 10.546016841230257,
+        "unigradicon_spread_rho": 0.6661260401611182
+      },
+      "case19": {
+        "elastix_mean_error_mm": 4.613255872186495,
+        "elastix_spread_rho": 0.7229078261792532,
+        "unigradicon_mean_error_mm": 4.930000247588425,
+        "unigradicon_spread_rho": 0.7119649570574179
+      },
+      "case2": {
+        "elastix_mean_error_mm": 1.89141078280543,
+        "elastix_spread_rho": 0.7790847091848165,
+        "unigradicon_mean_error_mm": 1.5197205350678733,
+        "unigradicon_spread_rho": 0.654268868465631
+      },
+      "case20": {
+        "elastix_mean_error_mm": 5.912207679049034,
+        "elastix_spread_rho": 0.5987087012088005,
+        "unigradicon_mean_error_mm": 6.332969213967311,
+        "unigradicon_spread_rho": 0.8175155951842498
+      },
+      "case21": {
+        "elastix_mean_error_mm": 1.8377485057777776,
+        "elastix_spread_rho": 0.5798384619335885,
+        "unigradicon_mean_error_mm": 2.213644751111111,
+        "unigradicon_spread_rho": 0.5265590004251816
+      },
+      "case22": {
+        "elastix_mean_error_mm": 1.2206603601449275,
+        "elastix_spread_rho": 0.4487812665343732,
+        "unigradicon_mean_error_mm": 1.8686444289855069,
+        "unigradicon_spread_rho": 0.5053623097376875
+      },
+      "case23": {
+        "elastix_mean_error_mm": 7.146872541002278,
+        "elastix_spread_rho": 0.3827181117040894,
+        "unigradicon_mean_error_mm": 5.291677354214124,
+        "unigradicon_spread_rho": 0.791221239414398
+      },
+      "case24": {
+        "elastix_mean_error_mm": 3.317255027484144,
+        "elastix_spread_rho": 0.6123593178178776,
+        "unigradicon_mean_error_mm": 1.9126145024665255,
+        "unigradicon_spread_rho": 0.5097822026781091
+      },
+      "case25": {
+        "elastix_mean_error_mm": 4.031064626689189,
+        "elastix_spread_rho": 0.7106350857410171,
+        "unigradicon_mean_error_mm": 3.0772316317567565,
+        "unigradicon_spread_rho": 0.6375360513083433
+      },
+      "case26": {
+        "elastix_mean_error_mm": 2.0932558329113924,
+        "elastix_spread_rho": 0.7356494820113089,
+        "unigradicon_mean_error_mm": 1.8982773898734175,
+        "unigradicon_spread_rho": 0.40539520335311224
+      },
+      "case27": {
+        "elastix_mean_error_mm": 3.549636103196347,
+        "elastix_spread_rho": 0.6806372486166311,
+        "unigradicon_mean_error_mm": 3.8401480666666665,
+        "unigradicon_spread_rho": 0.46843209753163645
+      },
+      "case29": {
+        "elastix_mean_error_mm": 0.9287477961884595,
+        "elastix_spread_rho": 0.3332950424293916,
+        "unigradicon_mean_error_mm": 0.994942022763367,
+        "unigradicon_spread_rho": 0.1970667394172188
+      },
+      "case3": {
+        "elastix_mean_error_mm": 0.497550699376947,
+        "elastix_spread_rho": 0.429233932646419,
+        "unigradicon_mean_error_mm": 0.9649000428348911,
+        "unigradicon_spread_rho": 0.6597270004572348
+      },
+      "case30": {
+        "elastix_mean_error_mm": 1.356247763063708,
+        "elastix_spread_rho": 0.5612274015448157,
+        "unigradicon_mean_error_mm": 3.4670843264137434,
+        "unigradicon_spread_rho": 0.7668664917944406
+      },
+      "case4": {
+        "elastix_mean_error_mm": 6.83346039575436,
+        "elastix_spread_rho": 0.8035617309887029,
+        "unigradicon_mean_error_mm": 1.6221144412433663,
+        "unigradicon_spread_rho": 0.6919471749777537
+      },
+      "case5": {
+        "elastix_mean_error_mm": 5.855169388930442,
+        "elastix_spread_rho": 0.7759290719585257,
+        "unigradicon_mean_error_mm": 2.6930319184741958,
+        "unigradicon_spread_rho": 0.7373264491690275
+      },
+      "case6": {
+        "elastix_mean_error_mm": 0.6387534780077619,
+        "elastix_spread_rho": 0.5666356699550665,
+        "unigradicon_mean_error_mm": 1.8666476371280725,
+        "unigradicon_spread_rho": 0.6388811624098092
+      },
+      "case7": {
+        "elastix_mean_error_mm": 16.060214505329153,
+        "elastix_spread_rho": 0.7161799502749117,
+        "unigradicon_mean_error_mm": 7.993153235109718,
+        "unigradicon_spread_rho": 0.6104514056681516
+      },
+      "case8": {
+        "elastix_mean_error_mm": 1.0478796651785716,
+        "elastix_spread_rho": 0.6376179940419497,
+        "unigradicon_mean_error_mm": 1.914385114955357,
+        "unigradicon_spread_rho": 0.7500780766240569
+      },
+      "case9": {
+        "elastix_mean_error_mm": 13.480205695810566,
+        "elastix_spread_rho": 0.4608723507580091,
+        "unigradicon_mean_error_mm": 6.354389934426229,
+        "unigradicon_spread_rho": 0.6891660200350143
+      }
+    },
+    "not_paired_case_ids": [
+      "case28"
+    ],
+    "paired_cases": 29,
+    "ranking_rho_undefined_case_ids": [],
+    "ranking_spread_rho": {
+      "cases": 29,
+      "median_difference": -0.03860262278949822,
+      "median_difference_95": [
+        -0.10572854460676007,
+        0.15287141192312215
+      ],
+      "sign_test_two_sided_p": 0.711071103811264,
+      "status": "complete",
+      "unigradicon_better_cases": 13,
+      "verdict": "no_established_difference"
+    }
+  },
+  "popi": {
+    "accuracy_mean_error": {
+      "cases": 5,
+      "elastix_median_case_mean_error_mm": 1.435664981308411,
+      "median_difference": 0.48722850000000006,
+      "median_difference_95": [
+        0.2647674999999996,
+        2.928562859999998
+      ],
+      "sign_test_two_sided_p": 0.0625,
+      "status": "complete",
+      "unigradicon_better_cases": 0,
+      "unigradicon_median_case_mean_error_mm": 1.8839841699999997,
+      "verdict": "elastix_more_accurate"
+    },
+    "cases": {
+      "bl": {
+        "elastix_mean_error_mm": 1.18149444,
+        "elastix_spread_rho": 0.07965196519651963,
+        "unigradicon_mean_error_mm": 1.66872294,
+        "unigradicon_spread_rho": 0.27603960396039595
+      },
+      "dx": {
+        "elastix_mean_error_mm": 1.39798074,
+        "elastix_spread_rho": 0.49548154815481543,
+        "unigradicon_mean_error_mm": 1.6640554899999997,
+        "unigradicon_spread_rho": 0.3009900990099009
+      },
+      "gt": {
+        "elastix_mean_error_mm": 1.6192166700000001,
+        "elastix_spread_rho": 0.5484788478847884,
+        "unigradicon_mean_error_mm": 1.8839841699999997,
+        "unigradicon_spread_rho": 0.3951035103510351
+      },
+      "mm2": {
+        "elastix_mean_error_mm": 1.435664981308411,
+        "elastix_spread_rho": 0.2808734497149239,
+        "unigradicon_mean_error_mm": 3.2362184392523363,
+        "unigradicon_spread_rho": 0.700023511432434
+      },
+      "ng": {
+        "elastix_mean_error_mm": 2.7684161400000007,
+        "elastix_spread_rho": 0.6288508850885087,
+        "unigradicon_mean_error_mm": 5.696978999999999,
+        "unigradicon_spread_rho": 0.7338613861386137
+      }
+    },
+    "not_paired_case_ids": [
+      "bh"
+    ],
+    "paired_cases": 5,
+    "ranking_rho_undefined_case_ids": [],
+    "ranking_spread_rho": {
+      "cases": 5,
+      "median_difference": 0.10501050105010501,
+      "median_difference_95": [
+        -0.1944914491449145,
+        0.4191500617175101
+      ],
+      "sign_test_two_sided_p": 1.0,
+      "status": "complete",
+      "unigradicon_better_cases": 3,
+      "verdict": "no_established_difference"
+    }
+  }
+}
