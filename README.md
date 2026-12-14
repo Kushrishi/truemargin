@@ -92,6 +92,8 @@ File and record names use short study codes (for example `m4`, `m5`, `m6_phase_a
 
 **Open-data landmark study: protocol frozen, not yet run.** Two lung-CT landmark datasets that need no access request (POPI/CREATIS, 6 cases; Lung-DIR-QA, 30 cases, CC BY 4.0) make the real-landmark step possible. The [protocol](docs/open_lung_landmark_protocol.md) and scoring code were merged before any landmark error was computed.
 
+**Stronger backbone: protocol frozen, not yet run.** The baseline estimator's registrations are coarse on lung CT. A [second protocol](docs/open_lung_elastix_protocol.md) runs the same landmark analysis with published elastix lung settings (ElastixModelZoo Par0049) and a nine-member initial-offset ensemble, and compares accuracy and ranking with the baseline case by case. The baseline results are kept unchanged.
+
 Earlier DIR-Lab work: unfinished. An image-only pilot on one DIR-Lab lung CT case saved two displacement fields that changed very little when the optimizer tolerance changed, but both runs hit the iteration limit, so convergence is uncertain. The landmark files have not been opened, so there is no landmark accuracy result. A later pilot record still has to be matched to its original files and software version. The [status record](research/STATE.md) and [protocol](docs/external_lung_validation_protocol.md) describe what was recovered and what is planned.
 
 ## Code and licensing
