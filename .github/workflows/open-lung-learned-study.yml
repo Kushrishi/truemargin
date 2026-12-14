@@ -1,0 +1,174 @@
+name: TrueMargin open lung learned-methods study
+
+# Protocol: docs/open_lung_learned_protocol.md (frozen before outcomes).
+# Started by hand only. Each case job runs the pretrained uniGradICON network as a
+# nine-member offset ensemble on the 2 mm grid and scores the landmarks with the
+# unchanged baseline code. The last job runs the frozen analysis, the paired
+# comparisons with the baseline and elastix records, and the learned error
+# predictor on all three studies, then pushes everything to a results branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Comma-separated cohort:case list, or 'all'"
+        required: true
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truemargin-open-lung-learned-study
+  cancel-in-progress: false
+
+env:
+  WEIGHTS_URL: https://github.com/uncbiag/uniGradICON/releases/download/unigradicon_weights/Step_2_final.trch
+  WEIGHTS_SHA256: 1fcfa02214540915cad7b768570add2b4247c22c516d75a21e0e8258f50254a6
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      cases: ${{ steps.build.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - id: build
+        env:
+          CASES: ${{ inputs.cases }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          sys.path.insert(0, "src")
+          from truemargin.open_lung import LDQ_CASES, POPI_CASES
+          frozen = [("popi", c) for c in POPI_CASES] + [("ldq", c) for c in LDQ_CASES]
+          requested = os.environ["CASES"].strip()
+          if requested == "all":
+              chosen = frozen
+          else:
+              chosen = [tuple(item.strip().split(":", 1)) for item in requested.split(",") if item.strip()]
+              unknown = [c for c in chosen if c not in frozen]
+              if unknown:
+                  raise SystemExit(f"not in the frozen cohorts: {unknown}")
+          print("cases=" + json.dumps([{"cohort": a, "case": b} for a, b in chosen]))
+          PY
+
+  case:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0"
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "remotezip==0.12.3" "unigradicon==1.0.6" "icon_registration==1.1.9" \
+            "scikit-learn==1.10.0"
+      - name: Download and check the pretrained weights
+        run: |
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/Step_2_final.trch" "$WEIGHTS_URL"
+          echo "$WEIGHTS_SHA256  $RUNNER_TEMP/Step_2_final.trch" | sha256sum -c -
+      - name: Re-run the protocol's checks (network convention included)
+        env:
+          UNIGRADICON_WEIGHTS: ${{ runner.temp }}/Step_2_final.trch
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov -W ignore tests/test_open_lung.py tests/test_open_lung_learned.py
+      - name: Run and score one case
+        run: |
+          python scripts/open_lung_unigradicon_case.py --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --weights "$RUNNER_TEMP/Step_2_final.trch" \
+            --out case-records --workdir "$RUNNER_TEMP/open-lung"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: open-lung-ugi-${{ matrix.cohort }}-${{ matrix.case }}
+          path: case-records/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  aggregate:
+    needs: [matrix, case]
+    if: ${{ always() && needs.matrix.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e . "scikit-learn==1.10.0"
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: open-lung-ugi-popi-*
+          path: case-records
+          merge-multiple: true
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: open-lung-ugi-ldq-*
+          path: case-records
+          merge-multiple: true
+      - name: Frozen analysis, paired comparisons and learned predictor
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=results/open_lung_unigradicon
+          mkdir -p "$out/cases" results/open_lung_learned
+          cp case-records/*.json "$out/cases/"
+          python scripts/open_lung_analyze.py "$out/cases" --out "$out/summary.json"
+          python scripts/open_lung_backbone_compare.py results/open_lung/cases "$out/cases" \
+            --names baseline unigradicon --out "$out/compare_baseline.json"
+          python scripts/open_lung_backbone_compare.py results/open_lung_elastix/cases "$out/cases" \
+            --names elastix unigradicon --out "$out/compare_elastix.json"
+          for study in open_lung:baseline open_lung_elastix:elastix open_lung_unigradicon:unigradicon; do
+            python scripts/open_lung_learned_predictor.py "results/${study%%:*}/cases" \
+              --out "results/open_lung_learned/${study##*:}.json"
+          done
+          python - <<'PY'
+          import json
+          json.dump(
+              {
+                  "workflow": "open-lung-learned-study.yml",
+                  "run_id": "${{ github.run_id }}",
+                  "run_attempt": "${{ github.run_attempt }}",
+                  "source_sha": "${{ github.sha }}",
+              },
+              open("results/open_lung_unigradicon/RUN.json", "w"),
+              indent=2,
+          )
+          PY
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: learned-summary-attempt-${{ github.run_attempt }}
+          path: |
+            results/open_lung_unigradicon/
+            results/open_lung_learned/
+          retention-days: 90
+      - name: Push records to a results branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="open-lung-learned-results-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results/open_lung_unigradicon results/open_lung_learned
+          git commit -m "Add open lung learned-methods records from run ${{ github.run_id }}"
+          git push origin "$branch"

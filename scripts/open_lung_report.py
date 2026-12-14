@@ -149,10 +149,18 @@ def _calibration_table(calibration: dict[str, Any]) -> list[str]:
     return lines
 
 
-def _compare_table(compare: dict[str, Any]) -> list[str]:
+NAME_LABELS = {"baseline": "Baseline", "elastix": "Elastix", "unigradicon": "uniGradICON"}
+
+
+def _compare_table(
+    compare: dict[str, Any], names: tuple[str, str] = ("baseline", "elastix")
+) -> list[str]:
+    first, second = names
+    a, b = NAME_LABELS.get(first, first), NAME_LABELS.get(second, second)
     lines = [
-        "| Cohort | Paired cases | Comparison | Baseline median | Elastix median "
-        "| Elastix minus baseline (median, 95% CI) | Elastix better | Sign test p | Verdict |",
+        f"| Cohort | Paired cases | Comparison | {a} median | {b} median "
+        f"| {b} minus {a.lower() if a == 'Baseline' else a} (median, 95% CI) "
+        f"| {b} better | Sign test p | Verdict |",
         "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |",
     ]
     for name in ("ldq", "popi"):
@@ -168,8 +176,8 @@ def _compare_table(compare: dict[str, Any]) -> list[str]:
             part = data[key]
             if part.get("status") != "complete":
                 continue
-            base = [v[f"baseline_{field}"] for v in cases.values()]
-            elx = [v[f"elastix_{field}"] for v in cases.values()]
+            base = [v[f"{first}_{field}"] for v in cases.values()]
+            elx = [v[f"{second}_{field}"] for v in cases.values()]
             pairs = [
                 (b, e) for b, e in zip(base, elx, strict=True) if b is not None and e is not None
             ]
@@ -183,7 +191,7 @@ def _compare_table(compare: dict[str, Any]) -> list[str]:
                 f"| {COHORT_LABELS[name]} | {part['cases']} | {label} "
                 f"| {_f(median([b for b, _ in pairs]))} | {_f(median([e for _, e in pairs]))} "
                 f"| {_f(part['median_difference'])} ({_interval(part['median_difference_95'])}) "
-                f"| {part['elastix_better_cases']} of {part['cases']} "
+                f"| {part[f'{second}_better_cases']} of {part['cases']} "
                 f"| {_f(part['sign_test_two_sided_p'], 4)} | {part['verdict'].replace('_', ' ')} |"
             )
     lines.append("")
@@ -201,11 +209,17 @@ def generated_block(
     summary: dict[str, Any],
     compare: dict[str, Any] | None = None,
     backbone: str = "the frozen estimator",
+    names: tuple[str, str] = ("baseline", "elastix"),
+    extra_compares: list[tuple[dict[str, Any], tuple[str, str]]] | None = None,
 ) -> str:
     lines = [BEGIN, ""]
     if compare is not None:
-        lines += ["### Paired comparison with the baseline", ""]
-        lines += _compare_table(compare)
+        lines += [f"### Paired comparison with the {names[0]}", ""]
+        lines += _compare_table(compare, names)
+    for other, other_names in extra_compares or []:
+        label = NAME_LABELS.get(other_names[0], other_names[0])
+        lines += [f"### Paired comparison with {label}", ""]
+        lines += _compare_table(other, other_names)
     lines += ["### Ranking of real landmark error", ""]
     for name in ("ldq", "popi"):
         lines += _cohort_tables(name, summary["cohorts"][name])
@@ -283,12 +297,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--figure", type=Path, default=FIGURE)
     parser.add_argument("--compare", type=Path, default=None)
     parser.add_argument("--backbone", default="the frozen estimator")
+    parser.add_argument("--names", nargs=2, default=("baseline", "elastix"))
+    parser.add_argument(
+        "--extra-compare",
+        nargs=3,
+        action="append",
+        default=[],
+        metavar=("JSON", "FIRST", "SECOND"),
+    )
     args = parser.parse_args(argv)
     summary = json.loads(args.summary.read_text(encoding="utf-8"))
     compare = (
         json.loads(args.compare.read_text(encoding="utf-8")) if args.compare is not None else None
     )
-    block = generated_block(summary, compare, args.backbone)
+    extras = [
+        (json.loads(Path(path).read_text(encoding="utf-8")), (first, second))
+        for path, first, second in args.extra_compare
+    ]
+    block = generated_block(summary, compare, args.backbone, tuple(args.names), extras)
     text = args.doc.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         print("OPEN_LUNG_REPORT missing generated-block markers", file=sys.stderr)
