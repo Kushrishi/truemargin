@@ -4,17 +4,21 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
 
+**When several ways of aligning two scans agree, is the alignment right?**
+
 When software aligns two medical images (image registration), it reports no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong.
 
 [Study write-up](https://kushrishi.com/research/truemargin) · [Technical report](docs/technical_report.md) · [Reproduce](docs/reproduction.md) · [All documents](docs/README.md)
 
-![Registration disagreement against known error, locations with low disagreement but high error, and the coverage and width of calibrated bounds](docs/figures/m4_m6_evidence.png)
+![Dot chart with one row per anatomy. Each row shows how well two warning signs ranked the true alignment error, on a scale from −0.2 to 1. The two signs sit close together in most rows. Both are near zero for one anatomy.](docs/assets/overview.png)
+
+*How well each warning sign ranked the true error within one anatomy (Spearman correlation, 1 is a perfect ranking). Ten prostate MRI anatomies, three known deformations each. Medians: 0.68 for disagreement, 0.72 for the round-trip check.*
 
 ## Results
 
 | Study | Data | Finding |
 | --- | --- | --- |
-| Does disagreement rank error? | Prostate MRI with a known synthetic deformation; 30 cases, 1,500 locations | Yes, moderately: median Spearman correlation 0.68 (95% interval 0.31 to 0.83). A simpler check, inverse consistency, did as well (0.72; difference −0.09 to 0.07). 39 locations had low disagreement but high error. |
+| Does disagreement rank error? | Prostate MRI with a known synthetic deformation; 30 cases, 1,500 locations | Yes, moderately: median Spearman correlation 0.68 (95% interval 0.31 to 0.83). A simpler round-trip check (inverse consistency: map a point there and back) did as well (0.72; difference −0.09 to 0.07). 39 locations had low disagreement but high error. |
 | Can it give an error radius? | Prostate MRI; 30 calibration and 30 held-out anatomies | Only a loose one. At a 90% target the held-out bounds covered 97.7% and 99.7% of errors, with median radii of 3.9 and 4.4 mm and one of 70.7 mm. |
 | Does it hold on real landmarks? | Lung CT: 30 Lung-DIR-QA and 5 POPI cases, 38,362 landmarks | Moderately: median 0.32 (0.09 to 0.45) and 0.48 (0.10 to 0.79). No established difference from inverse consistency. The registration itself was coarse (median 7.4 mm error on Lung-DIR-QA). |
 
