@@ -214,7 +214,10 @@ def generated_block(
 ) -> str:
     lines = [BEGIN, ""]
     if compare is not None:
-        lines += [f"### Paired comparison with the {names[0]}", ""]
+        first_label = (
+            "the baseline" if names[0] == "baseline" else NAME_LABELS.get(names[0], names[0])
+        )
+        lines += [f"### Paired comparison with {first_label}", ""]
         lines += _compare_table(compare, names)
     for other, other_names in extra_compares or []:
         label = NAME_LABELS.get(other_names[0], other_names[0])

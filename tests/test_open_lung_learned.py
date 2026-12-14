@@ -141,9 +141,11 @@ def test_case_script_end_to_end(monkeypatch, tmp_path):
     }
     monkeypatch.setattr(script.RUNNER, "load_popi", lambda case, workdir: payload)
     seen_minimum = []
+    seen_moving_minimum = []
 
     def fake(net, fixed_hu, moving_hu, *, spacing, offset_xyz):
         seen_minimum.append(float(fixed_hu.min()))
+        seen_moving_minimum.append(float(moving_hu.min()))
         forward = np.zeros((3, *fixed_hu.shape))
         forward[0] = 2.0 + 0.01 * len(seen_minimum)
         return forward, -forward
@@ -152,7 +154,10 @@ def test_case_script_end_to_end(monkeypatch, tmp_path):
     record = script.run("popi", "bl", None, tmp_path / "w")
     assert record["status"] == "complete"
     assert record["backbone"]["hu_shift"] == {"fixed": -1024.0, "moving": -1024.0}
-    assert min(seen_minimum) < -1000.0
+    assert min(seen_minimum) < -1000.0 and min(seen_moving_minimum) < -1000.0
+    # The residual comparator reads the unshifted intensities (as in earlier studies).
+    assert record["fill_values"]["fixed"] >= 0.0 and record["fill_values"]["moving"] >= 0.0
+    assert max(v for v in record["readings"]["primary"]["values"]["residual"]) < 1000.0
     values = record["readings"]["primary"]["values"]
     assert all(v is not None and v < 0.2 for v in values["error_mm"])
     assert all(v is not None and v < 0.2 for v in values["ice_mm"])
@@ -271,3 +276,70 @@ def test_field_formulas_with_a_non_uniform_transform(monkeypatch):
     expected_reverse = 0.9 * (points + d[:, None, None, None]) - points
     np.testing.assert_allclose(forward, expected_forward, atol=1e-5)
     np.testing.assert_allclose(reverse, expected_reverse, atol=1e-5)
+
+
+def test_failed_member_still_writes_a_record(monkeypatch, tmp_path):
+    """Fails if a failed member makes the JSON write crash instead of recording the case."""
+    sitk = pytest.importorskip("SimpleITK")
+    script = _load_script("open_lung_unigradicon_case")
+    blob = np.zeros((14, 16, 18), dtype=np.float32)
+    blob[5:9, 6:10, 7:11] = 500.0
+    image = sitk.GetImageFromArray(blob)
+    image.SetSpacing((2.0, 2.0, 2.0))
+    geometry = script.RUNNER._geometry(image)
+    points = geometry.index_to_physical(np.array([[6.0, 6.0, 5.0]] * 5))
+    payload = {
+        "fixed": image,
+        "moving": image,
+        "fixed_points": {"primary": points},
+        "moving_points": {"primary": points},
+        "prealignment": "identity",
+        "files_sha256": {"synthetic": "0"},
+    }
+    monkeypatch.setattr(script.RUNNER, "load_popi", lambda case, workdir: payload)
+
+    def boom(net, fixed_hu, moving_hu, *, spacing, offset_xyz):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(script.ub, "register_member", boom)
+    monkeypatch.setattr(script.ub, "load_network", lambda weights: None)
+    out = tmp_path / "out"
+    assert (
+        script.main(
+            [
+                "--cohort",
+                "popi",
+                "--case",
+                "bl",
+                "--weights",
+                str(tmp_path / "w"),
+                "--out",
+                str(out),
+                "--workdir",
+                str(tmp_path / "work"),
+            ]
+        )
+        == 0
+    )
+    record = json.loads((out / "popi_bl.json").read_text())
+    assert record["status"] == "target_incomplete"
+    assert record["forward"]["member_mean_displacement_mm"] == [None] * 9
+
+
+def test_forest_is_fit_on_training_rows_only(monkeypatch, tmp_path):
+    """Fails if any evaluation landmark reaches the model's fit call."""
+    pytest.importorskip("sklearn")
+    from sklearn.ensemble import RandomForestRegressor
+
+    learned = _load_script("open_lung_learned_predictor")
+    _synthetic_records(tmp_path / "r", np.random.default_rng(6), "jacobian")
+    seen = {}
+    original = RandomForestRegressor.fit
+
+    def spy(self, x, y, *args, **kwargs):
+        seen["rows"] = len(x)
+        return original(self, x, y, *args, **kwargs)
+
+    monkeypatch.setattr(RandomForestRegressor, "fit", spy)
+    result = learned.evaluate(tmp_path / "r")
+    assert seen["rows"] == result["training_landmarks"] == 15 * 120

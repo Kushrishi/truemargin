@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 import sys
 import time
 from importlib.metadata import version
@@ -80,7 +81,9 @@ def run(cohort: str, case: str, net: Any, workdir: Path) -> dict[str, Any]:
         record[name] = {
             "complete": bool(part.complete),
             "member_reasons": list(part.member_reasons),
-            "member_mean_displacement_mm": list(part.member_mean_displacement_mm),
+            "member_mean_displacement_mm": [
+                float(v) if math.isfinite(v) else None for v in part.member_mean_displacement_mm
+            ],
         }
     if not forward.complete:
         record["status"] = "target_incomplete"

@@ -3,7 +3,8 @@
 **Status: frozen before any landmark error was computed with these methods.** This
 file, `src/truemargin/unigradicon_backbone.py`,
 `scripts/open_lung_unigradicon_case.py`, `scripts/open_lung_learned_predictor.py`,
-the `--names` option of `scripts/open_lung_backbone_compare.py`, their tests
+the `--names` option of `scripts/open_lung_backbone_compare.py`, the
+`--names`/`--extra-compare` options of `scripts/open_lung_report.py`, their tests
 (`tests/test_open_lung_learned.py`) and the workflow
 `.github/workflows/open-lung-learned-study.yml` are merged before the workflow is
 run. Any later change to a frozen choice is a deviation and is reported next to the
@@ -36,8 +37,9 @@ This study writes to `results/open_lung_unigradicon/` and
   ranking performance of each single signal is already known. Only the
   combination's performance is new. Part 2 on the uniGradICON records and all of
   part 1 are blind.
-* uniGradICON on CPU, synthetic volumes only (no landmark read): about 25 s and
-  5 GB per registration on a 250 × 250 × 229 grid without instance optimization;
+* uniGradICON on CPU, synthetic volumes only (no landmark read), measured with
+  the PyPI torch 2.15.0 build because the CPU wheel index is not reachable from
+  the development container: about 25 s and 5 GB per registration on a 250 × 250 × 229 grid without instance optimization;
   with the package's default 50-step instance optimization, more than 25 minutes
   and more than 13 GB on a 141 × 250 × 250 grid, stopped before it finished.
 * `tests/test_open_lung_learned.py`: on a texture moved by (4, −2, 2) mm, the
@@ -70,7 +72,9 @@ This study writes to `results/open_lung_unigradicon/` and
   content (`shifted(p) = moving(p − d)`, linear interpolation). One call gives
   both directions: forward `phi_AB(x) − x − d` on the fixed grid, reverse
   `phi_BA(y + d) − y` on the moving grid. Mean field, spread and member rule are
-  the baseline's.
+  the baseline's. Near the far edge of the grid, `y + d` can fall outside the
+  network's field, where the transform adds no displacement; this affects the
+  reverse field (and so ICE) only in the outermost voxel layer.
 * **Grid, landmarks, scoring and analysis** are unchanged (`prepare_case`,
   `score_case`, `open_lung_analyze.py`).
 * **Paired comparisons** (`open_lung_backbone_compare.py`, same rules as the
@@ -79,9 +83,11 @@ This study writes to `results/open_lung_unigradicon/` and
 
 ## Part 2: learned error predictor
 
-* **Features** (per landmark, from each study's records): spread, inverse
-  consistency error, image residual, Jacobian deviation, displacement size. A
-  landmark is used only if all five and its error are finite.
+* **Features** (per landmark, from each study's records, primary landmark
+  reading only): spread, inverse consistency error, image residual, Jacobian
+  deviation, displacement size. A landmark is used only if all five and its
+  error are finite. A case whose record lacks a whole feature (for example ICE
+  when its reverse ensemble was incomplete) is not used and is listed.
 * **Target:** `log1p(error in mm)`.
 * **Model:** scikit-learn 1.10.0 `RandomForestRegressor(n_estimators=300,
   min_samples_leaf=20, max_features=0.5, random_state=20261214)`.
@@ -98,7 +104,12 @@ This study writes to `results/open_lung_unigradicon/` and
 
 ## What will be claimed, and what will not
 
-* A verdict is claimed only when its interval excludes zero, per cohort.
+* A verdict is claimed only when its interval excludes zero, per cohort. There
+  is no minimum effect size, and the study makes many comparisons (3 studies ×
+  2 cohorts × 3 for part 2, plus part 1) without a multiplicity correction, so
+  each verdict is reported with its interval and read as descriptive. POPI has
+  6 cases at most, so its intervals are wide and exclude zero only when all
+  paired differences share a sign.
 * Part 2 on the baseline and elastix records is reported as not blind.
 * The learned predictor is TrueMargin's own model in the style of Sokooti et al.
   It is not their trained model, and no claim is made about how their model

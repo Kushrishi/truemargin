@@ -75,10 +75,12 @@ jobs:
       - name: Install pinned runtime (CPU torch)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.15.0" "torchvision==0.29.2"
           python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
             "remotezip==0.12.3" "unigradicon==1.0.6" "icon_registration==1.1.9" \
-            "scikit-learn==1.10.0"
+            "scikit-learn==1.10.0" "itk==5.4.8" "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip freeze
       - name: Download and check the pretrained weights
         run: |
           curl -sSfL --retry 4 -o "$RUNNER_TEMP/Step_2_final.trch" "$WEIGHTS_URL"

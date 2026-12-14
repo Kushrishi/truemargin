@@ -125,6 +125,8 @@ def evaluate(records_dir: Path) -> dict[str, Any]:
         train_x.append(rows[0])
         train_y.append(rows[1])
         train_used.append(case)
+    if not train_x:
+        raise RuntimeError("no usable training case: every odd Lung-DIR-QA record is missing")
     x = np.vstack(train_x)
     y = np.concatenate(train_y)
     model = RandomForestRegressor(random_state=SEED, n_jobs=-1, **FOREST)
