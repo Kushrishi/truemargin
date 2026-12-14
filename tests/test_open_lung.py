@@ -348,3 +348,12 @@ def test_run_case_end_to_end_on_tiny_synthetic_pair(cohort, monkeypatch, tmp_pat
     assert record["readings"]["primary"]["landmarks_outside_grid"] == 0
     if cohort == "ldq":
         assert record["translation_xyz_mm"] == [60.0, 56.0, 40.0]
+
+
+def test_result_document_matches_saved_summary():
+    """Fails if a table in the result document drifts from results/open_lung/summary.json."""
+    summary = ROOT / "results" / "open_lung" / "summary.json"
+    if not summary.exists():
+        pytest.skip("no published open lung summary on this commit")
+    report = _load_script("open_lung_report")
+    assert report.main([str(summary), "--check", "--no-figure"]) == 0
