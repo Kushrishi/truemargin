@@ -1,0 +1,19 @@
+# Preprint draft
+
+**Draft. Not submitted or posted anywhere.** It goes out only with the author's approval.
+
+`truemargin_preprint.tex` covers the three open lung-CT landmark studies (baseline, elastix, learned methods). Every result number comes from a macro in `numbers.tex`. `numbers.py` writes those macros from the result files, and `tests/test_paper_numbers.py` fails if they are stale. Design constants, dataset sizes and runtimes are typed by hand.
+
+Build (needs TeX Live with `mathptmx`, `courier`, `natbib` and `booktabs`):
+
+```bash
+python paper/numbers.py --check
+cd paper && pdflatex truemargin_preprint && bibtex truemargin_preprint \
+  && pdflatex truemargin_preprint && pdflatex truemargin_preprint
+```
+
+Before posting:
+
+- [ ] The author adds affiliation and funding, and confirms the AI-use statement (the orange `\todo` markers).
+- [ ] Every `TODO-VERIFY` entry in `refs.bib` is checked against the publisher record.
+- [ ] Two separate Claude sessions have read the draft against the result files. These were in-project readings, not outside review, and all must-fix findings have been addressed. Any later change gets one more such reading.
