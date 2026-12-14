@@ -38,7 +38,7 @@
       "limits": [
         "Ranking is not accuracy: it says where errors are larger, not how large",
         "One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory",
-        "The same cases were analysed earlier with a coarser registration",
+        "The same cases were analyzed earlier with a coarser registration",
         "Landmark error is not a clinical outcome"
       ],
       "details": "docs/open_lung_elastix_result.md"
