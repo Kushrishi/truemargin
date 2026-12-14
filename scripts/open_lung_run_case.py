@@ -157,10 +157,10 @@ def _list(values: np.ndarray | None) -> list[float | None] | None:
     ]
 
 
-def run_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
+def prepare_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
+    """Download one case, build the analysis grid and the record header."""
     import SimpleITK as sitk
 
-    started = time.time()
     loaded = load_popi(case, workdir) if cohort == "popi" else load_ldq(case, workdir)
     fixed_image, moving_image = loaded["fixed"], loaded["moving"]
     fixed_geometry, moving_geometry = _geometry(fixed_image), _geometry(moving_image)
@@ -198,6 +198,25 @@ def run_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         },
     }
 
+    return {
+        "loaded": loaded,
+        "grid": grid,
+        "translation": translation,
+        "fixed_zyx": fixed_zyx,
+        "moving_zyx": moving_zyx,
+        "spacing": spacing,
+        "extent": extent,
+        "diagonal": diagonal,
+        "record": record,
+    }
+
+
+def run_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
+    started = time.time()
+    prepared = prepare_case(cohort, case, workdir)
+    fixed_zyx, moving_zyx = prepared["fixed_zyx"], prepared["moving_zyx"]
+    spacing, diagonal = prepared["spacing"], prepared["diagonal"]
+    record = prepared["record"]
     t0 = time.time()
     forward = hyper.run_hyperparameter_ensemble(
         fixed_zyx, moving_zyx, spacing=spacing, crop_diagonal_mm=diagonal
@@ -221,6 +240,18 @@ def run_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         record["status"] = "target_incomplete"
         record["seconds_total"] = round(time.time() - started, 1)
         return record
+    score_case(prepared, forward, reverse)
+    record["seconds_total"] = round(time.time() - started, 1)
+    return record
+
+
+def score_case(prepared: dict[str, Any], forward: Any, reverse: Any) -> None:
+    """Add per-landmark values to ``prepared['record']`` (forward must be complete)."""
+    import SimpleITK as sitk
+
+    loaded, grid, record = prepared["loaded"], prepared["grid"], prepared["record"]
+    translation, spacing, extent = prepared["translation"], prepared["spacing"], prepared["extent"]
+    fixed_zyx, moving_zyx = prepared["fixed_zyx"], prepared["moving_zyx"]
     assert forward.u_mean is not None and forward.sigma is not None
 
     jacobian_zyx: np.ndarray | None = None
@@ -291,8 +322,6 @@ def run_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         }
     record["readings"] = readings
     record["status"] = "complete"
-    record["seconds_total"] = round(time.time() - started, 1)
-    return record
 
 
 def main(argv: list[str] | None = None) -> int:
