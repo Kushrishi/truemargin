@@ -192,7 +192,10 @@ Evaluation cases not used: Baseline popi: bh; Elastix ldq: case28; Elastix popi:
 * **Better registration, better spread.** Across the three backbones the spread's
   median correlation on Lung-DIR-QA rose from 0.32 to 0.61 to 0.66 as the
   registration improved. This is a pattern over three backbones, not a tested
-  trend.
+  trend, and it is confounded: the baseline ensemble varies registration settings,
+  while the elastix and uniGradICON ensembles vary the starting offset. Between
+  elastix and uniGradICON, no difference in accuracy or ranking was established on the
+  paired Lung-DIR-QA cases.
 * **Why inverse consistency fell behind here (an explanation, not a tested
   claim).** uniGradICON is trained with a gradient inverse-consistency penalty,
   and both directions come from one network call. Its round-trip error is
