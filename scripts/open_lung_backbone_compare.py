@@ -114,9 +114,7 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
             accuracy["verdict"] = (
                 "elastix_more_accurate"
                 if high < 0
-                else "baseline_more_accurate"
-                if low > 0
-                else "no_established_difference"
+                else "baseline_more_accurate" if low > 0 else "no_established_difference"
             )
             accuracy["baseline_median_case_mean_error_mm"] = float(
                 np.median([per_case[c]["baseline_mean_error_mm"] for c in paired_cases])
@@ -129,9 +127,7 @@ def compare(baseline_dir: Path, elastix_dir: Path) -> dict[str, Any]:
             ranking["verdict"] = (
                 "elastix_spread_ranks_better"
                 if low > 0
-                else "baseline_spread_ranks_better"
-                if high < 0
-                else "no_established_difference"
+                else "baseline_spread_ranks_better" if high < 0 else "no_established_difference"
             )
         out[cohort] = {
             "paired_cases": len(paired_cases),
