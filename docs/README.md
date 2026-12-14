@@ -16,7 +16,7 @@ Start with the [technical report](technical_report.md) for the two controlled pr
 | Where does ranking fail? (M5) | [Characterization](m5_informativeness_characterization.md) | Uses the M4 outputs |
 | Can disagreement give an error radius? (M6) | [Calibration](m6_phase_a_calibration_result.md), [held-out evaluation](m6_phase_b_evaluation_result.md), [why the radii are wide](m6_failure_diagnostics.md) | [Protocol](m6_calibration_protocol.md), [amendment 1](m6_calibration_protocol_amendment_1.md), [transport amendment 2](m6_phase_a_transport_amendment_2.md) |
 | Does it hold on real lung landmarks? | [Result](open_lung_landmark_result.md) | [Protocol](open_lung_landmark_protocol.md) |
-| Does a stronger registration change that? | Running | [Protocol](open_lung_elastix_protocol.md) |
+| Does a stronger registration change that? | [Result](open_lung_elastix_result.md) | [Protocol](open_lung_elastix_protocol.md) |
 | Post-hoc ranking curves | [Analysis](post_hoc_ranking_metrics.md) | Chosen after results; not pre-registered |
 | What do the results add? | [Contribution review](m4_m6_contribution_review.md) | |
 

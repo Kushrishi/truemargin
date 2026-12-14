@@ -21,12 +21,13 @@ When software aligns two medical images (image registration), it reports no erro
 | Does disagreement rank error? | Prostate MRI with a known synthetic deformation; 30 cases, 1,500 locations | Yes, moderately: median Spearman correlation 0.68 (95% interval 0.31 to 0.83). A simpler round-trip check (inverse consistency: map a point there and back) did as well (0.72; difference −0.09 to 0.07). 39 locations had low disagreement but high error. |
 | Can it give an error radius? | Prostate MRI; 30 calibration and 30 held-out anatomies | Only a loose one. At a 90% target the held-out bounds covered 97.7% and 99.7% of errors, with median radii of 3.9 and 4.4 mm and one of 70.7 mm. |
 | Does it hold on real landmarks? | Lung CT: 30 Lung-DIR-QA and 5 POPI cases, 38,362 landmarks | Moderately: median 0.32 (0.09 to 0.45) and 0.48 (0.10 to 0.79). No established difference from inverse consistency. The registration itself was coarse (median 7.4 mm error on Lung-DIR-QA). |
+| With a stronger registration? | Same lung landmarks, published elastix lung settings; 29 Lung-DIR-QA and 5 POPI cases | Registration error fell (median 3.3 mm against 7.2 mm on Lung-DIR-QA; 1.4 mm against 6.8 mm on POPI), and disagreement ranked error better: median 0.61 (0.56 to 0.70), positive in all 29 Lung-DIR-QA cases. Still no established difference from inverse consistency. |
 
 **In short:** registration disagreement carries real information about where an alignment is wrong, but a simpler check does as well, it misses some large errors, and the error radii it gives are too wide to use yet. None of this has been tested in a clinical task.
 
 Each study's protocol was frozen before its outcome was computed. Details: [ranking](docs/hyperparameter_known_gt_result.md), [where it fails](docs/m5_informativeness_characterization.md), [error radii](docs/m6_phase_b_evaluation_result.md) and [why they are wide](docs/m6_failure_diagnostics.md), [lung landmarks](docs/open_lung_landmark_result.md), and a [post-hoc ranking analysis](docs/post_hoc_ranking_metrics.md).
 
-**Running now:** the lung-landmark study repeated with a stronger, published elastix registration ([protocol](docs/open_lung_elastix_protocol.md)).
+The stronger-registration study has its own [protocol](docs/open_lung_elastix_protocol.md) and [result](docs/open_lung_elastix_result.md); its two largest images ran out of runner memory and are not assessable.
 
 ## How it works
 

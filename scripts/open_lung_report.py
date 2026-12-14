@@ -88,8 +88,9 @@ def _cohort_tables(name: str, data: dict[str, Any], reading: str = "primary") ->
             f"| {VERDICTS[comp['verdict']]} |"
         )
     lines.append("")
-    p_value = _f(summary.get("spread_sign_test_one_sided_p"), 4)
-    lines.append(f"Sign test for spread (one-sided): p = {p_value}.")
+    raw_p = summary.get("spread_sign_test_one_sided_p")
+    p_text = "p < 0.0001" if raw_p is not None and raw_p < 1e-4 else f"p = {_f(raw_p, 4)}"
+    lines.append(f"Sign test for spread (one-sided): {p_text}.")
     lines.append("")
     return lines
 
@@ -148,13 +149,69 @@ def _calibration_table(calibration: dict[str, Any]) -> list[str]:
     return lines
 
 
-def generated_block(summary: dict[str, Any]) -> str:
-    lines = [BEGIN, "", "### Ranking of real landmark error", ""]
+def _compare_table(compare: dict[str, Any]) -> list[str]:
+    lines = [
+        "| Cohort | Paired cases | Comparison | Baseline median | Elastix median "
+        "| Elastix minus baseline (median, 95% CI) | Elastix better | Sign test p | Verdict |",
+        "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |",
+    ]
+    for name in ("ldq", "popi"):
+        data = compare.get(name)
+        if data is None:
+            continue
+        cases = data["cases"]
+        rows = (
+            ("accuracy_mean_error", "Case mean landmark error (mm)", "mean_error_mm"),
+            ("ranking_spread_rho", "Spread vs own error (Spearman)", "spread_rho"),
+        )
+        for key, label, field in rows:
+            part = data[key]
+            if part.get("status") != "complete":
+                continue
+            base = [v[f"baseline_{field}"] for v in cases.values()]
+            elx = [v[f"elastix_{field}"] for v in cases.values()]
+            pairs = [
+                (b, e) for b, e in zip(base, elx, strict=True) if b is not None and e is not None
+            ]
+
+            def median(values: list[float]) -> float:
+                ordered = sorted(values)
+                mid = len(ordered) // 2
+                return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+
+            lines.append(
+                f"| {COHORT_LABELS[name]} | {part['cases']} | {label} "
+                f"| {_f(median([b for b, _ in pairs]))} | {_f(median([e for _, e in pairs]))} "
+                f"| {_f(part['median_difference'])} ({_interval(part['median_difference_95'])}) "
+                f"| {part['elastix_better_cases']} of {part['cases']} "
+                f"| {_f(part['sign_test_two_sided_p'], 4)} | {part['verdict'].replace('_', ' ')} |"
+            )
+    lines.append("")
+    for name in ("ldq", "popi"):
+        data = compare.get(name)
+        if data is not None and data["not_paired_case_ids"]:
+            lines.append(
+                f"{COHORT_LABELS[name]} cases not paired: {', '.join(data['not_paired_case_ids'])}."
+            )
+            lines.append("")
+    return lines
+
+
+def generated_block(
+    summary: dict[str, Any],
+    compare: dict[str, Any] | None = None,
+    backbone: str = "the frozen estimator",
+) -> str:
+    lines = [BEGIN, ""]
+    if compare is not None:
+        lines += ["### Paired comparison with the baseline", ""]
+        lines += _compare_table(compare)
+    lines += ["### Ranking of real landmark error", ""]
     for name in ("ldq", "popi"):
         lines += _cohort_tables(name, summary["cohorts"][name])
     lines += ["### Index-convention sensitivity (Lung-DIR-QA)", ""]
     lines += _cohort_tables("ldq", summary["cohorts"]["ldq"], "sensitivity_all_zero_based")
-    lines += ["### Registration accuracy of the frozen estimator", ""]
+    lines += [f"### Registration accuracy of {backbone}", ""]
     lines += _accuracy_table(summary)
     lines += ["### Calibrated radii (Lung-DIR-QA, secondary)", ""]
     lines += _calibration_table(summary["cohorts"]["ldq"]["calibration"])
@@ -223,9 +280,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--doc", type=Path, default=DOC)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--no-figure", action="store_true")
+    parser.add_argument("--figure", type=Path, default=FIGURE)
+    parser.add_argument("--compare", type=Path, default=None)
+    parser.add_argument("--backbone", default="the frozen estimator")
     args = parser.parse_args(argv)
     summary = json.loads(args.summary.read_text(encoding="utf-8"))
-    block = generated_block(summary)
+    compare = (
+        json.loads(args.compare.read_text(encoding="utf-8")) if args.compare is not None else None
+    )
+    block = generated_block(summary, compare, args.backbone)
     text = args.doc.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         print("OPEN_LUNG_REPORT missing generated-block markers", file=sys.stderr)
@@ -244,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     args.doc.write_text(text[:start] + block + text[stop:], encoding="utf-8")
     if not args.no_figure:
-        make_figure(summary, FIGURE)
+        make_figure(summary, args.figure)
     return 0
 
 
