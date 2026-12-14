@@ -28,31 +28,29 @@ ensemble spread against real landmark error on open data}
 \begin{abstract}
 Deformable image registration is used without a reference answer, so users
 need a local signal of where it is wrong. We test one cheap, model-agnostic
-signal, the spread of a small registration ensemble, against real landmark
+signal, the spread of a nine-member registration ensemble, against real landmark
 error on two open lung CT datasets: Lung-DIR-QA (30 breath-hold pairs) and
-POPI (6 4DCT cases). Every analysis was written down and merged before any
-landmark error was computed. With a coarse B-spline backbone, the median
-within-case Spearman correlation between spread and landmark error on
+POPI (6 4DCT cases). For each of three backbones, the protocol and code were
+committed to the project's public repository before any landmark error was
+computed with that backbone. With a coarse B-spline hyperparameter ensemble,
+the median within-case Spearman correlation between spread and landmark error on
 Lung-DIR-QA was \BaseLdqRho{} (95\% case-bootstrap interval \BaseLdqRhoLo{} to
 \BaseLdqRhoHi{}; \BaseLdqPos{} of \BaseLdqCases{} cases positive). With
-published elastix lung settings and an initial-offset ensemble, median case
-error fell from \CmpLdqErrBase{} to \CmpLdqErrElx{}~mm and the correlation rose
-to \ElxLdqRho{} (\ElxLdqRhoLo{} to \ElxLdqRhoHi{}; \ElxLdqPos{} of
-\ElxLdqCases{} cases positive; paired gain \CmpLdqRhoDiff{}, \CmpLdqRhoLo{} to
-\CmpLdqRhoHi{}). The spread beat displacement size, Jacobian deviation and image
-residual, but showed no established difference from inverse-consistency error
-(paired difference \ElxLdqIceDiff{}, \ElxLdqIceLo{} to \ElxLdqIceHi{}).
-Split-conformal 90\% radii from the spread covered \ElxLdqCovMean{} of held-out
-landmarks on average and \ElxLdqCovMin{} in the worst case, with a median
-radius of \ElxLdqRadius{}~mm. With the pretrained uniGradICON network, used
-without tuning, accuracy was similar to elastix (median \UgiLdqErr{}~mm), the
-spread's correlation was \UgiLdqRho{} (\UgiLdqRhoLo{} to \UgiLdqRhoHi{}), and the
-spread beat inverse consistency (\UgiLdqIceDiff{}, \UgiLdqIceLo{} to
-\UgiLdqIceHi{}). A random forest combining five signals, tested on held-out cases,
-beat both spread and inverse consistency with elastix (by \LeLdqVsSpread{} and
-\LeLdqVsIce{}) but did not establish a gain over spread with uniGradICON. We release the code, per-landmark records
-and scoring scripts, and propose them as a starting point for a public benchmark
-of registration-error prediction, which no current challenge scores.
+published elastix lung settings and an initial-offset ensemble, the median case
+error on the \CmpLdqCases{} paired cases fell from \CmpLdqErrBase{} to
+\CmpLdqErrElx{}~mm and the correlation was \ElxLdqRho{} (\ElxLdqRhoLo{} to
+\ElxLdqRhoHi{}), with no established difference from inverse-consistency error
+(paired difference \ElxLdqIceDiff{}, \ElxLdqIceLo{} to \ElxLdqIceHi{}). With the
+pretrained uniGradICON network, used without tuning and with the same offsets,
+the correlation was \UgiLdqRho{} (\UgiLdqRhoLo{} to \UgiLdqRhoHi{}) and spread
+beat inverse consistency (\UgiLdqIceDiff{}, \UgiLdqIceLo{} to \UgiLdqIceHi{});
+no accuracy difference from elastix was established on Lung-DIR-QA, and elastix
+was more accurate on POPI. A random forest combining five signals, tested on
+held-out Lung-DIR-QA cases, beat both spread and inverse consistency with
+elastix (by \LeLdqVsSpread{} and \LeLdqVsIce{}; this analysis was not blind) but
+did not establish a gain over spread with uniGradICON (the blind analysis). We
+release the code, per-landmark records and scoring scripts, and propose them as
+a starting point for a benchmark of registration-error prediction.
 \end{abstract}
 
 \section{Introduction}
@@ -62,12 +60,12 @@ dose accumulation, contour propagation and longitudinal comparison, a user
 needs to know which regions to trust. Many signals have been proposed: inverse
 consistency~\cite{ice2026validation}, bootstrap and ensemble
 variability~\cite{kybic2010bootstrap,meyer2025ensemble}, probabilistic and
-conformal registration~\cite{conreg2026}, transformation-equivariance
-uncertainty for pretrained networks~\cite{equivariance2025uncertainty}, and
+conformal registration~\cite{conreg2026}, test-time uncertainty for pretrained
+networks from transformation equivariance~\cite{tian2025equivariance}, and
 trained error predictors~\cite{sokooti2016forest,sokooti2019forest,eppenhof2018error}.
-They are seldom compared against real correspondences on the same cases with
-the same scoring, and published evaluations mostly report one number pooled
-over all landmarks, which can hide cases where the signal fails.
+Comparing them requires the same cases, the same correspondences and the same
+scoring, and a summary pooled over all landmarks can hide cases where a signal
+fails. This paper scores several signals that way on open data.
 
 This paper asks a narrow question on open data:
 
@@ -76,23 +74,28 @@ Does the spread of a nine-member registration ensemble rank real landmark
 error within each case, and does it do better than simpler signals?
 \end{quote}
 
-We report three pre-registered studies on the same 36 cases: a coarse
-baseline backbone, a stronger published elastix backbone, and learned methods
-(a pretrained registration network, and a trained error predictor of the kind
-Sokooti et al.\ proposed). Each study's protocol, code and tests were merged
-before its workflow computed any landmark error, and each deviation is
-reported. The unit of analysis is the case, not the landmark, and failures
+We report three studies on the same 36 cases: a coarse baseline backbone, a
+stronger published elastix backbone, and learned methods (a pretrained
+registration network, and a trained error predictor of the kind Sokooti et al.\
+proposed). Each study's protocol, code and tests were committed to the
+project's public repository before its workflow computed any landmark error
+with that backbone; this is pre-registration in the project's own version
+history, not in an external registry. The later studies were designed after the
+earlier results were known, and the trained predictor was not blind for the two
+classical backbones (Section~\ref{sec:prereg}). The unit of analysis is the case, not the landmark, and failures
 and blind spots are kept in the record.
 
 \paragraph{Contributions.}
 (1) A case-level, pre-registered comparison of ensemble spread with inverse
 consistency, image residual, Jacobian deviation and displacement size against
-\BaseLdqLandmarks{} Lung-DIR-QA and \BasePopiLandmarks{} POPI landmarks, under two
+up to \UgiLdqLandmarks{} Lung-DIR-QA and \UgiPopiLandmarks{} POPI landmarks, under two
 classical backbones and one learned backbone. (2) Evidence that the usefulness of
-spread depends on the backbone: on Lung-DIR-QA its median correlation nearly
-doubled when the registration improved, though not on the five POPI cases. (3) A held-out test of
-whether a trained combination of signals beats the best single signal: it did
-by a small margin with one backbone, not with the other two.
+spread, and its standing against inverse consistency, depend on the backbone and
+ensemble: on Lung-DIR-QA the median correlation was \BaseLdqRho{} with the coarse
+hyperparameter ensemble and \ElxLdqRho{} and \UgiLdqRho{} with the two offset
+ensembles. (3) A held-out test of whether a trained combination of signals beats
+the best single signal: it did on Lung-DIR-QA by a small margin with one backbone,
+not with the other two.
 (4) Open records and scoring code, proposed as the basis for a benchmark of
 registration-error prediction. We do not claim that any of these
 signals is new, and searches for prior work were limited (Section~\ref{sec:limits}).
@@ -104,25 +107,34 @@ forests on registration features, including the spread of a random-initializatio
 ensemble, to predict error magnitude on chest CT, reporting mean absolute errors of
 about 1--2~mm~\cite{sokooti2016forest,sokooti2019forest}. Eppenhof and Pluim
 trained a convolutional network to predict lung registration error, including on
-the POPI cases~\cite{eppenhof2018error}. Neither model is public, and both were
-evaluated on registrations far more accurate than our baseline. Section~\ref{sec:learned}
+the POPI cases~\cite{eppenhof2018error}. We found no released trained model
+for either, and both were evaluated on registrations far more accurate than our
+baseline. We read both papers only in part. Section~\ref{sec:learned}
 trains a predictor of the same kind on our own features.
 
 \paragraph{Untrained signals.} Inverse-consistency error compares forward
-and reverse registrations and is a standard quality check~\cite{ice2026validation}.
+and reverse registrations; a 2026 phantom validation reports where it fails, for
+example under large homogeneous deformation~\cite{ice2026validation} (abstract
+read).
 Bootstrap and hyperparameter ensembles estimate variability without ground
 truth~\cite{kybic2010bootstrap,meyer2025ensemble}. Variability is not error:
 a registration can be consistently wrong.
 
 \paragraph{Learned registration and its uncertainty.} Foundation registration
 networks such as uniGradICON~\cite{tian2024unigradicon} register many anatomies
-without retraining. Recent work estimates their uncertainty from consistency
-under input transformations~\cite{equivariance2025uncertainty}, or wraps
-registration networks in conformal intervals~\cite{conreg2026}.
+without retraining. Tian, Hu and Iglesias~\cite{tian2025equivariance}
+estimate the uncertainty of such networks, including uniGradICON on lung data,
+from the variance of predictions under spatial perturbations of the input
+(abstract read). Our uniGradICON offset ensemble is close to that idea; we
+evaluate it on landmarks under a fixed protocol, and claim nothing about their
+estimator. Other work wraps registration networks in conformal
+intervals~\cite{conreg2026}.
 
 \paragraph{Benchmarks.} Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10}
 and DIR-Lab~\cite{castillo2009dirlab} rank registration accuracy. In the
-sources we could open, none ranks how well a method predicts its own error.
+sources we could open, none ranks how well a method predicts its own error;
+grand-challenge.org, which hosts many challenges, could not be reached from our
+environment.
 
 \section{Methods}
 
@@ -141,13 +153,16 @@ All work is done on a 2~mm isotropic grid on the fixed image lattice.
 \textbf{Baseline}: TrueMargin's frozen nine-member SimpleITK B-spline ensemble
 (mesh 3, 15 iterations; three mutual-information bin counts crossed with three
 optimizer tolerances), unchanged from earlier synthetic studies.
-\textbf{Elastix}: ElastixModelZoo Par0049 lung settings~\cite{klein2010elastix,shamonin2014simpleelastix},
-used as published, with nine members that differ only by a fixed random initial
+\textbf{Elastix}: the ElastixModelZoo Par0049 lung parameter file, listed there
+for Sokooti et al.~\cite{sokooti2016forest}, run with elastix~\cite{klein2010elastix}
+through the itk-elastix Python package and used as published, with nine members that differ only by a fixed random initial
 offset of up to 2~mm per axis and the sampler seed.
 \textbf{uniGradICON}: the published pretrained network (v1.0.6) without
-instance optimization, which did not fit the runners' memory, with the same nine
-offsets applied as content translations. Every member registers in both
-directions.
+its optional instance optimization (in a development test this needed more than
+13~GB and more than 25 minutes for one registration, and was stopped), with the
+same nine offsets applied as content translations. For the classical backbones,
+every member is registered in both directions; for uniGradICON one network call
+gives both directions.
 
 \subsection{Signals}
 At each landmark: \emph{spread}, the root-mean-square deviation of the member
@@ -175,16 +190,36 @@ of positive cases. Signals are compared by the median paired case difference and
 its bootstrap interval; a difference is called established only when the interval
 excludes zero. Secondary endpoints: normalized area under the risk--coverage curve,
 blind spots (landmarks in the top error quartile and bottom signal quartile of
-their case), and split-conformal radii~\cite{lei2018conformal} calibrated on
-odd-numbered and evaluated on even-numbered Lung-DIR-QA cases. Many
+their case), and calibrated radii. The radii use the project's case-weighted
+split-conformal construction (in the spirit of~\cite{lei2018conformal}): the score
+is error divided by signal, each of the $K$ calibration cases (odd-numbered
+Lung-DIR-QA) carries mass $1/(K+1)$ spread over its landmarks, a further
+$1/(K+1)$ sits at infinity, and the radius is the threshold times the signal,
+evaluated on the even-numbered cases. With $K=15$, a 95\% threshold is infinite by
+construction. Many
 comparisons are reported without correction for multiplicity, and each verdict
-should be read with that in mind.
+should be read with that in mind. With five or six POPI cases, a bootstrap
+interval excludes zero whenever all paired differences share a sign, while the
+two-sided sign test for five of five is 0.0625; POPI verdicts are therefore weak.
 
-\subsection{Pre-registration and execution}
-Each study's protocol, code, tests and workflow were merged to the public
-repository before the workflow first ran, and the git history records the order.
-Each case runs as a separate GitHub Actions job; failed jobs may be rerun once,
-unchanged, and a case that fails twice is reported as not assessable.
+\subsection{Pre-registration and execution}\label{sec:prereg}
+Each study's protocol, code, tests and workflow were committed to the public
+repository before any of its runs computed a landmark error, and the git history
+records the order. Each case runs as a separate GitHub Actions job; a job that
+fails for an infrastructure reason may be rerun once, unchanged. What was known
+before each freeze is stated in its protocol: the elastix study was designed after
+the baseline results on 33 of 36 cases were known, and the forest's inputs for the
+two classical backbones were already-published records.
+
+Deviations. Baseline: the workflow was corrected twice after dispatches that
+failed before computing any landmark error; two Lung-DIR-QA cases were rerun once
+after runner disconnections and completed; POPI \texttt{bh} hit the 340-minute job
+limit, the limit was raised to 355 minutes (an operational change) and the case
+was rerun once, hit the limit again and is not assessable. Elastix: POPI
+\texttt{bh} and Lung-DIR-QA \texttt{case28} stopped when their runners shut down;
+a local test of a grid of that size exceeded 11~GB, so we attribute the stops to
+memory, but this is an inference. The allowed rerun was not used, and both cases
+are reported as not assessable. uniGradICON: none.
 
 \section{Results}
 
@@ -200,22 +235,28 @@ the \UceLdqCases{} paired cases no difference was established (\UceLdqErrUgi{}
 against \UceLdqErrElx{}~mm; \UceLdqErrDiff{}, \UceLdqErrLo{} to \UceLdqErrHi{}); on
 the five paired POPI cases elastix was more accurate (\UcePopiErrElx{} against
 \UcePopiErrUgi{}~mm; \UcePopiErrDiff{}, \UcePopiErrLo{} to \UcePopiErrHi{}). A
-uniGradICON member took a median of 30~s on a four-core CPU runner, against about
-200~s for elastix, and the network completed the two cases that exceeded the
-classical backbones' limits.
+uniGradICON member, one network call giving both directions, took a median of 30~s
+on a GitHub-hosted CPU runner with four threads; an elastix member took about 200~s
+for each direction. The network completed the two cases that the classical
+backbones could not.
 
-\subsection{Spread ranks landmark error, more so with a better backbone}
+\subsection{Spread ranks landmark error}
 Table~\ref{tab:ranking} gives the primary endpoint. With the baseline, spread
 ranked error better than chance but moderately, and beat only displacement size.
-With elastix it was positive in every Lung-DIR-QA case, and the paired gain over
-the baseline was \CmpLdqRhoDiff{} (\CmpLdqRhoLo{} to \CmpLdqRhoHi{}; higher in
-\CmpLdqRhoBetter{} of \CmpLdqCases{} cases). On POPI the two backbones did not
-differ. Figure~\ref{fig:cases} shows the case-level spread of correlations.
+With elastix it was positive in all \ElxLdqCases{} assessable Lung-DIR-QA cases,
+and the paired gain over the baseline was \CmpLdqRhoDiff{} (\CmpLdqRhoLo{} to
+\CmpLdqRhoHi{}; higher in \CmpLdqRhoBetter{} of \CmpLdqCases{} cases). This gain
+cannot be credited to accuracy alone, because the ensemble changed too: the
+baseline varies registration settings and the elastix ensemble varies the starting
+offset. On POPI no difference between the two was established. Between elastix and
+uniGradICON, which share the offsets, no difference in ranking or accuracy was
+established on the paired Lung-DIR-QA cases. Figure~\ref{fig:cases} shows the case-level spread of correlations.
 
 \begin{table}[t]
 \centering
 \caption{Median within-case Spearman correlation with landmark error.
-Interval: 95\% case bootstrap of the spread median. Lung-DIR-QA primary reading.}
+Interval: 95\% case bootstrap of the spread median. Lung-DIR-QA primary reading.
+Case sets differ between rows (assessable cases in brackets), so rows are not paired.}
 \label{tab:ranking}
 \begin{tabular}{llrrrr}
 \toprule
@@ -258,9 +299,11 @@ small wherever it is confident, right or wrong.
 \subsection{Does a trained predictor do better?}\label{sec:learned}
 Table~\ref{tab:forest} gives the held-out results. With elastix the forest
 ranked error better than both spread and ICE on the even Lung-DIR-QA cases, in
-every one of the \LeLdqCases{} cases against spread, though by small margins. With
+every one of the \LeLdqCases{} cases against spread, though by small margins; on
+POPI neither difference was established. With
 uniGradICON, the only backbone for which this part was blind, it beat ICE in both
-cohorts but its gain over spread was not established (\LuLdqVsSpread{},
+cohorts (on POPI with six cases, where an interval excludes zero whenever all
+paired differences share a sign) but its gain over spread was not established (\LuLdqVsSpread{},
 \LuLdqVsSpreadLo{} to \LuLdqVsSpreadHi{}). With the coarse baseline it beat
 neither. On Lung-DIR-QA the forest's millimetre estimates beat a constant guess for
 every backbone, for example \LeLdqMae{} against \LeLdqMaeConst{}~mm mean absolute
@@ -273,7 +316,9 @@ about how their model would do.
 \caption{Held-out random forest against single signals: median within-case
 Spearman correlation, paired difference with 95\% case-bootstrap interval, and
 median mean absolute error (MAE) of the forest against a constant prediction.
-Lung-DIR-QA rows use the even-numbered cases; the forest was trained on the odd ones.}
+Lung-DIR-QA rows use the even-numbered cases (\LbLdqCases, \LeLdqCases{} and
+\LuLdqCases{} assessable); the forest was trained on the odd ones. POPI rows use
+\LbPopiCases, \LePopiCases{} and \LuPopiCases{} cases. Baseline and elastix rows were not blind.}
 \label{tab:forest}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -296,9 +341,12 @@ With the baseline, the 90\% spread radius covered \BaseLdqCovMean{} of held-out
 landmarks on average but only \BaseLdqCovMin{} in the worst case, with a median
 radius of \BaseLdqRadius{}~mm, which is not useful. With elastix the figures were
 \ElxLdqCovMean{}, \ElxLdqCovMin{} and \ElxLdqRadius{}~mm, and with uniGradICON
-\UgiLdqCovMean{}, \UgiLdqCovMin{} and \UgiLdqRadius{}~mm. ICE gave tighter radii
-(median \ElxLdqIceRadius{}~mm) with a lower worst case (\ElxLdqIceCovMin{}). At 95\%
-every threshold was infinite with 15 calibration cases.
+\UgiLdqCovMean{}, \UgiLdqCovMin{} and \UgiLdqRadius{}~mm. With elastix, ICE gave
+tighter radii (median \ElxLdqIceRadius{}~mm) with a lower worst case
+(\ElxLdqIceCovMin{}); with uniGradICON, ICE radii were wider (median
+\UgiLdqIceRadius{}~mm) and the worst case lower (\UgiLdqIceCovMin{}). The 95\%
+thresholds were infinite, as the construction guarantees with 15 calibration
+cases.
 
 \section{A proposed benchmark for registration-error prediction}
 Registration challenges rank accuracy, so a method that knows where it fails gets
@@ -329,7 +377,10 @@ memory limits with both classical backbones, as did one Lung-DIR-QA case with
 elastix. uniGradICON ran without its optional instance optimization, so its
 accuracy here is not its best published setting. Many comparisons were made
 without multiplicity correction. The learned predictor uses only five hand-crafted
-features. Correlation ranks error but does not measure it in millimetres. No
+features. The forest was evaluated on the primary landmark reading only. Correlation ranks
+error but does not measure it in millimetres. uniGradICON's lung training data
+is COPDGene according to its paper (read through a summary); we did not check for
+overlap with the EMPIRE10-derived Lung-DIR-QA cases. No
 clinical outcome was studied. Prior-work searches were not exhaustive; some
 publisher pages could not be opened, and several references were read only in
 part (noted in the repository).
@@ -341,15 +392,18 @@ transfer to other anatomy or other backbones; that the calibrated radii are
 safe for clinical use; that any signal here is new.
 
 \section*{Data and code availability}
+\sloppy
 Code, protocols, per-landmark records and run identifiers are at
-\url{https://github.com/Kushrishi/truemargin} (MIT). Every number in this draft is
-generated from the result files by \texttt{paper/numbers.py}.
+\url{https://github.com/Kushrishi/truemargin} (MIT). Every result number in this draft is
+generated from the result files by \texttt{paper/numbers.py}, and a test fails if
+they disagree; design constants, dataset sizes and runtimes are typed by hand.
 
 \section*{Use of AI tools}
 Claude (Anthropic), working through Claude Code, wrote most of the study code,
 ran the GitHub Actions studies, generated the tables and drafted this text under
-the author's direction. Separate Claude sessions read the protocols and code for
-errors before each study ran. These were in-project readings, not outside
+the author's direction. Separate Claude sessions read the elastix and
+learned-methods protocols and code for errors before those studies ran, and read
+this manuscript against the result files. These were in-project readings, not outside
 review. The author \todo{confirm wording; describe your own checks} is
 responsible for the content.
 

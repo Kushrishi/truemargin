@@ -160,7 +160,15 @@ SPEC: list[tuple[str, str, str, str]] = [
         "cohorts.ldq.calibration.spread.90.median_of_case_median_radius_mm",
         ".1f",
     ),
+    (
+        "UgiLdqIceRadius",
+        UGI,
+        "cohorts.ldq.calibration.ice.90.median_of_case_median_radius_mm",
+        ".1f",
+    ),
+    ("UgiLdqIceCovMin", UGI, "cohorts.ldq.calibration.ice.90.min_case_coverage", "%"),
     ("UgiPopiCases", UGI, f"{POPI}.assessable_cases", "int"),
+    ("UgiPopiLandmarks", UGI, f"{POPI}.landmarks", "int"),
     ("UgiPopiRho", UGI, f"{POPI}.spread_median_rho", ".2f"),
     ("UgiPopiRhoLo", UGI, f"{POPI}.spread_median_rho_95.0", ".2f"),
     ("UgiPopiRhoHi", UGI, f"{POPI}.spread_median_rho_95.1", ".2f"),
@@ -280,8 +288,6 @@ def fmt(value: Any, spec: str) -> str:
     if spec == "%":
         return f"{100 * value:.1f}\\%"
     text = f"{value:{spec}}"
-    if text.startswith("-") and float(text) == 0:
-        text = text[1:]
     return text.replace("-", "$-$") if text.startswith("-") else text
 
 
