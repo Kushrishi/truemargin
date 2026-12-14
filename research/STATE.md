@@ -1,6 +1,6 @@
 # Research status
 
-The controlled known-deformation study and held-out calibration study are complete; the software is maintained. An open-data real-landmark study on lung CT (POPI and Lung-DIR-QA, 35 of 36 cases scored) is complete under a pre-registered protocol; see `docs/open_lung_landmark_result.md`. A second pre-registered study with a stronger elastix backbone is complete (34 of 36 cases; `docs/open_lung_elastix_result.md`). No peer-reviewed publication is available.
+The controlled known-deformation study and held-out calibration study are complete; the software is maintained. An open-data real-landmark study on lung CT (POPI and Lung-DIR-QA, 35 of 36 cases scored) is complete under a pre-registered protocol; see `docs/open_lung_landmark_result.md`. A second pre-registered study with a stronger elastix backbone is complete (34 of 36 cases; `docs/open_lung_elastix_result.md`). A third, with the pretrained uniGradICON network and a trained error forest, is complete (36 of 36 cases; `docs/open_lung_learned_result.md`). No peer-reviewed publication is available.
 
 ## Research question
 
