@@ -82,7 +82,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- |
 | Number | 0.97 mm: landmark calibration error on held-out patients (Smolders et al. 2023), elastix, cases with RMS error up to 10 mm |
 | Uncertainty | None given: The analysis reports one held-out calibration error per engine and dataset; no interval was computed for it. |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Naccarato et al. 2026. Plan not fixed in advance. |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Ruggieri et al. 2026. Plan not fixed in advance. |
 | Does not show | Exploratory: chosen after the lung results were known. The published method's numbers come from its abstract; its code was not run here. Lung CT only. |
 | Details | [docs/open_lung_calibration_result.md](../docs/open_lung_calibration_result.md) |
 

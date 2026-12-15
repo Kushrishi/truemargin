@@ -170,7 +170,7 @@
       "no_range_because": "The analysis reports one held-out calibration error per engine and dataset; no interval was computed for it.",
       "evidence": {
         "level": 3,
-        "data": "Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Naccarato et al. 2026",
+        "data": "Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Ruggieri et al. 2026",
         "plan_fixed_first": false
       },
       "limits": [
