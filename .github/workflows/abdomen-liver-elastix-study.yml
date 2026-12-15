@@ -32,7 +32,7 @@ jobs:
       cohorts: ${{ steps.build.outputs.cohorts }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e . "remotezip==0.12.3"
@@ -83,7 +83,7 @@ jobs:
         include: ${{ fromJSON(needs.matrix.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - name: Install pinned runtime
@@ -121,7 +121,7 @@ jobs:
         include: ${{ fromJSON(needs.matrix.outputs.cases) }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - name: Install pinned runtime
@@ -157,7 +157,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e .
