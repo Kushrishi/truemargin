@@ -505,6 +505,32 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("CalRefRhoHi", CAL, "comparator.reported_landmark_spearman_range.1", ".2f"),
     ("CalRefLeceLo", CAL, "comparator.reported_lece_reference_range_mm.0", ".2f"),
     ("CalRefLeceHi", CAL, "comparator.reported_lece_reference_range_mm.1", ".2f"),
+    ("CalElxAllCases", CAL, "results.elastix_ldq.all_cases.cases", "int"),
+    (
+        "CalElxAllSpreadBetter",
+        CAL,
+        "results.elastix_ldq.all_cases.signals.spread.cases_loglik_better_than_constant",
+        "int",
+    ),
+    (
+        "CalElxAllConstLece",
+        CAL,
+        "results.elastix_ldq.all_cases.signals.constant.heldout_lece_mm",
+        ".2f",
+    ),
+    ("CalUgiAllCases", CAL, "results.unigradicon_ldq.all_cases.cases", "int"),
+    (
+        "CalUgiAllSpreadBetter",
+        CAL,
+        "results.unigradicon_ldq.all_cases.signals.spread.cases_loglik_better_than_constant",
+        "int",
+    ),
+    (
+        "CalUgiAllConstLece",
+        CAL,
+        "results.unigradicon_ldq.all_cases.signals.constant.heldout_lece_mm",
+        ".2f",
+    ),
 ]
 
 
