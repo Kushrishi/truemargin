@@ -26,7 +26,7 @@ from typing import Any
 
 import numpy as np
 
-from truemargin import comparators, open_abdomen, open_lung
+from truemargin import comparators, dirlab_study, open_abdomen, open_lung
 from truemargin import hyperparameter as hyper
 
 POPI_BASE = "https://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11"
@@ -205,7 +205,19 @@ def load_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         return load_ldq(case, workdir)
     if cohort in open_abdomen.COHORTS:
         return load_open_abdomen(cohort, case, workdir)
+    if cohort == dirlab_study.COHORT:
+        return dirlab_study.load_case(case, _dirlab_archives())
     raise ValueError(f"unknown cohort {cohort!r}")
+
+
+def _dirlab_archives() -> Path:
+    """DIR-Lab packets live on a private machine; never in Git or Actions."""
+    import os
+
+    value = os.environ.get("TRUEMARGIN_DIRLAB_ARCHIVES")
+    if not value:
+        raise RuntimeError("set TRUEMARGIN_DIRLAB_ARCHIVES to the folder of CaseNPack.zip files")
+    return Path(value)
 
 
 def case_allowed(cohort: str, case: str) -> bool:
@@ -215,6 +227,8 @@ def case_allowed(cohort: str, case: str) -> bool:
         return case in open_lung.POPI_CASES
     if cohort == "ldq":
         return case in open_lung.LDQ_CASES
+    if cohort == dirlab_study.COHORT:
+        return case in dirlab_study.CASES
     try:
         open_abdomen.case_number(case)
     except ValueError:
@@ -415,7 +429,7 @@ def score_case(prepared: dict[str, Any], forward: Any, reverse: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv"), required=True)
+    parser.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab"), required=True)
     parser.add_argument("--case", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, default=Path("open_lung_work"))
