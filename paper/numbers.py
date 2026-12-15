@@ -32,6 +32,7 @@ LB = "results/open_lung_learned/baseline.json"
 LE = "results/open_lung_learned/elastix.json"
 LU = "results/open_lung_learned/unigradicon.json"
 CAL = "results/open_lung_calibration/summary.json"
+TRE = "results/open_lung_tre/summary.json"
 
 LDQ = "cohorts.ldq.primary.summary"
 POPI = "cohorts.popi.primary.summary"
@@ -531,6 +532,44 @@ SPEC: list[tuple[str, str, str, str]] = [
         "results.unigradicon_ldq.all_cases.signals.constant.heldout_lece_mm",
         ".2f",
     ),
+    # Learn2Reg-style TRE (results/open_lung_tre, scripts/open_lung_tre_summary.py)
+    ("TreBaseLdqCases", TRE, "cohorts.ldq.backbones.baseline.cases", "int"),
+    ("TreBaseLdqMean", TRE, "cohorts.ldq.backbones.baseline.tre.mean", ".2f"),
+    ("TreBaseLdqSd", TRE, "cohorts.ldq.backbones.baseline.tre.std", ".2f"),
+    ("TreBaseLdqThirty", TRE, "cohorts.ldq.backbones.baseline.tre.tre30", ".2f"),
+    ("TreBaseLdqInit", TRE, "cohorts.ldq.backbones.baseline.initial_tre.mean", ".2f"),
+    ("TreBasePopiCases", TRE, "cohorts.popi.backbones.baseline.cases", "int"),
+    ("TreBasePopiMean", TRE, "cohorts.popi.backbones.baseline.tre.mean", ".2f"),
+    ("TreBasePopiSd", TRE, "cohorts.popi.backbones.baseline.tre.std", ".2f"),
+    ("TreBasePopiThirty", TRE, "cohorts.popi.backbones.baseline.tre.tre30", ".2f"),
+    ("TreBasePopiInit", TRE, "cohorts.popi.backbones.baseline.initial_tre.mean", ".2f"),
+    ("TreElxLdqCases", TRE, "cohorts.ldq.backbones.elastix.cases", "int"),
+    ("TreElxLdqMean", TRE, "cohorts.ldq.backbones.elastix.tre.mean", ".2f"),
+    ("TreElxLdqSd", TRE, "cohorts.ldq.backbones.elastix.tre.std", ".2f"),
+    ("TreElxLdqThirty", TRE, "cohorts.ldq.backbones.elastix.tre.tre30", ".2f"),
+    ("TreElxLdqInit", TRE, "cohorts.ldq.backbones.elastix.initial_tre.mean", ".2f"),
+    ("TreElxPopiCases", TRE, "cohorts.popi.backbones.elastix.cases", "int"),
+    ("TreElxPopiMean", TRE, "cohorts.popi.backbones.elastix.tre.mean", ".2f"),
+    ("TreElxPopiSd", TRE, "cohorts.popi.backbones.elastix.tre.std", ".2f"),
+    ("TreElxPopiThirty", TRE, "cohorts.popi.backbones.elastix.tre.tre30", ".2f"),
+    ("TreElxPopiInit", TRE, "cohorts.popi.backbones.elastix.initial_tre.mean", ".2f"),
+    ("TreUgiLdqCases", TRE, "cohorts.ldq.backbones.unigradicon.cases", "int"),
+    ("TreUgiLdqMean", TRE, "cohorts.ldq.backbones.unigradicon.tre.mean", ".2f"),
+    ("TreUgiLdqSd", TRE, "cohorts.ldq.backbones.unigradicon.tre.std", ".2f"),
+    ("TreUgiLdqThirty", TRE, "cohorts.ldq.backbones.unigradicon.tre.tre30", ".2f"),
+    ("TreUgiLdqInit", TRE, "cohorts.ldq.backbones.unigradicon.initial_tre.mean", ".2f"),
+    ("TreUgiPopiCases", TRE, "cohorts.popi.backbones.unigradicon.cases", "int"),
+    ("TreUgiPopiMean", TRE, "cohorts.popi.backbones.unigradicon.tre.mean", ".2f"),
+    ("TreUgiPopiSd", TRE, "cohorts.popi.backbones.unigradicon.tre.std", ".2f"),
+    ("TreUgiPopiThirty", TRE, "cohorts.popi.backbones.unigradicon.tre.tre30", ".2f"),
+    ("TreUgiPopiInit", TRE, "cohorts.popi.backbones.unigradicon.initial_tre.mean", ".2f"),
+    ("TreCommonBaseMean", TRE, "cohorts.ldq.common_cases.tre.baseline.mean", ".2f"),
+    ("TreCommonBaseThirty", TRE, "cohorts.ldq.common_cases.tre.baseline.tre30", ".2f"),
+    ("TreCommonElxMean", TRE, "cohorts.ldq.common_cases.tre.elastix.mean", ".2f"),
+    ("TreCommonElxThirty", TRE, "cohorts.ldq.common_cases.tre.elastix.tre30", ".2f"),
+    ("TreCommonUgiMean", TRE, "cohorts.ldq.common_cases.tre.unigradicon.mean", ".2f"),
+    ("TreCommonUgiThirty", TRE, "cohorts.ldq.common_cases.tre.unigradicon.tre30", ".2f"),
+    ("TreCommonCases", TRE, "cohorts.ldq.common_cases.cases", "int"),
 ]
 
 

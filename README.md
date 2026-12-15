@@ -12,7 +12,7 @@ When software aligns two medical scans (image registration), it gives no error b
 
 ![Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.](docs/assets/overview.png)
 
-*How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 expert landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67). Data: [`results/open_lung_elastix/`](results/open_lung_elastix/); [result](docs/open_lung_elastix_result.md).*
+*How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 registration-assisted, expert-checked landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67). Data: [`results/open_lung_elastix/`](results/open_lung_elastix/); [result](docs/open_lung_elastix_result.md).*
 
 ## Results
 
@@ -48,6 +48,7 @@ python scripts/verify_m6_phase_a_result.py results/m6_phase_a
 python scripts/verify_m6_phase_b_result.py results/m6_phase_b
 python scripts/ranking_metrics.py . --check
 python scripts/open_lung_report.py results/open_lung/summary.json --check --no-figure
+python scripts/open_lung_tre_summary.py --check
 ```
 
 To run the test suite as CI does, install the OpenSlide system library ([setup](docs/reproduction.md)), then:

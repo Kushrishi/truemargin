@@ -8,7 +8,7 @@
       "id": "lung-landmarks",
       "question": "Does disagreement point to where a lung alignment is wrong?",
       "status": "shown",
-      "answer": "Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.",
+      "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.",
       "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho",
@@ -32,7 +32,7 @@
       },
       "evidence": {
         "level": 4,
-        "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
+        "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 registration-assisted, expert-checked landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
         "plan_fixed_first": true
       },
       "limits": [
@@ -107,7 +107,7 @@
       },
       "evidence": {
         "level": 4,
-        "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 expert landmarks; the network was used as published, without retraining or tuning",
+        "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 registration-assisted, expert-checked landmarks; the network was used as published, without retraining or tuning",
         "plan_fixed_first": true
       },
       "limits": [

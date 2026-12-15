@@ -20,13 +20,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does disagreement point to where a lung alignment is wrong?
 
-**Shown.** Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.
+**Shown.** Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.
 
 | | |
 | --- | --- |
 | Number | 0.61: median, across cases, of the Spearman correlation between disagreement and landmark error |
 | Uncertainty | 95% interval: 0.56 to 0.70 (case bootstrap, 10,000 resamples) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases with 36,941 registration-assisted, expert-checked landmarks. The method was built on other data and the registration uses published settings, not ones tuned here. Plan fixed before the result was seen. |
 | Does not show | Ranking is not accuracy: it says where errors are larger, not how large. One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory. The same cases were analyzed earlier with a coarser registration. Landmark error is not a clinical outcome. |
 | Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
 
@@ -54,7 +54,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- |
 | Number | 0.15: median paired difference in correlation, disagreement minus round-trip check |
 | Uncertainty | 95% interval: 0.08 to 0.18 (case bootstrap, 10,000 resamples) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 30 lung CT cases with 37,855 expert landmarks; the network was used as published, without retraining or tuning. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 30 lung CT cases with 37,855 registration-assisted, expert-checked landmarks; the network was used as published, without retraining or tuning. Plan fixed before the result was seen. |
 | Does not show | The network is trained to be inverse consistent, which may make its round-trip check less informative; with elastix the two signals were level. Run without the network's optional per-case fine-tuning, which did not fit the available memory. Ranking is not accuracy. |
 | Details | [docs/open_lung_learned_result.md](../docs/open_lung_learned_result.md) |
 
