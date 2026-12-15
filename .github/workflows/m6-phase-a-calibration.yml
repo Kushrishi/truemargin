@@ -170,7 +170,7 @@ jobs:
         run: python scripts/m6_phase_a_calibration.py --verify-only
 
       - name: Download verified workflow-local input cache
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: m6-phase-a-input-cache
           path: inputs/m6_phase_a
@@ -288,7 +288,7 @@ jobs:
         run: python scripts/m6_phase_a_calibration.py --verify-only
 
       - name: Download all calibration anatomy evidence
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "m6-phase-a-*"
           path: phase-a-shards

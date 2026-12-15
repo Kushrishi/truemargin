@@ -128,7 +128,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         continue-on-error: true
         with:
           pattern: abl-fields-${{ matrix.cohort }}-${{ matrix.case }}-*
@@ -161,7 +161,7 @@ jobs:
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e .
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: abdomen-liver-elastix-*
           path: case-records

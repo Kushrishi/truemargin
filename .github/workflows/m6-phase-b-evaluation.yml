@@ -153,7 +153,7 @@ jobs:
         run: python scripts/m6_phase_b_evaluation.py --verify-only
 
       - name: Download verified workflow-local input cache
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: m6-phase-b-input-cache
           path: inputs/m6_phase_b
@@ -226,7 +226,7 @@ jobs:
         run: python scripts/m6_phase_b_evaluation.py --verify-only
 
       - name: Download all evaluation anatomy evidence
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "m6-phase-b-Prostate*"
           path: phase-b-shards

@@ -155,7 +155,7 @@ jobs:
         run: python scripts/20_known_gt_result_shard.py --verify-only
 
       - name: Download all anatomy checkpoint artifacts
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "aaa*"
           path: shard-artifacts

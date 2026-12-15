@@ -117,12 +117,12 @@ jobs:
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e . "scikit-learn==1.10.0"
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: open-lung-ugi-popi-*
           path: case-records
           merge-multiple: true
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: open-lung-ugi-ldq-*
           path: case-records
