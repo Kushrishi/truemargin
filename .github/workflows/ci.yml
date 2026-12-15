@@ -10,11 +10,13 @@ permissions:
   contents: read
 
 jobs:
+  # macOS runs weekly in macos.yml: hosted Apple-silicon runners often never
+  # pick the job up, which turned this badge red with no test having failed.
   quality:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
 
