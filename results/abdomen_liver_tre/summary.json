@@ -1,0 +1,369 @@
+{
+  "cohorts": {
+    "abd": {
+      "cases": 27,
+      "initial_tre": {
+        "mean": 29.559837,
+        "std": 26.451801,
+        "tre30": 30.742769
+      },
+      "landmarks": 1684,
+      "left_out": [
+        "case21",
+        "case22",
+        "case26"
+      ],
+      "per_case": {
+        "case1": {
+          "landmarks": 52,
+          "mean_initial_tre_mm": 9.198018,
+          "mean_tre_mm": 14.156051
+        },
+        "case10": {
+          "landmarks": 42,
+          "mean_initial_tre_mm": 37.371687,
+          "mean_tre_mm": 15.02324
+        },
+        "case11": {
+          "landmarks": 60,
+          "mean_initial_tre_mm": 15.430567,
+          "mean_tre_mm": 28.551811
+        },
+        "case12": {
+          "landmarks": 82,
+          "mean_initial_tre_mm": 30.551195,
+          "mean_tre_mm": 6.650559
+        },
+        "case13": {
+          "landmarks": 50,
+          "mean_initial_tre_mm": 20.640664,
+          "mean_tre_mm": 31.176347
+        },
+        "case14": {
+          "landmarks": 53,
+          "mean_initial_tre_mm": 17.193908,
+          "mean_tre_mm": 11.506423
+        },
+        "case15": {
+          "landmarks": 114,
+          "mean_initial_tre_mm": 24.556439,
+          "mean_tre_mm": 9.204101
+        },
+        "case16": {
+          "landmarks": 44,
+          "mean_initial_tre_mm": 128.718724,
+          "mean_tre_mm": 64.278925
+        },
+        "case17": {
+          "landmarks": 72,
+          "mean_initial_tre_mm": 14.572395,
+          "mean_tre_mm": 6.20305
+        },
+        "case18": {
+          "landmarks": 86,
+          "mean_initial_tre_mm": 28.87012,
+          "mean_tre_mm": 8.199686
+        },
+        "case19": {
+          "landmarks": 77,
+          "mean_initial_tre_mm": 16.912649,
+          "mean_tre_mm": 22.496865
+        },
+        "case2": {
+          "landmarks": 58,
+          "mean_initial_tre_mm": 32.844183,
+          "mean_tre_mm": 34.580612
+        },
+        "case20": {
+          "landmarks": 62,
+          "mean_initial_tre_mm": 13.87054,
+          "mean_tre_mm": 11.922103
+        },
+        "case23": {
+          "landmarks": 58,
+          "mean_initial_tre_mm": 14.908347,
+          "mean_tre_mm": 12.979376
+        },
+        "case24": {
+          "landmarks": 30,
+          "mean_initial_tre_mm": 34.756067,
+          "mean_tre_mm": 18.298855
+        },
+        "case25": {
+          "landmarks": 43,
+          "mean_initial_tre_mm": 26.531074,
+          "mean_tre_mm": 9.460041
+        },
+        "case27": {
+          "landmarks": 60,
+          "mean_initial_tre_mm": 30.085478,
+          "mean_tre_mm": 12.418824
+        },
+        "case28": {
+          "landmarks": 74,
+          "mean_initial_tre_mm": 12.724832,
+          "mean_tre_mm": 7.922153
+        },
+        "case29": {
+          "landmarks": 71,
+          "mean_initial_tre_mm": 17.895816,
+          "mean_tre_mm": 14.114056
+        },
+        "case3": {
+          "landmarks": 52,
+          "mean_initial_tre_mm": 16.227985,
+          "mean_tre_mm": 6.878839
+        },
+        "case30": {
+          "landmarks": 39,
+          "mean_initial_tre_mm": 106.378366,
+          "mean_tre_mm": 63.802066
+        },
+        "case4": {
+          "landmarks": 51,
+          "mean_initial_tre_mm": 12.739183,
+          "mean_tre_mm": 6.669677
+        },
+        "case5": {
+          "landmarks": 73,
+          "mean_initial_tre_mm": 37.118615,
+          "mean_tre_mm": 31.418024
+        },
+        "case6": {
+          "landmarks": 47,
+          "mean_initial_tre_mm": 31.509066,
+          "mean_tre_mm": 6.488749
+        },
+        "case7": {
+          "landmarks": 56,
+          "mean_initial_tre_mm": 15.840049,
+          "mean_tre_mm": 5.171585
+        },
+        "case8": {
+          "landmarks": 64,
+          "mean_initial_tre_mm": 34.456315,
+          "mean_tre_mm": 7.795176
+        },
+        "case9": {
+          "landmarks": 114,
+          "mean_initial_tre_mm": 16.213323,
+          "mean_tre_mm": 7.249711
+        }
+      },
+      "tre": {
+        "mean": 17.578404,
+        "std": 15.58005,
+        "tre30": 15.678363
+      }
+    },
+    "liv": {
+      "cases": 37,
+      "initial_tre": {
+        "mean": 38.626934,
+        "std": 38.265659,
+        "tre30": 34.385285
+      },
+      "landmarks": 2062,
+      "left_out": [
+        "case25",
+        "case27",
+        "case7"
+      ],
+      "per_case": {
+        "case1": {
+          "landmarks": 66,
+          "mean_initial_tre_mm": 99.361757,
+          "mean_tre_mm": 5.907596
+        },
+        "case10": {
+          "landmarks": 65,
+          "mean_initial_tre_mm": 16.158009,
+          "mean_tre_mm": 6.756337
+        },
+        "case11": {
+          "landmarks": 92,
+          "mean_initial_tre_mm": 47.614773,
+          "mean_tre_mm": 6.33678
+        },
+        "case12": {
+          "landmarks": 88,
+          "mean_initial_tre_mm": 9.155274,
+          "mean_tre_mm": 3.366933
+        },
+        "case13": {
+          "landmarks": 76,
+          "mean_initial_tre_mm": 10.567366,
+          "mean_tre_mm": 6.131403
+        },
+        "case14": {
+          "landmarks": 68,
+          "mean_initial_tre_mm": 28.222878,
+          "mean_tre_mm": 9.213321
+        },
+        "case15": {
+          "landmarks": 69,
+          "mean_initial_tre_mm": 24.82589,
+          "mean_tre_mm": 3.878854
+        },
+        "case16": {
+          "landmarks": 53,
+          "mean_initial_tre_mm": 46.649527,
+          "mean_tre_mm": 9.47123
+        },
+        "case17": {
+          "landmarks": 83,
+          "mean_initial_tre_mm": 14.56273,
+          "mean_tre_mm": 4.401723
+        },
+        "case18": {
+          "landmarks": 144,
+          "mean_initial_tre_mm": 22.481989,
+          "mean_tre_mm": 4.525972
+        },
+        "case19": {
+          "landmarks": 44,
+          "mean_initial_tre_mm": 120.471768,
+          "mean_tre_mm": 23.652121
+        },
+        "case2": {
+          "landmarks": 58,
+          "mean_initial_tre_mm": 136.014123,
+          "mean_tre_mm": 123.72808
+        },
+        "case20": {
+          "landmarks": 48,
+          "mean_initial_tre_mm": 15.187475,
+          "mean_tre_mm": 6.131216
+        },
+        "case21": {
+          "landmarks": 60,
+          "mean_initial_tre_mm": 33.321542,
+          "mean_tre_mm": 6.12896
+        },
+        "case22": {
+          "landmarks": 114,
+          "mean_initial_tre_mm": 18.661843,
+          "mean_tre_mm": 6.359695
+        },
+        "case23": {
+          "landmarks": 41,
+          "mean_initial_tre_mm": 7.674905,
+          "mean_tre_mm": 12.571837
+        },
+        "case24": {
+          "landmarks": 75,
+          "mean_initial_tre_mm": 21.349132,
+          "mean_tre_mm": 6.739006
+        },
+        "case26": {
+          "landmarks": 68,
+          "mean_initial_tre_mm": 25.329131,
+          "mean_tre_mm": 4.784733
+        },
+        "case28": {
+          "landmarks": 56,
+          "mean_initial_tre_mm": 38.686553,
+          "mean_tre_mm": 13.322711
+        },
+        "case29": {
+          "landmarks": 55,
+          "mean_initial_tre_mm": 33.598892,
+          "mean_tre_mm": 5.378058
+        },
+        "case3": {
+          "landmarks": 91,
+          "mean_initial_tre_mm": 6.669075,
+          "mean_tre_mm": 6.312889
+        },
+        "case30": {
+          "landmarks": 82,
+          "mean_initial_tre_mm": 15.260051,
+          "mean_tre_mm": 4.826749
+        },
+        "case31": {
+          "landmarks": 16,
+          "mean_initial_tre_mm": 125.139041,
+          "mean_tre_mm": 7.893601
+        },
+        "case32": {
+          "landmarks": 30,
+          "mean_initial_tre_mm": 37.53086,
+          "mean_tre_mm": 19.013073
+        },
+        "case33": {
+          "landmarks": 30,
+          "mean_initial_tre_mm": 14.864401,
+          "mean_tre_mm": 5.933375
+        },
+        "case34": {
+          "landmarks": 23,
+          "mean_initial_tre_mm": 32.099881,
+          "mean_tre_mm": 10.267095
+        },
+        "case35": {
+          "landmarks": 17,
+          "mean_initial_tre_mm": 55.116715,
+          "mean_tre_mm": 12.286583
+        },
+        "case36": {
+          "landmarks": 18,
+          "mean_initial_tre_mm": 25.224461,
+          "mean_tre_mm": 3.128943
+        },
+        "case37": {
+          "landmarks": 27,
+          "mean_initial_tre_mm": 12.865982,
+          "mean_tre_mm": 6.214865
+        },
+        "case38": {
+          "landmarks": 17,
+          "mean_initial_tre_mm": 145.798608,
+          "mean_tre_mm": 167.002638
+        },
+        "case39": {
+          "landmarks": 35,
+          "mean_initial_tre_mm": 17.645597,
+          "mean_tre_mm": 5.357418
+        },
+        "case4": {
+          "landmarks": 30,
+          "mean_initial_tre_mm": 8.694406,
+          "mean_tre_mm": 2.766165
+        },
+        "case40": {
+          "landmarks": 17,
+          "mean_initial_tre_mm": 92.067578,
+          "mean_tre_mm": 19.695633
+        },
+        "case5": {
+          "landmarks": 60,
+          "mean_initial_tre_mm": 10.485746,
+          "mean_tre_mm": 5.086656
+        },
+        "case6": {
+          "landmarks": 38,
+          "mean_initial_tre_mm": 20.318848,
+          "mean_tre_mm": 7.987416
+        },
+        "case8": {
+          "landmarks": 39,
+          "mean_initial_tre_mm": 27.966831,
+          "mean_tre_mm": 7.214919
+        },
+        "case9": {
+          "landmarks": 69,
+          "mean_initial_tre_mm": 11.552905,
+          "mean_tre_mm": 5.035571
+        }
+      },
+      "tre": {
+        "mean": 15.265139,
+        "std": 31.836511,
+        "tre30": 8.232597
+      }
+    }
+  },
+  "learn2reg_source": "https://github.com/MDL-UzL/L2R/blob/88475095e35442087a24439ff34ec09f54bc7dac/evaluation/evaluation.py",
+  "method": "Learn2Reg aggregation: per-case mean landmark TRE, then mean, population SD and 0.7 quantile (TRE30) over cases; primary landmark reading",
+  "not_reported": "SDlogJ (whole displacement fields were not saved)"
+}

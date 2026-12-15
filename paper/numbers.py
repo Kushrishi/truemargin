@@ -33,6 +33,12 @@ LE = "results/open_lung_learned/elastix.json"
 LU = "results/open_lung_learned/unigradicon.json"
 CAL = "results/open_lung_calibration/summary.json"
 TRE = "results/open_lung_tre/summary.json"
+ALS = "results/abdomen_liver_elastix/summary.json"
+ALT = "results/abdomen_liver_elastix/transfer.json"
+ALTRE = "results/abdomen_liver_tre/summary.json"
+ALEP = "results/error_predictor_v2/abdomen_liver.json"
+ALCT = "results/closure_test/abdomen_liver.json"
+ALLC = "results/learned_vs_constant/abdomen_liver.json"
 
 LDQ = "cohorts.ldq.primary.summary"
 POPI = "cohorts.popi.primary.summary"
@@ -596,6 +602,64 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("UgiPopiResNaurc", UGI, f"{POPI}.comparators.residual.median_normalized_aurc", ".2f"),
     ("UgiPopiJacNaurc", UGI, f"{POPI}.comparators.jacobian.median_normalized_aurc", ".2f"),
 ]
+
+
+def _abdomen_liver() -> list[tuple[str, str, str, str]]:
+    """Macros for the elastix abdomen and liver study (primary reading)."""
+    rows: list[tuple[str, str, str, str]] = []
+    for name, cohort in (("Abd", "abd"), ("Liv", "liv")):
+        s = f"cohorts.{cohort}.primary.summary"
+        t = f"transfer.{cohort}_primary"
+        k = f"cohorts.{cohort}:primary"
+        rows += [
+            (f"{name}Cases", ALS, f"{s}.assessable_cases", "int"),
+            (f"{name}Expected", ALS, f"{s}.expected_cases", "int"),
+            (f"{name}Landmarks", ALS, f"{s}.landmarks", "int"),
+            (f"{name}Rho", ALS, f"{s}.spread_median_rho", ".2f"),
+            (f"{name}RhoLo", ALS, f"{s}.spread_median_rho_95.0", ".2f"),
+            (f"{name}RhoHi", ALS, f"{s}.spread_median_rho_95.1", ".2f"),
+            (f"{name}Pos", ALS, f"{s}.spread_positive_cases", "int"),
+            (f"{name}IceRho", ALS, f"{s}.comparators.ice.median_rho", ".2f"),
+            (f"{name}ResRho", ALS, f"{s}.comparators.residual.median_rho", ".2f"),
+            (f"{name}JacRho", ALS, f"{s}.comparators.jacobian.median_rho", ".2f"),
+            (f"{name}Naurc", ALS, f"{s}.spread_median_normalized_aurc", ".2f"),
+            (f"{name}IceNaurc", ALS, f"{s}.comparators.ice.median_normalized_aurc", ".2f"),
+            (f"{name}IceDiff", ALS, f"{s}.comparators.ice.spread_minus_comparator_median", ".2f"),
+            (f"{name}IceLo", ALS, f"{s}.comparators.ice.spread_minus_comparator_95.0", ".2f"),
+            (f"{name}IceHi", ALS, f"{s}.comparators.ice.spread_minus_comparator_95.1", ".2f"),
+            (f"{name}CovMean", ALT, f"{t}.spread.90.mean_case_coverage", "%"),
+            (f"{name}CovLo", ALT, f"{t}.spread.90.mean_case_coverage_ci95.0", "%"),
+            (f"{name}CovHi", ALT, f"{t}.spread.90.mean_case_coverage_ci95.1", "%"),
+            (f"{name}CovMin", ALT, f"{t}.spread.90.min_case_coverage", "%"),
+            (f"{name}Radius", ALT, f"{t}.spread.90.median_case_radius_mm", ".1f"),
+            (f"{name}ConstCovMean", ALT, f"{t}.constant.90.mean_case_coverage", "%"),
+            (f"{name}TreCases", ALTRE, f"cohorts.{cohort}.cases", "int"),
+            (f"{name}TreInit", ALTRE, f"cohorts.{cohort}.initial_tre.mean", ".2f"),
+            (f"{name}TreMean", ALTRE, f"cohorts.{cohort}.tre.mean", ".2f"),
+            (f"{name}TreSd", ALTRE, f"cohorts.{cohort}.tre.std", ".2f"),
+            (f"{name}TreThirty", ALTRE, f"cohorts.{cohort}.tre.tre30", ".2f"),
+            (f"{name}ForestDiff", ALEP, f"{k}.v2_minus_spread_rho.median", ".2f"),
+            (f"{name}ForestLo", ALEP, f"{k}.v2_minus_spread_rho.median_95.0", ".2f"),
+            (f"{name}ForestHi", ALEP, f"{k}.v2_minus_spread_rho.median_95.1", ".2f"),
+            (
+                f"{name}SharpRatio",
+                ALLC,
+                f"{k}.primary_log_mean_radius_ratio_grouped_to_constant.median_ratio",
+                ".2f",
+            ),
+            (f"{name}FlagRatio", ALCT, f"{k}.landmark_flagged_vs_unflagged.median_ratio", ".2f"),
+        ]
+    for name, reading in (("LivOne", "sensitivity_one_based"), ("LivZ", "sensitivity_z_one_based")):
+        s = f"cohorts.liv.{reading}.summary"
+        rows += [
+            (f"{name}Rho", ALS, f"{s}.spread_median_rho", ".2f"),
+            (f"{name}RhoLo", ALS, f"{s}.spread_median_rho_95.0", ".2f"),
+            (f"{name}RhoHi", ALS, f"{s}.spread_median_rho_95.1", ".2f"),
+        ]
+    return rows
+
+
+SPEC += _abdomen_liver()
 
 
 def lookup(data: Any, path: str) -> Any:

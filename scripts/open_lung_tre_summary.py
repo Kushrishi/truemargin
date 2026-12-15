@@ -4,6 +4,7 @@ Usage::
 
     python scripts/open_lung_tre_summary.py           # write results/open_lung_tre/summary.json
     python scripts/open_lung_tre_summary.py --check   # exit 1 if the saved file is out of date
+    python scripts/open_lung_tre_summary.py --abdomen-liver [--check]   # abdomen/liver study
 
 Learn2Reg (Hering et al., IEEE TMI 2023) scores lung CT registration by target
 registration error (TRE). Its evaluation code (github.com/MDL-UzL/L2R,
@@ -138,6 +139,37 @@ def build() -> dict[str, Any]:
     return out
 
 
+AL_OUT = os.path.join(ROOT, "results", "abdomen_liver_tre", "summary.json")
+AL_DIR = "results/abdomen_liver_elastix"
+
+
+def build_abdomen_liver() -> dict[str, Any]:
+    """Same aggregation for the elastix abdomen and liver study (primary reading)."""
+    expected = json.load(open(os.path.join(ROOT, AL_DIR, "cohorts.json")))
+    out: dict[str, Any] = {
+        "method": (
+            "Learn2Reg aggregation: per-case mean landmark TRE, then mean, population SD and "
+            "0.7 quantile (TRE30) over cases; primary landmark reading"
+        ),
+        "learn2reg_source": L2R_SOURCE,
+        "not_reported": "SDlogJ (whole displacement fields were not saved)",
+        "cohorts": {},
+    }
+    for cohort in ("abd", "liv"):
+        kept, _ = case_means(AL_DIR, cohort)
+        tre = [v["mean_tre_mm"] for v in kept.values()]
+        initial = [v["mean_initial_tre_mm"] for v in kept.values()]
+        out["cohorts"][cohort] = {
+            "cases": len(kept),
+            "left_out": sorted(set(expected[cohort]) - set(kept)),
+            "landmarks": sum(v["landmarks"] for v in kept.values()),
+            "tre": learn2reg_aggregate(tre),
+            "initial_tre": learn2reg_aggregate(initial),
+            "per_case": kept,
+        }
+    return out
+
+
 def _rounded(obj: Any) -> Any:
     if isinstance(obj, float):
         return round(obj, 6) if math.isfinite(obj) else None
@@ -151,8 +183,13 @@ def _rounded(obj: Any) -> Any:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail if the saved summary is stale")
+    parser.add_argument("--abdomen-liver", action="store_true", help="the abdomen/liver study")
     args = parser.parse_args(argv)
-    text = json.dumps(_rounded(build()), indent=2, sort_keys=True) + "\n"
+    global OUT
+    if args.abdomen_liver:
+        OUT = AL_OUT
+    data = build_abdomen_liver() if args.abdomen_liver else build()
+    text = json.dumps(_rounded(data), indent=2, sort_keys=True) + "\n"
     if args.check:
         saved = open(OUT).read() if os.path.exists(OUT) else ""
         if saved != text:
