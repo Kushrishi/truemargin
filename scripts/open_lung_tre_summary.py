@@ -4,7 +4,7 @@ Usage::
 
     python scripts/open_lung_tre_summary.py           # write results/open_lung_tre/summary.json
     python scripts/open_lung_tre_summary.py --check   # exit 1 if the saved file is out of date
-    python scripts/open_lung_tre_summary.py --abdomen-liver [--check]   # elastix abdomen/liver study
+    python scripts/open_lung_tre_summary.py --abdomen-liver [--check]   # abdomen/liver study
 
 Learn2Reg (Hering et al., IEEE TMI 2023) scores lung CT registration by target
 registration error (TRE). Its evaluation code (github.com/MDL-UzL/L2R,
