@@ -92,7 +92,7 @@ Lung-DIR-QA~\cite{criscuolo2024ldq}: 30 breath-hold CT pairs with 593 to 2{,}135
 vessel-bifurcation landmarks per case, produced by a registration-assisted
 pipeline. POPI~\cite{vandemeulebroucke2011popi}: six 4DCT cases, about 100
 landmarks each, exhale fixed. \slot{Abdominal-DIR-QA (30 pairs) and Liver-DIR-QA
-(40 pairs)~\cite{criscuolo2024abdomen}; zero-based landmark reading; liver
+(40 pairs)~\cite{criscuolo2024abdomen,zhang2024liver}; zero-based landmark reading; liver
 convention unconfirmed, two sensitivity readings}. Cohorts are never pooled. All
 analysis uses a 2\,mm isotropic grid on the fixed-image lattice.
 
@@ -158,6 +158,41 @@ uniGradICON completed every case. The baseline lost one POPI case to the job
 time limit, and two elastix cases stopped when their runners shut down (we infer memory exhaustion) and are not assessable. With five cases, an
 interval excludes zero whenever all paired differences share a sign, so POPI
 verdicts are weak. \slot{abdomen and liver accuracy}
+
+Table~\ref{tab:tre} reports the same errors in the Learn2Reg
+form~\cite{hering2023learn2reg}. On the \TreCommonCases{} Lung-DIR-QA cases that
+all three backbones completed, mean TRE was \TreCommonBaseMean{}, \TreCommonElxMean{}
+and \TreCommonUgiMean{}~mm (baseline, elastix, uniGradICON) and TRE30 was
+\TreCommonBaseThirty{}, \TreCommonElxThirty{} and \TreCommonUgiThirty{}~mm. Means
+sit above the medians quoted above because a few cases have large errors.
+
+\begin{table}[t]
+\centering
+\caption{Target registration error (mm) aggregated as Learn2Reg
+does~\cite{hering2023learn2reg}: the mean landmark error of each case, then the
+mean $\pm$ SD over cases and TRE30, the 0.7 quantile of the case means (the case
+value only the worst 30\% of cases exceed). Initial: before registration. Case
+sets differ between rows. SDlogJ is not given because whole displacement fields
+were not saved. These cohorts are not Learn2Reg's, so the values cannot be set
+against its leaderboard.}
+\label{tab:tre}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Backbone & Data (cases) & Initial & TRE mean $\pm$ SD & TRE30 \\
+\midrule
+Baseline & LDQ (\TreBaseLdqCases) & \TreBaseLdqInit & \TreBaseLdqMean{} $\pm$ \TreBaseLdqSd & \TreBaseLdqThirty \\
+Elastix & LDQ (\TreElxLdqCases) & \TreElxLdqInit & \TreElxLdqMean{} $\pm$ \TreElxLdqSd & \TreElxLdqThirty \\
+uniGradICON & LDQ (\TreUgiLdqCases) & \TreUgiLdqInit & \TreUgiLdqMean{} $\pm$ \TreUgiLdqSd & \TreUgiLdqThirty \\
+Baseline & POPI (\TreBasePopiCases) & \TreBasePopiInit & \TreBasePopiMean{} $\pm$ \TreBasePopiSd & \TreBasePopiThirty \\
+Elastix & POPI (\TreElxPopiCases) & \TreElxPopiInit & \TreElxPopiMean{} $\pm$ \TreElxPopiSd & \TreElxPopiThirty \\
+uniGradICON & POPI (\TreUgiPopiCases) & \TreUgiPopiInit & \TreUgiPopiMean{} $\pm$ \TreUgiPopiSd & \TreUgiPopiThirty \\
+Elastix & Abdomen & \slot{} & & \\
+Elastix & Liver & \slot{} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Ranking}
 Table~\ref{tab:ranking} gives the primary endpoint. With both offset ensembles, the

@@ -243,6 +243,38 @@ on a GitHub-hosted CPU runner with four threads; an elastix member took about 20
 for each direction. The network completed the two cases that one or both classical
 backbones could not.
 
+Table~\ref{tab:tre} reports the same errors in the Learn2Reg
+form~\cite{hering2023learn2reg}. On the \TreCommonCases{} Lung-DIR-QA cases that
+all three backbones completed, mean TRE was \TreCommonBaseMean{}, \TreCommonElxMean{}
+and \TreCommonUgiMean{}~mm (baseline, elastix, uniGradICON) and TRE30 was
+\TreCommonBaseThirty{}, \TreCommonElxThirty{} and \TreCommonUgiThirty{}~mm. Means
+sit above the medians quoted above because a few cases have large errors.
+
+\begin{table}[t]
+\centering
+\caption{Target registration error (mm) aggregated as Learn2Reg
+does~\cite{hering2023learn2reg}: the mean landmark error of each case, then the
+mean $\pm$ SD over cases and TRE30, the 0.7 quantile of the case means (the case
+value only the worst 30\% of cases exceed). Initial: before registration. Case
+sets differ between rows. SDlogJ is not given because whole displacement fields
+were not saved. These cohorts are not Learn2Reg's, so the values cannot be set
+against its leaderboard.}
+\label{tab:tre}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Backbone & Data (cases) & Initial & TRE mean $\pm$ SD & TRE30 \\
+\midrule
+Baseline & LDQ (\TreBaseLdqCases) & \TreBaseLdqInit & \TreBaseLdqMean{} $\pm$ \TreBaseLdqSd & \TreBaseLdqThirty \\
+Elastix & LDQ (\TreElxLdqCases) & \TreElxLdqInit & \TreElxLdqMean{} $\pm$ \TreElxLdqSd & \TreElxLdqThirty \\
+uniGradICON & LDQ (\TreUgiLdqCases) & \TreUgiLdqInit & \TreUgiLdqMean{} $\pm$ \TreUgiLdqSd & \TreUgiLdqThirty \\
+Baseline & POPI (\TreBasePopiCases) & \TreBasePopiInit & \TreBasePopiMean{} $\pm$ \TreBasePopiSd & \TreBasePopiThirty \\
+Elastix & POPI (\TreElxPopiCases) & \TreElxPopiInit & \TreElxPopiMean{} $\pm$ \TreElxPopiSd & \TreElxPopiThirty \\
+uniGradICON & POPI (\TreUgiPopiCases) & \TreUgiPopiInit & \TreUgiPopiMean{} $\pm$ \TreUgiPopiSd & \TreUgiPopiThirty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Spread ranks landmark error}
 Table~\ref{tab:ranking} gives the primary endpoint. With the baseline, spread
 ranked error better than chance but moderately, and beat only displacement size.
@@ -335,6 +367,62 @@ Elastix & LDQ & \LeLdqRho & \LeLdqSpreadRho & \LeLdqIceRho & \LeLdqVsSpread{} [\
 Elastix & POPI & \LePopiRho & \LePopiSpreadRho & \LePopiIceRho & \LePopiVsSpread{} [\LePopiVsSpreadLo, \LePopiVsSpreadHi] & \LePopiVsIce{} [\LePopiVsIceLo, \LePopiVsIceHi] & \LePopiMae & \LePopiMaeConst \\
 uniGradICON & LDQ & \LuLdqRho & \LuLdqSpreadRho & \LuLdqIceRho & \LuLdqVsSpread{} [\LuLdqVsSpreadLo, \LuLdqVsSpreadHi] & \LuLdqVsIce{} [\LuLdqVsIceLo, \LuLdqVsIceHi] & \LuLdqMae & \LuLdqMaeConst \\
 uniGradICON & POPI & \LuPopiRho & \LuPopiSpreadRho & \LuPopiIceRho & \LuPopiVsSpread{} [\LuPopiVsSpreadLo, \LuPopiVsSpreadHi] & \LuPopiVsIce{} [\LuPopiVsIceLo, \LuPopiVsIceHi] & \LuPopiMae & \LuPopiMaeConst \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error bars scored as in a recent closed-form method}\label{sec:errorbars}
+This analysis is exploratory: it was defined after the ranking results were
+known and was not in the frozen protocols. Ruggieri et al.~\cite{ruggieri2026closedform}
+fitted a closed-form error bar to real landmarks, including Lung-DIR-QA, and
+scored it by landmark calibration error (LECE~\cite{smolders2023lece}) and
+Spearman correlation. We scored scaled error bars in a similar way, using our own
+code, not theirs. Each signal $s$ became $\sigma=f s$, with $\sigma$ read as the
+RMS of the 3-D error distance and $f$ fitted to minimise LECE (0.25~mm bins) on
+four folds of a five-fold split by patient, then scored on the fifth. Held-out
+log-likelihood treats the 3-D error as isotropic Gaussian. Following the
+comparator, the main rows keep cases with RMS error up to 10~mm (dropping 8 of 29
+elastix and 3 of 30 uniGradICON cases); all-case results are in the summary
+file.
+
+Table~\ref{tab:errorbar} gives the result. On the 10~mm subset, the constant
+error bar's LECE (\CalElxLdqConstLece{} and \CalUgiLdqConstLece~mm) falls within
+the \CalRefLeceLo--\CalRefLeceHi~mm reference range quoted
+by~\cite{ruggieri2026closedform}, although disagreement's was lower; on all
+cases the constant's LECE was \CalElxAllConstLece{} and \CalUgiAllConstLece~mm.
+So LECE alone does not separate a useful error bar from a constant one here.
+Held-out likelihood separated them more clearly: the disagreement error bar beat
+a constant in \CalElxAllSpreadBetter{} of \CalElxAllCases{} (elastix) and
+\CalUgiAllSpreadBetter{} of \CalUgiAllCases{} (uniGradICON) cases, and in
+\CalElxLdqSpreadBetter{} of \CalElxLdqCases{} and \CalUgiLdqSpreadBetter{} of
+\CalUgiLdqCases{} on the subset. The round-trip error bar was poorly calibrated
+with elastix but had the lowest LECE with uniGradICON. The comparator's
+correlations come from its abstract, which does not say whether they are
+within-case or pooled, so we do not rank the two methods against each other.
+
+\begin{table}[t]
+\centering
+\caption{Error bars scored with the metrics named by~\cite{ruggieri2026closedform}: held-out LECE (mm,
+lower is better), mean held-out log-likelihood per landmark, cases where the
+likelihood beats a constant error bar, and within-case median Spearman.
+Lung-DIR-QA cases with RMS error up to 10\,mm. Exploratory. $^{*}$The comparator's
+correlations come from its abstract, which does not say whether they are
+within-case or pooled.}
+\label{tab:errorbar}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Backbone & Error bar & LECE & Log-lik. & Beats const. & Spearman \\
+\midrule
+Elastix (\CalElxLdqCases) & Disagreement & \CalElxLdqSpreadLece & \CalElxLdqSpreadLl & \CalElxLdqSpreadBetter & \CalElxLdqSpreadRho \\
+ & Round trip (ICE) & \CalElxLdqRtLece & \CalElxLdqRtLl & \CalElxLdqRtBetter & \CalElxLdqRtRho \\
+ & Constant & \CalElxLdqConstLece & \CalElxLdqConstLl & -- & -- \\
+uniGradICON (\CalUgiLdqCases) & Disagreement & \CalUgiLdqSpreadLece & \CalUgiLdqSpreadLl & \CalUgiLdqSpreadBetter & \CalUgiLdqSpreadRho \\
+ & Round trip (ICE) & \CalUgiLdqRtLece & \CalUgiLdqRtLl & \CalUgiLdqRtBetter & \CalUgiLdqRtRho \\
+ & Constant & \CalUgiLdqConstLece & \CalUgiLdqConstLl & -- & -- \\
+\midrule
+\multicolumn{2}{l}{Closed-form~\cite{ruggieri2026closedform}, abstract} & \multicolumn{3}{l}{not comparable} & \CalRefRhoLo{} to \CalRefRhoHi$^{*}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
