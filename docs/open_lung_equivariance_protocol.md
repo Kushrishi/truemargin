@@ -16,11 +16,11 @@ v2 HTML). It perturbs the moving image with known transforms, registers each
 perturbed pair with the same pretrained network, maps every prediction back to
 the original frame, and uses the spread as uncertainty. Its evaluation uses
 simulated or ANTs-derived ground truth (per-case Spearman about 0.5 on brain and
-0.47 on one abdomen case). It reports no expert-landmark evaluation, and no code
+0.47 on one abdomen case). It reports no evaluation on expert-checked landmarks, and no code
 was found.
 
 This study runs that method, with its published settings, on the network and the
-expert landmarks of the [learned study](open_lung_learned_protocol.md), and asks:
+expert-checked landmarks of the [learned study](open_lung_learned_protocol.md), and asks:
 
 1. Does the published method rank uniGradICON's own landmark error better than
    the nine-member offset ensemble already reported for the same network?
@@ -79,7 +79,7 @@ frozen there, sign test).
 
 A verdict is claimed only when its interval excludes zero. A result in either
 direction is reported. If an arm does not beat the offset ensemble, the report
-says that the published method did not improve ranking on expert landmarks in
+says that the published method did not improve ranking on expert-checked landmarks in
 this setting.
 
 ## Known limits, fixed now
