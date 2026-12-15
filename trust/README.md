@@ -10,6 +10,10 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does it beat a simpler round-trip check?](#lung-vs-simple-check) | Unclear | Level 4, independent data |
 | [With a pretrained AI registration, does disagreement beat the round-trip check?](#lung-ai-registration) | Shown | Level 4, independent data |
 | [Does a trained model of all the signals beat disagreement alone?](#lung-trained-combination) | Unclear | Level 4, independent data |
+| [Does disagreement point to where an abdominal alignment is wrong?](#abdomen-landmarks) | Shown | Level 4, independent data |
+| [On new organs, does a model trained on lung beat disagreement alone?](#abdomen-trained-combination) | Shown | Level 4, independent data |
+| [At the same coverage, is the error bar tighter than one fixed radius?](#sharper-than-constant) | Shown | Level 4, independent data |
+| [Does an error radius fitted on lung work on abdomen and liver?](#radius-transfer) | Not shown | Level 4, independent data |
 | [Is disagreement a usable error bar, scored like the newest published method?](#lung-error-bar) | Shown | Level 3, held-out data |
 | [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
@@ -41,7 +45,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −0.02: median paired difference in correlation, disagreement minus round-trip check |
 | Uncertainty | 95% interval: −0.05 to 0.01 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): the same 29 Lung-DIR-QA cases. Plan fixed before the result was seen. |
-| Does not show | The interval rules out a large advantage either way, not a small one. |
+| Does not show | The interval rules out a large advantage either way, not a small one. The same held on abdomen and liver (differences −0.01 to +0.01). |
 | Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
 
 <a id="lung-ai-registration"></a>
@@ -69,8 +73,64 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.04: median paired difference in correlation on held-out cases, forest minus disagreement (uniGradICON registration) |
 | Uncertainty | 95% interval: −0.01 to 0.12 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): 15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases. Plan fixed before the result was seen. |
-| Does not show | With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind. Five hand-made features; not the published models of Sokooti et al. Trained and tested on one dataset. |
+| Does not show | With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind. Five hand-made features; not the published models of Sokooti et al. Trained and tested on one dataset. On abdomen and liver, in a pre-registered test, a newer trained model did beat disagreement alone: see abdomen-trained-combination. |
 | Details | [docs/open_lung_learned_result.md](../docs/open_lung_learned_result.md) |
+
+<a id="abdomen-landmarks"></a>
+
+## Does disagreement point to where an abdominal alignment is wrong?
+
+**Shown.** Yes, on a new body region and a fresh, pre-registered test. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.
+
+| | |
+| --- | --- |
+| Number | 0.67: median, across abdominal cases, of the Spearman correlation between disagreement and landmark error |
+| Uncertainty | 95% interval: 0.61 to 0.76 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen. Plan fixed before the result was seen. |
+| Does not show | The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments. Liver median correlation 0.46 (0.31 to 0.56). The simpler round-trip check ranked about as well on both organs. Ranking is not accuracy. |
+| Details | [docs/abdomen_liver_elastix_result.md](../docs/abdomen_liver_elastix_result.md) |
+
+<a id="abdomen-trained-combination"></a>
+
+## On new organs, does a model trained on lung beat disagreement alone?
+
+**Shown.** Yes. A random forest trained only on lung cases ranked abdominal and liver landmark errors better than disagreement alone, in a test fixed before these organs were opened.
+
+| | |
+| --- | --- |
+| Number | 0.05: median paired difference in per-case correlation, trained model minus disagreement, abdomen |
+| Uncertainty | 95% interval: 0.02 to 0.09 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen; the model saw lung cases only. Plan fixed before the result was seen. |
+| Does not show | Liver: +0.12 (0.03 to 0.19). Its millimetre estimates were less accurate than the earlier version's on both organs. Not better than the earlier version (v1) at ranking. |
+| Details | [docs/abdomen_liver_elastix_result.md](../docs/abdomen_liver_elastix_result.md) |
+
+<a id="sharper-than-constant"></a>
+
+## At the same coverage, is the error bar tighter than one fixed radius?
+
+**Shown.** On abdomen, yes: calibrated to cover about 90% of landmarks, the disagreement-based radius was on average three quarters the size of a fixed radius. On liver there was no gain.
+
+| | |
+| --- | --- |
+| Number | 0.75: median per-case ratio of mean radius, disagreement-based (by quintile) over fixed, abdomen, both at matched coverage |
+| Uncertainty | None given: The result file stores the interval as a log ratio (−0.50 to −0.18), which is 0.60 to 0.84 as a ratio; 22 of 27 cases were narrower |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen; radii calibrated leaving each case out. Plan fixed before the result was seen. |
+| Does not show | Liver: 0.98, interval includes no gain. Both bars are calibrated on the same organ, leaving each case out; this is not transfer from lung. Coverage in the worst fifth of landmarks was no better than a fixed radius. |
+| Details | [docs/learned_vs_constant_protocol.md](../docs/learned_vs_constant_protocol.md) |
+
+<a id="radius-transfer"></a>
+
+## Does an error radius fitted on lung work on abdomen and liver?
+
+**Not shown.** Not on abdomen: a 90% radius fitted on lung covered 79% of abdominal landmark errors per case. On liver it held (90%).
+
+| | |
+| --- | --- |
+| Number | 0.79: mean per-case coverage of the lung-fitted 90% radius, abdomen |
+| Uncertainty | 95% interval: 0.70 to 0.86 (case bootstrap, 2,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen. Plan fixed before the result was seen. |
+| Does not show | Liver 0.90 (0.82 to 0.96), holding under all three readings. The worst abdominal case was covered 18% of the time. Radii are wide (median about 18 mm) because the lung settings register abdomen poorly. |
+| Details | [docs/abdomen_liver_elastix_result.md](../docs/abdomen_liver_elastix_result.md) |
 
 <a id="lung-error-bar"></a>
 
@@ -111,7 +171,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 3.9 mm: median radius at a 90% coverage target, Prostate-3T held-out anatomies |
 | Uncertainty | Middle half of anatomies: 3.2 to 4.8 mm (interquartile range of per-anatomy median radii) |
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): known synthetic warps; 30 calibration and 30 held-out prostate MRI anatomies. Plan fixed before the result was seen. |
-| Does not show | Coverage was checked only on synthetic warps. Not tested on real landmarks. |
+| Does not show | Coverage was checked only on synthetic warps. Not tested on real landmarks. Superseded by tests on real landmarks: see radius-transfer and sharper-than-constant. |
 | Details | [docs/m6_phase_b_evaluation_result.md](../docs/m6_phase_b_evaluation_result.md) |
 
 ## Evidence levels

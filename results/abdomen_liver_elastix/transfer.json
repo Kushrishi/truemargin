@@ -1,0 +1,822 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261215
+  },
+  "fit": {
+    "constant": {
+      "cases": 29,
+      "threshold_90": 19.312979,
+      "threshold_95": 35.501035
+    },
+    "displacement": {
+      "cases": 29,
+      "threshold_90": 1.2212131858996857,
+      "threshold_95": 2.2872342227958695
+    },
+    "ice": {
+      "cases": 29,
+      "threshold_90": 5.430457977635858,
+      "threshold_95": 10.127564894932016
+    },
+    "spread": {
+      "cases": 29,
+      "threshold_90": 18.951658031812944,
+      "threshold_95": 34.84960403532082
+    }
+  },
+  "fit_cohort": "ldq (elastix lung study, primary reading)",
+  "in_domain_reference": {
+    "abd_primary": {
+      "constant": {
+        "90": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 0.8997,
+          "mean_case_coverage_ci95": [
+            0.7658,
+            1.0
+          ],
+          "median_case_radius_mm": 49.793,
+          "min_case_coverage": 0.2821
+        },
+        "95": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 0.9102,
+          "mean_case_coverage_ci95": [
+            0.8264,
+            0.9797
+          ],
+          "median_case_radius_mm": 56.363,
+          "min_case_coverage": 0.569
+        },
+        "95": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 13,
+          "landmarks": 731,
+          "mean_case_coverage": 0.9169,
+          "mean_case_coverage_ci95": [
+            0.877,
+            0.9551
+          ],
+          "median_case_radius_mm": 29.288,
+          "min_case_coverage": 0.7949
+        },
+        "95": {
+          "cases": 13,
+          "landmarks": 731,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 0.9521,
+          "mean_case_coverage_ci95": [
+            0.8716,
+            1.0
+          ],
+          "median_case_radius_mm": 35.407,
+          "min_case_coverage": 0.5
+        },
+        "95": {
+          "cases": 13,
+          "landmarks": 732,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      }
+    },
+    "liv_primary": {
+      "constant": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.857,
+          "mean_case_coverage_ci95": [
+            0.7094,
+            0.9743
+          ],
+          "median_case_radius_mm": 22.411,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.8765,
+          "mean_case_coverage_ci95": [
+            0.7379,
+            0.9762
+          ],
+          "median_case_radius_mm": 27.34,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9011,
+          "mean_case_coverage_ci95": [
+            0.8286,
+            0.9606
+          ],
+          "median_case_radius_mm": 23.714,
+          "min_case_coverage": 0.4211
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9543,
+          "mean_case_coverage_ci95": [
+            0.9021,
+            0.9924
+          ],
+          "median_case_radius_mm": 23.484,
+          "min_case_coverage": 0.5882
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      }
+    },
+    "liv_sensitivity_one_based": {
+      "constant": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.8637,
+          "mean_case_coverage_ci95": [
+            0.719,
+            0.9766
+          ],
+          "median_case_radius_mm": 23.196,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.8836,
+          "mean_case_coverage_ci95": [
+            0.7452,
+            0.9833
+          ],
+          "median_case_radius_mm": 27.645,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9053,
+          "mean_case_coverage_ci95": [
+            0.8345,
+            0.9632
+          ],
+          "median_case_radius_mm": 24.144,
+          "min_case_coverage": 0.4474
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9576,
+          "mean_case_coverage_ci95": [
+            0.9073,
+            0.9941
+          ],
+          "median_case_radius_mm": 24.881,
+          "min_case_coverage": 0.5882
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      }
+    },
+    "liv_sensitivity_z_one_based": {
+      "constant": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.8637,
+          "mean_case_coverage_ci95": [
+            0.719,
+            0.9766
+          ],
+          "median_case_radius_mm": 22.944,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.8793,
+          "mean_case_coverage_ci95": [
+            0.7393,
+            0.9793
+          ],
+          "median_case_radius_mm": 27.034,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9068,
+          "mean_case_coverage_ci95": [
+            0.8373,
+            0.9615
+          ],
+          "median_case_radius_mm": 24.358,
+          "min_case_coverage": 0.4474
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 0.9544,
+          "mean_case_coverage_ci95": [
+            0.9035,
+            0.9915
+          ],
+          "median_case_radius_mm": 23.953,
+          "min_case_coverage": 0.5882
+        },
+        "95": {
+          "cases": 20,
+          "landmarks": 1131,
+          "mean_case_coverage": 1.0,
+          "mean_case_coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "median_case_radius_mm": null,
+          "min_case_coverage": 1.0
+        }
+      }
+    }
+  },
+  "nominal": [
+    0.9,
+    0.95
+  ],
+  "protocol": "docs/abdomen_liver_elastix_protocol.md",
+  "transfer": {
+    "abd_primary": {
+      "constant": {
+        "90": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.6941,
+          "mean_case_coverage_ci95": [
+            0.5773,
+            0.8068
+          ],
+          "median_case_radius_mm": 19.313,
+          "min_case_coverage": 0.0769
+        },
+        "95": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.8572,
+          "mean_case_coverage_ci95": [
+            0.7711,
+            0.9395
+          ],
+          "median_case_radius_mm": 35.501,
+          "min_case_coverage": 0.1282
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.8372,
+          "mean_case_coverage_ci95": [
+            0.7514,
+            0.9095
+          ],
+          "median_case_radius_mm": 25.176,
+          "min_case_coverage": 0.1552
+        },
+        "95": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.9549,
+          "mean_case_coverage_ci95": [
+            0.9169,
+            0.9859
+          ],
+          "median_case_radius_mm": 47.153,
+          "min_case_coverage": 0.6034
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 27,
+          "landmarks": 1683,
+          "mean_case_coverage": 0.9512,
+          "mean_case_coverage_ci95": [
+            0.9295,
+            0.9699
+          ],
+          "median_case_radius_mm": 44.357,
+          "min_case_coverage": 0.8205
+        },
+        "95": {
+          "cases": 27,
+          "landmarks": 1683,
+          "mean_case_coverage": 0.9891,
+          "mean_case_coverage_ci95": [
+            0.9811,
+            0.9953
+          ],
+          "median_case_radius_mm": 82.724,
+          "min_case_coverage": 0.9231
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.7857,
+          "mean_case_coverage_ci95": [
+            0.7032,
+            0.8625
+          ],
+          "median_case_radius_mm": 17.755,
+          "min_case_coverage": 0.1818
+        },
+        "95": {
+          "cases": 27,
+          "landmarks": 1684,
+          "mean_case_coverage": 0.9447,
+          "mean_case_coverage_ci95": [
+            0.8984,
+            0.9813
+          ],
+          "median_case_radius_mm": 32.65,
+          "min_case_coverage": 0.4318
+        }
+      }
+    },
+    "liv_primary": {
+      "constant": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.8844,
+          "mean_case_coverage_ci95": [
+            0.7884,
+            0.9586
+          ],
+          "median_case_radius_mm": 19.313,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9389,
+          "mean_case_coverage_ci95": [
+            0.8574,
+            0.9969
+          ],
+          "median_case_radius_mm": 35.501,
+          "min_case_coverage": 0.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.926,
+          "mean_case_coverage_ci95": [
+            0.8513,
+            0.9811
+          ],
+          "median_case_radius_mm": 29.193,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9724,
+          "mean_case_coverage_ci95": [
+            0.9201,
+            0.9993
+          ],
+          "median_case_radius_mm": 54.676,
+          "min_case_coverage": 0.0588
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.988,
+          "mean_case_coverage_ci95": [
+            0.9801,
+            0.994
+          ],
+          "median_case_radius_mm": 41.624,
+          "min_case_coverage": 0.8947
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9995,
+          "mean_case_coverage_ci95": [
+            0.9986,
+            1.0
+          ],
+          "median_case_radius_mm": 77.628,
+          "min_case_coverage": 0.9833
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.898,
+          "mean_case_coverage_ci95": [
+            0.8242,
+            0.9597
+          ],
+          "median_case_radius_mm": 16.983,
+          "min_case_coverage": 0.25
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9735,
+          "mean_case_coverage_ci95": [
+            0.9437,
+            0.9964
+          ],
+          "median_case_radius_mm": 31.229,
+          "min_case_coverage": 0.6471
+        }
+      }
+    },
+    "liv_sensitivity_one_based": {
+      "constant": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.8843,
+          "mean_case_coverage_ci95": [
+            0.7892,
+            0.9578
+          ],
+          "median_case_radius_mm": 19.313,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9389,
+          "mean_case_coverage_ci95": [
+            0.8574,
+            0.9969
+          ],
+          "median_case_radius_mm": 35.501,
+          "min_case_coverage": 0.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9274,
+          "mean_case_coverage_ci95": [
+            0.8516,
+            0.9828
+          ],
+          "median_case_radius_mm": 28.873,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9704,
+          "mean_case_coverage_ci95": [
+            0.9152,
+            0.9991
+          ],
+          "median_case_radius_mm": 54.076,
+          "min_case_coverage": 0.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9894,
+          "mean_case_coverage_ci95": [
+            0.9824,
+            0.9949
+          ],
+          "median_case_radius_mm": 42.573,
+          "min_case_coverage": 0.9211
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9984,
+          "mean_case_coverage_ci95": [
+            0.9963,
+            1.0
+          ],
+          "median_case_radius_mm": 79.397,
+          "min_case_coverage": 0.971
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.8978,
+          "mean_case_coverage_ci95": [
+            0.8222,
+            0.9605
+          ],
+          "median_case_radius_mm": 17.175,
+          "min_case_coverage": 0.1667
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9724,
+          "mean_case_coverage_ci95": [
+            0.9387,
+            0.9975
+          ],
+          "median_case_radius_mm": 31.582,
+          "min_case_coverage": 0.5833
+        }
+      }
+    },
+    "liv_sensitivity_z_one_based": {
+      "constant": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.8861,
+          "mean_case_coverage_ci95": [
+            0.7918,
+            0.9589
+          ],
+          "median_case_radius_mm": 19.313,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9389,
+          "mean_case_coverage_ci95": [
+            0.8574,
+            0.9969
+          ],
+          "median_case_radius_mm": 35.501,
+          "min_case_coverage": 0.0
+        }
+      },
+      "displacement": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9273,
+          "mean_case_coverage_ci95": [
+            0.8511,
+            0.9824
+          ],
+          "median_case_radius_mm": 29.113,
+          "min_case_coverage": 0.0
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9704,
+          "mean_case_coverage_ci95": [
+            0.9152,
+            0.9991
+          ],
+          "median_case_radius_mm": 54.526,
+          "min_case_coverage": 0.0
+        }
+      },
+      "ice": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9894,
+          "mean_case_coverage_ci95": [
+            0.9826,
+            0.9949
+          ],
+          "median_case_radius_mm": 40.848,
+          "min_case_coverage": 0.9211
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9988,
+          "mean_case_coverage_ci95": [
+            0.9969,
+            1.0
+          ],
+          "median_case_radius_mm": 76.179,
+          "min_case_coverage": 0.971
+        }
+      },
+      "spread": {
+        "90": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.8948,
+          "mean_case_coverage_ci95": [
+            0.8182,
+            0.9594
+          ],
+          "median_case_radius_mm": 17.023,
+          "min_case_coverage": 0.1667
+        },
+        "95": {
+          "cases": 37,
+          "landmarks": 2062,
+          "mean_case_coverage": 0.9729,
+          "mean_case_coverage_ci95": [
+            0.9401,
+            0.9975
+          ],
+          "median_case_radius_mm": 31.304,
+          "min_case_coverage": 0.6
+        }
+      }
+    }
+  }
+}
