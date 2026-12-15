@@ -38,7 +38,9 @@ published numbers. Two questions:
 
 ## Cases, phases and landmarks
 
-* All ten cases. T50 (maximum exhale) is fixed and T00 (maximum inhale) is
+* All ten cases are registered and scored. The primary analysis uses the nine
+  cases other than case 7 (see "Amendment 1"); all ten are reported as a
+  sensitivity check. T50 (maximum exhale) is fixed and T00 (maximum inhale) is
   moving, as frozen in the October qualification record. Only the 300-landmark
   extreme-phase files are used; the 75-landmark intermediate files are not read.
 * Images: int16, little-endian, x fastest, raw slice order kept
@@ -108,3 +110,29 @@ All scripts are the merged versions, unchanged.
 The coordinate members are opened only by the run, after this protocol and the
 run code are merged. The run records in `RUN.json` the commit, the packet hashes,
 the hash of each landmark member and the time it was first read.
+
+## Amendment 1 (2026-12-15, before any coordinate file was opened)
+
+**Case 7 is excluded from the primary analysis.** In October 2026 an earlier
+version of this project ran registration pilots on DIR-Lab case 7 with the older
+SimpleITK hyperparameter ensemble, under a different protocol
+([external lung protocol](external_lung_validation_protocol.md)). The records in
+this repository (`research/CASE7_*`, `research/STATE.md`, PRs 77 to 111) say
+those runs used images only and that the landmark coordinates stayed sealed.
+Some local files from those runs (dated 11 and 12 October, with names that
+mention a run and a decision) are outside this repository, and their contents
+have not been checked. An outcome from case 7 could therefore have been seen.
+To keep the primary test clean, it uses cases 1 to 6 and 8 to 10. Results with
+all ten cases are reported next to it as a sensitivity check. If the two
+disagree, the nine-case result is the one that counts.
+
+No record suggests that any other case had a registration run or that any
+coordinate file was opened. Image-only reading of the other cases (the decoder
+audit in October) used no landmark and no registration output.
+
+The October protocol (Learn2Reg, with DIR-Lab as a fallback, on the older
+ensemble) was never run to a landmark result and is not continued. This study
+replaces it for DIR-Lab; nothing in it changes the October records.
+
+With nine cases, the case bootstrap interval for the median rho will be wide.
+That is a known limit, not a reason to change the rule.
