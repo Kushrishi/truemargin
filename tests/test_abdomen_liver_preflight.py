@@ -32,7 +32,7 @@ def test_array_and_row_relation_recover_a_lung_style_layout() -> None:
         if flip:
             mat = np.flip(mat, axis=axis)
     matches = pre.array_relation(mat, nii)
-    assert {"perm": list(perm), "flips": list(flips), "max_abs": 0.0} in matches
+    assert any(m["perm"] == list(perm) and m["flips"] == list(flips) for m in matches)
     zero_based = rng.uniform(0, 3, size=(7, 3))
     mat_rows = np.zeros_like(zero_based)
     for axis in range(3):
@@ -65,3 +65,22 @@ def test_intensity_reading_prefers_the_bright_points() -> None:
     values = pre.intensity_at(image, rows)
     assert values["txt_as_zero_based"] == 100.0
     assert values["txt_one_based"] < 100.0
+
+
+def test_array_relation_allows_a_constant_intensity_offset() -> None:
+    rng = np.random.default_rng(1)
+    nii = rng.normal(size=(3, 4, 5))
+    mat = np.flip(nii, axis=0) + 1024.0
+    matches = pre.array_relation(mat, nii)
+    assert len(matches) == 1
+    assert matches[0]["flips"] == [True, False, False]
+    assert abs(matches[0]["intensity_offset"] + 1024.0) < 1e-9
+
+
+def test_nearest_summary_counts_close_points() -> None:
+    reference = np.array([[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]])
+    points = np.array([[0.5, 0.0, 0.0], [10.0, 3.0, 0.0]])
+    summary = pre.nearest_summary(points, reference)
+    assert summary["within_1mm"] == 1
+    assert summary["within_2mm"] == 1
+    assert summary["points"] == 2

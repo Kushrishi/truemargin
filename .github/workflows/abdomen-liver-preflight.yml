@@ -7,6 +7,11 @@ name: TrueMargin abdomen and liver format preflight
 
 on:
   workflow_dispatch:
+    inputs:
+      overlap_only:
+        description: "Only the shared-image check of the liver landmark reading"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
           python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
             "remotezip==0.12.3" "h5py==3.15.1"
       - name: Read layouts, headers and landmark readings
-        run: python scripts/abdomen_liver_preflight.py --out preflight --workdir "$RUNNER_TEMP/pre"
+        run: python scripts/abdomen_liver_preflight.py --out preflight --workdir "$RUNNER_TEMP/pre" ${{ inputs.overlap_only && '--overlap-only' || '' }}
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: abdomen-liver-preflight
