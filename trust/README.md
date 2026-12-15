@@ -115,7 +115,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.75: median per-case ratio of mean radius, disagreement-based (by quintile) over fixed, abdomen, both at matched coverage |
 | Uncertainty | None given: The result file stores the interval as a log ratio (−0.50 to −0.18), which is 0.60 to 0.84 as a ratio; 22 of 27 cases were narrower |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen; radii calibrated leaving each case out. Plan fixed before the result was seen. |
-| Does not show | Liver: 0.98, interval includes no gain. Both bars are calibrated on the same organ, leaving each case out; this is not transfer from lung. Coverage in the worst fifth of landmarks was no better than a fixed radius. |
+| Does not show | Liver: 0.98, interval includes no gain. Both bars are calibrated on the same organ, leaving each case out; this is not transfer from lung. Coverage in the worst fifth of landmarks was no better than a fixed radius. Narrower on average, not in the widest cases: the 90th-percentile radius was 1.18 times the fixed radius (interval 0.80 to 1.41), no established difference. |
 | Details | [docs/learned_vs_constant_protocol.md](../docs/learned_vs_constant_protocol.md) |
 
 <a id="radius-transfer"></a>
