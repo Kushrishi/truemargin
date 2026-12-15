@@ -32,6 +32,11 @@ SIGNAL_FIELDS = {
     "displacement": "displacement_mm",
 }
 COHORTS = {"popi": open_lung.POPI_CASES, "ldq": open_lung.LDQ_CASES}
+# Pre-registered readings per cohort; cohorts not listed have the primary only.
+READINGS = {
+    "ldq": ["primary", "sensitivity_all_zero_based"],
+    "liv": ["primary", "sensitivity_one_based", "sensitivity_z_one_based"],
+}
 CALIBRATION_SIGNALS = ("spread", "ice", "displacement")
 NOMINAL_COVERAGES = (0.90, 0.95)
 
@@ -137,15 +142,21 @@ def calibration(records: dict[str, dict[str, Any]], reading_name: str) -> dict[s
     return out
 
 
-def analyse(records_dir: Path) -> dict[str, Any]:
-    records: dict[str, dict[str, dict[str, Any]]] = {cohort: {} for cohort in COHORTS}
+def analyse(
+    records_dir: Path,
+    cohorts: dict[str, tuple[str, ...]] | None = None,
+    protocol: str = "docs/open_lung_landmark_protocol.md",
+) -> dict[str, Any]:
+    cohorts = COHORTS if cohorts is None else cohorts
+    records: dict[str, dict[str, dict[str, Any]]] = {cohort: {} for cohort in cohorts}
     for path in sorted(records_dir.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
-        records[record["cohort"]][record["case"]] = record
+        if record["cohort"] in records:
+            records[record["cohort"]][record["case"]] = record
 
-    summary: dict[str, Any] = {"protocol": "docs/open_lung_landmark_protocol.md", "cohorts": {}}
-    for cohort, expected in COHORTS.items():
-        readings = ["primary"] + (["sensitivity_all_zero_based"] if cohort == "ldq" else [])
+    summary: dict[str, Any] = {"protocol": protocol, "cohorts": {}}
+    for cohort, expected in cohorts.items():
+        readings = READINGS.get(cohort, ["primary"])
         cohort_out: dict[str, Any] = {
             "missing_records": [c for c in expected if c not in records[cohort]]
         }
@@ -184,8 +195,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("records", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--cohorts",
+        type=Path,
+        default=None,
+        help="JSON file mapping cohort to its frozen case list (default: the lung cohorts)",
+    )
+    parser.add_argument("--protocol", default="docs/open_lung_landmark_protocol.md")
     args = parser.parse_args(argv)
-    summary = analyse(args.records)
+    cohorts = None
+    if args.cohorts is not None:
+        raw = json.loads(args.cohorts.read_text(encoding="utf-8"))
+        cohorts = {name: tuple(cases) for name, cases in raw.items()}
+    summary = analyse(args.records, cohorts, args.protocol)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for cohort, data in summary["cohorts"].items():

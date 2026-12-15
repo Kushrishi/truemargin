@@ -26,7 +26,7 @@ from typing import Any
 
 import numpy as np
 
-from truemargin import comparators, open_lung
+from truemargin import comparators, open_abdomen, open_lung
 from truemargin import hyperparameter as hyper
 
 POPI_BASE = "https://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11"
@@ -134,6 +134,94 @@ def load_ldq(case: str, workdir: Path) -> dict[str, Any]:
     }
 
 
+def _zip_member(archive_url: str, name: str, attempts: int = 6) -> bytes:
+    from remotezip import RemoteZip
+
+    last: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            with RemoteZip(archive_url) as archive:
+                return archive.read(name)
+        except Exception as exc:  # pragma: no cover - network
+            last = exc
+            time.sleep(30 * (attempt + 1))
+    raise RuntimeError(f"archive member download failed: {name}: {last}")
+
+
+def load_open_abdomen(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
+    """Abdominal-DIR-QA (``abd``) or Liver-DIR-QA (``liv``) case.
+
+    Both images are put in an identity-direction frame with origin zero
+    (``open_abdomen.identity_frame``); landmark rows are voxel indices, so they
+    are mapped with the same frame. See ``docs/abdomen_liver_elastix_protocol.md``.
+    """
+    import SimpleITK as sitk
+
+    number = open_abdomen.case_number(case)
+    archive_url = open_abdomen.url(cohort)
+    files: dict[str, str] = {}
+    rows: dict[int, np.ndarray] = {}
+    images: dict[int, Any] = {}
+    source_frames: dict[str, Any] = {}
+    skipped: dict[str, int] = {}
+    for k in (1, 2):
+        name = open_abdomen.member(cohort, "image", number, k)
+        data = _zip_member(archive_url, name)
+        suffix = ".nii.gz" if name.endswith(".gz") else ".nii"
+        path = workdir / f"image{k}{suffix}"
+        path.write_bytes(data)
+        files[name] = _sha256(data)
+        images[k] = sitk.ReadImage(str(path), sitk.sitkFloat32)
+        source_frames[f"image{k}"] = open_abdomen.identity_frame(images[k])
+        name = open_abdomen.member(cohort, "landmarks", number, k)
+        text = _zip_member(archive_url, name)
+        files[name] = _sha256(text)
+        rows[k], skipped[f"landmarks{k}"] = open_abdomen.read_rows(text.decode("utf-8"))
+    if len(rows[1]) != len(rows[2]):
+        raise ValueError(f"landmark files differ in length: {len(rows[1])} vs {len(rows[2])}")
+    fixed_geometry, moving_geometry = _geometry(images[1]), _geometry(images[2])
+    readings = open_abdomen.READINGS[cohort]
+    return {
+        "fixed": images[1],
+        "moving": images[2],
+        "fixed_points": {
+            name: fixed_geometry.index_to_physical(open_abdomen.rows_to_index(rows[1], shift))
+            for name, shift in readings.items()
+        },
+        "moving_points": {
+            name: moving_geometry.index_to_physical(open_abdomen.rows_to_index(rows[2], shift))
+            for name, shift in readings.items()
+        },
+        "prealignment": "geometric_centre_translation",
+        "source_frames": dict(source_frames, non_numeric_lines_skipped=skipped),
+        "files_sha256": files,
+    }
+
+
+def load_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
+    if cohort == "popi":
+        return load_popi(case, workdir)
+    if cohort == "ldq":
+        return load_ldq(case, workdir)
+    if cohort in open_abdomen.COHORTS:
+        return load_open_abdomen(cohort, case, workdir)
+    raise ValueError(f"unknown cohort {cohort!r}")
+
+
+def case_allowed(cohort: str, case: str) -> bool:
+    """Lung cohorts have frozen lists; abdomen and liver cases come from the
+    archive listing by the frozen rule, so any ``caseN`` id is accepted here."""
+    if cohort == "popi":
+        return case in open_lung.POPI_CASES
+    if cohort == "ldq":
+        return case in open_lung.LDQ_CASES
+    try:
+        open_abdomen.case_number(case)
+    except ValueError:
+        return False
+    return cohort in open_abdomen.COHORTS
+
+
 def _ice_per_landmark(
     forward: np.ndarray, reverse: np.ndarray, points_grid: np.ndarray, spacing: tuple
 ) -> np.ndarray:
@@ -161,7 +249,7 @@ def prepare_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
     """Download one case, build the analysis grid and the record header."""
     import SimpleITK as sitk
 
-    loaded = load_popi(case, workdir) if cohort == "popi" else load_ldq(case, workdir)
+    loaded = load_case(cohort, case, workdir)
     fixed_image, moving_image = loaded["fixed"], loaded["moving"]
     fixed_geometry, moving_geometry = _geometry(fixed_image), _geometry(moving_image)
     grid = open_lung.analysis_geometry(fixed_geometry)
@@ -185,6 +273,7 @@ def prepare_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         "case": case,
         "files_sha256": loaded["files_sha256"],
         "prealignment": loaded["prealignment"],
+        **({"source_frames": loaded["source_frames"]} if "source_frames" in loaded else {}),
         "translation_xyz_mm": [float(v) for v in translation],
         "fixed_geometry": fixed_geometry.__dict__,
         "moving_geometry": moving_geometry.__dict__,
@@ -326,13 +415,12 @@ def score_case(prepared: dict[str, Any], forward: Any, reverse: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cohort", choices=("popi", "ldq"), required=True)
+    parser.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv"), required=True)
     parser.add_argument("--case", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, default=Path("open_lung_work"))
     args = parser.parse_args(argv)
-    expected = open_lung.POPI_CASES if args.cohort == "popi" else open_lung.LDQ_CASES
-    if args.case not in expected:
+    if not case_allowed(args.cohort, args.case):
         parser.error(f"case {args.case!r} is not in the frozen {args.cohort} cohort")
     args.workdir.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
