@@ -32,7 +32,6 @@ from typing import Any
 import numpy as np
 
 from truemargin import elastix_backbone as eb
-from truemargin import open_lung
 
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -163,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("register", "score"):
         p = sub.add_parser(name)
-        p.add_argument("--cohort", choices=("popi", "ldq"), required=True)
+        p.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv"), required=True)
         p.add_argument("--case", required=True)
         p.add_argument("--out", type=Path, required=True)
         p.add_argument("--workdir", type=Path, default=Path("open_lung_work"))
@@ -173,8 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             p.add_argument("--fields", type=Path, required=True)
     args = parser.parse_args(argv)
-    expected = open_lung.POPI_CASES if args.cohort == "popi" else open_lung.LDQ_CASES
-    if args.case not in expected:
+    if not RUNNER.case_allowed(args.cohort, args.case):
         parser.error(f"case {args.case!r} is not in the frozen {args.cohort} cohort")
     args.workdir.mkdir(parents=True, exist_ok=True)
     if args.command == "register":
