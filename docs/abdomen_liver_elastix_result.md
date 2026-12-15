@@ -124,3 +124,18 @@ that is narrower than the constant, including the scaled bar.)
 * Liver landmark convention is unconfirmed; every liver result is shown under
   all three readings, and only conclusions that hold under all three are drawn.
 * Landmark error is not a clinical outcome.
+
+## Update: the lost cases (15 December 2026)
+
+Added after an independent review; the results above are unchanged.
+
+The same-settings rerun (attempt 2) failed again on the same cases: abdomen
+21, 22 and 26 and liver 7 and 27, both directions, with GitHub's "hosted
+runner lost communication" error, which it gives when a job starves the
+machine of memory or CPU (liver 25 was still running when this was written).
+In attempt 1 both directions of every lost case failed too. So these losses
+are tied to the cases, most likely memory on large images as in the lung
+elastix study, not random machine shutdowns as written above. The cases left
+out may differ from the rest (for example larger scans), so the results above
+hold for the cases that could be registered on a standard runner. They stay
+`target_incomplete` under the protocol and are not rerun with other settings.
