@@ -25,7 +25,7 @@ When software aligns two medical scans (image registration), it gives no error b
 | With an AI registration and a trained error model? | Same lung landmarks; the pretrained uniGradICON network, all 30 Lung-DIR-QA and 6 POPI cases | The network was about as accurate as elastix on Lung-DIR-QA (median 2.5 mm) and its disagreement ranked error best so far: median 0.66 (0.62 to 0.72), and better than inverse consistency (difference 0.15, 0.08 to 0.18). A random forest combining all signals, tested on held-out cases, beat both single signals with elastix (by about 0.05) but not disagreement with uniGradICON. |
 | Is it a usable error bar, scored like the newest published method? | Same lung results, scored with the metrics of [Ruggieri et al. 2026](https://doi.org/10.1088/1361-6560/aec10c); exploratory | Yes, better than a constant error bar on held-out likelihood in 19 of 21 (elastix) and 23 of 27 (uniGradICON) Lung-DIR-QA cases, with calibration error 0.97 and 0.86 mm. A constant error bar also lands in that paper's reported calibration range (1.26 and 1.31 mm), so likelihood and ranking, not calibration error alone, are what separate them. Its within-case ranking (median 0.60 and 0.65) is above the −0.11 to +0.34 that paper's abstract reports, though the abstract does not say whether its figure is within-case or pooled. [Result](docs/open_lung_calibration_result.md) |
 
-**In short:** registration disagreement carries real information about where an alignment is wrong, and with the two stronger registrations it ranked error better than with the coarse first one. A simpler round-trip check usually does as well; the exception was the AI registration. Disagreement still misses some large errors. Its error radii also fall short in the worst cases: at a 90% target, one held-out lung case had 80% coverage with the AI registration. None of this has been tested in a clinical task.
+Registration disagreement carries real information about where an alignment is wrong, and with the two stronger registrations it ranked error better than with the coarse first one. A simpler round-trip check usually does as well; the exception was the AI registration. Disagreement still misses some large errors. Its error radii also fall short in the worst cases: at a 90% target, one held-out lung case had 80% coverage with the AI registration. None of this has been tested in a clinical task.
 
 Each study's protocol was frozen before its outcome was computed. Details: [ranking](docs/hyperparameter_known_gt_result.md), [where it fails](docs/m5_informativeness_characterization.md), [error radii](docs/m6_phase_b_evaluation_result.md) and [why they are wide](docs/m6_failure_diagnostics.md), [lung landmarks](docs/open_lung_landmark_result.md), and a [post-hoc ranking analysis](docs/post_hoc_ranking_metrics.md).
 
@@ -33,11 +33,11 @@ The stronger-registration study has its own [protocol](docs/open_lung_elastix_pr
 
 ## How it works
 
-1. **Register each scan pair nine times.** Three backbones were tested: a SimpleITK B-spline run with nine combinations of similarity-metric bins and optimizer tolerance; published elastix lung settings with nine small random starting offsets; and the pretrained uniGradICON network with the same nine offsets.
-2. **Read five signals at each landmark.** Disagreement (the spread of the nine results), the round-trip error (inverse consistency), the image residual, the Jacobian deviation and the size of the displacement.
-3. **Score each signal within each case.** Rank landmarks by the signal and compare with the measured landmark error (Spearman correlation and the area under the risk-coverage curve), then report the median over cases with a case-bootstrap interval.
-4. **Turn a signal into an error bar or radius.** Scale it on some patients, then check calibration, likelihood and coverage on others.
-5. **Check against a known answer.** Before the lung studies, the same steps ran on prostate MRI warped by a known synthetic deformation, so the true error was known at every point.
+1. Register each scan pair nine times. Three backbones were tested: a SimpleITK B-spline run with nine combinations of similarity-metric bins and optimizer tolerance; published elastix lung settings with nine small random starting offsets; and the pretrained uniGradICON network with the same nine offsets.
+2. Read five signals at each landmark. Disagreement (the spread of the nine results), the round-trip error (inverse consistency), the image residual, the Jacobian deviation and the size of the displacement.
+3. Score each signal within each case. Rank landmarks by the signal and compare with the measured landmark error (Spearman correlation and the area under the risk-coverage curve), then report the median over cases with a case-bootstrap interval.
+4. Turn a signal into an error bar or radius. Scale it on some patients, then check calibration, likelihood and coverage on others.
+5. Check against a known answer. Before the lung studies, the same steps ran on prostate MRI warped by a known synthetic deformation, so the true error was known at every point.
 
 ## Reproduce
 
