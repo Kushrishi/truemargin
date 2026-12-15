@@ -136,11 +136,11 @@ def _ratio_summary(values: list[float]) -> dict[str, Any]:
         "median_95": interval,
         "median_ratio": float(np.exp(np.median(values))),
         "flagged_worse_cases": int(sum(v > 0 for v in values)),
-        "verdict": "flagged_worse"
-        if interval[0] > 0
-        else "flagged_better"
-        if interval[1] < 0
-        else "no_established_difference",
+        "verdict": (
+            "flagged_worse"
+            if interval[0] > 0
+            else "flagged_better" if interval[1] < 0 else "no_established_difference"
+        ),
     }
 
 
