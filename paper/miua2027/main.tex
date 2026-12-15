@@ -7,6 +7,8 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \input{../numbers.tex}
 \newcommand{\slot}[1]{\textcolor{red}{[SLOT: #1]}}
@@ -82,7 +84,11 @@ with landmark error ranged from \CalRefRhoLo{} to \CalRefRhoHi. The abstract doe
 not let us tell whether those correlations are within cases or pooled. \emph{Foundation models.} uniGradICON~\cite{tian2024unigradicon}
 registers many anatomies without retraining; Tian et al.~\cite{tian2025equivariance}
 estimate its uncertainty from predictions under input perturbations, an idea
-close to our offset ensemble. \emph{Benchmarks.}
+close to our offset ensemble, and score it against synthetic deformations and
+reference registrations with correlation and normalized AURC; we report the same
+AURC measure against annotated landmarks. A recent survey names
+evaluation of registration uncertainty without true correspondences as an open
+problem~\cite{chen2025survey}. \emph{Benchmarks.}
 Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10} and
 DIR-Lab~\cite{castillo2009dirlab} rank accuracy, not error prediction.
 
@@ -112,7 +118,29 @@ member displacements from their mean; \emph{inverse-consistency error} (ICE), th
 distance by which a landmark misses its start after the mean forward and reverse
 fields; \emph{image residual}; \emph{Jacobian deviation} $|\det J-1|$; and
 \emph{displacement size}. Landmark error is the distance between the warped and
-annotated landmark under the mean field.
+annotated landmark under the mean field. Fig.~\ref{fig:overview} summarises the
+design.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, fill=black!4,
+    minimum height=17mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, text width=21mm] (in) {Fixed and\\moving lung CT\\(Lung-DIR-QA,\\POPI)};
+\node[box, text width=27mm, right=3mm of in] (ens) {9 registrations\\per backbone\\(B-spline, elastix,\\uniGradICON)};
+\node[box, text width=28mm, right=3mm of ens] (sig) {Signals at\\each landmark:\\disagreement, ICE,\\residual, $|\det J-1|$,\\displacement};
+\node[box, text width=28mm, right=3mm of sig] (out) {Scored per case\\against landmarks:\\Spearman, nAURC;\\error bars: LECE,\\likelihood};
+\draw[arr] (in) -- (ens);
+\draw[arr] (ens) -- (sig);
+\draw[arr] (sig) -- (out);
+\node[font=\scriptsize\itshape, anchor=north] at ([xshift=1.5mm,yshift=-2mm]ens.south east)
+  {protocol and code committed before landmark errors are computed};
+\end{tikzpicture}
+\caption{Study design. The same five signals are read from every backbone and
+scored against annotated landmarks one case at a time.}
+\label{fig:overview}
+\end{figure}
 
 \subsection{Error Bars}
 \emph{Conformal radius:} the score is error divided by signal; each of $K$
@@ -139,7 +167,11 @@ odd-numbered and tested on even-numbered Lung-DIR-QA cases and on POPI.
 The primary endpoint is the median over cases of the within-case Spearman
 correlation, with a 95\% case-bootstrap interval (10{,}000 replicates); signals
 are compared by median paired case differences, and a difference is called
-established only when its interval excludes zero. No multiplicity correction is
+established only when its interval excludes zero. A frozen secondary measure is
+the normalized area under the risk--coverage curve (nAURC): landmarks are
+removed in order of decreasing signal, the mean error of those kept is averaged
+over all coverages, and the result is rescaled so that 0 is the ordering by true
+error and 1 is a random ordering, as in~\cite{tian2025equivariance}. No multiplicity correction is
 applied. For each backbone, protocol and code were committed to the project's
 version history before any of its landmark errors were computed. The elastix
 and foundation-model studies were designed after the baseline results were
@@ -200,25 +232,32 @@ correlation was positive in every assessable Lung-DIR-QA case. With elastix, no
 difference from ICE was established (\ElxLdqIceDiff, \ElxLdqIceLo{} to \ElxLdqIceHi), while it beat
 residual, Jacobian and displacement; with uniGradICON it beat all four. The rise
 from the baseline (\BaseLdqRho) cannot be attributed to accuracy alone, because
-the ensemble type changed with it.
+the ensemble type changed with it. The risk--coverage measure agreed: removing
+landmarks in order of disagreement closed most of the gap between a random and an
+oracle ordering (median nAURC \ElxLdqNaurc{} with elastix and \UgiLdqNaurc{} with
+uniGradICON, against \BaseLdqNaurc{} for the baseline); for ICE it was
+\ElxLdqIceNaurc{} and \UgiLdqIceNaurc{}, in line with the correlations.
 
 \begin{table}[t]
 \centering
 \caption{Median within-case Spearman correlation with landmark error. Interval:
-95\% case bootstrap for disagreement. Case sets differ between rows.}
+95\% case bootstrap for disagreement. nAURC: median over cases for
+disagreement / ICE (lower is better; 0 = oracle, 1 = random). Case sets differ
+between rows.}
 \label{tab:ranking}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrr}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrrrc}
 \toprule
-Backbone & Data (cases) & Disagreement [95\% CI] & ICE & Residual & Jacobian \\
+Backbone & Data (cases) & Disagreement [95\% CI] & ICE & Resid. & Jac. & nAURC \\
 \midrule
-Baseline & LDQ (\BaseLdqCases) & \BaseLdqRho{} [\BaseLdqRhoLo, \BaseLdqRhoHi] & \BaseLdqIceRho & \BaseLdqResRho & \BaseLdqJacRho \\
-Elastix & LDQ (\ElxLdqCases) & \ElxLdqRho{} [\ElxLdqRhoLo, \ElxLdqRhoHi] & \ElxLdqIceRho & \ElxLdqResRho & \ElxLdqJacRho \\
-uniGradICON & LDQ (\UgiLdqCases) & \UgiLdqRho{} [\UgiLdqRhoLo, \UgiLdqRhoHi] & \UgiLdqIceRho & \UgiLdqResRho & \UgiLdqJacRho \\
-Elastix & POPI (\ElxPopiCases) & \ElxPopiRho{} [\ElxPopiRhoLo, \ElxPopiRhoHi] & \ElxPopiIceRho & \ElxPopiResRho & \ElxPopiJacRho \\
-uniGradICON & POPI (\UgiPopiCases) & \UgiPopiRho{} [\UgiPopiRhoLo, \UgiPopiRhoHi] & \UgiPopiIceRho & \UgiPopiResRho & \UgiPopiJacRho \\
-Elastix & Abdomen & \slot{} & & & \\
-Elastix & Liver & \slot{} & & & \\
+Baseline & LDQ (\BaseLdqCases) & \BaseLdqRho{} [\BaseLdqRhoLo, \BaseLdqRhoHi] & \BaseLdqIceRho & \BaseLdqResRho & \BaseLdqJacRho & \BaseLdqNaurc{} / \BaseLdqIceNaurc \\
+Elastix & LDQ (\ElxLdqCases) & \ElxLdqRho{} [\ElxLdqRhoLo, \ElxLdqRhoHi] & \ElxLdqIceRho & \ElxLdqResRho & \ElxLdqJacRho & \ElxLdqNaurc{} / \ElxLdqIceNaurc \\
+uniGradICON & LDQ (\UgiLdqCases) & \UgiLdqRho{} [\UgiLdqRhoLo, \UgiLdqRhoHi] & \UgiLdqIceRho & \UgiLdqResRho & \UgiLdqJacRho & \UgiLdqNaurc{} / \UgiLdqIceNaurc \\
+Elastix & POPI (\ElxPopiCases) & \ElxPopiRho{} [\ElxPopiRhoLo, \ElxPopiRhoHi] & \ElxPopiIceRho & \ElxPopiResRho & \ElxPopiJacRho & \ElxPopiNaurc{} / \ElxPopiIceNaurc \\
+uniGradICON & POPI (\UgiPopiCases) & \UgiPopiRho{} [\UgiPopiRhoLo, \UgiPopiRhoHi] & \UgiPopiIceRho & \UgiPopiResRho & \UgiPopiJacRho & \UgiPopiNaurc{} / \UgiPopiIceNaurc \\
+Elastix & Abdomen & \slot{} & & & & \\
+Elastix & Liver & \slot{} & & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -316,8 +355,9 @@ On open lung CT, disagreement within an offset ensemble is a useful signal of
 where a registration is wrong, for both a classical and a foundation-model
 backbone. In ranking, no difference from the round-trip check was established
 with elastix, and disagreement was better with the foundation model. \slot{abdomen/liver
-conclusion} Code, per-landmark records and protocols will be released on
-acceptance.
+conclusion} Code, per-landmark records, the dated protocols and a script
+that regenerates every number in this paper from those records will be released
+on acceptance; all landmark datasets used are already open.
 
 \todo{AI-use statement: decision deferred to submission; Springer requires
 declaring generative-AI use.}
