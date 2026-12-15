@@ -85,3 +85,5 @@ I set the question for each project, fix the test plan and the held-out data in 
 ## Cite and license
 
 Cite with [CITATION.cff](CITATION.cff). Code and documentation are under the [MIT License](LICENSE). Datasets, model weights and other third-party materials keep their own licences.
+
+Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/truemargin/issues/new/choose).
