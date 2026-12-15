@@ -78,6 +78,7 @@ def test_primary_cases_leave_out_case7():
 
 
 def test_load_case_from_a_synthetic_packet(tmp_path, monkeypatch):
+    pytest.importorskip("SimpleITK")
     geometry = case_geometry("4DCT1")
     nbytes = geometry.expected_int16_bytes
     rng = np.random.default_rng(0)
@@ -108,6 +109,8 @@ def test_load_case_from_a_synthetic_packet(tmp_path, monkeypatch):
 
 def test_analysis_runs_the_frozen_scripts_on_dirlab_records(tmp_path):
     """Abdomen records relabelled as DIR-Lab cases stand in for real ones."""
+    pytest.importorskip("sklearn")
+    pytest.importorskip("SimpleITK")
     script = _script()
     source = ROOT / "results" / "abdomen_liver_elastix" / "cases"
     records = tmp_path / "work" / "records"
