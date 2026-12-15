@@ -28,7 +28,7 @@ jobs:
         run: python scripts/stage_m6_phase_a_labels.py
       - name: Upload transport provenance
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: m6-calibration-label-transport-provenance
           path: inputs/m6_phase_a/label-transport.json

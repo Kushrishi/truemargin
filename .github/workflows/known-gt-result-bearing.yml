@@ -119,7 +119,7 @@ jobs:
           PATIENT: ${{ matrix.patient }}
 
       - name: Upload immutable shard evidence
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.patient }}
           path: |
@@ -210,7 +210,7 @@ jobs:
           cat outputs/hyperparameter_known_gt_result.sha256
 
       - name: Upload final result-bearing evidence
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: truemargin-known-gt-result-bearing
           path: |

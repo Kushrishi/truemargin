@@ -122,7 +122,7 @@ jobs:
 
       - name: Preserve acquisition record even when staging is incomplete
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: m6-phase-a-input-staging-record
           path: inputs/m6_phase_a/dicom/recovery.json
@@ -130,7 +130,7 @@ jobs:
           retention-days: 14
 
       - name: Upload verified workflow-local input cache
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: m6-phase-a-input-cache
           path: |
@@ -256,7 +256,7 @@ jobs:
 
       - name: Upload immutable anatomy evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: m6-phase-a-${{ matrix.patient }}
           path: |
@@ -320,7 +320,7 @@ jobs:
 
       - name: Upload final Phase A evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: truemargin-m6-phase-a-calibration
           path: |

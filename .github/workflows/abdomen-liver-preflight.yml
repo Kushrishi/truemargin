@@ -32,7 +32,7 @@ jobs:
             "remotezip==0.12.3" "h5py==3.15.1"
       - name: Read layouts, headers and landmark readings
         run: python scripts/abdomen_liver_preflight.py --out preflight --workdir "$RUNNER_TEMP/pre" ${{ inputs.overlap_only && '--overlap-only' || '' }}
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: abdomen-liver-preflight
           path: preflight/

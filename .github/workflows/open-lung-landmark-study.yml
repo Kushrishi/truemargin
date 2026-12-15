@@ -78,7 +78,7 @@ jobs:
         run: |
           python scripts/open_lung_run_case.py --cohort "${{ matrix.cohort }}" \
             --case "${{ matrix.case }}" --out case-records --workdir "$RUNNER_TEMP/open-lung"
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: open-lung-${{ matrix.cohort }}-${{ matrix.case }}
           path: case-records/
@@ -103,7 +103,7 @@ jobs:
           merge-multiple: true
       - name: Frozen analysis
         run: python scripts/open_lung_analyze.py case-records --out summary/open_lung_summary.json
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: open-lung-summary
           path: |

@@ -164,7 +164,7 @@ jobs:
 
       - name: Upload amended preflight evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: truemargin-m6-deformation-preflight-amendment-1
           path: |
