@@ -139,3 +139,12 @@ elastix study, not random machine shutdowns as written above. The cases left
 out may differ from the rest (for example larger scans), so the results above
 hold for the cases that could be registered on a standard runner. They stay
 `target_incomplete` under the protocol and are not rerun with other settings.
+
+## Note on section 5 (15 December 2026)
+
+Added after an independent review; numbers from
+[`abdomen_liver.json`](../results/learned_vs_constant/abdomen_liver.json),
+reported there but not in the table above. The grouped bar is narrower on
+average, not in the widest cases: on abdomen its 90th-percentile radius was
+1.18 times the constant bar's (interval 0.80 to 1.41), no established
+difference.

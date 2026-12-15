@@ -253,7 +253,8 @@
       "limits": [
         "Liver: 0.98, interval includes no gain",
         "Both bars are calibrated on the same organ, leaving each case out; this is not transfer from lung",
-        "Coverage in the worst fifth of landmarks was no better than a fixed radius"
+        "Coverage in the worst fifth of landmarks was no better than a fixed radius",
+        "Narrower on average, not in the widest cases: the 90th-percentile radius was 1.18 times the fixed radius (interval 0.80 to 1.41), no established difference"
       ],
       "details": "docs/learned_vs_constant_protocol.md",
       "no_range_because": "The result file stores the interval as a log ratio (−0.50 to −0.18), which is 0.60 to 0.84 as a ratio; 22 of 27 cases were narrower"
