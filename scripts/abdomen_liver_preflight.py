@@ -154,6 +154,28 @@ def array_relation(mat: np.ndarray, nii_xyz: np.ndarray) -> list[dict[str, Any]]
     return matches
 
 
+def best_correlation(mat: np.ndarray, nii_xyz: np.ndarray) -> dict[str, Any] | None:
+    """Axis permutation and flips with the highest intensity correlation.
+
+    Used where no exact relation exists, for example when one archive stores
+    clipped or rescaled intensities. Returns None if no shape matches.
+    """
+    best: dict[str, Any] | None = None
+    for perm in itertools.permutations(range(3)):
+        moved = np.transpose(nii_xyz, perm)
+        if moved.shape != mat.shape:
+            continue
+        for flips in itertools.product((False, True), repeat=3):
+            candidate = moved
+            for axis, flip in enumerate(flips):
+                if flip:
+                    candidate = np.flip(candidate, axis=axis)
+            r = float(np.corrcoef(candidate[::2, ::2, :].ravel(), mat[::2, ::2, :].ravel())[0, 1])
+            if best is None or r > best["correlation"]:
+                best = {"perm": list(perm), "flips": list(flips), "correlation": round(r, 5)}
+    return best
+
+
 def row_relation(
     mat_rows: np.ndarray, txt_rows: np.ndarray, mat_shape: tuple[int, ...], match: dict[str, Any]
 ) -> dict[str, Any]:
@@ -299,7 +321,11 @@ def matlab_check(members: list[dict[str, Any]], number: int, workdir: Path) -> d
             continue
         for name, image in images.items():
             nii_xyz = np.transpose(sitk.GetArrayFromImage(image), (2, 1, 0)).astype(np.float64)
-            for match in array_relation(array.astype(np.float64), nii_xyz):
+            found = array_relation(array.astype(np.float64), nii_xyz)
+            if not found:
+                best = best_correlation(array.astype(np.float64), nii_xyz)
+                found = [best] if best is not None and best["correlation"] > 0.99 else []
+            for match in found:
                 entry = {"mat_var": var, "nifti": name, **match, "rows": {}}
                 for lm_var, lm in arrays.items():
                     if lm.ndim != 2 or lm.shape[1] != 3:
@@ -356,6 +382,11 @@ def overlap_check(workdir: Path) -> dict[str, Any]:
         l_xyz = np.transpose(sitk.GetArrayFromImage(l_img), (2, 1, 0)).astype(np.float64)
         matches = array_relation(l_xyz, a_xyz)
         entry["array_relation"] = matches
+        if not matches:
+            best = best_correlation(l_xyz, a_xyz)
+            entry["best_correlation"] = best
+            if best is not None and best["correlation"] > 0.99:
+                matches = [best]
         a_rows = _rows(read_member("abdomen_nifti", f"nifti_format/case{abdomen}_landmarks1.txt"))
         l_rows = _rows(read_member("liver", f"Dataset/case{liver}_landmarks1.txt"))
         spacing = np.asarray(a_img.GetSpacing(), dtype=np.float64)
