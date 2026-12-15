@@ -4,3 +4,15 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Study workflows record how dated results were produced, and some are
+    # pinned by hash in a frozen protocol. Keep them as they ran; update only
+    # the everyday test workflows (ci.yml, macos.yml).
+    exclude-paths:
+      - ".github/workflows/abdomen-liver-*.yml"
+      - ".github/workflows/campaign-cache.yml"
+      - ".github/workflows/known-gt-*.yml"
+      - ".github/workflows/m6-*.yml"
+      - ".github/workflows/open-lung-*.yml"
+    groups:
+      actions:
+        patterns: ["*"]
