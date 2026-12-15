@@ -1,5 +1,14 @@
 # Lung error bars on the terms of the 2026 closed-form predictor
 
+> **Correction, 2026-12-15.** The comparator paper (Phys. Med. Biol. 71(22):225018,
+> 2026, doi:10.1088/1361-6560/aec10c) is first-authored by Riccardo Ruggieri. Read
+> "Naccarato et al." below as **Ruggieri et al.** Two further corrections: the
+> paper's abstract gives its Spearman range (−0.11 to +0.34) without saying whether
+> it is within each case or pooled over landmarks, so the comparison with our
+> within-case medians below is indicative only, not like for like; and the 10 mm
+> exclusion rule is taken from that abstract alone. The numbers in this document
+> are unchanged.
+
 **Result.** Scored the way Naccarato et al. (2026) score their closed-form error bar, disagreement between registrations gives a better-calibrated error bar than a constant one in most lung cases, and ranks landmark error about twice as well as the best figure that paper reports.
 
 This is an exploratory analysis of results already in the repository. Nothing was re-registered, and the analysis plan was not fixed before the numbers were seen.

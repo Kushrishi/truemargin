@@ -1,8 +1,8 @@
 {
  "bin_mm": 0.25,
  "comparator": {
-  "citation": "Naccarato et al., Phys. Med. Biol. 2026, doi:10.1088/1361-6560/aec10c",
-  "note": "Comparator numbers are read from the published abstract, not rerun here.",
+  "citation": "Ruggieri et al., Phys. Med. Biol. 71(22):225018, 2026, doi:10.1088/1361-6560/aec10c",
+  "note": "Comparator numbers are read from the published abstract, not rerun here. The abstract does not say whether its Spearman range is within-case or pooled.",
   "reported_landmark_spearman_range": [
    -0.11,
    0.34

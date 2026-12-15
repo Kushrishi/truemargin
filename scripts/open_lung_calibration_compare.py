@@ -1,6 +1,6 @@
-"""Score TrueMargin's lung results on the metrics used by Naccarato et al. 2026.
+"""Score TrueMargin's lung results on the metrics used by Ruggieri et al. 2026.
 
-Naccarato et al. (Phys. Med. Biol. 2026, doi:10.1088/1361-6560/aec10c) fit one
+Ruggieri et al. (Phys. Med. Biol. 71(22):225018, 2026, doi:10.1088/1361-6560/aec10c) fit one
 scale factor per registration engine so that a predicted error bar matches
 landmark error, and report:
 
@@ -61,7 +61,7 @@ SIGNALS = {
 OUT_DIR = "results/open_lung_calibration"
 BIN_MM = 0.25
 FOLDS = 5
-EXCLUDE_RMS_MM = 10.0  # Naccarato et al. excluded cases with final RMS TRE above 10 mm
+EXCLUDE_RMS_MM = 10.0  # 10 mm RMS TRE exclusion, as stated in the Ruggieri et al. abstract
 COARSE = np.logspace(-4, 4, 161)  # factor-of-1.12 steps over 1e-4 .. 1e4
 
 
@@ -209,10 +209,16 @@ def analyze():
     out = {
         "method": "see module docstring of scripts/open_lung_calibration_compare.py",
         "comparator": {
-            "citation": "Naccarato et al., Phys. Med. Biol. 2026, doi:10.1088/1361-6560/aec10c",
+            "citation": (
+                "Ruggieri et al., Phys. Med. Biol. 71(22):225018, 2026, "
+                "doi:10.1088/1361-6560/aec10c"
+            ),
             "reported_lece_reference_range_mm": [0.41, 1.34],
             "reported_landmark_spearman_range": [-0.11, 0.34],
-            "note": "Comparator numbers are read from the published abstract, not rerun here.",
+            "note": (
+                "Comparator numbers are read from the published abstract, not rerun here. "
+                "The abstract does not say whether its Spearman range is within-case or pooled."
+            ),
         },
         "bin_mm": BIN_MM,
         "folds": FOLDS,
