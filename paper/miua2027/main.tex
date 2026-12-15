@@ -22,14 +22,14 @@
 \maketitle
 
 \begin{abstract}
-Most deformable registration methods return no error bar. A common workaround is to run
+Deformable registration is usually used without an error bar. A common workaround is to run
 several registrations and read their disagreement as uncertainty, and how well
 disagreement tracks real error within each scan needs testing on real
 correspondences. We test it on open lung CT landmarks (Lung-DIR-QA, 30 pairs;
 POPI, 6 cases) with three backbones, a coarse B-spline hyperparameter ensemble,
 published elastix lung settings and the uniGradICON foundation model, each with
-nine members; each ranking analysis was committed before its landmark errors
-were computed \slot{and on abdominal and liver CT}. With elastix, the median within-case
+nine members; each backbone's ranking protocol was committed before its landmark
+errors were computed \slot{and on abdominal and liver CT}. With elastix, the median within-case
 Spearman correlation between disagreement and landmark error was \ElxLdqRho{}
 (95\% CI \ElxLdqRhoLo--\ElxLdqRhoHi); with uniGradICON \UgiLdqRho{}
 (\UgiLdqRhoLo--\UgiLdqRhoHi), where disagreement also beat inverse consistency
@@ -82,7 +82,7 @@ with landmark error ranged from \CalRefRhoLo{} to \CalRefRhoHi. The abstract doe
 not let us tell whether those correlations are within cases or pooled. \emph{Foundation models.} uniGradICON~\cite{tian2024unigradicon}
 registers many anatomies without retraining; Tian et al.~\cite{tian2025equivariance}
 estimate its uncertainty from predictions under input perturbations, an idea
-close to our offset ensemble (abstract read). \emph{Benchmarks.}
+close to our offset ensemble. \emph{Benchmarks.}
 Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10} and
 DIR-Lab~\cite{castillo2009dirlab} rank accuracy, not error prediction.
 
@@ -220,7 +220,7 @@ disagreement radii was \ElxLdqCovMean{} (worst case \ElxLdqCovMin, median radius
 
 \begin{table}[t]
 \centering
-\caption{Error bars scored as in~\cite{ruggieri2026closedform}: held-out LECE (mm,
+\caption{Error bars scored with the metrics named by~\cite{ruggieri2026closedform}: held-out LECE (mm,
 lower is better), mean held-out log-likelihood per landmark, cases where the
 likelihood beats a constant error bar, and within-case median Spearman.
 Lung-DIR-QA cases with RMS error up to 10\,mm. Exploratory. $^{*}$The comparator's
@@ -253,15 +253,16 @@ was not blind. With uniGradICON, the blind analysis, it beat ICE but its gain ov
 disagreement was not established (+\LuLdqVsSpread, \LuLdqVsSpreadLo{} to
 \LuLdqVsSpreadHi). Its millimetre estimates beat a constant for every backbone
 on Lung-DIR-QA (e.g.\ \LuLdqMae{} vs \LuLdqMaeConst\,mm mean absolute error with
-uniGradICON). With the coarse baseline it beat neither disagreement nor ICE.
+uniGradICON). In ranking, the baseline forest beat neither disagreement nor ICE.
 
 \section{Discussion}
 With the two offset ensembles, disagreement ranked real lung landmark error
-positively in every assessable scan; with the coarse hyperparameter ensemble it
-did so only moderately. In the exploratory error-bar analysis it beat a constant
+positively in every assessable scan; with the coarse hyperparameter ensemble the
+median was \BaseLdqRho{} and \BaseLdqPos{} of \BaseLdqCases{} cases were positive. In the exploratory error-bar analysis it beat a constant
 error bar on held-out likelihood in most cases. Against inverse consistency, no
-difference was established with elastix (the point estimate favoured ICE), and
-disagreement was better with uniGradICON. A possible reason, not tested here, is that uniGradICON is trained
+difference in ranking was established with elastix (the point estimate favoured
+ICE), and disagreement ranked better with uniGradICON, although there ICE gave the
+better-calibrated scaled error bar. A possible reason, not tested here, is that uniGradICON is trained
 for inverse consistency and returns both directions in one pass, so its round
 trip is small wherever it is confident. The comparison with the closed-form error
 bar is not on identical code, data or statistics; we read only its abstract. Disagreement costs nine registrations
@@ -270,15 +271,16 @@ per case; with uniGradICON this was about 30\,s each on a CPU.
 
 \emph{Limitations.} A 2\,mm grid; registration-assisted landmarks;
 at most six POPI cases; cases lost to runner limits; an exploratory error-bar
-analysis defined after the ranking results; no instance
+analysis defined after the ranking results; a comparator read only from its
+abstract; no instance
 optimization for uniGradICON; no multiplicity correction; one dataset for
 training and testing the forest; no clinical endpoint.
 
 \section{Conclusion}
 On open lung CT, disagreement within an offset ensemble is a useful signal of
 where a registration is wrong, for both a classical and a foundation-model
-backbone. No difference from the round-trip check was established with elastix,
-and disagreement was better with the foundation model. \slot{abdomen/liver
+backbone. In ranking, no difference from the round-trip check was established
+with elastix, and disagreement was better with the foundation model. \slot{abdomen/liver
 conclusion} Code, per-landmark records and protocols will be released on
 acceptance.
 
