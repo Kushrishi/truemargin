@@ -8,7 +8,7 @@
 
 When software aligns two medical scans (image registration), it gives no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong.
 
-[Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Technical report](docs/technical_report.md) · [Reproduce](docs/reproduction.md) · [All documents](docs/README.md)
+[Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Technical report (prostate studies)](docs/technical_report.md) · [Reproduce](docs/reproduction.md) · [All documents](docs/README.md)
 
 ![Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.](docs/assets/overview.png)
 
@@ -20,10 +20,10 @@ When software aligns two medical scans (image registration), it gives no error b
 | --- | --- | --- |
 | Does disagreement rank error? | Prostate MRI with a known synthetic deformation; 30 cases, 1,500 locations | Yes, moderately: median Spearman correlation 0.68 (95% interval 0.30 to 0.83). A simpler round-trip check (inverse consistency: map a point there and back) did as well (0.72; difference −0.09 to 0.07). 39 locations had low disagreement but high error. |
 | Can it give an error radius? | Prostate MRI; 30 calibration and 30 held-out anatomies | Only a loose one. At a 90% target the held-out bounds covered 97.7% of errors in Prostate-3T and 99.7% in Prostate-Diagnosis, with median radii of 3.9 and 4.4 mm, and one anatomy at 70.7 mm. |
-| Does it hold on real landmarks? | Lung CT: 30 Lung-DIR-QA and 5 POPI cases, 38,362 landmarks | Moderately: median 0.32 (0.09 to 0.45) and 0.48 (0.10 to 0.79). No established difference from inverse consistency. The registration itself was coarse (median 7.4 mm error on Lung-DIR-QA). |
+| Does it hold on real landmarks? | Lung CT: 30 Lung-DIR-QA and 5 POPI cases, 38,362 landmarks | Moderately: median 0.32 (0.09 to 0.45) and 0.48 (0.10 to 0.79). No established difference from inverse consistency. The registration itself was coarse (median 7.4 mm error on Lung-DIR-QA, 7.2 mm on the 29 cases elastix also completed). |
 | With a stronger registration? | Same lung landmarks, published elastix lung settings; 29 Lung-DIR-QA and 5 POPI cases | Registration error fell (median 3.3 mm against 7.2 mm on Lung-DIR-QA; 1.4 mm against 6.8 mm on POPI), and disagreement ranked error better: median 0.61 (0.56 to 0.70), positive in all 29 Lung-DIR-QA cases. Still no established difference from inverse consistency. |
 | With an AI registration and a trained error model? | Same lung landmarks; the pretrained uniGradICON network, all 30 Lung-DIR-QA and 6 POPI cases | The network was about as accurate as elastix on Lung-DIR-QA (median 2.5 mm) and its disagreement ranked error best so far: median 0.66 (0.62 to 0.72), and better than inverse consistency (difference 0.15, 0.08 to 0.18). A random forest combining all signals, tested on held-out cases, beat both single signals with elastix (by about 0.05) but not disagreement with uniGradICON. |
-| Is it a usable error bar, scored like the newest published method? | Same lung results, scored with the metrics of [Ruggieri et al. 2026](https://doi.org/10.1088/1361-6560/aec10c); exploratory | Yes, better than a constant error bar on held-out likelihood in 19 of 21 (elastix) and 23 of 27 (uniGradICON) Lung-DIR-QA cases, with calibration error 0.97 and 0.86 mm. Its within-case ranking (median 0.60 and 0.65) is above the −0.11 to +0.34 that paper's abstract reports, though the abstract does not say whether its figure is within-case or pooled. [Result](docs/open_lung_calibration_result.md) |
+| Is it a usable error bar, scored like the newest published method? | Same lung results, scored with the metrics of [Ruggieri et al. 2026](https://doi.org/10.1088/1361-6560/aec10c); exploratory | Yes, better than a constant error bar on held-out likelihood in 19 of 21 (elastix) and 23 of 27 (uniGradICON) Lung-DIR-QA cases, with calibration error 0.97 and 0.86 mm. A constant error bar also lands in that paper's reported calibration range (1.26 and 1.31 mm), so likelihood and ranking, not calibration error alone, are what separate them. Its within-case ranking (median 0.60 and 0.65) is above the −0.11 to +0.34 that paper's abstract reports, though the abstract does not say whether its figure is within-case or pooled. [Result](docs/open_lung_calibration_result.md) |
 
 **In short:** registration disagreement carries real information about where an alignment is wrong, and with the two stronger registrations it ranked error better than with the coarse first one. A simpler round-trip check usually does as well; the exception was the AI registration. Disagreement still misses some large errors. Its error radii also fall short in the worst cases: at a 90% target, one held-out lung case had 80% coverage with the AI registration. None of this has been tested in a clinical task.
 
@@ -33,11 +33,11 @@ The stronger-registration study has its own [protocol](docs/open_lung_elastix_pr
 
 ## How it works
 
-1. **Make a case with a known answer.** Warp a real image with a random smooth deformation and add noise, so the true displacement is known at every point.
-2. **Register it nine ways.** A SimpleITK B-spline registration is run with nine combinations of similarity-metric bins and optimizer tolerance.
-3. **Measure disagreement.** At sampled locations, the spread of the nine results is the uncertainty signal.
-4. **Compare with simpler signals** (inverse consistency, image residual, Jacobian deviation) and with the true error, at the location and case level.
-5. **Turn spread into a radius** on calibration anatomies, then check coverage and width on separate anatomies.
+1. **Register each scan pair nine times.** Three backbones were tested: a SimpleITK B-spline run with nine combinations of similarity-metric bins and optimizer tolerance; published elastix lung settings with nine small random starting offsets; and the pretrained uniGradICON network with the same nine offsets.
+2. **Read five signals at each landmark.** Disagreement (the spread of the nine results), the round-trip error (inverse consistency), the image residual, the Jacobian deviation and the size of the displacement.
+3. **Score each signal within each case.** Rank landmarks by the signal and compare with the measured landmark error (Spearman correlation and the area under the risk-coverage curve), then report the median over cases with a case-bootstrap interval.
+4. **Turn a signal into an error bar or radius.** Scale it on some patients, then check calibration, likelihood and coverage on others.
+5. **Check against a known answer.** Before the lung studies, the same steps ran on prostate MRI warped by a known synthetic deformation, so the true error was known at every point.
 
 ## Reproduce
 
@@ -62,7 +62,7 @@ Rerunning the registrations needs the public source data described in the [repro
 
 ## Related work
 
-Using registration disagreement as an error signal is not new. Sokooti et al. used it as one input to a learned error predictor ([MedIA 2019](https://doi.org/10.1016/j.media.2019.05.005)). Eppenhof and Pluim trained a network to predict lung registration error ([JMI 2018](https://doi.org/10.1117/1.JMI.5.2.024003)). Luo et al. showed that registration uncertainty and error are only weakly linked for a probabilistic method ([MICCAI 2020](https://arxiv.org/abs/1908.07709)). TrueMargin asks a narrower question: does a fixed, untrained disagreement signal beat a simple consistency check, and does it give useful error radii? More in [research/RELATED_WORK.md](research/RELATED_WORK.md).
+Using registration disagreement as an error signal is not new. Sokooti et al. used it as one input to a learned error predictor ([MedIA 2019](https://doi.org/10.1016/j.media.2019.05.005)). Eppenhof and Pluim trained a network to predict lung registration error ([JMI 2018](https://doi.org/10.1117/1.JMI.5.2.024003)). Luo et al. showed that registration uncertainty and error are only weakly linked for a probabilistic method ([MICCAI 2020](https://arxiv.org/abs/1908.07709)). Two 2026 papers are closest: Ruggieri et al. fit a closed-form error bar across four CT landmark datasets and four engines ([Phys. Med. Biol. 2026](https://doi.org/10.1088/1361-6560/aec10c)), and Tian, Hu and Iglesias estimate uncertainty for pretrained registration networks from transformed inputs, scored against synthetic deformations and reference registrations ([NeurIPS 2026](https://arxiv.org/abs/2509.23355)). TrueMargin asks a narrower question: does a fixed, untrained disagreement signal beat a simple consistency check, and does it give useful error radii? More in [research/RELATED_WORK.md](research/RELATED_WORK.md).
 
 ## Repository layout
 

@@ -3,6 +3,8 @@
 **TrueMargin technical report, October 3, 2026**
 This is a reproducible empirical case study, not a peer-reviewed paper or clinical validation.
 
+> **Scope.** This report covers the October 2026 studies on prostate MRI with known synthetic deformations. The later lung CT studies against real landmarks, with elastix and uniGradICON, are reported in [the lung landmark result](open_lung_landmark_result.md), [the elastix result](open_lung_elastix_result.md), [the uniGradICON and trained-model result](open_lung_learned_result.md) and [the error-bar comparison](open_lung_calibration_result.md). The report is kept as written.
+
 ## Question and design
 
 Does local variability across registration settings contain information about true local registration error, and does that variability become a useful numerical error radius after calibration?
