@@ -125,7 +125,9 @@ def array_relation(mat: np.ndarray, nii_xyz: np.ndarray) -> list[dict[str, Any]]
     """Axis permutations and flips under which a MATLAB array equals a NIfTI array.
 
     ``nii_xyz`` is indexed (i, j, k) like the NIfTI file. A match ``(perm, flips)``
-    means ``mat == nii_xyz.transpose(perm)`` after flipping the listed MATLAB axes.
+    means ``mat == nii_xyz.transpose(perm) - offset`` after flipping the listed MATLAB
+    axes, for one constant intensity offset (the archives store HU shifted by
+    different constants).
     """
     matches = []
     for perm in itertools.permutations(range(3)):
@@ -137,9 +139,18 @@ def array_relation(mat: np.ndarray, nii_xyz: np.ndarray) -> list[dict[str, Any]]
             for axis, flip in enumerate(flips):
                 if flip:
                     candidate = np.flip(candidate, axis=axis)
-            difference = float(np.max(np.abs(candidate - mat)))
+            gap = candidate - mat
+            offset = float(np.median(gap))
+            difference = float(np.max(np.abs(gap - offset)))
             if difference < 1e-3:
-                matches.append({"perm": list(perm), "flips": list(flips), "max_abs": difference})
+                matches.append(
+                    {
+                        "perm": list(perm),
+                        "flips": list(flips),
+                        "max_abs": difference,
+                        "intensity_offset": offset,
+                    }
+                )
     return matches
 
 
@@ -303,13 +314,86 @@ def matlab_check(members: list[dict[str, Any]], number: int, workdir: Path) -> d
     return report
 
 
+# Abdominal-DIR-QA and Liver-DIR-QA cases that share an image pair (Abdominal-DIR-QA
+# README). Both datasets marked vessel bifurcations, so some points are the same
+# anatomy. Matching the two landmark sets in one index space tells which liver
+# reading is right without any registration.
+OVERLAP = ((1, 4), (3, 5), (4, 6), (5, 7), (6, 8))
+LIVER_READINGS = {
+    "zero_based": np.array([0.0, 0.0, 0.0]),
+    "one_based": np.array([1.0, 1.0, 1.0]),
+    "z_one_based": np.array([0.0, 0.0, 1.0]),
+}
+
+
+def nearest_summary(points_mm: np.ndarray, reference_mm: np.ndarray) -> dict[str, Any]:
+    """Nearest-neighbour distances from each point to a reference set (mm)."""
+    from scipy.spatial import cKDTree
+
+    distance, _ = cKDTree(reference_mm).query(points_mm)
+    return {
+        "median_mm": round(float(np.median(distance)), 3),
+        "within_1mm": int(np.sum(distance <= 1.0)),
+        "within_2mm": int(np.sum(distance <= 2.0)),
+        "points": int(len(distance)),
+    }
+
+
+def overlap_check(workdir: Path) -> dict[str, Any]:
+    """Liver landmark reading from the image pairs both datasets share."""
+    import SimpleITK as sitk
+
+    report: dict[str, Any] = {}
+    for abdomen, liver in OVERLAP:
+        entry: dict[str, Any] = {}
+        a_img = _image(
+            read_member("abdomen_nifti", f"nifti_format/case{abdomen}_img1.nii.gz"),
+            "a.nii.gz",
+            workdir,
+        )
+        l_img = _image(read_member("liver", f"Dataset/case{liver}_img1.nii"), "l.nii", workdir)
+        a_xyz = np.transpose(sitk.GetArrayFromImage(a_img), (2, 1, 0)).astype(np.float64)
+        l_xyz = np.transpose(sitk.GetArrayFromImage(l_img), (2, 1, 0)).astype(np.float64)
+        matches = array_relation(l_xyz, a_xyz)
+        entry["array_relation"] = matches
+        a_rows = _rows(read_member("abdomen_nifti", f"nifti_format/case{abdomen}_landmarks1.txt"))
+        l_rows = _rows(read_member("liver", f"Dataset/case{liver}_landmarks1.txt"))
+        spacing = np.asarray(a_img.GetSpacing(), dtype=np.float64)
+        a_mm = a_rows[:, :3] * spacing
+        if len(matches) == 1 and matches[0]["perm"] == [0, 1, 2]:
+            flips = matches[0]["flips"]
+            size = np.asarray(a_xyz.shape, dtype=np.float64)
+            for name, shift in LIVER_READINGS.items():
+                index = l_rows[:, :3] - shift
+                for axis, flip in enumerate(flips):
+                    if flip:
+                        index[:, axis] = size[axis] - 1.0 - index[:, axis]
+                entry[name] = nearest_summary(index * spacing, a_mm)
+        else:
+            entry["status"] = "no_unique_axis_aligned_relation"
+        report[f"abdomen{abdomen}_liver{liver}"] = entry
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, default=Path("preflight_work"))
+    parser.add_argument(
+        "--overlap-only", action="store_true", help="only the shared-image liver reading check"
+    )
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     args.workdir.mkdir(parents=True, exist_ok=True)
+    if args.overlap_only:
+        report = {"overlap": overlap_check(args.workdir)}
+        try:
+            report["matlab_case1"] = matlab_check(list_members("abdomen_matlab"), 1, args.workdir)
+        except Exception as exc:
+            report["matlab_case1"] = {"error": repr(exc)}
+        (args.out / "overlap.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(json.dumps(report, indent=2))
+        return 0
     report: dict[str, Any] = {"archives": {k: _url(k) for k in ARCHIVES}, "listing": {}}
     listings = {key: list_members(key) for key in ARCHIVES}
     for key, members in listings.items():
