@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
@@ -63,6 +64,7 @@ def _record(cohort, case, rng, reading="primary", scale=1.0):
 
 
 def test_transfer_runs_on_synthetic_records(tmp_path):
+    pytest.importorskip("sklearn")
     rng = np.random.default_rng(1)
     lung, target = tmp_path / "lung", tmp_path / "target"
     lung.mkdir()
