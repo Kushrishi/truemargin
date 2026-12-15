@@ -84,3 +84,14 @@ def test_nearest_summary_counts_close_points() -> None:
     assert summary["within_1mm"] == 1
     assert summary["within_2mm"] == 1
     assert summary["points"] == 2
+
+
+def test_best_correlation_finds_flips_under_clipping() -> None:
+    rng = np.random.default_rng(2)
+    nii = rng.normal(size=(6, 6, 4))
+    mat = np.clip(np.flip(nii, axis=1), -1.5, None) * 2.0 + 7.0
+    best = pre.best_correlation(mat, nii)
+    assert best is not None
+    assert best["perm"] == [0, 1, 2]
+    assert best["flips"] == [False, True, False]
+    assert best["correlation"] > 0.95
