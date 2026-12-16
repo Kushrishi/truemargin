@@ -70,7 +70,13 @@ def check_weights(path: Path) -> None:
 
 
 def load_network(weights: Path) -> Any:
-    import unigradicon
+    try:
+        import unigradicon
+    except ImportError as exc:
+        raise ImportError(
+            "unigradicon is not installed. Install the unigradicon extra: "
+            'pip install "truemargin[unigradicon]"'
+        ) from exc
 
     check_weights(weights)
     return unigradicon.get_unigradicon(weights_location=str(weights))

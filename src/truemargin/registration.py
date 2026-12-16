@@ -12,6 +12,41 @@ from __future__ import annotations
 
 import numpy as np
 
+SIMPLEITK_MISSING = (
+    "SimpleITK is not installed. Install the realdata extra: " 'pip install "truemargin[realdata]"'
+)
+
+
+def validate_image_pair(
+    fixed: np.ndarray, moving: np.ndarray, spacing: tuple[float, ...] | None = None
+) -> None:
+    """Raise ``ValueError`` unless ``fixed`` and ``moving`` can be registered.
+
+    Both images must be 2-D or 3-D arrays with the same number of dimensions
+    and only finite values. ``spacing``, when given, needs one finite, positive
+    value per image dimension. Valid inputs are not changed or copied.
+    """
+    fixed_ndim = np.ndim(fixed)
+    moving_ndim = np.ndim(moving)
+    if fixed_ndim not in (2, 3):
+        raise ValueError(f"fixed must be a 2-D or 3-D image, got {fixed_ndim}-D")
+    if moving_ndim != fixed_ndim:
+        raise ValueError(
+            f"fixed and moving must have the same number of dimensions, "
+            f"got {fixed_ndim}-D and {moving_ndim}-D"
+        )
+    for name, image in (("fixed", fixed), ("moving", moving)):
+        if not np.isfinite(image).all():
+            raise ValueError(f"{name} contains NaN or infinite values")
+    if spacing is not None:
+        if len(spacing) != fixed_ndim:
+            raise ValueError(
+                f"spacing needs one value per image dimension ({fixed_ndim}), "
+                f"got {len(spacing)}"
+            )
+        if not all(np.isfinite(s) and s > 0 for s in spacing):
+            raise ValueError(f"spacing values must be finite and positive, got {tuple(spacing)}")
+
 
 def _center_moving_on_fixed(f, m, sitk):
     """Rigidly translate `m` so its intensity-weighted centroid (center of
@@ -141,6 +176,7 @@ def baseline_bspline_registration(
     Returns a displacement field shaped (D, ...) matching the image grid.
     This returns the registration estimate used by downstream uncertainty/error studies.
     """
+    validate_image_pair(fixed, moving, spacing)
     if metric_bins < 2:
         raise ValueError("metric_bins must be at least 2")
     if not np.isfinite(gradient_convergence_tolerance) or gradient_convergence_tolerance <= 0:
@@ -149,7 +185,7 @@ def baseline_bspline_registration(
     try:
         import SimpleITK as sitk
     except ImportError as e:
-        raise ImportError("SimpleITK not installed. `pip install SimpleITK`.") from e
+        raise ImportError(SIMPLEITK_MISSING) from e
 
     f = sitk.GetImageFromArray(fixed.astype(np.float32))
     m = sitk.GetImageFromArray(moving.astype(np.float32))
@@ -265,10 +301,11 @@ def curvature_uncertainty(
             root-mean-square to match calibration.py's isotropic
             chi-squared(ndim) coverage model) rather than ensemble spread.
     """
+    validate_image_pair(fixed, moving, spacing)
     try:
         import SimpleITK as sitk
     except ImportError as e:
-        raise ImportError("SimpleITK not installed. `pip install SimpleITK`.") from e
+        raise ImportError(SIMPLEITK_MISSING) from e
 
     f = sitk.GetImageFromArray(fixed.astype(np.float32))
     m = sitk.GetImageFromArray(moving.astype(np.float32))
@@ -454,6 +491,7 @@ def ensemble_uncertainty(
     its prospective promotion gate (docs/ensemble_gate_a_result.md). The promoted
     hyperparameter ensemble is a separate estimator; see research/STATE.md.
     """
+    validate_image_pair(fixed, moving, spacing)
     rng = np.random.default_rng(seed)
     fields = []
     for _ in range(n):

@@ -98,7 +98,9 @@ def run(cohort: str, case: str, net: Any, workdir: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--cohort", choices=("popi", "ldq"), required=True)
     parser.add_argument("--case", required=True)
     parser.add_argument("--weights", type=Path, required=True)

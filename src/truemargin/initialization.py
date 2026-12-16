@@ -71,7 +71,10 @@ def bspline_parameter_count(
     try:
         import SimpleITK as sitk
     except ImportError as exc:
-        raise ImportError("SimpleITK is required for B-spline initialization") from exc
+        raise ImportError(
+            "SimpleITK is required for B-spline initialization. "
+            'Install the realdata extra: pip install "truemargin[realdata]"'
+        ) from exc
 
     fixed_image = sitk.GetImageFromArray(fixed.astype(np.float32))
     if spacing is not None:
@@ -112,7 +115,10 @@ def initialized_bspline_registration(
     try:
         import SimpleITK as sitk
     except ImportError as exc:
-        raise ImportError("SimpleITK is required for B-spline initialization") from exc
+        raise ImportError(
+            "SimpleITK is required for B-spline initialization. "
+            'Install the realdata extra: pip install "truemargin[realdata]"'
+        ) from exc
 
     fixed_image = sitk.GetImageFromArray(fixed.astype(np.float32))
     moving_image = sitk.GetImageFromArray(moving.astype(np.float32))

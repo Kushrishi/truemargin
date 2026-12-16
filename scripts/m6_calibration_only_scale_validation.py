@@ -183,7 +183,9 @@ def validate(root: Path) -> dict:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("root", type=Path)
     args = parser.parse_args()
     print(json.dumps(validate(args.root), indent=2, sort_keys=True, allow_nan=False))

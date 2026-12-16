@@ -428,7 +428,9 @@ def score_case(prepared: dict[str, Any], forward: Any, reverse: Any) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab"), required=True)
     parser.add_argument("--case", required=True)
     parser.add_argument("--out", type=Path, required=True)

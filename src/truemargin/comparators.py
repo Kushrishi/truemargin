@@ -174,7 +174,10 @@ def jacobian_deviation_scores(
     try:
         import SimpleITK as sitk
     except ImportError as exc:
-        raise ImportError("SimpleITK is required for Jacobian-deviation scoring") from exc
+        raise ImportError(
+            "SimpleITK is required for Jacobian-deviation scoring. "
+            'Install the realdata extra: pip install "truemargin[realdata]"'
+        ) from exc
 
     vector_zyx_xyz = np.moveaxis(field, 0, -1)
     displacement = sitk.GetImageFromArray(vector_zyx_xyz, isVector=True)

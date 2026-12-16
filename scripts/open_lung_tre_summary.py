@@ -188,7 +188,11 @@ def main(argv: list[str] | None = None) -> int:
     global OUT
     if args.abdomen_liver:
         OUT = AL_OUT
-    data = build_abdomen_liver() if args.abdomen_liver else build()
+    try:
+        data = build_abdomen_liver() if args.abdomen_liver else build()
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"open_lung_tre_summary.py: error: {_describe(exc)}", file=sys.stderr)
+        return 2
     text = json.dumps(_rounded(data), indent=2, sort_keys=True) + "\n"
     if args.check:
         saved = open(OUT).read() if os.path.exists(OUT) else ""
@@ -198,12 +202,21 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
-        print("open lung TRE summary matches the case records")
+        print(f"OK open lung TRE summary: {os.path.relpath(OUT, ROOT)} matches the case records")
         return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w").write(text)
     print(f"wrote {os.path.relpath(OUT, ROOT)}")
     return 0
+
+
+def _describe(exc: Exception) -> str:
+    """One line for a file or JSON error."""
+    if isinstance(exc, json.JSONDecodeError):
+        return f"not valid JSON: {exc.msg} (line {exc.lineno})"
+    if isinstance(exc, OSError) and exc.filename is not None:
+        return f"{exc.strerror}: {exc.filename}"
+    return str(exc)
 
 
 if __name__ == "__main__":

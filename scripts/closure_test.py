@@ -34,6 +34,7 @@ from typing import Any
 import numpy as np
 
 from truemargin import open_lung
+from truemargin.scripting import fail, require_records
 
 ALPHA = 0.001
 POWER = 0.80
@@ -249,7 +250,9 @@ def test(development: Path, target_dir: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="action", required=True)
     d = sub.add_parser("develop")
     d.add_argument("lung", type=Path)
@@ -259,6 +262,12 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--target", type=Path, required=True)
     t.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.action == "develop":
+        require_records(args.lung)
+    else:
+        if not args.lung.is_file():
+            fail(f"no such file: {args.lung}")
+        require_records(args.target)
     result = develop(args.lung) if args.action == "develop" else test(args.lung, args.target)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")

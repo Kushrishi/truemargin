@@ -37,6 +37,7 @@ import numpy as np
 
 from truemargin import hierarchical_conformal as hcp
 from truemargin import open_abdomen
+from truemargin.scripting import require_records
 
 SIGNALS = {"spread": "spread_mm", "ice": "ice_mm", "displacement": "displacement_mm"}
 ALL_SIGNALS = (*SIGNALS, "constant")
@@ -160,11 +161,15 @@ def analyse(lung_dir: Path, target_dir: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--lung", type=Path, required=True)
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    require_records(args.lung, "ldq_*.json")
+    require_records(args.target)
     result = analyse(args.lung, args.target)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

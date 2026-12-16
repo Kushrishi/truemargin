@@ -313,10 +313,15 @@ def main(argv=None):
     parser.add_argument(
         "--check", action="store_true", help=f"fail unless {DEFAULT_OUTPUT} matches a fresh run"
     )
+    parser.add_argument("--json", action="store_true", help="print the paired summary as JSON")
     args = parser.parse_args(argv)
-    text = render(analyze(args.root))
+    try:
+        text = render(analyze(args.root))
+        saved = (args.root / DEFAULT_OUTPUT).read_text() if args.check else None
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ranking_metrics.py: error: {_describe(exc)}", file=sys.stderr)
+        return 2
     if args.check:
-        saved = (args.root / DEFAULT_OUTPUT).read_text()
         if saved != text:
             print(f"MISMATCH: {DEFAULT_OUTPUT} differs from a fresh run", file=sys.stderr)
             return 1
@@ -325,8 +330,21 @@ def main(argv=None):
     if args.output:
         args.output.write_text(text)
     summary = json.loads(text)["summary"]["all"]["paired"]
-    print(json.dumps(summary, indent=2))
+    if args.json:
+        print(json.dumps(summary, indent=2))
+    else:
+        where = f"written to {args.output}" if args.output else "not saved (use --output)"
+        print(f"OK ranking metrics: computed, {where}; --json prints the paired summary")
     return 0
+
+
+def _describe(exc: Exception) -> str:
+    """One line for a file or JSON error."""
+    if isinstance(exc, json.JSONDecodeError):
+        return f"not valid JSON: {exc.msg} (line {exc.lineno})"
+    if isinstance(exc, OSError) and exc.filename is not None:
+        return f"{exc.strerror}: {exc.filename}"
+    return str(exc)
 
 
 if __name__ == "__main__":

@@ -31,7 +31,13 @@ def displacement_error(u_est: np.ndarray, u_true: np.ndarray) -> np.ndarray:
     spatial dimension. The returned array has shape ``(...)`` and inherits the
     input distance units.
     """
-    e = u_est - u_true
+    try:
+        e = u_est - u_true
+    except ValueError as exc:
+        raise ValueError(
+            "u_est and u_true must have matching shapes, got "
+            f"{np.shape(u_est)} and {np.shape(u_true)}"
+        ) from exc
     return np.sqrt(np.sum(e * e, axis=0))
 
 
@@ -47,7 +53,11 @@ def coverage_radius(sigma: np.ndarray, p: float, ndim: int = 2) -> np.ndarray:
 
     This is a model-based reference calculation, not a distribution-free coverage
     guarantee.
+
+    Raises ``ValueError`` unless ``0 < p < 1``.
     """
+    if not 0.0 < p < 1.0:
+        raise ValueError(f"p is a coverage level and must be between 0 and 1 (exclusive), got {p}")
     p = float(np.clip(p, 1e-6, 1 - 1e-9))
     if ndim == 2:
         k = np.sqrt(-2.0 * np.log(1.0 - p))

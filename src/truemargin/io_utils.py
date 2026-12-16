@@ -24,7 +24,10 @@ def load_volume(path: str) -> np.ndarray:
     try:
         import SimpleITK as sitk
     except ImportError as e:
-        raise ImportError("pip install SimpleITK to load MRI/CT.") from e
+        raise ImportError(
+            "SimpleITK is needed to load MRI/CT. Install the realdata extra: "
+            'pip install "truemargin[realdata]"'
+        ) from e
     if os.path.isdir(path):
         reader = sitk.ImageSeriesReader()
         reader.SetFileNames(reader.GetGDCMSeriesFileNames(path))
@@ -247,7 +250,10 @@ def load_wsi_thumbnail(path: str, level: int = 2) -> np.ndarray:
     try:
         import openslide
     except ImportError as e:
-        raise ImportError("pip install openslide-python (+ system openslide) for WSIs.") from e
+        raise ImportError(
+            "openslide-python and the OpenSlide system library are needed for whole-slide "
+            'images. Install the realdata extra: pip install "truemargin[realdata]"'
+        ) from e
     slide = openslide.OpenSlide(path)
     level = min(level, slide.level_count - 1)
     img = slide.read_region((0, 0), level, slide.level_dimensions[level])

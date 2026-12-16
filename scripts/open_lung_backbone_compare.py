@@ -31,6 +31,7 @@ from typing import Any
 import numpy as np
 
 from truemargin import open_lung
+from truemargin.scripting import require_records
 
 
 def _records(directory: Path) -> dict[tuple[str, str], dict[str, Any]]:
@@ -145,12 +146,16 @@ def compare(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("baseline", type=Path)
     parser.add_argument("elastix", type=Path)
     parser.add_argument("--names", nargs=2, default=("baseline", "elastix"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    require_records(args.baseline)
+    require_records(args.elastix)
     result = compare(args.baseline, args.elastix, tuple(args.names))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -11,7 +11,9 @@ from truemargin.external_lung import discover_training_pairs, preflight_training
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("root", type=Path, help="Extracted Learn2Reg LungCT training directory")
     parser.add_argument("--expected-pairs", type=int, default=20)
     args = parser.parse_args()

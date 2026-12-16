@@ -16,7 +16,7 @@ from typing import Literal
 
 import numpy as np
 
-from truemargin.registration import baseline_bspline_registration
+from truemargin.registration import baseline_bspline_registration, validate_image_pair
 
 PerturbationStrategy = Literal["absolute_intensity", "relative_std"]
 
@@ -187,6 +187,7 @@ def ensemble_uncertainty(
     """
     if n < 2:
         raise ValueError("n must be at least 2 to estimate ensemble spread")
+    validate_image_pair(fixed, moving, spacing)
 
     fields = []
     for fixed_perturbed, moving_perturbed in perturbed_inputs(

@@ -45,6 +45,7 @@ from typing import Any
 import numpy as np
 
 from truemargin import open_lung
+from truemargin.scripting import require_records
 
 LEVEL = 0.90
 GROUPS = 5
@@ -276,7 +277,9 @@ def run(case_dir: Path, readings: dict[str, tuple[str, ...]], protocol: str) -> 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="action", required=True)
     d = sub.add_parser("develop")
     d.add_argument("lung", type=Path)
@@ -285,6 +288,7 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--target", type=Path, required=True)
     t.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    require_records(args.lung if args.action == "develop" else args.target)
     protocol = "docs/learned_vs_constant_protocol.md"
     if args.action == "develop":
         result = run(args.lung, LUNG_READINGS, protocol)

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -675,5 +676,19 @@ def main() -> None:
     print(f"Machine-readable summary: {summary_path}")
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse the command line; the study takes no options, but answers --help."""
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Reads the prostate inputs under data/ (see docs/reproduction.md)\n"
+            "and writes to outputs/. Takes no options."
+        ),
+    )
+    return parser.parse_args(argv)
+
+
 if __name__ == "__main__":
+    parse_args()
     main()

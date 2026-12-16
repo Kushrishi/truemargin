@@ -40,7 +40,7 @@ jobs:
       - name: Install package and research dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[realdata,dev]"
+          python -m pip install -e ".[realdata,dev,predictor]"
 
       - name: Ruff
         run: ruff check src tests scripts
