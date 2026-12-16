@@ -1,0 +1,10 @@
+{
+  "workflow": "ruggieri-head-to-head.yml",
+  "run_id": "49688962031",
+  "run_attempt": "1",
+  "source_sha": "e5b9b8414c0b9f58dd5eda63e4efe1234907abc0",
+  "field_runs": {
+    "lung": "49253592803",
+    "abdomen_liver": "49440826587"
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "calibration": "one scalar per arm, LECE-minimising grid, 5-fold over cases (seed 42)",
+ "convergence_mm": 10.0,
+ "protocol": "docs/ruggieri_head_to_head_protocol.md",
+ "readings": {
+  "primary": {
+   "all_landmarks": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 2.9499965894678115,
+      "lece_pooled_out_of_fold_mm": 2.8333528845489706,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 2.877055497136515,
+      "lece_pooled_out_of_fold_mm": 2.683432572006285,
+      "median_within_case_rho": 0.6730416857963049
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 3.6957340720045186,
+      "lece_pooled_out_of_fold_mm": 2.046166302166163,
+      "median_within_case_rho": 0.2423535467821029
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 2.737383773847676,
+      "lece_pooled_out_of_fold_mm": 1.6652775942205293,
+      "median_within_case_rho": 0.6123593178178776
+     }
+    },
+    "cases": 29,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       -1.425946935678671,
+       2.227959834899341
+      ],
+      "point_mm": 0.6372662698401217,
+      "verdict": "not_established"
+     },
+     "spread": {
+      "ci": [
+       -1.7371916707457142,
+       0.7298508525806446
+      ],
+      "point_mm": -0.3808887079456338,
+      "verdict": "not_established"
+     }
+    },
+    "landmarks": 36941
+   },
+   "convergence_regime": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 0.346794901517298,
+      "lece_pooled_out_of_fold_mm": 0.22432346958881227,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 1.8848813339868855,
+      "lece_pooled_out_of_fold_mm": 1.9194254098102839,
+      "median_within_case_rho": 0.5804676454400869
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 0.6643918643581592,
+      "lece_pooled_out_of_fold_mm": 0.346733366129751,
+      "median_within_case_rho": 0.21094574607024996
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 0.710159778995443,
+      "lece_pooled_out_of_fold_mm": 0.6595255352456555,
+      "median_within_case_rho": 0.6243176414416025
+     }
+    },
+    "cases": 29,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       0.6643045572872617,
+       2.6097875665494694
+      ],
+      "point_mm": 1.572692043680533,
+      "verdict": "higher_lece"
+     },
+     "spread": {
+      "ci": [
+       -0.048557399957542643,
+       0.3391091211795319
+      ],
+      "point_mm": 0.3127921691159045,
+      "verdict": "not_established"
+     }
+    },
+    "landmarks": 30839
+   }
+  },
+  "sensitivity_all_zero_based": {
+   "all_landmarks": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 3.013012423732927,
+      "lece_pooled_out_of_fold_mm": 2.8902365778041705,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 2.9221613202187986,
+      "lece_pooled_out_of_fold_mm": 2.717781606996713,
+      "median_within_case_rho": 0.6712628370057054
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 3.6591794392548493,
+      "lece_pooled_out_of_fold_mm": 2.11861100493141,
+      "median_within_case_rho": 0.24655507320692452
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 2.7375194613923464,
+      "lece_pooled_out_of_fold_mm": 1.6747531820003816,
+      "median_within_case_rho": 0.6104424608033248
+     }
+    },
+    "cases": 29,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       -1.5125522116627026,
+       2.2737999358769447
+      ],
+      "point_mm": 0.5991706020653029,
+      "verdict": "not_established"
+     },
+     "spread": {
+      "ci": [
+       -1.8530515823146234,
+       0.8325069994485198
+      ],
+      "point_mm": -0.4438578229310284,
+      "verdict": "not_established"
+     }
+    },
+    "landmarks": 36941
+   },
+   "convergence_regime": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 0.3442047990375924,
+      "lece_pooled_out_of_fold_mm": 0.21801808380859136,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 1.8936801791622286,
+      "lece_pooled_out_of_fold_mm": 1.9353473965971402,
+      "median_within_case_rho": 0.5775501239070646
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 0.6521452859412904,
+      "lece_pooled_out_of_fold_mm": 0.35854264777098954,
+      "median_within_case_rho": 0.20860008878479824
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 0.7109039725897344,
+      "lece_pooled_out_of_fold_mm": 0.6634722798330517,
+      "median_within_case_rho": 0.6145781475570142
+     }
+    },
+    "cases": 29,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       0.6880735277625956,
+       2.6049306977128754
+      ],
+      "point_mm": 1.5768047488261505,
+      "verdict": "higher_lece"
+     },
+     "spread": {
+      "ci": [
+       -0.04165783357551175,
+       0.3476291823758813
+      ],
+      "point_mm": 0.30492963206206214,
+      "verdict": "not_established"
+     }
+    },
+    "landmarks": 30776
+   }
+  }
+ }
+}
