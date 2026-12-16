@@ -84,8 +84,9 @@ LECE as Smolders et al. 2023, eq. 9, as in their `lece.py`: bins of 0.25 mm on
 the calibrated sigma up to its 99.9th percentile, sum over bins of
 (bin share) x |RMS error in bin - mean sigma in bin|.
 
-c is fitted out of fold: 5 folds over cases (scikit-learn `KFold`, shuffled,
-seed 42). Each case's calibrated values come from the c fitted on the other four
+c is fitted out of fold: 5 folds over cases (the partition of scikit-learn
+`KFold(5, shuffle=True, random_state=42)`, written out so it runs without
+scikit-learn; a test checks they match). Each case's calibrated values come from the c fitted on the other four
 folds.
 
 ## Outcomes

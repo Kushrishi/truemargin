@@ -194,10 +194,14 @@ def fit_c_grid(tre: np.ndarray, sigma_raw: np.ndarray, bin_width: float = 0.25) 
 
 
 def kfold_splits(n_cases: int, n_splits: int = 5, seed: int = 42) -> list[np.ndarray]:
-    """Test-fold indices of sklearn ``KFold(n_splits, shuffle=True, random_state=seed)``."""
-    from sklearn.model_selection import KFold
+    """Test-fold indices of scikit-learn ``KFold(n_splits, shuffle=True, random_state=seed)``.
 
-    return [
-        test
-        for _, test in KFold(n_splits, shuffle=True, random_state=seed).split(np.arange(n_cases))
-    ]
+    Same partition, written out so the package does not need scikit-learn:
+    shuffle with ``RandomState(seed)``, then the first ``n % k`` folds get one extra.
+    """
+    order = np.arange(n_cases)
+    np.random.RandomState(seed).shuffle(order)
+    sizes = np.full(n_splits, n_cases // n_splits)
+    sizes[: n_cases % n_splits] += 1
+    bounds = np.concatenate([[0], np.cumsum(sizes)])
+    return [np.sort(order[bounds[j] : bounds[j + 1]]) for j in range(n_splits)]

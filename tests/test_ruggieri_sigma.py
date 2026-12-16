@@ -93,6 +93,12 @@ def test_kfold_is_sklearn_seed_42_partition():
     folds = rs.kfold_splits(29)
     assert len(folds) == 5
     assert sorted(np.concatenate(folds).tolist()) == list(range(29))
+    model_selection = pytest.importorskip("sklearn.model_selection")
+    for n in (5, 6, 21, 27, 29, 30, 37):
+        expected = [
+            t for _, t in model_selection.KFold(5, shuffle=True, random_state=42).split(range(n))
+        ]
+        assert all(np.array_equal(a, b) for a, b in zip(rs.kfold_splits(n), expected, strict=True))
 
 
 def _script():
@@ -105,7 +111,6 @@ def _script():
 
 
 def test_compare_prefers_the_bar_that_tracks_error():
-    pytest.importorskip("sklearn")
     h2h = _script()
     rng = np.random.default_rng(1)
     cases = []
