@@ -164,7 +164,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("register", "score"):
         p = sub.add_parser(name)
-        p.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab"), required=True)
+        p.add_argument(
+            "--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab", "copd"), required=True
+        )
         p.add_argument("--case", required=True)
         p.add_argument("--out", type=Path, required=True)
         p.add_argument("--workdir", type=Path, default=Path("open_lung_work"))

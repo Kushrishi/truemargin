@@ -1,7 +1,7 @@
 # Spread plus round-trip combined ranker: lung fit, COPDgene test
 
-**Status: the ranker is frozen before any DIR-Lab COPDgene case was downloaded
-or opened.** This file, `src/truemargin/combined_ranker.py`,
+**Status: the ranker is frozen before any DIR-Lab COPDgene case was downloaded;
+the loader is frozen before any packet member was opened.** This file, `src/truemargin/combined_ranker.py`,
 `scripts/combined_ranker.py`, `tests/test_combined_ranker.py` and the fit record
 `results/combined_ranker/fit.json` are merged before any COPDgene packet is
 opened. Any later change to a frozen choice is a deviation and is reported next
@@ -52,14 +52,29 @@ images and landmark files stay off Git, off GitHub Actions and off public
 storage, and only coordinate-free summaries are published, as for the 4DCT
 cases.
 
-Before any packet is opened, a separate pull request adds:
+**Packets and loader (added 2026-12-16, before any member was opened).** The
+ten packets (`copd1.zip` to `copd10.zip`) were downloaded to the private machine
+and hashed there; sizes and SHA-256 are in `src/truemargin/dirlab_copd.py`.
+The loader (`dirlab_copd.py`) chooses members by name and uncompressed size
+only: one `*eBH*.img` and one `*iBH*.img` whose byte count equals the published
+512 x 512 x N int16 size, and one `*300*eBH*.txt` and one `*300*iBH*.txt`.
+Images are read with the qualified DIR-Lab 4DCT convention (little-endian
+int16, x fastest, no flip or rescaling); landmark rows map to millimetres by
+xyz − 1, then the published spacing. A packet whose hash, member names or
+image sizes do not match is **excluded and reported**, never read another way.
+COPD2's page also lists a stray 256 x 256 x 112 size; only 512 x 512 x 102 is
+accepted.
 
-1. the SHA-256 of each downloaded packet, member names and sizes (no member
-   opened);
-2. a loader that reads images and the `*_300_eBH_xyz_r1.txt` /
-   `*_300_iBH_xyz_r1.txt` files with the qualified DIR-Lab convention (xyz − 1,
-   then spacing), checked against the published dimensions and spacing on image
-   headers only.
+Run on the private machine, in order (`scripts/copd_study.py`):
+
+    export TRUEMARGIN_COPD_ARCHIVES=~/DIRLab/COPDgene
+    python scripts/copd_study.py check     # sizes, hashes, member names; nothing opened
+    python scripts/copd_study.py run --work ~/copd_work --jobs 2
+    python scripts/copd_study.py analyze --work ~/copd_work --terms terms.txt
+
+`run` stamps the time it first opens a member. `analyze` writes
+`results/combined_ranker/copdgene.json` and `copdgene_RUN.json`, with no
+coordinates or image data.
 
 ## Registration and scoring
 
@@ -69,8 +84,7 @@ fixed, T00 moving), the same elastix Par0049 nine-member offset ensemble on the
 
 ## Outcomes
 
-`python scripts/combined_ranker.py test --cases <COPDgene records> --out
-results/combined_ranker/copdgene.json`
+`scripts/copd_study.py analyze` (which calls `combined_ranker.evaluate`)
 
 * **Primary:** per-case Spearman rho of the combined score against error minus
   that of ICE; median over cases, frozen case bootstrap 95% interval (10,000

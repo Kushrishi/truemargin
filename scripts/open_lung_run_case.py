@@ -26,7 +26,7 @@ from typing import Any
 
 import numpy as np
 
-from truemargin import comparators, dirlab_study, open_abdomen, open_lung
+from truemargin import comparators, dirlab_copd, dirlab_study, open_abdomen, open_lung
 from truemargin import hyperparameter as hyper
 
 POPI_BASE = "https://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11"
@@ -207,6 +207,8 @@ def load_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         return load_open_abdomen(cohort, case, workdir)
     if cohort == dirlab_study.COHORT:
         return dirlab_study.load_case(case, _dirlab_archives())
+    if cohort == dirlab_copd.COHORT:
+        return dirlab_copd.load_case(case, _copd_archives())
     raise ValueError(f"unknown cohort {cohort!r}")
 
 
@@ -220,6 +222,16 @@ def _dirlab_archives() -> Path:
     return Path(value)
 
 
+def _copd_archives() -> Path:
+    """DIR-Lab COPDgene packets live on a private machine; never in Git or Actions."""
+    import os
+
+    value = os.environ.get("TRUEMARGIN_COPD_ARCHIVES")
+    if not value:
+        raise RuntimeError("set TRUEMARGIN_COPD_ARCHIVES to the folder of copdN.zip files")
+    return Path(value).expanduser()
+
+
 def case_allowed(cohort: str, case: str) -> bool:
     """Lung cohorts have frozen lists; abdomen and liver cases come from the
     archive listing by the frozen rule, so any ``caseN`` id is accepted here."""
@@ -229,6 +241,8 @@ def case_allowed(cohort: str, case: str) -> bool:
         return case in open_lung.LDQ_CASES
     if cohort == dirlab_study.COHORT:
         return case in dirlab_study.CASES
+    if cohort == dirlab_copd.COHORT:
+        return case in dirlab_copd.CASES
     try:
         open_abdomen.case_number(case)
     except ValueError:
@@ -431,7 +445,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab"), required=True)
+    parser.add_argument(
+        "--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab", "copd"), required=True
+    )
     parser.add_argument("--case", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, default=Path("open_lung_work"))
