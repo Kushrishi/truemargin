@@ -34,6 +34,9 @@ LU = "results/open_lung_learned/unigradicon.json"
 CAL = "results/open_lung_calibration/summary.json"
 TRE = "results/open_lung_tre/summary.json"
 ALS = "results/abdomen_liver_elastix/summary.json"
+RGL = "results/ruggieri_head_to_head/ldq.json"
+RGA = "results/ruggieri_head_to_head/abd.json"
+RGV = "results/ruggieri_head_to_head/liv.json"
 EQT = "results/open_lung_equivariance/translation/compare_offset9.json"
 EQB = "results/open_lung_equivariance/bspline/compare_offset9.json"
 ALT = "results/abdomen_liver_elastix/transfer.json"
@@ -662,6 +665,25 @@ def _abdomen_liver() -> list[tuple[str, str, str, str]]:
 
 
 SPEC += _abdomen_liver()
+
+_RG = "readings.primary.convergence_regime"
+SPEC += [
+    ("RgLdqCases", RGL, f"{_RG}.cases", "int"),
+    ("RgLdqSigLece", RGL, f"{_RG}.arms.sigma_h.lece_pooled_out_of_fold_mm", ".2f"),
+    ("RgLdqSpreadLece", RGL, f"{_RG}.arms.spread.lece_pooled_out_of_fold_mm", ".2f"),
+    ("RgLdqConstLece", RGL, f"{_RG}.arms.constant.lece_pooled_out_of_fold_mm", ".2f"),
+    ("RgLdqDiff", RGL, f"{_RG}.difference_vs_sigma_h.spread.point_mm", ".2f"),
+    ("RgLdqLo", RGL, f"{_RG}.difference_vs_sigma_h.spread.ci.0", ".2f"),
+    ("RgLdqHi", RGL, f"{_RG}.difference_vs_sigma_h.spread.ci.1", ".2f"),
+    ("RgLdqSigRho", RGL, f"{_RG}.arms.sigma_h.median_within_case_rho", ".2f"),
+    ("RgLdqSpreadRho", RGL, f"{_RG}.arms.spread.median_within_case_rho", ".2f"),
+    ("RgAbdDiff", RGA, f"{_RG}.difference_vs_sigma_h.spread.point_mm", ".2f"),
+    ("RgAbdLo", RGA, f"{_RG}.difference_vs_sigma_h.spread.ci.0", ".2f"),
+    ("RgAbdHi", RGA, f"{_RG}.difference_vs_sigma_h.spread.ci.1", ".2f"),
+    ("RgLivDiff", RGV, f"{_RG}.difference_vs_sigma_h.spread.point_mm", ".2f"),
+    ("RgLivLo", RGV, f"{_RG}.difference_vs_sigma_h.spread.ci.0", ".2f"),
+    ("RgLivHi", RGV, f"{_RG}.difference_vs_sigma_h.spread.ci.1", ".2f"),
+]
 
 SPEC += [
     ("EqTransDiff", EQT, "ldq.ranking_spread_rho.median_difference", ".3f"),

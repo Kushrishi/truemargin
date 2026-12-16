@@ -1,0 +1,97 @@
+{
+ "calibration": "one scalar per arm, LECE-minimising grid, 5-fold over cases (seed 42)",
+ "convergence_mm": 10.0,
+ "protocol": "docs/ruggieri_head_to_head_protocol.md",
+ "readings": {
+  "primary": {
+   "all_landmarks": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 8.688272484359391,
+      "lece_pooled_out_of_fold_mm": 8.267060441026066,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 11.585974027818995,
+      "lece_pooled_out_of_fold_mm": 10.66715257239342,
+      "median_within_case_rho": 0.6448842889879379
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 9.664094521728574,
+      "lece_pooled_out_of_fold_mm": 4.496363801962476,
+      "median_within_case_rho": 0.43357466063348415
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 10.228348848757358,
+      "lece_pooled_out_of_fold_mm": 9.100072065359026,
+      "median_within_case_rho": 0.6678903782122427
+     }
+    },
+    "cases": 27,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       1.7010182135984206,
+       9.31074682271313
+      ],
+      "point_mm": 6.170788770430944,
+      "verdict": "higher_lece"
+     },
+     "spread": {
+      "ci": [
+       0.4717526320907933,
+       5.397884475691553
+      ],
+      "point_mm": 4.60370826339655,
+      "verdict": "higher_lece"
+     }
+    },
+    "landmarks": 1683
+   },
+   "convergence_regime": {
+    "arms": {
+     "constant": {
+      "lece_mean_of_test_folds_mm": 0.45792652095637437,
+      "lece_pooled_out_of_fold_mm": 0.2907816442784735,
+      "median_within_case_rho": null
+     },
+     "ice": {
+      "lece_mean_of_test_folds_mm": 4.45787430790217,
+      "lece_pooled_out_of_fold_mm": 4.379822921025901,
+      "median_within_case_rho": 0.5139751552795031
+     },
+     "sigma_h": {
+      "lece_mean_of_test_folds_mm": 0.7260985485322866,
+      "lece_pooled_out_of_fold_mm": 0.46544164415251776,
+      "median_within_case_rho": 0.35404040404040404
+     },
+     "spread": {
+      "lece_mean_of_test_folds_mm": 1.9722395959243784,
+      "lece_pooled_out_of_fold_mm": 1.7503704449688677,
+      "median_within_case_rho": 0.620506119080906
+     }
+    },
+    "cases": 26,
+    "difference_vs_sigma_h": {
+     "ice": {
+      "ci": [
+       3.120599958963081,
+       4.592155863350272
+      ],
+      "point_mm": 3.914381276873383,
+      "verdict": "higher_lece"
+     },
+     "spread": {
+      "ci": [
+       0.7831886298111168,
+       1.8533633546290345
+      ],
+      "point_mm": 1.28492880081635,
+      "verdict": "higher_lece"
+     }
+    },
+    "landmarks": 862
+   }
+  }
+ }
+}

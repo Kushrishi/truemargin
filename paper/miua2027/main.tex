@@ -315,6 +315,20 @@ leaving each case out, at matched coverage the quintile-conditional disagreement
 radius was \AbdSharpRatio{} times the size of a constant radius on abdomen and
 \LivSharpRatio{} on liver (no gain).
 
+\emph{Same cases as the closed-form error bar.} We reimplemented the
+closed-form error bar of~\cite{ruggieri2026closedform} from its public code and
+ran it on our elastix fields and landmarks, with its calibration (one scalar,
+five folds by patient) applied to every error bar, under a protocol frozen
+before the run. On the \RgLdqCases{} Lung-DIR-QA cases (error up to 10\,mm),
+LECE was \RgLdqSigLece\,mm for the closed form and \RgLdqSpreadLece\,mm for
+disagreement (difference \RgLdqDiff{} [\RgLdqLo, \RgLdqHi], not established); a
+calibrated constant had \RgLdqConstLece\,mm. On abdomen (\RgAbdDiff{}
+[\RgAbdLo, \RgAbdHi]) and liver (\RgLivDiff{} [\RgLivLo, \RgLivHi]) the closed
+form had the lower LECE. Disagreement ranked landmark error better (median
+within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung). LECE
+rewards an error bar that varies little, which is why a constant does so well;
+we therefore read it together with ranking.
+
 \begin{table}[t]
 \centering
 \caption{Error bars scored with the metrics named by~\cite{ruggieri2026closedform}: held-out LECE (mm,

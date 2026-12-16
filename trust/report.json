@@ -317,7 +317,7 @@
       },
       "limits": [
         "Exploratory: chosen after the lung results were known",
-        "The published method's numbers come from its abstract; its code was not run here",
+        "Run on the same cases against their error bar in vs-ruggieri",
         "Lung CT only"
       ],
       "details": "docs/open_lung_calibration_result.md"
@@ -434,6 +434,45 @@
         "Ranking is not accuracy"
       ],
       "details": "docs/open_lung_equivariance_result.md"
+    },
+    {
+      "id": "vs-ruggieri",
+      "question": "On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?",
+      "status": "not shown",
+      "answer": "No. Scored their way on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks far better (correlation 0.62 against 0.21 on lung).",
+      "measure": "difference in landmark calibration error (Smolders et al. 2023), disagreement minus Ruggieri sigma_h, landmarks with error up to 10 mm",
+      "unit": "mm",
+      "value": {
+        "from": "results/ruggieri_head_to_head/ldq.json#/readings/primary/convergence_regime/difference_vs_sigma_h/spread/point_mm",
+        "shown": 0.31,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/ruggieri_head_to_head/ldq.json#/readings/primary/convergence_regime/difference_vs_sigma_h/spread/ci/0",
+          "shown": -0.05,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/ruggieri_head_to_head/ldq.json#/readings/primary/convergence_regime/difference_vs_sigma_h/spread/ci/1",
+          "shown": 0.34,
+          "digits": 2
+        },
+        "method": "case bootstrap, 2,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "Lung-DIR-QA, 29 lung CT cases and 30,839 registration-assisted, expert-checked landmarks, elastix fields; their method reimplemented from their public code",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Their error bar was reimplemented from their code, not run as released",
+        "Our registrations, not theirs",
+        "The calibration error used here rewards error bars that hardly vary"
+      ],
+      "details": "docs/ruggieri_head_to_head_result.md"
     }
   ]
 }
