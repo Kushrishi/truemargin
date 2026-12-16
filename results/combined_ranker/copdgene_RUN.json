@@ -1,0 +1,19 @@
+{
+  "protocol": "docs/combined_ranker_protocol.md",
+  "source_sha": "9c138c39c28ea6ea84a6d55137dd20511ea67b1c",
+  "archives_sha256": {
+    "copd1": "6f82be9534803d378c764683eb42028a48f6328859428c3c8978836722632370",
+    "copd2": "7c930297ebb77a30c7e3240846e6cbc22772e9bf17c04639e93f648d9558aab3",
+    "copd3": "faf3c28cfe4bb8d4b47ddf98a1452b6bc2d0b548455c2a5542685f5eedcd0cf3",
+    "copd4": "e7de222b6b9c67033e6403dfef78ba76b9b1e870c8ca33c1d3ae148cfae709f0",
+    "copd5": "954920fbbec649e5262cfa4807aec8f27cf4dbc255951f30c43c89590025c20a",
+    "copd6": "32cd099698622493b010a1c13f1395a73f42cc7ab130d93e5cb897b003098567",
+    "copd7": "d0fb693f86bf2bb61983a5e85eabb43ba7158a13d2944934c81a3a07c7d317dd",
+    "copd8": "13ea63623b148f4c7e9f8cc11688bcc2674b9caa50c784eae972cccccf4431f1",
+    "copd9": "4c45cf1a5e9d4b76cf03d305d2e255f397d4968449bf9cb56f942e7064d0d9a6",
+    "copd10": "985fd5d4fa8d8dab8837925ace19ad0f881750e1583acfcb70995f00efb2b262"
+  },
+  "use_terms": "DIR-Lab 4DCT use terms as recorded 2026-12-15 from the public pages (access-request-form.html, downloads-and-reference-data/4dct.html, index.html on med.emory.edu). Access: free registration via the lab's request form; password provided for the Dropbox packets; packets marked Password Required. Stated condition: \"We ask that use of any or all of the data sets provided by the DIR Lab for publication purposes include reference\" to Castillo R, Castillo E, et al. 2009, Phys Med Biol 54:1849-1870, and the reference papers listed for cases 6-10. No licence or redistribution clause is shown on these pages; the Qualtrics form text was not re-read. Project rule (stricter): images, landmark files and coordinates are not redistributed; only summaries without coordinates are published.",
+  "use_terms_sha256": "4d080f5626b8854e998f4a4f33e241bf3f93760240c7ab831e36c70e6d84dfe6",
+  "first_member_read_utc": "2026-12-16T14:28:38.473749+00:00"
+}
