@@ -276,6 +276,17 @@ displacement size.}
 \label{fig:cases}
 \end{figure}
 
+\emph{Against perturbation ensembles.} On uniGradICON we also ran the two
+families of Tian et al.~\cite{tian2025equivariance} with 50 members each, frozen
+before the run. On Lung-DIR-QA (\EqCases{} cases) the translation family ranked
+landmark error better than our nine-member offset ensemble (paired difference
+\EqTransDiff{} [\EqTransLo, \EqTransHi], better in \EqTransBetter{} cases). The
+B-spline family showed no established difference (\EqBsplDiff{}
+[\EqBsplLo, \EqBsplHi]) and degraded the mean field (median case error
+\EqBsplErr{} against \EqOffErr{}~mm). Our ensemble therefore ranks second of
+three. The translation arm also had more members and a wider range, so this
+run cannot say which of the two explains the gap.
+
 \subsection{Error Bars}
 Table~\ref{tab:errorbar} gives the exploratory scaled error bars. On the
 10\,mm subset, the constant error bar's LECE (\CalElxLdqConstLece{} and

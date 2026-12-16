@@ -34,6 +34,8 @@ LU = "results/open_lung_learned/unigradicon.json"
 CAL = "results/open_lung_calibration/summary.json"
 TRE = "results/open_lung_tre/summary.json"
 ALS = "results/abdomen_liver_elastix/summary.json"
+EQT = "results/open_lung_equivariance/translation/compare_offset9.json"
+EQB = "results/open_lung_equivariance/bspline/compare_offset9.json"
 ALT = "results/abdomen_liver_elastix/transfer.json"
 ALTRE = "results/abdomen_liver_tre/summary.json"
 ALEP = "results/error_predictor_v2/abdomen_liver.json"
@@ -660,6 +662,19 @@ def _abdomen_liver() -> list[tuple[str, str, str, str]]:
 
 
 SPEC += _abdomen_liver()
+
+SPEC += [
+    ("EqTransDiff", EQT, "ldq.ranking_spread_rho.median_difference", ".3f"),
+    ("EqTransLo", EQT, "ldq.ranking_spread_rho.median_difference_95.0", ".3f"),
+    ("EqTransHi", EQT, "ldq.ranking_spread_rho.median_difference_95.1", ".3f"),
+    ("EqTransBetter", EQT, "ldq.ranking_spread_rho.translation_better_cases", "int"),
+    ("EqCases", EQT, "ldq.ranking_spread_rho.cases", "int"),
+    ("EqBsplDiff", EQB, "ldq.ranking_spread_rho.median_difference", ".2f"),
+    ("EqBsplLo", EQB, "ldq.ranking_spread_rho.median_difference_95.0", ".2f"),
+    ("EqBsplHi", EQB, "ldq.ranking_spread_rho.median_difference_95.1", ".2f"),
+    ("EqBsplErr", EQB, "ldq.accuracy_mean_error.bspline_median_case_mean_error_mm", ".2f"),
+    ("EqOffErr", EQB, "ldq.accuracy_mean_error.offset9_median_case_mean_error_mm", ".2f"),
+]
 
 
 def lookup(data: Any, path: str) -> Any:
