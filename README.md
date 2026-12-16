@@ -8,11 +8,11 @@
 
 When software aligns two medical scans (image registration), it gives no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong.
 
-[Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Technical report (prostate studies)](docs/technical_report.md) · [Reproduce](docs/reproduction.md) · [All documents](docs/README.md)
+[Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Reproduce](docs/reproduction.md)
 
 ![Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.](docs/assets/overview.png)
 
-*How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 registration-assisted, expert-checked landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67). Data: [`results/open_lung_elastix/`](results/open_lung_elastix/); [result](docs/open_lung_elastix_result.md).*
+*How well each sign ranked landmark error within one lung CT case (Spearman correlation), 29 Lung-DIR-QA cases. [Result](docs/open_lung_elastix_result.md).*
 
 ## Results
 
