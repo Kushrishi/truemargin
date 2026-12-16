@@ -1,0 +1,150 @@
+name: TrueMargin head-to-head with Ruggieri et al. 2026
+
+# Protocol: docs/ruggieri_head_to_head_protocol.md (frozen before any sigma_h
+# value on our cases is computed). Started by hand only. Each case job rebuilds
+# the case with the unchanged preparation code, downloads the saved elastix mean
+# field from the frozen study run, computes the reimplemented sigma_h map and
+# samples it at the scored landmarks. The last job calibrates every error bar
+# the same way and pushes the records to a results branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: truemargin-ruggieri-head-to-head
+  cancel-in-progress: false
+
+env:
+  LUNG_RUN: "49253592803"
+  ABL_RUN: "49440826587"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      cases: ${{ steps.build.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: build
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          rows = []
+          for folder, run, prefix in (
+              ("results/open_lung_elastix/cases", "${{ env.LUNG_RUN }}", "elx-fields"),
+              ("results/abdomen_liver_elastix/cases", "${{ env.ABL_RUN }}", "abl-fields"),
+          ):
+              for path in sorted(pathlib.Path(folder).glob("*.json")):
+                  record = json.loads(path.read_text())
+                  if record.get("status") == "complete":
+                      rows.append({"cohort": record["cohort"], "case": record["case"],
+                                   "folder": folder, "run": run, "prefix": prefix})
+          print("cases=" + json.dumps(rows))
+          PY
+
+  sigma:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: ${{ matrix.prefix }}-${{ matrix.cohort }}-${{ matrix.case }}-forward
+          path: fields
+          merge-multiple: true
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+      - name: Compute sigma_h at the scored landmarks
+        run: |
+          python scripts/ruggieri_head_to_head.py sigma --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --fields fields \
+            --record "${{ matrix.folder }}/${{ matrix.cohort }}_${{ matrix.case }}.json" \
+            --out sigma-records --workdir "$RUNNER_TEMP/ruggieri"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ruggieri-sigma-${{ matrix.cohort }}-${{ matrix.case }}
+          path: sigma-records/
+          if-no-files-found: error
+          retention-days: 90
+
+  compare:
+    needs: [matrix, sigma]
+    if: ${{ always() && needs.matrix.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: ruggieri-sigma-*
+          path: sigma-records
+          merge-multiple: true
+      - name: Calibrate and compare (frozen)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=results/ruggieri_head_to_head
+          mkdir -p "$out/sigma_h"
+          cp sigma-records/*.json "$out/sigma_h/"
+          for cohort in ldq popi; do
+            python scripts/ruggieri_head_to_head.py compare --cohort "$cohort" \
+              --records results/open_lung_elastix/cases --sigma "$out/sigma_h" --out "$out/$cohort.json"
+          done
+          for cohort in abd liv; do
+            python scripts/ruggieri_head_to_head.py compare --cohort "$cohort" \
+              --records results/abdomen_liver_elastix/cases --sigma "$out/sigma_h" --out "$out/$cohort.json"
+          done
+          python - <<'PY'
+          import json
+          json.dump(
+              {
+                  "workflow": "ruggieri-head-to-head.yml",
+                  "run_id": "${{ github.run_id }}",
+                  "run_attempt": "${{ github.run_attempt }}",
+                  "source_sha": "${{ github.sha }}",
+                  "field_runs": {"lung": "${{ env.LUNG_RUN }}", "abdomen_liver": "${{ env.ABL_RUN }}"},
+              },
+              open("results/ruggieri_head_to_head/RUN.json", "w"),
+              indent=2,
+          )
+          PY
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ruggieri-summary-attempt-${{ github.run_attempt }}
+          path: results/ruggieri_head_to_head/
+          retention-days: 90
+      - name: Push records to a results branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="ruggieri-head-to-head-results-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results/ruggieri_head_to_head
+          git commit -m "Add Ruggieri head-to-head records from run ${{ github.run_id }}"
+          git push origin "$branch"
