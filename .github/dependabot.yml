@@ -1,9 +1,11 @@
 version: 2
 updates:
+  # One grouped pull request a week for every update, major versions included.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
     # Study workflows record how dated results were produced, and some are
     # pinned by hash in a frozen protocol. Keep them as they ran; update only
     # the everyday test workflows (ci.yml, macos.yml).
@@ -14,5 +16,5 @@ updates:
       - ".github/workflows/m6-*.yml"
       - ".github/workflows/open-lung-*.yml"
     groups:
-      actions:
+      weekly:
         patterns: ["*"]
