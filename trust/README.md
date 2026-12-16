@@ -17,6 +17,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Is disagreement a usable error bar, scored like the newest published method?](#lung-error-bar) | Shown | Level 3, held-out data |
 | [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
+| [Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?](#vs-equivariance) | Not shown | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -173,6 +174,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 1 of 5, simulated (the right answer was made by a program): known synthetic warps; 30 calibration and 30 held-out prostate MRI anatomies. Plan fixed before the result was seen. |
 | Does not show | Coverage was checked only on synthetic warps. Not tested on real landmarks. Superseded by tests on real landmarks: see radius-transfer and sharper-than-constant. |
 | Details | [docs/m6_phase_b_evaluation_result.md](../docs/m6_phase_b_evaluation_result.md) |
+
+<a id="vs-equivariance"></a>
+
+## Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?
+
+**Not shown.** No. On the same network, the published translation version ranked landmark error a little better than TrueMargin's nine-member ensemble, in 27 of 30 cases. The version the paper recommends (B-spline) ranked no better and made the registration less accurate.
+
+| | |
+| --- | --- |
+| Number | 0.035: median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble |
+| Uncertainty | 95% interval: 0.027 to 0.044 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 30 lung CT cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; both methods with settings fixed before the run. Plan fixed before the result was seen. |
+| Does not show | The published arm used 50 members and a wider shift range than TrueMargin's 9 members; the run cannot say which made the difference. One network only. Ranking is not accuracy. |
+| Details | [docs/open_lung_equivariance_result.md](../docs/open_lung_equivariance_result.md) |
 
 ## Evidence levels
 
