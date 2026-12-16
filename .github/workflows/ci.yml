@@ -30,6 +30,9 @@ jobs:
       - name: Install Linux system dependency
         if: runner.os == 'Linux'
         run: |
+          # The runner image's Microsoft package source sometimes answers 403 and fails
+          # the whole update; libopenslide0 comes from Ubuntu, so skip that source.
+          sudo grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libopenslide0
 
