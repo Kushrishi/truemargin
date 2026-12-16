@@ -27,7 +27,8 @@ Deformable registration is usually used without an error bar. A common workaroun
 runs several registrations and reads their disagreement as uncertainty. We test how
 well disagreement ranks real landmark error within each scan, against a cheap
 round-trip (inverse-consistency) check, with every protocol committed before its
-errors were computed. For classical registration the cheap check was as good. With
+errors were computed. For classical registration, a cheap round-trip check matches
+running nine registrations. With
 published elastix lung settings on Lung-DIR-QA (30 pairs), the median within-case
 Spearman correlation was \ElxLdqRho{} for nine-member disagreement and
 \ElxLdqIceRho{} for the round trip (difference \ElxLdqIceDiff{},
@@ -412,7 +413,9 @@ optimization for uniGradICON; no multiplicity correction; one dataset for
 training and testing the forest; no clinical endpoint.
 
 \section{Conclusion}
-On open lung CT, disagreement within an offset ensemble is a useful signal of
+For classical registration, a cheap round-trip check matches running nine
+registrations; only with a deep registration network does disagreement add
+information. On open lung CT, disagreement within an offset ensemble is a useful signal of
 where a registration is wrong, for both a classical and a foundation-model
 backbone. In ranking, no difference from the round-trip check was established
 with elastix, and disagreement was better with the foundation model. The ranking held on abdominal and liver CT in a pre-registered transfer, and
