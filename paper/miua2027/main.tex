@@ -23,23 +23,25 @@
 \maketitle
 
 \begin{abstract}
-Deformable registration is usually used without an error bar. A common workaround is to run
-several registrations and read their disagreement as uncertainty, and how well
-disagreement tracks real error within each scan needs testing on real
-correspondences. We test it on open lung CT landmarks (Lung-DIR-QA, 30 pairs;
-POPI, 6 cases) with three backbones, a coarse B-spline hyperparameter ensemble,
-published elastix lung settings and the uniGradICON foundation model, each with
-nine members; each backbone's ranking protocol was committed before its landmark
-errors were computed, and the same tests on abdominal and liver CT (Abdominal-DIR-QA, Liver-DIR-QA) were committed before those data were opened. With elastix, the median within-case
-Spearman correlation between disagreement and landmark error was \ElxLdqRho{}
-(95\% CI \ElxLdqRhoLo--\ElxLdqRhoHi); with uniGradICON \UgiLdqRho{}
-(\UgiLdqRhoLo--\UgiLdqRhoHi), where disagreement also beat inverse consistency
-(+\UgiLdqIceDiff{}, \UgiLdqIceLo--\UgiLdqIceHi). In an exploratory analysis,
-an error bar scaled from disagreement beat a constant error bar on held-out
-likelihood in \CalElxAllSpreadBetter{} of \CalElxAllCases{} (elastix) and
-\CalUgiAllSpreadBetter{} of \CalUgiAllCases{} (uniGradICON) Lung-DIR-QA cases. A random forest
-combining five signals added little over disagreement with the foundation model.
-On abdominal CT the elastix median was \AbdRho{} (\AbdRhoLo--\AbdRhoHi; liver \LivRho{}, \LivRhoLo--\LivRhoHi), a forest trained only on lung beat disagreement there (+\AbdForestDiff{}, \AbdForestLo--\AbdForestHi), and a 90\% radius fitted on lung covered \AbdCovMean{} of abdominal errors per case.
+Deformable registration is usually used without an error bar. A common workaround
+runs several registrations and reads their disagreement as uncertainty. We test how
+well disagreement ranks real landmark error within each scan, against a cheap
+round-trip (inverse-consistency) check, with every protocol committed before its
+errors were computed. For classical registration the cheap check was as good. With
+published elastix lung settings on Lung-DIR-QA (30 pairs), the median within-case
+Spearman correlation was \ElxLdqRho{} for nine-member disagreement and
+\ElxLdqIceRho{} for the round trip (difference \ElxLdqIceDiff{},
+\ElxLdqIceLo--\ElxLdqIceHi); on independent DIR-Lab expert landmarks
+(\DlCases{} cases) it was \DlRho{} against \DlIceRho{}, with no established
+difference. Only with the uniGradICON foundation model did disagreement add
+information (\UgiLdqRho{} against \UgiLdqIceRho{}; +\UgiLdqIceDiff{},
+\UgiLdqIceLo--\UgiLdqIceHi). On abdominal and liver CT, opened only after the tests
+were committed, the elastix median was \AbdRho{} (\AbdRhoLo--\AbdRhoHi) and
+\LivRho{} (\LivRhoLo--\LivRhoHi), and a 90\% radius fitted on lung covered
+\AbdCovMean{} of abdominal errors per case. On the same cases, disagreement ranked
+error better than a published closed-form error bar (\RgLdqSpreadRho{} against
+\RgLdqSigRho{}) but did not beat it on calibration error, and it ranked second to
+a 50-member translation ensemble.
 
 \keywords{Image registration \and Uncertainty \and Quality assurance \and Lung CT}
 \end{abstract}
