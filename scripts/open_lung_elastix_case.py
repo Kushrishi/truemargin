@@ -158,7 +158,9 @@ def score(cohort: str, case: str, fields: Path, out: Path, workdir: Path) -> dic
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("register", "score"):
         p = sub.add_parser(name)

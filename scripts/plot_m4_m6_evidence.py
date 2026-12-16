@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -141,8 +142,17 @@ def render(root, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("repository_root", type=Path)
     parser.add_argument("output_stem", type=Path)
     args = parser.parse_args()
-    render(args.repository_root, args.output_stem)
+    try:
+        render(args.repository_root, args.output_stem)
+    except (OSError, json.JSONDecodeError) as exc:
+        detail = f"{exc.strerror}: {exc.filename}" if isinstance(exc, OSError) else exc.msg
+        print(f"plot_m4_m6_evidence.py: error: {detail}", file=sys.stderr)
+        raise SystemExit(2) from None
+    stem = args.output_stem
+    print(f"OK evidence figure: wrote {stem.with_suffix('.png')} and {stem.with_suffix('.svg')}")

@@ -126,7 +126,9 @@ def develop(root, fit_block=0):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("root", type=Path)
     parser.add_argument("--fit-block", type=int, choices=(0, 1, 2), default=0)
     args = parser.parse_args()

@@ -111,6 +111,8 @@ def analyze(root):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("repository_root", type=Path)
     print(json.dumps(analyze(parser.parse_args().repository_root), indent=2, sort_keys=True))

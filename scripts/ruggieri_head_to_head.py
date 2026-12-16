@@ -32,6 +32,7 @@ import numpy as np
 
 from truemargin import comparators, open_lung
 from truemargin import ruggieri_sigma as rs
+from truemargin.scripting import require_records
 
 SCRIPTS = Path(__file__).resolve().parent
 CONVERGENCE_MM = 10.0
@@ -225,7 +226,9 @@ def compare(records: Path, sigma_dir: Path, cohort: str, readings: list[str]) ->
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="action", required=True)
     s = sub.add_parser("sigma")
     s.add_argument("--cohort", required=True)
@@ -245,6 +248,8 @@ def main(argv: list[str] | None = None) -> int:
         a.workdir.mkdir(parents=True, exist_ok=True)
         sigma(a.cohort, a.case, a.fields, a.record, a.out, a.workdir)
     else:
+        require_records(a.records)
+        require_records(a.sigma, f"{a.cohort}_*.json")
         result = compare(a.records, a.sigma, a.cohort, a.readings.split(","))
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n")

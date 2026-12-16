@@ -34,6 +34,12 @@ The `realdata` group supplies SimpleITK and the Python OpenSlide interface; the
 `dev` group supplies the test and code-checking tools. Installing `dev` alone is
 not sufficient for the full test suite.
 
+Three optional groups cover the other backbones and the trained error model:
+`elastix` (itk-elastix), `unigradicon` (the uniGradICON network and PyTorch) and
+`predictor` (scikit-learn); `all` installs every group except `dev`. CI installs
+`predictor` so the error-model tests run. The study workflows pin exact versions
+of these packages.
+
 ## Software verification
 
 Run:

@@ -41,6 +41,7 @@ from typing import Any
 import numpy as np
 
 from truemargin import open_lung
+from truemargin.scripting import require_records
 
 FEATURES = ("spread_mm", "ice_mm", "residual", "jacobian_deviation", "displacement_mm")
 SEED = 20261214
@@ -113,7 +114,14 @@ def _paired(values: list[float], better_if_positive: bool) -> dict[str, Any]:
 
 def evaluate(records_dir: Path) -> dict[str, Any]:
     from scipy.stats import spearmanr
-    from sklearn.ensemble import RandomForestRegressor
+
+    try:
+        from sklearn.ensemble import RandomForestRegressor
+    except ImportError as exc:
+        raise ImportError(
+            "scikit-learn is not installed. Install the predictor extra: "
+            'pip install "truemargin[predictor]"'
+        ) from exc
 
     records = _records(records_dir)
     train_x, train_y, train_used, train_missing = [], [], [], []
@@ -205,10 +213,13 @@ def evaluate(records_dir: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("records", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    require_records(args.records)
     result = evaluate(args.records)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -292,12 +292,14 @@ def make_figure(summary: dict[str, Any], path: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("summary", type=Path)
     parser.add_argument("--doc", type=Path, default=DOC)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--no-figure", action="store_true")
-    parser.add_argument("--figure", type=Path, default=FIGURE)
+    parser.add_argument("--figure", type=Path, default=None, help=f"default: {FIGURE}")
     parser.add_argument("--compare", type=Path, default=None)
     parser.add_argument("--backbone", default="the frozen estimator")
     parser.add_argument("--names", nargs=2, default=("baseline", "elastix"))
@@ -309,16 +311,17 @@ def main(argv: list[str] | None = None) -> int:
         metavar=("JSON", "FIRST", "SECOND"),
     )
     args = parser.parse_args(argv)
-    summary = json.loads(args.summary.read_text(encoding="utf-8"))
-    compare = (
-        json.loads(args.compare.read_text(encoding="utf-8")) if args.compare is not None else None
-    )
-    extras = [
-        (json.loads(Path(path).read_text(encoding="utf-8")), (first, second))
-        for path, first, second in args.extra_compare
-    ]
+    try:
+        summary = _read_json(args.summary)
+        compare = _read_json(args.compare) if args.compare is not None else None
+        extras = [
+            (_read_json(Path(path)), (first, second)) for path, first, second in args.extra_compare
+        ]
+        text = args.doc.read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        print(f"open_lung_report.py: error: {_describe(exc)}", file=sys.stderr)
+        return 2
     block = generated_block(summary, compare, args.backbone, tuple(args.names), extras)
-    text = args.doc.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         print("OPEN_LUNG_REPORT missing generated-block markers", file=sys.stderr)
         return 2
@@ -326,18 +329,34 @@ def main(argv: list[str] | None = None) -> int:
     stop = text.index(END) + len(END)
     current = text[start:stop]
     if args.check:
+        if args.figure is not None and not args.no_figure:
+            print("open_lung_report.py: warning: --figure is ignored with --check", file=sys.stderr)
         if current != block:
             print(
                 "OPEN_LUNG_REPORT_MISMATCH: generated tables differ from the summary",
                 file=sys.stderr,
             )
             return 1
-        print("OPEN_LUNG_REPORT_MATCH")
+        print(f"OK open lung report: {args.doc} matches {args.summary}")
         return 0
     args.doc.write_text(text[:start] + block + text[stop:], encoding="utf-8")
     if not args.no_figure:
-        make_figure(summary, args.figure)
+        make_figure(summary, args.figure if args.figure is not None else FIGURE)
     return 0
+
+
+def _read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path} is not valid JSON ({exc.msg}, line {exc.lineno})") from exc
+
+
+def _describe(exc: Exception) -> str:
+    """One line for a file or JSON error."""
+    if isinstance(exc, OSError) and exc.filename is not None:
+        return f"{exc.strerror}: {exc.filename}"
+    return str(exc)
 
 
 if __name__ == "__main__":

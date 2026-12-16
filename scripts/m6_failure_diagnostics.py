@@ -214,7 +214,9 @@ def diagnose(root):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("repository_root", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()

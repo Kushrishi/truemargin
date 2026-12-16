@@ -23,6 +23,7 @@ import numpy as np
 
 from truemargin import hierarchical_conformal as hcp
 from truemargin import open_lung
+from truemargin.scripting import require_records
 
 SIGNAL_FIELDS = {
     "spread": "spread_mm",
@@ -192,7 +193,9 @@ def analyse(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("records", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
@@ -203,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--protocol", default="docs/open_lung_landmark_protocol.md")
     args = parser.parse_args(argv)
+    require_records(args.records)
     cohorts = None
     if args.cohorts is not None:
         raw = json.loads(args.cohorts.read_text(encoding="utf-8"))

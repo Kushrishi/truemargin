@@ -105,17 +105,23 @@ def generated_block(results: dict[str, dict[str, Any]]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("results", type=Path)
     parser.add_argument("--doc", type=Path, default=DOC)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    results = {
-        key: json.loads((args.results / f"{key}.json").read_text(encoding="utf-8"))
-        for key, _ in STUDIES
-    }
+    try:
+        results = {
+            key: json.loads((args.results / f"{key}.json").read_text(encoding="utf-8"))
+            for key, _ in STUDIES
+        }
+        text = args.doc.read_text(encoding="utf-8")
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"open_lung_learned_table.py: error: {_describe(exc)}", file=sys.stderr)
+        return 2
     block = generated_block(results)
-    text = args.doc.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         print("OPEN_LUNG_LEARNED_TABLE missing markers", file=sys.stderr)
         return 2
@@ -124,10 +130,19 @@ def main(argv: list[str] | None = None) -> int:
         if text[start:stop] != block:
             print("OPEN_LUNG_LEARNED_TABLE_MISMATCH", file=sys.stderr)
             return 1
-        print("OPEN_LUNG_LEARNED_TABLE_MATCH")
+        print(f"OK open lung learned table: {args.doc} matches {args.results}")
         return 0
     args.doc.write_text(text[:start] + block + text[stop:], encoding="utf-8")
     return 0
+
+
+def _describe(exc: Exception) -> str:
+    """One line for a file or JSON error."""
+    if isinstance(exc, json.JSONDecodeError):
+        return f"not valid JSON: {exc.msg} (line {exc.lineno})"
+    if isinstance(exc, OSError) and exc.filename is not None:
+        return f"{exc.strerror}: {exc.filename}"
+    return str(exc)
 
 
 if __name__ == "__main__":

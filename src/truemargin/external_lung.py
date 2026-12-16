@@ -96,7 +96,10 @@ def inspect_pair(pair: LungCTPair) -> LungCTGeometry:
     try:
         import SimpleITK as sitk
     except ImportError as exc:
-        raise ImportError("SimpleITK is required for external LungCT preflight") from exc
+        raise ImportError(
+            "SimpleITK is required for external LungCT preflight. "
+            'Install the realdata extra: pip install "truemargin[realdata]"'
+        ) from exc
 
     fixed_image = sitk.ReadImage(str(pair.fixed_path))
     moving_image = sitk.ReadImage(str(pair.moving_path))

@@ -11,6 +11,7 @@ import json
 import math
 import statistics
 import struct
+import sys
 import zipfile
 from pathlib import Path
 
@@ -362,11 +363,40 @@ def main(root):
     }
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("evidence_root", type=Path)
-    print(
-        json.dumps(
-            main(parser.parse_args().evidence_root), indent=2, sort_keys=True, allow_nan=False
-        )
+def describe(exc: Exception) -> str:
+    """One line for a file or JSON error."""
+    if isinstance(exc, json.JSONDecodeError):
+        return f"not valid JSON: {exc.msg} (line {exc.lineno})"
+    if isinstance(exc, OSError) and exc.filename is not None:
+        return f"{exc.strerror}: {exc.filename}"
+    return str(exc)
+
+
+def run(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    parser.add_argument("evidence_root", type=Path)
+    parser.add_argument("--json", action="store_true", help="print the full verification record")
+    args = parser.parse_args(argv)
+    try:
+        report = main(args.evidence_root)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"verify_m6_phase_b_result.py: error: {describe(exc)}", file=sys.stderr)
+        return 2
+    except (ValueError, KeyError) as exc:
+        reason = f"missing field {exc}" if isinstance(exc, KeyError) else str(exc)
+        print(f"FAIL Phase B evidence: {reason}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
+    else:
+        print(
+            f"OK Phase B evidence: {report['patient_shards_verified']} anatomies, "
+            f"{report['numerical_checkpoints_verified']} checkpoints verified"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())

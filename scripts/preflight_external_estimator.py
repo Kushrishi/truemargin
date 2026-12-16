@@ -22,7 +22,9 @@ from truemargin.registration import baseline_bspline_registration
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("training_root", type=Path)
     parser.add_argument("--case", choices=tuple(f"{i:03}" for i in range(1, 21)), default="001")
     parser.add_argument("--bins", type=int, choices=(32, 50, 64), default=32)

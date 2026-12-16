@@ -102,7 +102,13 @@ def register_member(
     Both inputs live on the analysis grid (origin 0, identity direction). The
     field maps a fixed grid point ``x`` to ``x + u(x)`` in the moving grid frame.
     """
-    import itk
+    try:
+        import itk
+    except ImportError as exc:
+        raise ImportError(
+            "itk-elastix is not installed. Install the elastix extra: "
+            'pip install "truemargin[elastix]"'
+        ) from exc
 
     fixed = _itk_image(fixed_zyx, spacing, (0.0, 0.0, 0.0))
     moving = _itk_image(moving_zyx, spacing, tuple(float(v) for v in offset_xyz))

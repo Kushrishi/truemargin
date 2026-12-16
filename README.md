@@ -42,6 +42,18 @@ The stronger-registration study has its own [protocol](docs/open_lung_elastix_pr
 4. Turn a signal into an error bar or radius. Scale it on some patients, then check calibration, likelihood and coverage on others.
 5. Check against a known answer. Before the lung studies, the same steps ran on prostate MRI warped by a known synthetic deformation, so the true error was known at every point.
 
+## Quick start
+
+Python 3.12, from a clone of this repository:
+
+```bash
+python -m pip install -e ".[realdata]"
+truemargin demo     # a synthetic 2-D warp with a known answer, about 2 s
+truemargin check    # re-check the saved results below, one OK or FAIL line each
+```
+
+`truemargin demo --figure demo.png` also saves a figure; `truemargin check --json` gives machine-readable output, and `truemargin trust` checks the [trust report](trust/README.md). `python -m truemargin` works the same way. The demo shows how the pieces fit; it is not a study result.
+
 ## Reproduce
 
 Python 3.12. To check the saved results without downloading images or rerunning registrations:
