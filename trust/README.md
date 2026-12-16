@@ -18,6 +18,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
 | [Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?](#vs-equivariance) | Not shown | Level 4, independent data |
+| [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Not shown | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -144,7 +145,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.97 mm: landmark calibration error on held-out patients (Smolders et al. 2023), elastix, cases with RMS error up to 10 mm |
 | Uncertainty | None given: The analysis reports one held-out calibration error per engine and dataset; no interval was computed for it. |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): Lung-DIR-QA, 21 cases and 26,369 landmarks, 5-fold split by patient. Scored with the metrics of Ruggieri et al. 2026. Plan not fixed in advance. |
-| Does not show | Exploratory: chosen after the lung results were known. The published method's numbers come from its abstract; its code was not run here. Lung CT only. |
+| Does not show | Exploratory: chosen after the lung results were known. Run on the same cases against their error bar in vs-ruggieri. Lung CT only. |
 | Details | [docs/open_lung_calibration_result.md](../docs/open_lung_calibration_result.md) |
 
 <a id="known-answer-ranking"></a>
@@ -188,6 +189,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 30 lung CT cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; both methods with settings fixed before the run. Plan fixed before the result was seen. |
 | Does not show | The published arm used 50 members and a wider shift range than TrueMargin's 9 members; the run cannot say which made the difference. One network only. Ranking is not accuracy. |
 | Details | [docs/open_lung_equivariance_result.md](../docs/open_lung_equivariance_result.md) |
+
+<a id="vs-ruggieri"></a>
+
+## On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?
+
+**Not shown.** No. Scored their way on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks far better (correlation 0.62 against 0.21 on lung).
+
+| | |
+| --- | --- |
+| Number | 0.31 mm: difference in landmark calibration error (Smolders et al. 2023), disagreement minus Ruggieri sigma_h, landmarks with error up to 10 mm |
+| Uncertainty | 95% interval: −0.05 to 0.34 mm (case bootstrap, 2,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases and 30,839 registration-assisted, expert-checked landmarks, elastix fields; their method reimplemented from their public code. Plan fixed before the result was seen. |
+| Does not show | Their error bar was reimplemented from their code, not run as released. Our registrations, not theirs. The calibration error used here rewards error bars that hardly vary. |
+| Details | [docs/ruggieri_head_to_head_result.md](../docs/ruggieri_head_to_head_result.md) |
 
 ## Evidence levels
 
