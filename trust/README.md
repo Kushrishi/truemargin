@@ -19,6 +19,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
 | [Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?](#vs-equivariance) | Not shown | Level 4, independent data |
 | [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Not shown | Level 4, independent data |
+| [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Shown | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -203,6 +204,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 29 lung CT cases and 30,839 registration-assisted, expert-checked landmarks, elastix fields; their method reimplemented from their public code. Plan fixed before the result was seen. |
 | Does not show | Their error bar was reimplemented from their code, not run as released. Our registrations, not theirs. The calibration error used here rewards error bars that hardly vary. |
 | Details | [docs/ruggieri_head_to_head_result.md](../docs/ruggieri_head_to_head_result.md) |
+
+<a id="dirlab-expert-landmarks"></a>
+
+## Does disagreement still rank error on independent expert landmarks?
+
+**Shown.** Yes. On DIR-Lab lung 4DCT, with landmarks placed by experts at another centre, disagreement ranked landmark error in all 9 primary cases. It did not beat the simpler round-trip check, and the radius fitted on other lungs was wider than needed (95.6% coverage at a 90% target).
+
+| | |
+| --- | --- |
+| Number | 0.57: median within-case Spearman correlation between disagreement and landmark error |
+| Uncertainty | 95% interval: 0.41 to 0.61 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): DIR-Lab 4DCT, 9 cases (case 7 excluded in advance) and 2,700 expert landmarks; plan and code fixed before any landmark was read. Plan fixed before the result was seen. |
+| Does not show | No better than the round-trip check (difference 0.003, -0.004 to 0.19). 31 blind spots in 8 of 9 cases. Learned parts showed no gain here. Ten cases from one centre. |
+| Details | [docs/dirlab_elastix_result.md](../docs/dirlab_elastix_result.md) |
 
 ## Evidence levels
 

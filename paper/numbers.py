@@ -34,6 +34,7 @@ LU = "results/open_lung_learned/unigradicon.json"
 CAL = "results/open_lung_calibration/summary.json"
 TRE = "results/open_lung_tre/summary.json"
 ALS = "results/abdomen_liver_elastix/summary.json"
+DLB = "results/dirlab_elastix/primary_9.json"
 RGL = "results/ruggieri_head_to_head/ldq.json"
 RGA = "results/ruggieri_head_to_head/abd.json"
 RGV = "results/ruggieri_head_to_head/liv.json"
@@ -665,6 +666,28 @@ def _abdomen_liver() -> list[tuple[str, str, str, str]]:
 
 
 SPEC += _abdomen_liver()
+
+_DL = "ranking.cohorts.dirlab.primary.summary"
+_DT = "radius_transfer.spread.90"
+SPEC += [
+    ("DlCases", DLB, f"{_DL}.assessable_cases", "int"),
+    ("DlLandmarks", DLB, f"{_DL}.landmarks", "int"),
+    ("DlRho", DLB, f"{_DL}.spread_median_rho", ".2f"),
+    ("DlRhoLo", DLB, f"{_DL}.spread_median_rho_95.0", ".2f"),
+    ("DlRhoHi", DLB, f"{_DL}.spread_median_rho_95.1", ".2f"),
+    ("DlPos", DLB, f"{_DL}.spread_positive_cases", "int"),
+    ("DlIceRho", DLB, f"{_DL}.comparators.ice.median_rho", ".2f"),
+    ("DlIceDiff", DLB, f"{_DL}.comparators.ice.spread_minus_comparator_median", ".3f"),
+    ("DlIceLo", DLB, f"{_DL}.comparators.ice.spread_minus_comparator_95.0", ".3f"),
+    ("DlIceHi", DLB, f"{_DL}.comparators.ice.spread_minus_comparator_95.1", ".2f"),
+    ("DlBlind", DLB, f"{_DL}.spread_blind_spots", "int"),
+    ("DlCovMean", DLB, f"{_DT}.mean_case_coverage", "%"),
+    ("DlCovLo", DLB, f"{_DT}.mean_case_coverage_ci95.0", "%"),
+    ("DlCovHi", DLB, f"{_DT}.mean_case_coverage_ci95.1", "%"),
+    ("DlCovMin", DLB, f"{_DT}.min_case_coverage", "%"),
+    ("DlTre", DLB, "tre.tre.mean", ".2f"),
+    ("DlTreInit", DLB, "tre.initial_tre.mean", ".2f"),
+]
 
 _RG = "readings.primary.convergence_regime"
 SPEC += [

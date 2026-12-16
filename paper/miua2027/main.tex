@@ -100,7 +100,10 @@ landmarks each, exhale fixed. Abdominal-DIR-QA (30 pairs) and Liver-DIR-QA
 (40 pairs)~\cite{criscuolo2024abdomen,zhang2024liver}, registration-assisted landmarks, registered
 with the unchanged elastix lung settings; zero-based landmark reading. The liver landmark
 convention is unconfirmed, so liver results are also given under two other readings and a
-liver conclusion is drawn only if it holds under all three. Cohorts are never pooled. All
+liver conclusion is drawn only if it holds under all three. DIR-Lab 4DCT~\cite{castillo2009dirlab,castillo2010trajectory}:
+300 expert landmarks per case, end-inhale fixed, end-exhale moving, under a
+protocol frozen before any landmark was read; case 7 was excluded in advance
+because an earlier pilot had touched its files, so the primary analysis has nine cases. Cohorts are never pooled. All
 analysis uses a 2\,mm isotropic grid on the fixed-image lattice.
 
 \subsection{Backbones and Ensembles}
@@ -286,6 +289,16 @@ B-spline family showed no established difference (\EqBsplDiff{}
 \EqBsplErr{} against \EqOffErr{}~mm). Our ensemble therefore ranks second of
 three. The translation arm also had more members and a wider range, so this
 run cannot say which of the two explains the gap.
+
+\emph{Independent expert landmarks.} On DIR-Lab (\DlCases{} cases,
+\DlLandmarks{} landmarks) disagreement ranked error with median
+\DlRho{} [\DlRhoLo, \DlRhoHi], positive in \DlPos{} of \DlCases{} cases. It did not
+beat ICE (\DlIceRho; difference \DlIceDiff{} [\DlIceLo, \DlIceHi]), and
+\DlBlind{} landmarks were blind spots. The lung-fitted 90\% radius covered
+\DlCovMean{} per case (\DlCovLo--\DlCovHi; worst \DlCovMin): it transfers but
+over-covers. Mean TRE was \DlTre\,mm (\DlTreInit\,mm before registration), with
+the lung settings unchanged; the learned bar, error predictor and closure test
+showed no gain on these cases.
 
 \subsection{Error Bars}
 Table~\ref{tab:errorbar} gives the exploratory scaled error bars. On the
