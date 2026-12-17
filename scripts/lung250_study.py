@@ -103,7 +103,9 @@ def _case_cmd(action: str, case: str, extra: list[str]) -> list[str]:
 
 
 def _step(cmd: list[str], log: Path, root: Path) -> int:
-    env = {**os.environ, "TRUEMARGIN_LUNG250_ROOT": str(root)}
+    # This checkout's own package, not whichever copy the environment installed.
+    path = os.pathsep.join(filter(None, [str(ROOT / "src"), os.environ.get("PYTHONPATH")]))
+    env = {**os.environ, "TRUEMARGIN_LUNG250_ROOT": str(root), "PYTHONPATH": path}
     with log.open("a", encoding="utf-8") as handle:
         handle.write(f"\n$ {' '.join(cmd)}\n")
         handle.flush()
