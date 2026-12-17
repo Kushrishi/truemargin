@@ -20,6 +20,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?](#vs-equivariance) | Not shown | Level 4, independent data |
 | [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Not shown | Level 4, independent data |
 | [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Shown | Level 4, independent data |
+| [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Shown | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -218,6 +219,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): DIR-Lab 4DCT, 9 cases (case 7 excluded in advance) and 2,700 expert landmarks; plan and code fixed before any landmark was read. Plan fixed before the result was seen. |
 | Does not show | No better than the round-trip check (difference 0.003, -0.004 to 0.19). 31 blind spots in 8 of 9 cases. Learned parts showed no gain here. Ten cases from one centre. |
 | Details | [docs/dirlab_elastix_result.md](../docs/dirlab_elastix_result.md) |
+
+<a id="copdgene-combined-ranker"></a>
+
+## Does combining disagreement with the round-trip check rank error better than the round-trip check alone?
+
+**Shown.** Yes, on a fresh test. A combined score fixed on Lung-DIR-QA beforehand ranked landmark error better than the round-trip check alone in 8 of 10 DIR-Lab COPDgene cases. It was not better than disagreement alone, and the registration on these cases was poor (11.5 mm mean error).
+
+| | |
+| --- | --- |
+| Number | 0.088: median within-case difference in Spearman correlation, combined score minus round-trip check |
+| Uncertainty | 95% interval: 0.019 to 0.114 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): DIR-Lab COPDgene, 10 cases and 3,000 expert landmarks (Castillo et al. 2013); weight, plan and code fixed before any landmark was read. Plan fixed before the result was seen. |
+| Does not show | No better than disagreement alone (difference -0.002, -0.12 to 0.11). Sign test p = 0.11 (8 of 10 cases); the pre-set test was the bootstrap interval. Poor registration: mean error 11.5 mm, from 23.4 mm before registration. Ten cases from one centre. |
+| Details | [docs/combined_ranker_result.md](../docs/combined_ranker_result.md) |
 
 ## Evidence levels
 

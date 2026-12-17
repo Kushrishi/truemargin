@@ -35,6 +35,7 @@ CAL = "results/open_lung_calibration/summary.json"
 TRE = "results/open_lung_tre/summary.json"
 ALS = "results/abdomen_liver_elastix/summary.json"
 DLB = "results/dirlab_elastix/primary_9.json"
+CPD = "results/combined_ranker/copdgene.json"
 RGL = "results/ruggieri_head_to_head/ldq.json"
 RGA = "results/ruggieri_head_to_head/abd.json"
 RGV = "results/ruggieri_head_to_head/liv.json"
@@ -687,6 +688,22 @@ SPEC += [
     ("DlCovMin", DLB, f"{_DT}.min_case_coverage", "%"),
     ("DlTre", DLB, "tre.tre.mean", ".2f"),
     ("DlTreInit", DLB, "tre.initial_tre.mean", ".2f"),
+]
+
+SPEC += [
+    ("CpdCases", CPD, "cases", "int"),
+    ("CpdCombRho", CPD, "median_rho.combined", ".2f"),
+    ("CpdIceRho", CPD, "median_rho.ice", ".2f"),
+    ("CpdSpreadRho", CPD, "median_rho.spread", ".2f"),
+    ("CpdIceDiff", CPD, "combined_minus_ice.median_difference", ".3f"),
+    ("CpdIceLo", CPD, "combined_minus_ice.median_difference_95.0", ".3f"),
+    ("CpdIceHi", CPD, "combined_minus_ice.median_difference_95.1", ".2f"),
+    ("CpdIceBetter", CPD, "combined_minus_ice.combined_better_cases", "int"),
+    ("CpdSpreadDiff", CPD, "combined_minus_spread.median_difference", ".3f"),
+    ("CpdSpreadLo", CPD, "combined_minus_spread.median_difference_95.0", ".2f"),
+    ("CpdSpreadHi", CPD, "combined_minus_spread.median_difference_95.1", ".2f"),
+    ("CpdTre", CPD, "context_tre.tre.mean", ".1f"),
+    ("CpdTreInit", CPD, "context_tre.initial_tre.mean", ".1f"),
 ]
 
 _RG = "readings.primary.convergence_regime"
