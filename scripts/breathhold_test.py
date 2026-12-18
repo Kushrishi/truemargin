@@ -64,6 +64,12 @@ def frozen_setting() -> str:
     return json.loads(TUNING.read_text())["selection"]["chosen"]
 
 
+def eligible_settings() -> list[str]:
+    """H3 candidates: the settings that were eligible in tuning (at most 10% failed pairs)."""
+    names = json.loads(TUNING.read_text())["selection"]["eligible"]
+    return [s.name for s in bh.SETTINGS if s.name in names]
+
+
 def _pair(case: str, inv: dict, work: Path) -> dict:
     if case not in bh.TEST_CASES:
         raise SystemExit(f"{case} is not a fresh-test pair")
@@ -262,7 +268,9 @@ def analyze(folder: Path, write: bool) -> dict:
     )
     # H3: per-case setting selection
     sel: dict = {}
+    candidates = set(eligible_settings())
     for r in recs:
+        r = dict(r, settings={k: v for k, v in r["settings"].items() if k in candidates})
         errs = {k: v.get("mean_error_mm") for k, v in r["settings"].items()}
         if any(v is None for v in errs.values()):
             continue

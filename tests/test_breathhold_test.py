@@ -39,7 +39,13 @@ def _fake(tmp_path, monkeypatch, case="054", n=40):
     sigma = np.zeros(shape, np.float32)
     # spread grows with x, matching the noise ramp only loosely
     sigma[:] = np.linspace(0, 2, shape[2])[None, None, :]
+    failing = {"par0011+mask", "par0011+affine+mask"}  # failed in tuning, never registered
+    monkeypatch.setattr(
+        bt, "eligible_settings", lambda: [s.name for s in bh.SETTINGS if s.name not in failing]
+    )
     for s in bh.SETTINGS:
+        if s.name in failing:
+            continue
         u = np.zeros((3, *shape), np.float32)
         u[0] = 3.0 if s.name == "par0049" else 2.0
         np.savez_compressed(fields / f"{case}_{s.name}_forward.npz", u_mean=u, sigma=sigma)
@@ -64,6 +70,7 @@ def test_score_and_analyze_end_to_end(tmp_path, monkeypatch):
     out = bt.analyze(recs, write=True)
     assert out["cases_ranked"] == 3
     h3 = out["h3_selection"]
+    assert h3["cases"] == 3  # settings that failed in tuning do not drop a case from H3
     assert h3["per_case"]["054"]["cd"]["setting"] == "par0049"
     assert h3["per_case"]["054"]["oracle"]["setting"] == "par0049"
     assert set(out["by_group"]) <= {"inhale_exhale", "nlst_follow_up"}

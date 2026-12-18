@@ -155,3 +155,30 @@ spread and round-trip error (H3) are means over lung-mask voxels of the fixed
 image, every second voxel per axis on the 2 mm grid. Every setting runs the
 nine-member ensemble in both directions on every pair (240 jobs); forward jobs
 also run CD.
+
+## Tuning result and Amendment 3 (2026-12-18, before the landmark file was downloaded)
+
+Tuning run 50220281935 on the Lung250M-4B training pairs
+(`results/breathhold/tuning.json`). 66 of 67 pairs were scored; pair 103 is
+missing because its CorrField file in the dataset is malformed (a number written
+as `75.6-`), so it could not be read. Median per-pair mean CorrField error:
+
+| Setting | mm |
+|---|---|
+| par0011+affine (**frozen**) | 5.27 |
+| par0011 | 5.41 |
+| par0049+affine | 6.10 |
+| par0049 | 6.45 |
+| par0049+affine+mask | 7.46 |
+| par0049+mask | 7.73 |
+| par0011+mask, par0011+affine+mask | not eligible: elastix stopped with an internal error on 65 of 66 pairs |
+
+Initial (unregistered) median error and per-subset results are in the file; the
+same setting won on both subsets. The lung mask made every Par0049 setting worse.
+
+**Amendment 3.** The H3 rule as written skips a pair if any setting failed on it,
+which would skip every pair because the two masked Par0011 settings fail almost
+always. H3 therefore chooses among the six settings that were eligible in tuning
+(at most 10% failed pairs, the same rule that chose the frozen setting); a pair is
+left out of H3 only if one of those six fails on it. The two ineligible settings
+are not run on the fresh pairs (180 jobs instead of 240). Nothing else changes.

@@ -45,7 +45,8 @@ jobs:
           missing = set(json.load(open("inventory.json"))["test_cases_missing"])
           cases = [c for c in TEST_CASES if c not in missing]
           jobs = [dict(case=c, setting=s.name, direction=d)
-                  for c in cases for s in SETTINGS for d in ("forward", "reverse")]
+                  for c in cases for s in SETTINGS if s.name in tuning["selection"]["eligible"]
+                  for d in ("forward", "reverse")]
           print("jobs=" + json.dumps(jobs))
           print("cases=" + json.dumps(cases))
           PY
