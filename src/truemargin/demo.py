@@ -3,8 +3,8 @@
 A smooth random 2-D image is warped by a known deformation. The registration
 ensemble (``truemargin.ensemble.ensemble_uncertainty``) then aligns the pair
 several times, and the spread of those results is compared with the true error
-at every pixel. It takes about two seconds and needs the ``realdata`` extra
-(SimpleITK). It shows how the pieces fit; it is not a study result.
+at every pixel. It takes about two seconds with a plain install. It shows how
+the pieces fit; it is not a study result.
 """
 
 from __future__ import annotations

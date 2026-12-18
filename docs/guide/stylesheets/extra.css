@@ -1,0 +1,7 @@
+/* Same accent as kushrishi.com */
+:root > * {
+  --md-primary-fg-color: #1f5c4f;
+  --md-primary-fg-color--light: #2d7a6a;
+  --md-primary-fg-color--dark: #16443a;
+  --md-accent-fg-color: #c0702a;
+}
