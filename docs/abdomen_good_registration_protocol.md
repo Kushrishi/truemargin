@@ -31,12 +31,14 @@ are good.
   other patients. Every public sentence about this result says so.
 
 **Patients shared between the two sets.** The abdominal paper says 25 of its
-scans also appear in the liver set. Before anything else runs, a script that
-reads images only (no landmark file) matches each liver pair to an abdominal
-pair of the same patient: the liver fixed image is resampled into the abdominal
-fixed image's physical frame and matched if normalized correlation inside the
-overlap is at least 0.9. Matched pairs form one patient group. The match table
-is committed before step 1.
+scans also appear in the liver set, and its README lists the 25 case pairs
+(`ABD_TO_LIVER` in `src/truemargin/abdomen_good.py`, copied on 2026-12-18). Two
+cases are also linked when their fixed images have the same size, voxel size and
+source origin in the archive headers, which the earlier records already hold.
+That rule reads headers only, no landmark file. It adds three links the table
+lacks (liver 22 with liver 14, liver 23 with abdomen 8, liver 24 with liver 15).
+Linked cases form one patient group; the groups and the split are written to
+`results/abdomen_good/split.json` and committed before step 1.
 
 **Split.** Patient groups are sorted by their smallest case id and shuffled with
 `numpy.random.default_rng(20261219)`; groups alternate between the tuning half
@@ -49,7 +51,7 @@ stage Par0049 or Par0011 (ElastixModelZoo, pinned commit and hashes as in
 `elastix_backbone.py`), affine stage first off or on, fixed-image organ mask off
 or on.
 
-**Organ masks.** TotalSegmentator 2.18.0 (`--task total --fast`, Apache-2.0),
+**Organ masks.** TotalSegmentator 2.18.0 (task `total`, fast model, on CPU, Apache-2.0),
 run on every image before step 1, images only.
 
 * Liver set: the liver label, dilated by 10 mm (the dataset authors cropped to
@@ -99,7 +101,7 @@ to it.
   and sign test p < 0.05.
 * **H2 (key secondary): the ranking holds up.** Per case, rho at the new
   setting minus rho at the lung setting (the existing records, same test
-  cases). "Ranks about as well on good registrations" is allowed only if the
+  cases; cases the earlier run lost are left out of H2 only). "Ranks about as well on good registrations" is allowed only if the
   interval of the median difference lies above -0.15.
 * **H3 (secondary):** the combined score (weight 0.4, unchanged) against
   disagreement and against the round-trip check, as in the breath-hold test.
@@ -117,11 +119,30 @@ to it.
 * The landmarks were placed with registration help (pTVreg, GroupRegNet). A
   setting close to those methods may look better than it is.
 * Masks come from a segmentation model, not from the dataset.
-* About 35 test cases (roughly 15 abdomen, 20 liver) and re-used landmarks: an
+* 36 test cases (15 abdomen, 21 liver) and re-used landmarks: an
   evidence level below a fresh test.
 
 ## Compute
 
-Masks: 140 images. Step 1: 8 settings x about 35 cases = 280 single
-registrations. Step 2: about 35 cases x 2 directions x 9 members. GitHub
-Actions (public data, as in the earlier abdomen and liver run) or the Mac.
+Masks: 140 images. Step 1: 8 settings x 34 tuning cases = 272 single
+registrations. Step 2: 36 cases x 2 directions x 9 members. On Kush's Mac:
+itk-elastix 0.25.4 crashes on Linux with the Par0011 files (seen in the cloud
+container and on Actions during the breath-hold tuning), while the Mac ran all
+536 breath-hold tuning registrations. Running Par0049 on Linux and Par0011 on
+the Mac would mix machines inside one comparison, so all of it runs on the Mac.
+
+## Running steps 0 and 1 (Mac)
+
+`results/abdomen_good/split.json` holds the groups and halves
+(`scripts/abdomen_good_split.py`, headers only). Then, with the `realdata` and
+`elastix` extras plus `TotalSegmentator==2.18.0`:
+
+    python scripts/abdomen_good_study.py masks --cohort abd --case case1 --workdir W --out masks
+    python scripts/abdomen_good_study.py tune --setting par0011+affine+mask --cohort abd \
+        --case case1 --masks masks --workdir W --out tune
+    python scripts/abdomen_good_study.py select --tune tune \
+        --split results/abdomen_good/split.json --out results/abdomen_good/step1.json
+
+`masks` runs for all 70 cases (step 2 may need them); `tune` refuses test-half
+cases. The step 2 runner is written, tested and merged after `step1.json` fixes
+the settings.

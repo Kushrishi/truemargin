@@ -16,7 +16,35 @@ import numpy as np
 SPLIT_SEED = 20261219
 BOOTSTRAP_SEED = 20261219
 BOOTSTRAP_RESAMPLES = 10_000
-MATCH_MIN_NCC = 0.9
+# Abdominal-DIR-QA README (github.com/deshanyang/Abdominal-DIR-QA), copied 2026-12-18:
+# abdominal case -> liver case of the same scans.
+ABD_TO_LIVER = {
+    1: 4,
+    3: 5,
+    4: 6,
+    5: 7,
+    6: 8,
+    7: 9,
+    8: 11,
+    9: 12,
+    10: 32,
+    11: 33,
+    12: 14,
+    13: 34,
+    14: 17,
+    15: 18,
+    16: 19,
+    17: 20,
+    18: 36,
+    19: 37,
+    20: 24,
+    21: 26,
+    22: 27,
+    24: 28,
+    27: 29,
+    28: 30,
+    30: 40,
+}
 
 TOTALSEGMENTATOR = "2.18.0"
 DILATE_MM = 10.0
@@ -64,6 +92,26 @@ SETTINGS = tuple(
     Setting(b, a, m) for b in ("par0049", "par0011") for a in (False, True) for m in (False, True)
 )
 LUNG_SETTING = Setting("par0049", False, False)  # what the earlier test used
+
+
+def table_links() -> list[tuple[str, str]]:
+    return [(f"liv:case{v}", f"abd:case{k}") for k, v in ABD_TO_LIVER.items()]
+
+
+def header_links(headers: Mapping[str, tuple]) -> list[tuple[str, str]]:
+    """Link cases whose fixed images share size, voxel size and source origin.
+
+    ``headers`` maps ``cohort:case`` to that header key (headers only).
+    """
+    first: dict[tuple, str] = {}
+    links = []
+    for case_id in sorted(headers, key=_order):
+        key = headers[case_id]
+        if key in first:
+            links.append((case_id, first[key]))
+        else:
+            first[key] = case_id
+    return links
 
 
 def patient_groups(
