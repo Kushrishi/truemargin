@@ -7,7 +7,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Question | Answer | Checked on |
 | --- | --- | --- |
 | [Does disagreement point to where a lung alignment is wrong?](#lung-landmarks) | Shown | Level 4, independent data |
-| [Does it beat a simpler round-trip check?](#lung-vs-simple-check) | Unclear | Level 4, independent data |
+| [Does it beat a round-trip check built from the same registrations?](#lung-vs-simple-check) | Unclear | Level 4, independent data |
 | [With a pretrained AI registration, does disagreement beat the round-trip check?](#lung-ai-registration) | Shown | Level 4, independent data |
 | [Does a trained model of all the signals beat disagreement alone?](#lung-trained-combination) | Unclear | Level 4, independent data |
 | [Does disagreement point to where an abdominal alignment is wrong?](#abdomen-landmarks) | Shown | Level 4, independent data |
@@ -40,7 +40,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 <a id="lung-vs-simple-check"></a>
 
-## Does it beat a simpler round-trip check?
+## Does it beat a round-trip check built from the same registrations?
 
 **Unclear.** No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.
 
@@ -91,7 +91,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.67: median, across abdominal cases, of the Spearman correlation between disagreement and landmark error |
 | Uncertainty | 95% interval: 0.61 to 0.76 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen. Plan fixed before the result was seen. |
-| Does not show | The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments. Liver median correlation 0.46 (0.31 to 0.56). The simpler round-trip check ranked about as well on both organs. Ranking is not accuracy. |
+| Does not show | The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments. Liver median correlation 0.46 (0.31 to 0.56). The round-trip check, built from the same nine registrations in each direction, ranked error about as well on both organs; no difference was established. Ranking is not accuracy. |
 | Details | [docs/abdomen_liver_elastix_result.md](../docs/abdomen_liver_elastix_result.md) |
 
 <a id="abdomen-trained-combination"></a>
@@ -210,7 +210,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does disagreement still rank error on independent expert landmarks?
 
-**Shown.** Yes. On DIR-Lab lung 4DCT, with landmarks placed by experts at another centre, disagreement ranked landmark error in all 9 primary cases. It did not beat the simpler round-trip check, and the radius fitted on other lungs was wider than needed (95.6% coverage at a 90% target).
+**Shown.** Yes. On DIR-Lab lung 4DCT, with landmarks placed by experts at another centre, disagreement ranked landmark error in all 9 primary cases. It did not beat the round-trip check, and the radius fitted on other lungs was wider than needed (95.6% coverage at a 90% target).
 
 | | |
 | --- | --- |
