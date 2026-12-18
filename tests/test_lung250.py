@@ -150,7 +150,11 @@ def test_loader_check_passes_and_fails(monkeypatch):
     assert not lu.loader_check(_landmarks_with(distances * 1.02, keys))["passed"]
     missing = lu.loader_check(_landmarks_with(distances, [*keys[:-1], "113"]))
     assert missing["missing_test_pairs"] == ["123"] and not missing["passed"]
-    assert not lu.loader_check(_landmarks_with(distances, [*keys, "113"]))["passed"]
+    assert not lu.loader_check(_landmarks_with(distances, [*keys, "124"]))["passed"]
+    # The ten COPDgene test pairs in the same file are left out of the pooling.
+    extra = _landmarks_with(np.full(3000, 99.0), [str(k) for k in range(104, 114)])
+    both = lu.loader_check({**_landmarks_with(distances, keys), **extra})
+    assert both["passed"] and both["pairs_in_file"] == 17
 
 
 def test_paper_values_are_the_supplement_row():
