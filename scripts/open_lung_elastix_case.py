@@ -49,6 +49,24 @@ def _runner() -> Any:
 RUNNER = _runner()
 
 
+# Cohorts that use the breath-hold setting of docs/breathhold_elastix_protocol.md.
+BREATHHOLD_COHORTS = ("lung250",)
+
+
+def _backbone_meta(cohort: str) -> dict[str, Any]:
+    if cohort in BREATHHOLD_COHORTS:
+        return {
+            "name": "elastix_Par0011_affine_bspline_lung_mask_offset_ensemble",
+            "parameter_urls": [eb.ZOO_RAW + rel for rel, _ in eb.BREATHHOLD_FILES],
+            "parameter_sha256": [sha for _, sha in eb.BREATHHOLD_FILES],
+        }
+    return {
+        "name": "elastix_Par0049_stdT-advanced_offset_ensemble",
+        "parameter_url": eb.PARAMETER_URL,
+        "parameter_sha256": eb.PARAMETER_SHA256,
+    }
+
+
 def _stem(cohort: str, case: str, direction: str) -> str:
     return f"{cohort}_{case}_{direction}"
 
@@ -67,17 +85,27 @@ def register(
 ) -> dict[str, Any]:
     started = time.time()
     prepared = RUNNER.prepare_case(cohort, case, workdir)
-    if parameter_file is None:
-        parameter_file = eb.fetch_parameter_file(workdir / "Par0049_stdT-advanced.txt")
+    breathhold = cohort in BREATHHOLD_COHORTS
+    if parameter_file is not None:
+        stages = [parameter_file]
+    elif breathhold:
+        stages = eb.fetch_breathhold_files(workdir / "breathhold")
+    else:
+        stages = [eb.fetch_parameter_file(workdir / "Par0049_stdT-advanced.txt")]
     fixed, moving = prepared["fixed_zyx"], prepared["moving_zyx"]
+    mask = prepared.get("fixed_mask_zyx")
     if direction == "reverse":
         fixed, moving = moving, fixed
+        mask = prepared.get("moving_mask_zyx")
+    if breathhold and mask is None:
+        raise RuntimeError(f"{cohort} needs lung masks for the breath-hold setting")
     result = eb.run_elastix_ensemble(
         fixed,
         moving,
         spacing=prepared["spacing"],
         crop_diagonal_mm=prepared["diagonal"],
-        parameter_file=parameter_file,
+        parameter_file=stages,
+        fixed_mask_zyx=mask if breathhold else None,
     )
     meta = {
         "cohort": cohort,
@@ -89,8 +117,9 @@ def register(
         "member_seconds": list(result.member_seconds),
         "offsets_mm": eb.OFFSETS_MM.tolist(),
         "random_seeds": [eb.RANDOM_SEED_BASE + k for k in range(eb.MEMBERS)],
-        "parameter_url": eb.PARAMETER_URL,
-        "parameter_sha256": eb.PARAMETER_SHA256,
+        **_backbone_meta(cohort),
+        "parameter_files": [p.name for p in stages],
+        "fixed_mask": bool(breathhold),
         "itk_elastix": _elastix_version(),
         "threads": eb.THREADS,
         "files_sha256": prepared["record"]["files_sha256"],
@@ -127,9 +156,7 @@ def score(cohort: str, case: str, fields: Path, out: Path, workdir: Path) -> dic
     prepared = RUNNER.prepare_case(cohort, case, workdir)
     record = prepared["record"]
     record["backbone"] = {
-        "name": "elastix_Par0049_stdT-advanced_offset_ensemble",
-        "parameter_url": eb.PARAMETER_URL,
-        "parameter_sha256": eb.PARAMETER_SHA256,
+        **_backbone_meta(cohort),
         "members": eb.MEMBERS,
         "offset_range_mm": eb.OFFSET_RANGE_MM,
         "offset_seed": eb.OFFSET_SEED,
@@ -165,7 +192,9 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("register", "score"):
         p = sub.add_parser(name)
         p.add_argument(
-            "--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab", "copd"), required=True
+            "--cohort",
+            choices=("popi", "ldq", "abd", "liv", "dirlab", "copd", "lung250"),
+            required=True,
         )
         p.add_argument("--case", required=True)
         p.add_argument("--out", type=Path, required=True)
