@@ -150,13 +150,6 @@ def sample_field(field: np.ndarray, points_mm_xyz: np.ndarray) -> np.ndarray:
     )
 
 
-def sample_field_scalar(volume: np.ndarray, points_mm_xyz: np.ndarray) -> np.ndarray:
-    """Trilinear sample of a scalar (z, y, x) grid at points (x, y, z mm)."""
-    idx = points_mm_xyz / GRID_MM
-    coords = np.stack([idx[:, 2], idx[:, 1], idx[:, 0]])
-    return ndimage.map_coordinates(volume, coords, order=1, mode="nearest")
-
-
 def point_errors(field: np.ndarray, fixed_mm: np.ndarray, moving_mm: np.ndarray) -> np.ndarray:
     return np.linalg.norm(fixed_mm + sample_field(field, fixed_mm) - moving_mm, axis=1)
 
@@ -174,21 +167,15 @@ def register(
     *,
     fixed_mask_zyx: np.ndarray | None = None,
     seed: int = SEED,
-    offset_xyz: np.ndarray | None = None,
 ) -> np.ndarray:
-    """One registration with a candidate setting; field (3, z, y, x), x first, in mm.
-
-    ``offset_xyz`` moves the moving image's origin by ``+d`` as in the offset
-    ensemble (``elastix_backbone``); the returned field is in the unshifted frame.
-    """
-    d = np.zeros(3) if offset_xyz is None else np.asarray(offset_xyz, dtype=np.float64)
+    """One registration with a candidate setting; field (3, z, y, x), x first, in mm."""
     import itk
 
     if setting.mask and fixed_mask_zyx is None:
         raise ValueError(f"{setting.name} needs a fixed lung mask")
     spacing = (GRID_MM,) * 3
     fixed = elastix_backbone._itk_image(fixed_zyx, spacing, (0.0, 0.0, 0.0))
-    moving = elastix_backbone._itk_image(moving_zyx, spacing, tuple(float(v) for v in d))
+    moving = elastix_backbone._itk_image(moving_zyx, spacing, (0.0, 0.0, 0.0))
     params = itk.ParameterObject.New()
     for k, stage in enumerate(setting.stages):
         params.AddParameterFile(str(files[stage]))
@@ -216,104 +203,7 @@ def register(
         )
     if field.shape != (*fixed_zyx.shape, 3):
         raise ValueError(f"field shape {field.shape} != {(*fixed_zyx.shape, 3)}")
-    return np.ascontiguousarray(np.moveaxis(field - d, -1, 0))
-
-
-# ---------------- Part 2: ensemble, round-trip and Contrastive Discrepancy ----------------
-
-CD_SCALE = 1.05  # the CD paper's default group action (isotropic scaling about the centre)
-
-
-def ensemble(
-    fixed_zyx: np.ndarray,
-    moving_zyx: np.ndarray,
-    setting: Setting,
-    files: dict[str, Path],
-    *,
-    fixed_mask_zyx: np.ndarray | None = None,
-) -> dict:
-    """Nine-member offset ensemble (``elastix_backbone.OFFSETS_MM``, seeds BASE + k)."""
-    from truemargin import ensemble as ens
-
-    shape = (3, *fixed_zyx.shape)
-    diagonal = float(np.linalg.norm(np.array(fixed_zyx.shape) * GRID_MM))
-    fields, reasons, seconds = [], [], []
-    for k in range(elastix_backbone.MEMBERS):
-        t0 = time.time()
-        try:
-            f = register(
-                fixed_zyx,
-                moving_zyx,
-                setting,
-                files,
-                fixed_mask_zyx=fixed_mask_zyx,
-                seed=SEED + k,
-                offset_xyz=elastix_backbone.OFFSETS_MM[k],
-            )
-            reason = ens.validate_member_field(f, expected_shape=shape, crop_diagonal_mm=diagonal)
-        except Exception as exc:
-            f, reason = None, f"registration_exception:{type(exc).__name__}:{exc}"[:300]
-        seconds.append(round(time.time() - t0, 1))
-        reasons.append(reason or "ok")
-        if reason is None and f is not None:
-            fields.append(f)
-    complete = len(fields) == elastix_backbone.MEMBERS
-    u_mean, sigma = ens.summarize_fields(fields) if complete else (None, None)
-    return dict(complete=complete, u_mean=u_mean, sigma=sigma, reasons=reasons, seconds=seconds)
-
-
-def warp(image_zyx: np.ndarray, field: np.ndarray) -> np.ndarray:
-    """Moving image resampled into the fixed frame: M(x + u(x)), linear."""
-    zz, yy, xx = np.meshgrid(
-        *[np.arange(n, dtype=np.float64) for n in image_zyx.shape], indexing="ij"
-    )
-    coords = np.stack([zz + field[2] / GRID_MM, yy + field[1] / GRID_MM, xx + field[0] / GRID_MM])
-    return ndimage.map_coordinates(image_zyx, coords, order=1, mode="nearest").astype(np.float32)
-
-
-def scale_about_centre(image_zyx: np.ndarray, factor: float = CD_SCALE) -> np.ndarray:
-    """g M with g = isotropic scaling about the image centre: (g M)(x) = M(c + (x - c) / s)."""
-    c = (np.array(image_zyx.shape, dtype=np.float64) - 1.0) / 2.0
-    matrix = np.eye(3) / factor
-    return ndimage.affine_transform(
-        image_zyx, matrix, offset=c - matrix @ c, order=1, mode="nearest"
-    ).astype(np.float32)
-
-
-def contrastive_discrepancy(
-    fixed_zyx: np.ndarray,
-    moving_zyx: np.ndarray,
-    setting: Setting,
-    files: dict[str, Path],
-    mask_zyx: np.ndarray,
-) -> dict:
-    """CD2 and CD3 (Li, Li et al., MedIA 2026) on our backbone, one seed, no offset."""
-    fm = mask_zyx if setting.mask else None
-    gm = scale_about_centre(moving_zyx)
-    wa = warp(moving_zyx, register(fixed_zyx, moving_zyx, setting, files, fixed_mask_zyx=fm))
-    wb = warp(gm, register(fixed_zyx, gm, setting, files, fixed_mask_zyx=fm))
-    m = mask_zyx > 0
-    residual = register(wa, wb, setting, files, fixed_mask_zyx=fm)
-    return dict(
-        cd2=float(np.abs(wa - wb)[m].mean()),
-        cd3_mm=float(np.linalg.norm(residual, axis=0)[m].mean()),
-    )
-
-
-def ice_field(forward: np.ndarray, reverse: np.ndarray, points_mm: np.ndarray) -> np.ndarray:
-    """Round-trip error |x + u_f(x) + u_r(x + u_f(x)) - x| at points (NaN off-grid)."""
-    mapped = points_mm + sample_field(forward, points_mm)
-    upper = (np.array(forward.shape[1:][::-1]) - 1) * GRID_MM
-    ok = np.all((mapped >= 0) & (mapped <= upper), axis=1)
-    out = np.full(len(points_mm), np.nan)
-    out[ok] = np.linalg.norm(mapped[ok] + sample_field(reverse, mapped[ok]) - points_mm[ok], axis=1)
-    return out
-
-
-def mask_points_mm(mask_zyx: np.ndarray, stride: int = 2) -> np.ndarray:
-    """Grid points (x, y, z mm) inside the mask, every ``stride`` voxels per axis."""
-    z, y, x = np.nonzero(mask_zyx[::stride, ::stride, ::stride])
-    return np.stack([x, y, z], axis=1).astype(np.float64) * stride * GRID_MM
+    return np.ascontiguousarray(np.moveaxis(field, -1, 0))
 
 
 def select(per_case: dict[str, dict[str, float | None]]) -> dict:

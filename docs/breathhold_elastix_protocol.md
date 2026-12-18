@@ -78,107 +78,33 @@ for the two groups as well as pooled, and only the pooled result is the test.
 Tuning against automatic correspondences can favour settings that match how
 those correspondences were made.
 
-## Amendment 1 (2026-12-18, before any Lung250M-4B image or landmark was downloaded)
+## Record: a second tuning run in Actions (deviation, 2026-12-18)
 
-**New comparator.** Contrastive Discrepancy (CD; Li, Li et al., Medical Image
-Analysis 113:104210, 2026, doi 10.1016/j.media.2026.104210; code
-github.com/MedAPT-group/ContrastiveDiscrepancy at commit d3beaf3) scores a
-registration without labels: register the fixed image against the moving image
-and against a copy scaled by 1.05 about its centre, then measure how far the two
-results disagree. Its paper validates CD against TRE on DIR-Lab 4DCT and on
-Lung250M-4B cases 114 to 123, which are 10 of our 15 fresh pairs, and uses it to
-choose a hyperparameter per case. It is a case-level score, so it is compared with
-our signals on the case-level task it was built for.
+While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub
+Actions (run 50220281935; `src/truemargin/breathhold.py`,
+`scripts/breathhold_tune.py`, `results/breathhold/tuning.json`). It is kept as a
+record only. The frozen setting is the one above, merged first in #184.
 
-**CD on our backbone.** For a given elastix setting: register `F <- M` and
-`F <- g M` (g = isotropic scaling by 1.05 about the image centre, the paper's
-default), both with elastix random seed `RANDOM_SEED_BASE`. CD3 (the paper's
-default) is the mean norm, over the fixed-image lung mask, of the field from a
-third registration of the second warped image onto the first, with the same
-setting. CD2 (mean absolute intensity difference of the two warped images over the
-mask) is reported as context. Our code reimplements CD for elastix; their
-registration model (GaussianDIR) is not run.
+The two runs disagree because the Actions run could not register with the lung
+mask on Par0011: elastix stopped with an internal error on 65 of 66 pairs for
+both masked Par0011 settings, so they were not eligible there, and it chose
+Par0011 with the affine stage (median 5.27 mm). The Mac run completed all 536
+registrations, masked ones included. On the settings both ran, the Actions
+medians were close to the Mac ones (Par0049 6.45 against 6.43 mm; Par0011 5.41
+against 5.34 mm). The masked Par0049 results were not (7.73 and 7.46 against 4.93
+and 4.06 mm), so the Actions mask handling differs from the Mac's (for example
+which stages get the mask, or the B-spline sampler with a mask), and its masked
+numbers should not be read as evidence against the mask. Case 103 was missing in
+Actions (malformed CorrField row) and kept by the Mac run, which dropped the row.
 
-**H3 (secondary, per-case setting selection).** On each of the 15 fresh pairs, all
-8 candidate settings are run. Each label-free selector picks one setting per case:
+## Contrastive Discrepancy: exploratory only
 
-* **CD:** lowest CD3;
-* **Disagreement:** lowest mean ensemble spread over the lung mask (nine-member
-  offset ensemble, `OFFSETS_MM`);
-* **Round-trip:** lowest mean inverse-consistency error over the lung mask;
-* **Fixed:** the setting frozen from Part 1 for every case.
-
-Score: mean landmark error of the chosen setting, per case. Primary comparison for
-H3: CD against disagreement, median within-case difference in chosen-setting error
-with the same case bootstrap. Also reported: each selector against Fixed, and the
-oracle (best setting per case by landmark error) as a ceiling. Disagreement is
-variance-only and may favour over-smooth settings; CD was designed to penalise
-both. A win for CD is reported as such.
-
-**Rank statement.** The write-up ranks our method against Ruggieri 2026, Tian
-2026 and CD on what each can be compared on: landmark-level ranking for Tian and
-Ruggieri (from our earlier same-case runs) and case-level setting selection for CD
-(this test). H1 and H2 are unchanged.
-
-**Data access.** Images, lung masks and CorrField points come from the dataset's
-cloud folder; the landmark file comes from the dataset's GitHub repository and is
-not fetched until the test code is merged. The code repository was read with the
-landmark file excluded.
-
-**Implementation note (no change to any setting).** Par0011 is the published
-three-file pipeline: `Parameters.Par0011.affine.txt` (the affine stage),
-`Parameters.Par0011.bspline1_s.txt` and `Parameters.Par0011.bspline2_s.txt` (the
-B-spline stage), at the pinned ElastixModelZoo commit. When the lung mask is on,
-it is the fixed-image mask for every stage. With itk-elastix 0.25.4 the bending
-energy penalty in the Par0011 B-spline files crashes on several threads, so any
-setting with those files runs on one thread; results do not depend on the thread
-count beyond elastix's own random sampling, which is seeded. A setting that fails
-on more than 10% of the development pairs is not eligible.
-
-## Amendment 2 (2026-12-18, before the landmark file was downloaded)
-
-**Loader check.** The dataset paper reports only a pooled initial error over its
-17 validation pairs (14.02 mm, supplement Table 3), not per-pair values, and two
-of those pairs (EMPIRE10) are not used here, so the per-pair comparison planned
-above is not possible. Instead: (a) the landmark file shares the CorrField
-convention (fixed `i j k` then moving `i j k`, 1 mm voxel indices, x first;
-`evaluation/evaluate.py` of the dataset repository), which was checked on a
-training pair (mean CorrField error 14.0 mm before and 4.0 mm after Par0049;
-19.2 mm with the axes swapped); (b) the pooled initial error of our 15 pairs is
-reported next to 14.02 mm; (c) the frozen setting must lower the mean landmark
-error in at least 13 of the 15 pairs, otherwise the analysis stops and the
-orientation is checked before anything is reported.
-
-**Implementation.** Landmark file: `evaluation/lms_validation.pth` at dataset
-commit `53598ca`, accepted only if its git blob id is `e613ac2...`. Case-level
-spread and round-trip error (H3) are means over lung-mask voxels of the fixed
-image, every second voxel per axis on the 2 mm grid. Every setting runs the
-nine-member ensemble in both directions on every pair (240 jobs); forward jobs
-also run CD.
-
-## Tuning result and Amendment 3 (2026-12-18, before the landmark file was downloaded)
-
-Tuning run 50220281935 on the Lung250M-4B training pairs
-(`results/breathhold/tuning.json`). 66 of 67 pairs were scored; pair 103 is
-missing because its CorrField file in the dataset is malformed (a number written
-as `75.6-`), so it could not be read. Median per-pair mean CorrField error:
-
-| Setting | mm |
-|---|---|
-| par0011+affine (**frozen**) | 5.27 |
-| par0011 | 5.41 |
-| par0049+affine | 6.10 |
-| par0049 | 6.45 |
-| par0049+affine+mask | 7.46 |
-| par0049+mask | 7.73 |
-| par0011+mask, par0011+affine+mask | not eligible: elastix stopped with an internal error on 65 of 66 pairs |
-
-Initial (unregistered) median error and per-subset results are in the file; the
-same setting won on both subsets. The lung mask made every Par0049 setting worse.
-
-**Amendment 3.** The H3 rule as written skips a pair if any setting failed on it,
-which would skip every pair because the two masked Par0011 settings fail almost
-always. H3 therefore chooses among the six settings that were eligible in tuning
-(at most 10% failed pairs, the same rule that chose the frozen setting); a pair is
-left out of H3 only if one of those six fails on it. The two ineligible settings
-are not run on the fresh pairs (180 jobs instead of 240). Nothing else changes.
+Contrastive Discrepancy (CD; Li, Li et al., Medical Image Analysis 113:104210,
+2026, doi 10.1016/j.media.2026.104210) chooses a registration setting per case
+without labels. An amendment adding it as a pre-registered secondary arm (per-case
+setting choice by CD against choice by ensemble disagreement, scored by landmark
+error) was written on 2026-12-18 but reached `main` only after the landmark file
+had been downloaded and its loader checks computed (#184 runner; no registration
+or error was computed). It is therefore not part of this test. If CD is run on
+these pairs, it is reported as an exploratory comparison added after the landmark
+file was opened.
