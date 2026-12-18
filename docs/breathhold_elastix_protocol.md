@@ -124,3 +124,13 @@ Ruggieri (from our earlier same-case runs) and case-level setting selection for 
 cloud folder; the landmark file comes from the dataset's GitHub repository and is
 not fetched until the test code is merged. The code repository was read with the
 landmark file excluded.
+
+**Implementation note (no change to any setting).** Par0011 is the published
+three-file pipeline: `Parameters.Par0011.affine.txt` (the affine stage),
+`Parameters.Par0011.bspline1_s.txt` and `Parameters.Par0011.bspline2_s.txt` (the
+B-spline stage), at the pinned ElastixModelZoo commit. When the lung mask is on,
+it is the fixed-image mask for every stage. With itk-elastix 0.25.4 the bending
+energy penalty in the Par0011 B-spline files crashes on several threads, so any
+setting with those files runs on one thread; results do not depend on the thread
+count beyond elastix's own random sampling, which is seeded. A setting that fails
+on more than 10% of the development pairs is not eligible.
