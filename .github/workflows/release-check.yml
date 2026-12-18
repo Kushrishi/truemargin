@@ -83,7 +83,7 @@ jobs:
         run: |
           "$PY" -m truemargin --version
           "$PY" -m truemargin demo --json > demo.json
-          "$PY" -c "import json; r = json.load(open('demo.json')); assert r['members'] == 8 and r['pixels_scored'] > 0, r"
+          "$PY" -c "import json; r = json.load(open('demo.json')); assert r['members'] == 9 and r['pixels_scored'] > 0, r"
           "$PY" -c "import truemargin as tm; f, m, u = tm.synthetic_pair(); print(tm.__version__, f.shape)"
           # check needs a clone: it must say so and exit 2, not crash.
           set +e; "$PY" -m truemargin check; status=$?; set -e
