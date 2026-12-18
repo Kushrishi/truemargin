@@ -11,6 +11,9 @@ on:
       run_id:
         description: "Run id of the size-matched-equivariance-study run"
         required: true
+  push:
+    branches: [breathhold-tuning]
+    paths: [.github/workflows/size-matched-publish.yml]
 
 permissions:
   contents: write
@@ -29,7 +32,7 @@ jobs:
       - name: Download the case records
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
+          RUN_ID: ${{ inputs.run_id || '49809075999' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -41,7 +44,7 @@ jobs:
       - name: Frozen paired comparisons
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
+          RUN_ID: ${{ inputs.run_id || '49809075999' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -60,6 +63,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/size_matched_equivariance
-          git diff --cached --quiet || git commit -m "Size-matched equivariance records from run ${{ inputs.run_id }}"
+          git diff --cached --quiet || git commit -m "Size-matched equivariance records from run ${{ inputs.run_id || '49809075999' }}"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push
