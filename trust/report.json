@@ -45,7 +45,7 @@
     },
     {
       "id": "lung-vs-simple-check",
-      "question": "Does it beat a simpler round-trip check?",
+      "question": "Does it beat a round-trip check built from the same registrations?",
       "status": "unclear",
       "answer": "No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.",
       "measure": "median paired difference in correlation, disagreement minus round-trip check",
@@ -191,7 +191,7 @@
       "limits": [
         "The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments",
         "Liver median correlation 0.46 (0.31 to 0.56)",
-        "The simpler round-trip check ranked about as well on both organs",
+        "The round-trip check, built from the same nine registrations in each direction, ranked error about as well on both organs; no difference was established",
         "Ranking is not accuracy"
       ],
       "details": "docs/abdomen_liver_elastix_result.md"
@@ -478,7 +478,7 @@
       "id": "dirlab-expert-landmarks",
       "question": "Does disagreement still rank error on independent expert landmarks?",
       "status": "shown",
-      "answer": "Yes. On DIR-Lab lung 4DCT, with landmarks placed by experts at another centre, disagreement ranked landmark error in all 9 primary cases. It did not beat the simpler round-trip check, and the radius fitted on other lungs was wider than needed (95.6% coverage at a 90% target).",
+      "answer": "Yes. On DIR-Lab lung 4DCT, with landmarks placed by experts at another centre, disagreement ranked landmark error in all 9 primary cases. It did not beat the round-trip check, and the radius fitted on other lungs was wider than needed (95.6% coverage at a 90% target).",
       "measure": "median within-case Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/dirlab_elastix/primary_9.json#/ranking/cohorts/dirlab/primary/summary/spread_median_rho",
