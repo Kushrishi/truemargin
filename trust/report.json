@@ -429,11 +429,50 @@
         "plan_fixed_first": true
       },
       "limits": [
-        "The published arm used 50 members and a wider shift range than TrueMargin's 9 members; the run cannot say which made the difference",
+        "On lung the published arm used 50 members and a wider shift range than TrueMargin's 9 members. A later size-matched test on abdomen and liver (claim vs-equivariance-size-matched) found no established difference at 50 members each",
         "One network only",
         "Ranking is not accuracy"
       ],
       "details": "docs/open_lung_equivariance_result.md"
+    },
+    {
+      "id": "vs-equivariance-size-matched",
+      "question": "With the same number of members, does the published translation range rank error better than TrueMargin's range?",
+      "status": "not shown",
+      "answer": "Not shown. With 50 members each on uniGradICON, the published translation range and TrueMargin's range ranked landmark error about equally on 70 abdomen and liver cases (better in 40 of 70). As shipped (50 against TrueMargin's 9 members), the published method still ranked better, so TrueMargin is second.",
+      "measure": "median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble, both 50 members",
+      "value": {
+        "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference",
+        "shown": 0.014,
+        "digits": 3
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference_95/0",
+          "shown": -0.007,
+          "digits": 3
+        },
+        "high": {
+          "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference_95/1",
+          "shown": 0.027,
+          "digits": 3
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "Abdominal-DIR-QA (30) and Liver-DIR-QA (40) cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; plan fixed before any of these cases was registered",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "No established difference is not equivalence; the interval allows a gap up to 0.027",
+        "Going from 9 to 50 TrueMargin members was not established to help pooled (+0.010, -0.002 to 0.019), only on liver alone",
+        "One network only",
+        "Ranking is not accuracy"
+      ],
+      "details": "docs/size_matched_equivariance_result.md"
     },
     {
       "id": "vs-ruggieri",
