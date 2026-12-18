@@ -148,6 +148,30 @@ stops the study if any differs by more than 0.1 mm, if the file does not hold
 exactly 17 pairs, or if a test pair is missing. The landmark file is read without
 PyTorch by a reader that accepts only plain tensors.
 
+## Amendment: loader check scope
+
+Added on 2026-12-18, after the loader check stopped the run and before any
+registration of a test pair. The landmark file (SHA-256
+`668d6cb7c804c6b1ca6e00f4de58a4a798792ff87a33e7827ca430c0717c2c55`) holds 27 pairs:
+the 17 validation pairs and the 10 DIR-Lab COPDgene test pairs (104 to 113, 300
+landmarks each). The frozen check pooled all 27 (mean 15.45 mm) and stopped the
+study, as written. The paper's validation row covers the 17 validation pairs only,
+so the check now pools those and leaves out 104 to 113. Over the 17 pairs it gives
+14.0165, 8.1803, 12.2128 and 18.0678 mm against 14.02, 8.18, 12.21 and 18.07 (largest
+difference 0.0035 mm). These numbers were computed after the stop, to find its
+cause. They are initial distances only; no registration error and no uncertainty
+signal of a test pair has been computed. The test pairs carry 79 (case 054), 99
+(cases 055, 056) or 100 landmarks, not 100 each as written above. Nothing else
+changes.
+
+**What was computed when the landmark file was first opened** (2026-12-18, 05:16
+UTC, on Kush's Mac, from merged `main` 1fb90e2): the file's SHA-256; the list of
+pair ids it holds; the number of landmarks per pair; and the initial landmark
+distances (before any registration), pooled over all 27 pairs and over the 17
+validation pairs. No test pair was registered, and no registration error,
+spread, ICE, combined score or other uncertainty signal was computed. No
+analysis arm was added after that time.
+
 ## Record: a second tuning run in Actions (deviation, 2026-12-18)
 
 While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub

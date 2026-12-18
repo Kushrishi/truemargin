@@ -46,6 +46,9 @@ LANDMARK_FILE = "lms_validation.pth"
 # distance in mm, pooled over all 17 validation pairs of the landmark file.
 PAPER_INITIAL_MM = (14.02, 8.18, 12.21, 18.07)
 LOADER_TOLERANCE_MM = 0.1
+# The landmark file also holds the ten DIR-Lab COPDgene test pairs; the paper's
+# validation row covers the other 17, so the loader check leaves these out.
+COPD_TEST_PAIRS = range(104, 114)
 
 
 def image_names(case: str) -> list[str]:
@@ -159,6 +162,7 @@ def read_landmarks(path: Path) -> dict[str, np.ndarray]:
 
 def loader_check(landmarks: dict[str, np.ndarray]) -> dict[str, Any]:
     """Pooled initial distances against the paper's validation row; stops on mismatch."""
+    landmarks = {k: v for k, v in landmarks.items() if int(k) not in COPD_TEST_PAIRS}
     distances = np.concatenate(
         [np.linalg.norm(v[:, :3] - v[:, 3:], axis=1) for v in landmarks.values()]
     )
