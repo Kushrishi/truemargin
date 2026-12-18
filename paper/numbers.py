@@ -743,6 +743,26 @@ SPEC += [
     ("EqOffErr", EQB, "ldq.accuracy_mean_error.offset9_median_case_mean_error_mm", ".2f"),
 ]
 
+RTP = "results/round_trip_pair/compare.json"
+_H1 = "H1_pair_own_minus_spread"
+_H3 = "H3_pair_mean_minus_ice_mean"
+SPEC += [
+    ("RtpCases", RTP, "assessable_cases", "int"),
+    ("RtpPairRho", RTP, "median_rho.pair_vs_own_error", ".2f"),
+    ("RtpSpreadRho", RTP, "median_rho.spread_vs_mean_error", ".2f"),
+    ("RtpPrimDiff", RTP, f"{_H1}.median_difference", ".3f"),
+    ("RtpPrimLo", RTP, f"{_H1}.median_difference_95.0", ".3f"),
+    ("RtpPrimHi", RTP, f"{_H1}.median_difference_95.1", ".3f"),
+    ("RtpPrimBetter", RTP, f"{_H1}.first_better_cases", "int"),
+    ("RtpAvgDiff", RTP, f"{_H3}.median_difference", ".3f"),
+    ("RtpAvgLo", RTP, f"{_H3}.median_difference_95.0", ".3f"),
+    ("RtpAvgHi", RTP, f"{_H3}.median_difference_95.1", ".3f"),
+    ("RtpErrPair", RTP, "context.median_case_mean_error_pair_mm", ".2f"),
+    ("RtpErrEns", RTP, "context.median_case_mean_error_ensemble_mm", ".2f"),
+    ("RtpBlindPair", RTP, "context.blind_spots_pair", "int"),
+    ("RtpBlindSpread", RTP, "context.blind_spots_spread", "int"),
+]
+
 
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:

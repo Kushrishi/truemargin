@@ -43,3 +43,9 @@ def test_paper_number_formats() -> None:
     assert numbers.fmt(1.9e-9, "p") == "$<0.0001$"
     assert numbers.fmt(0.9789, "%") == "97.9\\%"
     assert numbers.fmt(36941, "int") == "36{,}941"
+
+
+def test_macro_names_are_letters_only() -> None:
+    """A digit in a TeX macro name ends the name and prints the rest as text."""
+    numbers = _numbers()
+    assert all(name.isalpha() for name, _, _, _ in numbers.SPEC)

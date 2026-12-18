@@ -37,9 +37,11 @@ round trip of the mean forward and reverse fields: the median within-case Spearm
 \ElxLdqIceRho{} on Lung-DIR-QA (\ElxLdqCases{} pairs; paired difference
 \ElxLdqIceDiff, 95\% CI \ElxLdqIceLo{} to \ElxLdqIceHi) and \DlRho{} against
 \DlIceRho{} on DIR-Lab expert landmarks (\DlCases{} cases; no established
-difference). Only with the uniGradICON foundation model did disagreement add
-information (\UgiLdqRho{} against \UgiLdqIceRho; +\UgiLdqIceDiff, \UgiLdqIceLo{} to
-\UgiLdqIceHi). A rank average of the two signals, fixed in advance, ranked error
+difference). A single forward--reverse pair was non-inferior to nine-member
+disagreement on Lung-DIR-QA (+\RtpPrimDiff, \RtpPrimLo{} to \RtpPrimHi; pre-set margin 0.10):
+two registrations ranked their own error no worse than nine. Only with the uniGradICON foundation
+model did disagreement add information (\UgiLdqRho{} against \UgiLdqIceRho;
++\UgiLdqIceDiff, \UgiLdqIceLo{} to \UgiLdqIceHi). A rank average of the two signals, fixed in advance, ranked error
 better than the round trip on \CpdCases{} unseen COPDgene cases (+\CpdIceDiff,
 \CpdIceLo{} to \CpdIceHi) but not better than disagreement alone.
 \slot{Lung250M-4B fresh test, 15 pairs: H1 combined vs disagreement, one sentence.}
@@ -157,9 +159,9 @@ about 30\,s per member on a CPU.
 At each landmark: \emph{disagreement}, the per-axis root-mean-square deviation of
 member displacements from their mean; \emph{inverse-consistency error} (ICE, the
 round trip), the distance by which a landmark misses its start after the mean
-forward and the mean reverse field. ICE therefore used the nine reverse
-registrations as well; a single forward--reverse pair was not tested, because whole
-fields were not saved; \emph{image residual}; \emph{Jacobian deviation}
+forward and the mean reverse field, so it used nine reverse registrations as well;
+the \emph{pair round trip} is the same quantity from one forward and one reverse
+registration (member 0 of each ensemble, rerun); \emph{image residual}; \emph{Jacobian deviation}
 $|\det J-1|$; and \emph{displacement size}. Landmark error is the distance between
 the warped and annotated landmark under the mean field. The \emph{combined score}
 is a within-case rank average, $0.4\,\mathrm{rank}(\text{disagreement}) +
@@ -249,6 +251,7 @@ Learned radius & Abd., liver & Sharper than a constant radius & Abdomen \AbdShar
 Equivariance~\cite{tian2025equivariance} & LDQ (\EqCases), uniGradICON & B-spline family against offsets & n.e.; translation family ranked better \\
 Closed form~\cite{ruggieri2026closedform} & LDQ (\RgLdqCases), abd., liver & LECE, dis.\ against closed form & Lung n.e.; closed form lower on abd., liver \\
 DIR-Lab expert & 4DCT (\DlCases) & Ranking; against ICE & \DlRho, \DlPos/\DlCases{} positive; n.e.\ against ICE \\
+Single pair & LDQ (\RtpCases) & Pair round trip non-inferior to dis.\ (margin 0.10) & Yes: +\RtpPrimDiff{} [\RtpPrimLo, \RtpPrimHi] \\
 Combined score & COPDgene (\CpdCases) & Combined beats ICE & Yes: +\CpdIceDiff{} [\CpdIceLo, \CpdIceHi], sign test $p=\CpdIceSignP$ \\
 Size-matched equivariance & Abd., liver, uniGradICON & Translation against offsets, 50 each & \slot{Sm*: arrives with the breath-hold PR} \\
 Lung250M-4B & 15 pairs & Combined beats dis.\ (H1) & \slot{H1; H2 vs ICE} \\
@@ -397,6 +400,33 @@ was met; a two-sided sign test on the same \CpdIceBetter{} of \CpdCases{} cases 
 $p=\CpdIceSignP$, so this is a modest result on few cases. Registration was poor on
 these cases (mean TRE \CpdTre\,mm, \CpdTreInit\,mm before).
 
+\emph{One forward--reverse pair.} In a test frozen before any pair value existed,
+member 0 of the elastix ensemble was rerun once in each direction on the
+\RtpCases{} Lung-DIR-QA cases; every rerun matched the recorded member exactly.
+The pair round trip ranked the pair's own landmark error with median
+\RtpPairRho{}, against \RtpSpreadRho{} for nine-member disagreement (paired
+difference \RtpPrimDiff{} [\RtpPrimLo, \RtpPrimHi], pair better in \RtpPrimBetter{} of
+\RtpCases{}): non-inferior at the pre-set margin of 0.10, not shown to be better.
+Averaging matters for a different target: against the ensemble's error the
+ensemble round trip beat the pair (\RtpAvgDiff{} [\RtpAvgLo, \RtpAvgHi]). The single
+registration was a little less accurate (median case error \RtpErrPair{} against
+\RtpErrEns\,mm) and had more blind spots (\RtpBlindPair{} against
+\RtpBlindSpread). These cases were used before, so this is development evidence for
+a new question. Fig.~\ref{fig:ct} shows the median case of the elastix study,
+chosen in the same protocol.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{miua_ct_slice.pdf}
+\caption{One coronal slice of the Lung-DIR-QA case with the median disagreement
+correlation (case 24, $\rho = 0.61$), chosen before the figure was made. (a)
+Nine-member elastix disagreement inside the lungs. (b) Real error under the
+ensemble mean at the landmarks within 4\,mm of the slice (errors above 10\,mm shown
+at 10). The two colour scales measure different things and are not comparable in
+size; what matters is where each is high.}
+\label{fig:ct}
+\end{figure}
+
 \emph{Second fresh test (Lung250M-4B).} \slot{15 pairs, breath-hold setting.
 H1: combined minus disagreement, median [95\% CI], cases better, sign test p.
 H2: combined minus ICE, same. Results by group (inhale--exhale vs NLST follow-up)
@@ -487,9 +517,10 @@ landmark error as well as disagreement did: on five cohorts with elastix
 (Lung-DIR-QA, POPI, DIR-Lab, abdomen, liver) no difference was established, and the
 point estimates fell on both sides of zero (Fig.~\ref{fig:panels}a). On COPDgene,
 where only the combined score was tested, the per-case differences leaned towards
-disagreement. Whether a single forward--reverse pair is enough, which would make the
-round trip far cheaper than an ensemble, is the obvious next test; we did not run
-it. With uniGradICON, disagreement ranked better than the
+disagreement. The single-pair test makes this a cost result: two registrations
+ranked their own error no worse than nine did, on development data and within a
+margin of 0.10. The pair is not free of cost in other ways: its registration was a
+little less accurate and it left more landmarks with high error and a low signal. With uniGradICON, disagreement ranked better than the
 round trip on Lung-DIR-QA, although there ICE gave the better-calibrated scaled
 error bar. A possible reason, not tested here, is that uniGradICON is trained for
 inverse consistency and returns both directions in one pass, so its round trip is
@@ -531,7 +562,8 @@ training and testing the forest; no clinical endpoint.
 
 \section{Conclusion}
 For classical registration, nine-member disagreement did not outrank the round-trip
-error of the same ensemble; with a deep registration network, disagreement added
+error, and a single forward--reverse pair ranked its own error no worse than the
+nine-member ensemble; with a deep registration network, disagreement added
 information. On open lung CT, disagreement within an offset ensemble ranked where a
 registration is wrong for both a classical and a foundation-model backbone, and a
 fixed rank average of disagreement and the round trip beat the round trip on unseen
