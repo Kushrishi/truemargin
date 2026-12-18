@@ -112,8 +112,8 @@ registrations with correlation and normalized AURC. Contrastive
 Discrepancy~\cite{li2026contrastive} registers a moving image and a scaled copy and
 scores the registration, per case, by how far the two results disagree; it is
 validated against target registration error and used to pick hyperparameters per
-case. Ours is a landmark-level score, so the two answer different questions;
-\slot{Lung250M-4B H3: per-case setting choice by Contrastive Discrepancy vs by disagreement, one sentence or drop}.
+case. Ours is a landmark-level score, so the two answer different questions, and
+we did not compare them.
 \emph{Benchmarks.} Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10}
 and DIR-Lab~\cite{castillo2009dirlab} rank accuracy, not error prediction.
 
@@ -251,7 +251,7 @@ Closed form~\cite{ruggieri2026closedform} & LDQ (\RgLdqCases), abd., liver & LEC
 DIR-Lab expert & 4DCT (\DlCases) & Ranking; against ICE & \DlRho, \DlPos/\DlCases{} positive; n.e.\ against ICE \\
 Combined score & COPDgene (\CpdCases) & Combined beats ICE & Yes: +\CpdIceDiff{} [\CpdIceLo, \CpdIceHi], sign test $p=\CpdIceSignP$ \\
 Size-matched equivariance & Abd., liver, uniGradICON & Translation against offsets, 50 each & \slot{Sm*: arrives with the breath-hold PR} \\
-Lung250M-4B & 15 pairs & Combined beats dis.\ (H1) & \slot{H1; H2 vs ICE; H3 CD} \\
+Lung250M-4B & 15 pairs & Combined beats dis.\ (H1) & \slot{H1; H2 vs ICE} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -400,8 +400,7 @@ these cases (mean TRE \CpdTre\,mm, \CpdTreInit\,mm before).
 \emph{Second fresh test (Lung250M-4B).} \slot{15 pairs, breath-hold setting.
 H1: combined minus disagreement, median [95\% CI], cases better, sign test p.
 H2: combined minus ICE, same. Results by group (inhale--exhale vs NLST follow-up)
-as context only. H3: chosen-setting error with Contrastive Discrepancy vs
-disagreement vs fixed setting vs oracle. Blind spots. Mean TRE before/after.}
+as context only. Blind spots. Mean TRE before/after.}
 
 \subsection{Error Bars}
 Table~\ref{tab:errorbar} gives the exploratory scaled error bars. On the
