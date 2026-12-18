@@ -77,3 +77,50 @@ follow-up scans a year apart, a different kind of motion. Results are reported
 for the two groups as well as pooled, and only the pooled result is the test.
 Tuning against automatic correspondences can favour settings that match how
 those correspondences were made.
+
+## Amendment 1 (2026-12-18, before any Lung250M-4B image or landmark was downloaded)
+
+**New comparator.** Contrastive Discrepancy (CD; Li, Li et al., Medical Image
+Analysis 113:104210, 2026, doi 10.1016/j.media.2026.104210; code
+github.com/MedAPT-group/ContrastiveDiscrepancy at commit d3beaf3) scores a
+registration without labels: register the fixed image against the moving image
+and against a copy scaled by 1.05 about its centre, then measure how far the two
+results disagree. Its paper validates CD against TRE on DIR-Lab 4DCT and on
+Lung250M-4B cases 114 to 123, which are 10 of our 15 fresh pairs, and uses it to
+choose a hyperparameter per case. It is a case-level score, so it is compared with
+our signals on the case-level task it was built for.
+
+**CD on our backbone.** For a given elastix setting: register `F <- M` and
+`F <- g M` (g = isotropic scaling by 1.05 about the image centre, the paper's
+default), both with elastix random seed `RANDOM_SEED_BASE`. CD3 (the paper's
+default) is the mean norm, over the fixed-image lung mask, of the field from a
+third registration of the second warped image onto the first, with the same
+setting. CD2 (mean absolute intensity difference of the two warped images over the
+mask) is reported as context. Our code reimplements CD for elastix; their
+registration model (GaussianDIR) is not run.
+
+**H3 (secondary, per-case setting selection).** On each of the 15 fresh pairs, all
+8 candidate settings are run. Each label-free selector picks one setting per case:
+
+* **CD:** lowest CD3;
+* **Disagreement:** lowest mean ensemble spread over the lung mask (nine-member
+  offset ensemble, `OFFSETS_MM`);
+* **Round-trip:** lowest mean inverse-consistency error over the lung mask;
+* **Fixed:** the setting frozen from Part 1 for every case.
+
+Score: mean landmark error of the chosen setting, per case. Primary comparison for
+H3: CD against disagreement, median within-case difference in chosen-setting error
+with the same case bootstrap. Also reported: each selector against Fixed, and the
+oracle (best setting per case by landmark error) as a ceiling. Disagreement is
+variance-only and may favour over-smooth settings; CD was designed to penalise
+both. A win for CD is reported as such.
+
+**Rank statement.** The write-up ranks our method against Ruggieri 2026, Tian
+2026 and CD on what each can be compared on: landmark-level ranking for Tian and
+Ruggieri (from our earlier same-case runs) and case-level setting selection for CD
+(this test). H1 and H2 are unchanged.
+
+**Data access.** Images, lung masks and CorrField points come from the dataset's
+cloud folder; the landmark file comes from the dataset's GitHub repository and is
+not fetched until the test code is merged. The code repository was read with the
+landmark file excluded.
