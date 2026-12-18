@@ -12,7 +12,6 @@ touched here.
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import sys
 import time
@@ -29,7 +28,8 @@ from truemargin import breathhold  # noqa: E402
 
 HOST = "https://cloud.imi.uni-luebeck.de"
 SHARE = "s64fqbPpXNexBPP"  # public share named in the dataset's README
-DAV_ROOTS = (f"{HOST}/public.php/dav/files/{SHARE}", f"{HOST}/public.php/webdav")
+# Nextcloud's public WebDAV answers 401 unless the request carries this header.
+DAV_ROOTS = (f"{HOST}/public.php/dav/files/{SHARE}",)
 FOLDERS = ("imagesTr", "masksTr", "corrfieldTr")
 RESULT = ROOT / "results" / "breathhold" / "tuning.json"
 PROTOCOL = "docs/breathhold_elastix_protocol.md"
@@ -37,9 +37,7 @@ PROTOCOL = "docs/breathhold_elastix_protocol.md"
 
 def _request(url: str, method: str = "GET", depth: str | None = None) -> bytes:
     req = urllib.request.Request(url, method=method)  # noqa: S310
-    if "/webdav" in url:
-        token = base64.b64encode(f"{SHARE}:".encode()).decode()
-        req.add_header("Authorization", f"Basic {token}")
+    req.add_header("X-Requested-With", "XMLHttpRequest")
     if depth is not None:
         req.add_header("Depth", depth)
     last: Exception | None = None
@@ -56,7 +54,8 @@ def _request(url: str, method: str = "GET", depth: str | None = None) -> bytes:
 def _list(root: str, path: str) -> list[str]:
     body = _request(f"{root}/{quote(path)}", "PROPFIND", depth="1")
     hrefs = [unquote(e.text or "") for e in ET.fromstring(body).iter("{DAV:}href")]
-    return [h.rstrip("/").rsplit("/", 1)[-1] for h in hrefs[1:]]
+    names = [h.rstrip("/").rsplit("/", 1)[-1] for h in hrefs[1:]]
+    return [n for n in names if n]
 
 
 def inventory(out: Path) -> dict:
