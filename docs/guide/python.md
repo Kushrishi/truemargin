@@ -17,27 +17,31 @@ print(fixed.shape, true_field.shape)
 
 `true_field` holds the x and y displacement at every pixel: the answer a perfect registration would give.
 
-## 2. Register several times and measure the spread
+## 2. Register with nine settings and measure the spread
 
 ```python
-u_mean, spread = tm.ensemble_uncertainty(
-    fixed,
-    moving,
-    n=8,
-    perturbation="relative_std",
-    perturbation_scale=0.1,
-    mesh_size=4,
-    max_iterations=50,
-    spacing=(1.0, 1.0),
-)
-print(u_mean.shape, spread.shape)
+fields = [
+    tm.baseline_bspline_registration(
+        fixed,
+        moving,
+        mesh_size=4,
+        max_iterations=50,
+        spacing=(1.0, 1.0),
+        metric_bins=bins,
+        gradient_convergence_tolerance=tolerance,
+    )
+    for bins in (32, 50, 64)
+    for tolerance in (1e-4, 1e-5, 1e-6)
+]
+u_mean, spread = tm.summarize_fields(fields)
+print(len(fields), u_mean.shape, spread.shape)
 ```
 
 ```text
-(2, 64, 64) (64, 64)
+9 (2, 64, 64) (64, 64)
 ```
 
-Each of the eight registrations sees the images with a little added noise, scaled to each image's own contrast. `u_mean` is their average displacement and `spread` is how much they disagree at each pixel, in pixels.
+Each registration uses a different pair of settings: the number of histogram bins in the similarity measure and how strictly the optimizer decides it has converged. This is the nine-member grid that passed the project's prospective test. `u_mean` is the average displacement and `spread` is how much the nine disagree at each pixel, in pixels.
 
 ## 3. Does the spread point to the error?
 
@@ -50,10 +54,10 @@ print(f"Spearman {rho:.2f}")
 ```
 
 ```text
-Spearman 0.30
+Spearman 0.53
 ```
 
-A Spearman correlation of 1 would mean the spread ranks the pixels exactly by error; 0 would mean no relation. Here the relation is weak. On real lung CT with published elastix settings the studies found a moderate one; see the [research records](research.md).
+A Spearman correlation of 1 would mean the spread ranks the pixels exactly by error; 0 would mean no relation. Here it is moderate: the registration goes most wrong in the low-contrast patch at the centre, and the spread is highest there too. The lung CT studies measured this on real scans with expert landmarks; see the [research records](research.md).
 
 ## 4. Turn the spread into a radius you can trust
 
@@ -68,7 +72,7 @@ print(f"Gaussian 90% circle covers {tm.empirical_coverage(test_e, test_s, p=0.9)
 ```
 
 ```text
-Gaussian 90% circle covers 2%
+Gaussian 90% circle covers 3%
 ```
 
 It covers almost nothing, because the spread is far smaller than the error. A split-conformal multiplier learned on the left half fixes the scale:
@@ -80,10 +84,10 @@ print(f"radius = {q:.1f} x spread, covers {covered:.0%} of the right half")
 ```
 
 ```text
-radius = 15.1 x spread, covers 86% of the right half
+radius = 27.9 x spread, covers 94% of the right half
 ```
 
-The radius now covers 86% against a 90% target. It falls short because the two halves of one image are not exchangeable: neighbouring pixels share their errors. With several patients, calibrate across patients instead, using `tm.hierarchical_conformal_threshold`, which gives each patient equal weight.
+The radius now covers 94% against a 90% target. It is not exact because the two halves of one image are not exchangeable: neighbouring pixels share their errors, so one half can miss in either direction. With several patients, calibrate across patients instead, using `tm.hierarchical_conformal_threshold`, which gives each patient equal weight.
 
 ## Next
 

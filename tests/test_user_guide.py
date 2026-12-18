@@ -53,10 +53,11 @@ def test_tutorial_runs_and_prints_what_the_page_shows() -> None:
             assert out.getvalue() == expected, f"python.md step {step} printed something else"
 
 
-def test_quick_start_demo_output_matches_the_command() -> None:
+@pytest.mark.parametrize("page", ["quickstart.md", "demo.md"])
+def test_demo_output_on_the_page_matches_the_command(page: str) -> None:
     from truemargin.demo import run_demo, summary_lines
 
-    shown = next(body for lang, body in _blocks("quickstart.md") if body.startswith("TrueMargin"))
+    shown = next(body for lang, body in _blocks(page) if body.startswith("TrueMargin demo"))
     actual = summary_lines(run_demo())
 
     def without_timing(lines: list[str]) -> list[str]:

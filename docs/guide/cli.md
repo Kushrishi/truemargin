@@ -20,7 +20,7 @@ truemargin [-q] [-v] [--version] COMMAND
 | `-v`, `--verbose` | all | Print more |
 | `--json` | all | Machine-readable output on standard output |
 | `--figure PATH` | `demo` | Also save a PNG of the error and spread maps |
-| `--seed N` | `demo` | Image and ensemble seed (default 0) |
+| `--seed N` | `demo` | Seed for the synthetic image (default 0) |
 | `--root PATH` | `check`, `trust` | Repository checkout (default: found from the current folder) |
 | `--write` | `trust` | Rewrite `trust/README.md` from the report |
 

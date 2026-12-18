@@ -53,7 +53,7 @@ python -m pip install "truemargin @ git+https://github.com/Kushrishi/truemargin"
 truemargin demo     # a synthetic 2-D warp with a known answer, about 2 s
 ```
 
-The demo registers a warped image eight times and reports how well the spread of the results ranks the true error. It shows how the pieces fit; it is not a study result. From a clone, `truemargin check` re-checks the saved results below, one OK or FAIL line each, and `truemargin trust` checks the [trust report](trust/README.md).
+The demo registers a warped image with nine registration settings and reports how well the spread of the results ranks the true error, plus a calibrated 90% error radius. It shows how the pieces fit; it is not a study result. From a clone, `truemargin check` re-checks the saved results below, one OK or FAIL line each, and `truemargin trust` checks the [trust report](trust/README.md).
 
 The [user guide](docs/guide/index.md) has a Python tutorial whose output is tested, the full command line and the API reference. `mkdocs serve` shows it as a site.
 

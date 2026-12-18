@@ -13,6 +13,7 @@ All notable changes to the TrueMargin package. Study results have their own date
 
 ### Changed
 
+- `truemargin demo` now uses the nine-member registration-settings ensemble that passed the project's prospective test, instead of the intensity-noise ensemble that failed it, on an image with a low-contrast patch. It also prints a split-conformal 90% radius. The design was fixed before the first run (`docs/guide/demo.md`). `run_demo` no longer takes `members`.
 - SimpleITK is now a core dependency, so a plain install runs `truemargin demo` and the tutorial. The `realdata` extra still installs it, so older commands keep working.
 
 ## [0.1.0]

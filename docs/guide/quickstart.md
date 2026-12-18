@@ -8,16 +8,17 @@ truemargin demo
 
 ```text
 TrueMargin demo: a synthetic 2-D warp with a known answer
-  64 x 64 image, 8 registrations, 1.5 s
+  64 x 64 image, 9 registrations, 1.2 s
   true displacement (median)  2.265 px
-  registration error (median) 0.491 px
-  ensemble spread (median)    0.0533 px
-  spread vs error, Spearman   0.303  (1 = spread ranks the error perfectly, 0 = no relation)
+  registration error (median) 0.507 px
+  ensemble spread (median)    0.0444 px
+  spread vs error, Spearman   0.527  (1 = spread ranks the error perfectly, 0 = no relation)
+  90% error radius            27.86 x spread, covers 94% of the held-out half
 ```
 
-A smooth random image is warped by a known deformation, so the true error of the registration is known at every pixel. TrueMargin registers the pair eight times with small intensity changes and compares the spread of the eight results with that error.
+A smooth random image with a low-contrast patch in the middle is warped by a known deformation, so the true error of the registration is known at every pixel. TrueMargin registers the pair nine times, once for each of nine registration settings, and compares the spread of the nine results with that error.
 
-Two things to read from it. The spread ranks the error only weakly here (Spearman 0.30). And the spread is about ten times smaller than the error, so it cannot be used as an error size without calibration. The [Python tutorial](python.md) walks through both.
+Three things to read from it. The registration goes most wrong in the low-contrast patch, and the spread is highest there too, so the spread ranks the error moderately (Spearman 0.53). The raw spread is about ten times smaller than the error, so it is not an error size by itself. A conformal multiplier fitted on one half of the image turns it into a 90% radius, which covered 94% of the other half. [About the demo](demo.md) gives the design, which was fixed before the first run.
 
 `truemargin demo --figure demo.png` also saves the error and spread maps side by side. `--json` prints the numbers for scripts. The demo shows how the pieces fit; it is not a study result.
 

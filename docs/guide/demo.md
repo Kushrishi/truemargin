@@ -19,4 +19,18 @@ The demo prints the true displacement, the registration error, the spread, the S
 
 ## Result of the first run
 
-To be filled in from the first run, unchanged.
+Run once on 18 December 2026, seed 0, exactly as designed above:
+
+```text
+TrueMargin demo: a synthetic 2-D warp with a known answer
+  64 x 64 image, 9 registrations, 1.2 s
+  true displacement (median)  2.265 px
+  registration error (median) 0.507 px
+  ensemble spread (median)    0.0444 px
+  spread vs error, Spearman   0.527  (1 = spread ranks the error perfectly, 0 = no relation)
+  90% error radius            27.86 x spread, covers 94% of the held-out half
+```
+
+What it shows. The registration goes most wrong inside the low-contrast disc, and the spread is highest there too, so the spread ranks the error moderately (Spearman 0.53). The old intensity-noise demo gave 0.30 on the same warp without the disc. The raw spread is still about ten times smaller than the error, so on its own it is not an error size; the conformal multiplier fitted on one half turns it into a radius that covered 94% of the other half against a 90% target. One synthetic image cannot say how often that holds. The lung studies are the evidence for that; see the [research records](research.md).
+
+The test suite checks that the command still prints these numbers, apart from the timing.
