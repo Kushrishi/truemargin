@@ -1,0 +1,160 @@
+name: TrueMargin breath-hold fresh test
+
+# Protocol: docs/breathhold_elastix_protocol.md, Part 2 and Amendment 1.
+# Started by hand from main only, after the setting chosen in
+# results/breathhold/tuning.json and this code are merged. Each job runs one pair,
+# one setting and one direction (nine-member offset ensemble; forward jobs also
+# run Contrastive Discrepancy). The landmark file is fetched only in the scoring
+# jobs, from the dataset's GitHub repository at a pinned commit, and checked
+# against its git blob id. Records go to a results branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: truemargin-breathhold-fresh-test
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      cases: ${{ steps.plan.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - name: List the fresh-test images and masks (no landmarks)
+        run: python scripts/breathhold_test.py inventory --out inventory.json
+      - id: plan
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          sys.path.insert(0, "src")
+          from truemargin.breathhold import SETTINGS, TEST_CASES
+          tuning = json.load(open("results/breathhold/tuning.json"))
+          assert tuning["selection"]["chosen"] in {s.name for s in SETTINGS}
+          missing = set(json.load(open("inventory.json"))["test_cases_missing"])
+          cases = [c for c in TEST_CASES if c not in missing]
+          jobs = [dict(case=c, setting=s.name, direction=d)
+                  for c in cases for s in SETTINGS for d in ("forward", "reverse")]
+          print("jobs=" + json.dumps(jobs))
+          print("cases=" + json.dumps(cases))
+          PY
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: breathhold-test-inventory
+          path: inventory.json
+          retention-days: 30
+
+  register:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "itk-elastix==0.25.4"
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: breathhold-test-inventory
+      - name: One pair, one setting, one direction
+        run: |
+          python scripts/breathhold_test.py register "${{ matrix.case }}" "${{ matrix.setting }}" \
+            "${{ matrix.direction }}" --inventory inventory.json --out fields
+          rm -rf fields/raw fields/params
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: bh-fields-${{ matrix.case }}-${{ matrix.setting }}-${{ matrix.direction }}
+          path: fields/
+          if-no-files-found: error
+          retention-days: 14
+
+  score:
+    needs: [plan, register]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6"
+          python -m pip install "torch==2.16.0" --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: breathhold-test-inventory
+      - uses: actions/download-artifact@v8.0.1
+        continue-on-error: true
+        with:
+          pattern: bh-fields-${{ matrix.case }}-*
+          path: fields
+          merge-multiple: true
+      - name: Fetch the landmark file and score one pair
+        run: |
+          mkdir -p fields
+          python scripts/breathhold_test.py fetch-landmarks --out "$RUNNER_TEMP/lms_validation.pth"
+          python scripts/breathhold_test.py score "${{ matrix.case }}" --fields fields \
+            --inventory inventory.json --landmarks "$RUNNER_TEMP/lms_validation.pth" --out records
+          rm -rf records/raw
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: bh-record-${{ matrix.case }}
+          path: records/case_*.json
+          if-no-files-found: error
+          retention-days: 90
+
+  analyze:
+    needs: [plan, score]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: bh-record-*
+          path: records
+          merge-multiple: true
+      - name: Apply the frozen hypotheses
+        run: python scripts/breathhold_test.py analyze records --write
+      - name: Push the records to a results branch
+        run: |
+          branch="breathhold-fresh-test-results-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add results/breathhold/fresh_test.json
+          git commit -m "Breath-hold fresh test from run ${{ github.run_id }}"
+          git push origin "$branch"

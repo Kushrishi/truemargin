@@ -72,3 +72,40 @@ def test_mask_setting_requires_mask():
     pytest.importorskip("itk")
     with pytest.raises(ValueError):
         bh.register(np.zeros((4, 4, 4)), np.zeros((4, 4, 4)), bh.BY_NAME["par0049+mask"], {})
+
+
+def test_warp_follows_the_field():
+    img = np.zeros((6, 6, 10), np.float32)
+    img[:, :, 5] = 1.0
+    field = np.zeros((3, 6, 6, 10))
+    field[0] = bh.GRID_MM  # x + 1 voxel
+    out = bh.warp(img, field)
+    assert np.allclose(out[:, :, 4], 1.0) and np.allclose(out[:, :, 5], 0.0)
+
+
+def test_scale_about_centre_keeps_centre_and_enlarges():
+    img = np.zeros((21, 21, 21), np.float32)
+    img[10, 10, 10] = 1.0
+    img[10, 10, 0:3] = 2.0
+    g = bh.scale_about_centre(img, 1.05)
+    assert g[10, 10, 10] == pytest.approx(1.0)
+    # content near x = 2 moves outward (to a smaller x): (gM)(x) = M(10 + (x - 10) / 1.05)
+    assert g[10, 10, 1] > 0 and g[10, 10, 3] < 2.0
+
+
+def test_ice_field_zero_for_inverse_pair():
+    fwd = np.zeros((3, 10, 10, 10))
+    fwd[0] = 2.0
+    rev = -fwd
+    pts = np.array([[4.0, 6.0, 8.0], [10.0, 10.0, 10.0]])
+    assert np.allclose(bh.ice_field(fwd, rev, pts), 0.0)
+    assert np.allclose(bh.ice_field(fwd, np.zeros_like(fwd), pts), 2.0)
+
+
+def test_mask_points_are_inside_mask():
+    m = np.zeros((10, 10, 10), bool)
+    m[2:6, 4:8, 0:4] = True
+    p = bh.mask_points_mm(m, stride=1)
+    assert len(p) == m.sum()
+    idx = (p / bh.GRID_MM).astype(int)
+    assert m[idx[:, 2], idx[:, 1], idx[:, 0]].all()

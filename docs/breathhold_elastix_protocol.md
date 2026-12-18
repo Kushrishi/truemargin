@@ -134,3 +134,24 @@ energy penalty in the Par0011 B-spline files crashes on several threads, so any
 setting with those files runs on one thread; results do not depend on the thread
 count beyond elastix's own random sampling, which is seeded. A setting that fails
 on more than 10% of the development pairs is not eligible.
+
+## Amendment 2 (2026-12-18, before the landmark file was downloaded)
+
+**Loader check.** The dataset paper reports only a pooled initial error over its
+17 validation pairs (14.02 mm, supplement Table 3), not per-pair values, and two
+of those pairs (EMPIRE10) are not used here, so the per-pair comparison planned
+above is not possible. Instead: (a) the landmark file shares the CorrField
+convention (fixed `i j k` then moving `i j k`, 1 mm voxel indices, x first;
+`evaluation/evaluate.py` of the dataset repository), which was checked on a
+training pair (mean CorrField error 14.0 mm before and 4.0 mm after Par0049;
+19.2 mm with the axes swapped); (b) the pooled initial error of our 15 pairs is
+reported next to 14.02 mm; (c) the frozen setting must lower the mean landmark
+error in at least 13 of the 15 pairs, otherwise the analysis stops and the
+orientation is checked before anything is reported.
+
+**Implementation.** Landmark file: `evaluation/lms_validation.pth` at dataset
+commit `53598ca`, accepted only if its git blob id is `e613ac2...`. Case-level
+spread and round-trip error (H3) are means over lung-mask voxels of the fixed
+image, every second voxel per axis on the 2 mm grid. Every setting runs the
+nine-member ensemble in both directions on every pair (240 jobs); forward jobs
+also run CD.
