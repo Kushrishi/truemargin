@@ -1,0 +1,153 @@
+{
+  "note": "Secondary, added after an outside review; frozen verdicts unchanged.",
+  "review_budget_single_pair": {
+    "2mm": {
+      "cases": 29,
+      "combined_median": 0.23047619047619047,
+      "ice_median": 0.23047619047619047,
+      "pair_median": 0.21568627450980393,
+      "pair_minus_spread": {
+        "ci": [
+          -0.011065045144647151,
+          0.0008220217519602085
+        ],
+        "median": -0.00201314503179964
+      },
+      "spread_median": 0.2087912087912088
+    },
+    "3mm": {
+      "cases": 29,
+      "combined_median": 0.2803738317757009,
+      "ice_median": 0.266,
+      "pair_median": 0.259765625,
+      "pair_minus_spread": {
+        "ci": [
+          -0.0008836405992689866,
+          0.003983736382053349
+        ],
+        "median": 0.0
+      },
+      "spread_median": 0.2647058823529412
+    },
+    "5mm": {
+      "cases": 28,
+      "combined_median": 0.34749034749034746,
+      "ice_median": 0.28599928599928603,
+      "pair_median": 0.27498236437776363,
+      "pair_minus_spread": {
+        "ci": [
+          -0.0011399172274387387,
+          0.022805496709463302
+        ],
+        "median": 0.011319102869515013
+      },
+      "spread_median": 0.29984909456740444
+    },
+    "budget": 0.1,
+    "main_threshold_mm": 3.0
+  },
+  "sign_tests": {
+    "abd_ice": {
+      "better": 14,
+      "cases": 27,
+      "p": 1.0,
+      "ties": 0
+    },
+    "abd_rank": {
+      "better": 25,
+      "cases": 27,
+      "p": 5.647540092468262e-06,
+      "ties": 0
+    },
+    "base_rank": {
+      "better": 23,
+      "cases": 30,
+      "p": 0.005222879350185395,
+      "ties": 0
+    },
+    "copd_ice": {
+      "better": 8,
+      "cases": 10,
+      "p": 0.109375,
+      "ties": 0
+    },
+    "dl_ice": {
+      "better": 6,
+      "cases": 9,
+      "p": 0.5078125,
+      "ties": 0
+    },
+    "dl_rank": {
+      "better": 9,
+      "cases": 9,
+      "p": 0.00390625,
+      "ties": 0
+    },
+    "elx_ice": {
+      "better": 11,
+      "cases": 29,
+      "p": 0.26493089646101,
+      "ties": 0
+    },
+    "elx_rank": {
+      "better": 29,
+      "cases": 29,
+      "p": 3.725290298461914e-09,
+      "ties": 0
+    },
+    "eq_bspline": {
+      "better": 10,
+      "cases": 30,
+      "p": 0.09873714670538905,
+      "ties": 0
+    },
+    "forest_elx": {
+      "better": 14,
+      "cases": 14,
+      "p": 0.0001220703125,
+      "ties": 0
+    },
+    "forest_ugi": {
+      "better": 11,
+      "cases": 15,
+      "p": 0.11846923828124999,
+      "ties": 0
+    },
+    "liv_rank": {
+      "better": 31,
+      "cases": 37,
+      "p": 4.12575900554657e-05,
+      "ties": 0
+    },
+    "pair": {
+      "better": 17,
+      "cases": 29,
+      "p": 0.45825831964612007,
+      "ties": 0
+    },
+    "sharp_abd": {
+      "better": 22,
+      "cases": 27,
+      "p": 0.0015137195587158203,
+      "ties": 0
+    },
+    "sharp_liv": {
+      "better": 19,
+      "cases": 37,
+      "p": 1.0,
+      "ties": 0
+    },
+    "ugi_ice": {
+      "better": 24,
+      "cases": 30,
+      "p": 0.0014309063553810122,
+      "ties": 0
+    },
+    "ugi_rank": {
+      "better": 30,
+      "cases": 30,
+      "p": 1.862645149230957e-09,
+      "ties": 0
+    }
+  }
+}

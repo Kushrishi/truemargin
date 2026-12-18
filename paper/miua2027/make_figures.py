@@ -102,7 +102,7 @@ def draw(data: list[dict]) -> None:
         }
     )
     fig, (ax, bx) = plt.subplots(
-        1, 2, figsize=(5.2, 2.9), gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.12}
+        1, 2, figsize=(5.4, 3.0), gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.30}
     )
 
     # (a) paired differences
@@ -123,7 +123,7 @@ def draw(data: list[dict]) -> None:
     ax.set_xlim(lo - 0.08, hi + 0.08)  # every case is drawn
     ax.set_ylim(-0.6, n - 0.2)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_title("(a) Disagreement against the round trip", fontsize=8, loc="left")
+    ax.set_title("(a) Disagreement vs. round trip", fontsize=9, loc="left", pad=14)
     ax.annotate(
         "disagreement\nbetter",
         xy=(0.98, 1.0),
@@ -163,7 +163,7 @@ def draw(data: list[dict]) -> None:
     rmin = min(min(s for _, s, _, _ in c["rows"]) for c in data)
     bx.set_ylim(rmin - 0.08, 1.0)  # every case is drawn
     bx.spines[["top", "left"]].set_visible(False)
-    bx.set_title("(b) Ranking against accuracy (post hoc)", fontsize=8, loc="left")
+    bx.set_title("(b) Ranking vs. accuracy (post hoc)", fontsize=9, loc="left", pad=14)
     bx.scatter([], [], s=10, color=CLASSICAL, label="elastix")
     bx.scatter([], [], s=10, color=DEEP, label="uniGradICON")
     bx.legend(

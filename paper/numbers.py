@@ -96,6 +96,7 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("BasePopiIceRho", BASE, f"{POPI}.comparators.ice.median_rho", ".2f"),
     ("BasePopiResRho", BASE, f"{POPI}.comparators.residual.median_rho", ".2f"),
     ("BasePopiJacRho", BASE, f"{POPI}.comparators.jacobian.median_rho", ".2f"),
+    ("BasePopiDispRho", BASE, f"{POPI}.comparators.displacement.median_rho", ".2f"),
     # Elastix, Lung-DIR-QA
     ("ElxLdqCases", ELX, f"{LDQ}.assessable_cases", "int"),
     ("ElxLdqLandmarks", ELX, f"{LDQ}.landmarks", "int"),
@@ -136,6 +137,7 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("ElxPopiIceRho", ELX, f"{POPI}.comparators.ice.median_rho", ".2f"),
     ("ElxPopiResRho", ELX, f"{POPI}.comparators.residual.median_rho", ".2f"),
     ("ElxPopiJacRho", ELX, f"{POPI}.comparators.jacobian.median_rho", ".2f"),
+    ("ElxPopiDispRho", ELX, f"{POPI}.comparators.displacement.median_rho", ".2f"),
     # Elastix against baseline (paired)
     ("CmpLdqCases", CMP, "ldq.accuracy_mean_error.cases", "int"),
     ("CmpLdqErrBase", CMP, "ldq.accuracy_mean_error.baseline_median_case_mean_error_mm", ".2f"),
@@ -167,6 +169,7 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("UgiLdqIceHi", UGI, f"{LDQ}.comparators.ice.spread_minus_comparator_95.1", ".2f"),
     ("UgiLdqResRho", UGI, f"{LDQ}.comparators.residual.median_rho", ".2f"),
     ("UgiLdqJacRho", UGI, f"{LDQ}.comparators.jacobian.median_rho", ".2f"),
+    ("UgiLdqDispRho", UGI, f"{LDQ}.comparators.displacement.median_rho", ".2f"),
     ("UgiLdqCovMean", UGI, "cohorts.ldq.calibration.spread.90.mean_case_coverage", "%"),
     ("UgiLdqCovMin", UGI, "cohorts.ldq.calibration.spread.90.min_case_coverage", "%"),
     (
@@ -190,6 +193,7 @@ SPEC: list[tuple[str, str, str, str]] = [
     ("UgiPopiIceRho", UGI, f"{POPI}.comparators.ice.median_rho", ".2f"),
     ("UgiPopiResRho", UGI, f"{POPI}.comparators.residual.median_rho", ".2f"),
     ("UgiPopiJacRho", UGI, f"{POPI}.comparators.jacobian.median_rho", ".2f"),
+    ("UgiPopiDispRho", UGI, f"{POPI}.comparators.displacement.median_rho", ".2f"),
     ("UgiPopiIceDiff", UGI, f"{POPI}.comparators.ice.spread_minus_comparator_median", ".2f"),
     ("UgiPopiIceLo", UGI, f"{POPI}.comparators.ice.spread_minus_comparator_95.0", ".2f"),
     ("UgiPopiIceHi", UGI, f"{POPI}.comparators.ice.spread_minus_comparator_95.1", ".2f"),
@@ -629,6 +633,7 @@ def _abdomen_liver() -> list[tuple[str, str, str, str]]:
             (f"{name}IceRho", ALS, f"{s}.comparators.ice.median_rho", ".2f"),
             (f"{name}ResRho", ALS, f"{s}.comparators.residual.median_rho", ".2f"),
             (f"{name}JacRho", ALS, f"{s}.comparators.jacobian.median_rho", ".2f"),
+            (f"{name}DispRho", ALS, f"{s}.comparators.displacement.median_rho", ".2f"),
             (f"{name}Naurc", ALS, f"{s}.spread_median_normalized_aurc", ".2f"),
             (f"{name}IceNaurc", ALS, f"{s}.comparators.ice.median_normalized_aurc", ".2f"),
             (f"{name}IceDiff", ALS, f"{s}.comparators.ice.spread_minus_comparator_median", ".2f"),
@@ -678,6 +683,7 @@ SPEC += [
     ("DlRhoHi", DLB, f"{_DL}.spread_median_rho_95.1", ".2f"),
     ("DlResRho", DLB, f"{_DL}.comparators.residual.median_rho", ".2f"),
     ("DlJacRho", DLB, f"{_DL}.comparators.jacobian.median_rho", ".2f"),
+    ("DlDispRho", DLB, f"{_DL}.comparators.displacement.median_rho", ".2f"),
     ("DlNaurc", DLB, f"{_DL}.spread_median_normalized_aurc", ".2f"),
     ("DlIceNaurc", DLB, f"{_DL}.comparators.ice.median_normalized_aurc", ".2f"),
     ("DlPos", DLB, f"{_DL}.spread_positive_cases", "int"),
@@ -763,6 +769,73 @@ SPEC += [
     ("RtpBlindSpread", RTP, "context.blind_spots_spread", "int"),
 ]
 
+SEN = "results/paper_sensitivity/summary.json"
+_SG = "sign_tests"
+_RB = "review_budget_single_pair.3mm"
+SPEC += [
+    ("SgBaseRankK", SEN, f"{_SG}.base_rank.better", "int"),
+    ("SgBaseRankN", SEN, f"{_SG}.base_rank.cases", "int"),
+    ("SgBaseRankP", SEN, f"{_SG}.base_rank.p", "pv"),
+    ("SgElxRankK", SEN, f"{_SG}.elx_rank.better", "int"),
+    ("SgElxRankN", SEN, f"{_SG}.elx_rank.cases", "int"),
+    ("SgElxRankP", SEN, f"{_SG}.elx_rank.p", "pv"),
+    ("SgUgiRankK", SEN, f"{_SG}.ugi_rank.better", "int"),
+    ("SgUgiRankN", SEN, f"{_SG}.ugi_rank.cases", "int"),
+    ("SgUgiRankP", SEN, f"{_SG}.ugi_rank.p", "pv"),
+    ("SgDlRankK", SEN, f"{_SG}.dl_rank.better", "int"),
+    ("SgDlRankN", SEN, f"{_SG}.dl_rank.cases", "int"),
+    ("SgDlRankP", SEN, f"{_SG}.dl_rank.p", "pv"),
+    ("SgAbdRankK", SEN, f"{_SG}.abd_rank.better", "int"),
+    ("SgAbdRankN", SEN, f"{_SG}.abd_rank.cases", "int"),
+    ("SgAbdRankP", SEN, f"{_SG}.abd_rank.p", "pv"),
+    ("SgLivRankK", SEN, f"{_SG}.liv_rank.better", "int"),
+    ("SgLivRankN", SEN, f"{_SG}.liv_rank.cases", "int"),
+    ("SgLivRankP", SEN, f"{_SG}.liv_rank.p", "pv"),
+    ("SgElxIceK", SEN, f"{_SG}.elx_ice.better", "int"),
+    ("SgElxIceN", SEN, f"{_SG}.elx_ice.cases", "int"),
+    ("SgElxIceP", SEN, f"{_SG}.elx_ice.p", "pv"),
+    ("SgUgiIceK", SEN, f"{_SG}.ugi_ice.better", "int"),
+    ("SgUgiIceN", SEN, f"{_SG}.ugi_ice.cases", "int"),
+    ("SgUgiIceP", SEN, f"{_SG}.ugi_ice.p", "pv"),
+    ("SgDlIceK", SEN, f"{_SG}.dl_ice.better", "int"),
+    ("SgDlIceN", SEN, f"{_SG}.dl_ice.cases", "int"),
+    ("SgDlIceP", SEN, f"{_SG}.dl_ice.p", "pv"),
+    ("SgAbdIceK", SEN, f"{_SG}.abd_ice.better", "int"),
+    ("SgAbdIceN", SEN, f"{_SG}.abd_ice.cases", "int"),
+    ("SgAbdIceP", SEN, f"{_SG}.abd_ice.p", "pv"),
+    ("SgPairK", SEN, f"{_SG}.pair.better", "int"),
+    ("SgPairN", SEN, f"{_SG}.pair.cases", "int"),
+    ("SgPairP", SEN, f"{_SG}.pair.p", "pv"),
+    ("SgCopdIceK", SEN, f"{_SG}.copd_ice.better", "int"),
+    ("SgCopdIceN", SEN, f"{_SG}.copd_ice.cases", "int"),
+    ("SgCopdIceP", SEN, f"{_SG}.copd_ice.p", "pv"),
+    ("SgForestElxK", SEN, f"{_SG}.forest_elx.better", "int"),
+    ("SgForestElxN", SEN, f"{_SG}.forest_elx.cases", "int"),
+    ("SgForestElxP", SEN, f"{_SG}.forest_elx.p", "pv"),
+    ("SgForestUgiK", SEN, f"{_SG}.forest_ugi.better", "int"),
+    ("SgForestUgiN", SEN, f"{_SG}.forest_ugi.cases", "int"),
+    ("SgForestUgiP", SEN, f"{_SG}.forest_ugi.p", "pv"),
+    ("SgEqBsplK", SEN, f"{_SG}.eq_bspline.better", "int"),
+    ("SgEqBsplN", SEN, f"{_SG}.eq_bspline.cases", "int"),
+    ("SgEqBsplP", SEN, f"{_SG}.eq_bspline.p", "pv"),
+    ("SgSharpAbdK", SEN, f"{_SG}.sharp_abd.better", "int"),
+    ("SgSharpAbdN", SEN, f"{_SG}.sharp_abd.cases", "int"),
+    ("SgSharpAbdP", SEN, f"{_SG}.sharp_abd.p", "pv"),
+    ("SgSharpLivK", SEN, f"{_SG}.sharp_liv.better", "int"),
+    ("SgSharpLivN", SEN, f"{_SG}.sharp_liv.cases", "int"),
+    ("SgSharpLivP", SEN, f"{_SG}.sharp_liv.p", "pv"),
+    ("RbCases", SEN, f"{_RB}.cases", "int"),
+    ("RbSpread", SEN, f"{_RB}.spread_median", "%"),
+    ("RbIce", SEN, f"{_RB}.ice_median", "%"),
+    ("RbComb", SEN, f"{_RB}.combined_median", "%"),
+    ("RbPair", SEN, f"{_RB}.pair_median", "%"),
+    ("RbDiff", SEN, f"{_RB}.pair_minus_spread.median", "pp"),
+    ("RbLo", SEN, f"{_RB}.pair_minus_spread.ci.0", "pp"),
+    ("RbHi", SEN, f"{_RB}.pair_minus_spread.ci.1", "pp"),
+    ("RbTwoDiff", SEN, "review_budget_single_pair.2mm.pair_minus_spread.median", "pp"),
+    ("RbFiveDiff", SEN, "review_budget_single_pair.5mm.pair_minus_spread.median", "pp"),
+]
+
 
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
@@ -778,6 +851,13 @@ def fmt(value: Any, spec: str) -> str:
         return f"{int(value):,}".replace(",", "{,}")
     if spec == "p":
         return r"$<0.0001$" if value < 0.0001 else f"{value:.4f}"
+    if spec == "pv":
+        if value < 0.001:
+            return r"$<$0.001"
+        return f"{value:.3f}" if value < 0.01 else f"{value:.2f}"
+    if spec == "pp":
+        text = f"{100 * value:.1f}"
+        return text.replace("-", "$-$") if text.startswith("-") else text
     if spec == "%":
         return f"{100 * value:.1f}\\%"
     text = f"{value:{spec}}"
