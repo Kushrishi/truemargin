@@ -26,7 +26,7 @@ from typing import Any
 
 import numpy as np
 
-from truemargin import comparators, dirlab_copd, dirlab_study, open_abdomen, open_lung
+from truemargin import comparators, dirlab_copd, dirlab_study, lung250, open_abdomen, open_lung
 from truemargin import hyperparameter as hyper
 
 POPI_BASE = "https://www.creatis.insa-lyon.fr/~srit/POPI/MedPhys11"
@@ -209,7 +209,20 @@ def load_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         return dirlab_study.load_case(case, _dirlab_archives())
     if cohort == dirlab_copd.COHORT:
         return dirlab_copd.load_case(case, _copd_archives())
+    if cohort == lung250.COHORT:
+        root = _lung250_root()
+        return lung250.load_case(case, root, lung250.read_landmarks(root / lung250.LANDMARK_FILE))
     raise ValueError(f"unknown cohort {cohort!r}")
+
+
+def _lung250_root() -> Path:
+    """Lung250M-4B images, masks and landmark file; kept on a private machine."""
+    import os
+
+    value = os.environ.get("TRUEMARGIN_LUNG250_ROOT")
+    if not value:
+        raise RuntimeError("set TRUEMARGIN_LUNG250_ROOT to the Lung250M-4B test folder")
+    return Path(value).expanduser()
 
 
 def _dirlab_archives() -> Path:
@@ -243,6 +256,8 @@ def case_allowed(cohort: str, case: str) -> bool:
         return case in dirlab_study.CASES
     if cohort == dirlab_copd.COHORT:
         return case in dirlab_copd.CASES
+    if cohort == lung250.COHORT:
+        return case in lung250.CASES
     try:
         open_abdomen.case_number(case)
     except ValueError:
@@ -292,6 +307,24 @@ def prepare_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
     moving_grid = open_lung.resample_to_grid(moving_image, grid, translation, moving_fill)
     fixed_zyx = sitk.GetArrayFromImage(fixed_grid).astype(np.float64)
     moving_zyx = sitk.GetArrayFromImage(moving_grid).astype(np.float64)
+    masks: dict[str, np.ndarray] = {}
+    for key, image, shift in (
+        ("fixed_mask_zyx", loaded.get("fixed_mask"), np.zeros(3)),
+        ("moving_mask_zyx", loaded.get("moving_mask"), translation),
+    ):
+        if image is not None:
+            resampled = sitk.Resample(
+                image,
+                list(grid.size_xyz),
+                sitk.TranslationTransform(3, tuple(float(v) for v in shift)),
+                sitk.sitkNearestNeighbor,
+                list(grid.origin_xyz),
+                list(grid.spacing_xyz),
+                list(grid.direction),
+                0,
+                sitk.sitkUInt8,
+            )
+            masks[key] = (sitk.GetArrayFromImage(resampled) != 0).astype(np.uint8)
     spacing = grid.spacing_xyz
     extent = (np.asarray(grid.size_xyz, dtype=np.float64) - 1.0) * np.asarray(spacing)
     diagonal = float(np.linalg.norm(extent))
@@ -325,6 +358,7 @@ def prepare_case(cohort: str, case: str, workdir: Path) -> dict[str, Any]:
         "extent": extent,
         "diagonal": diagonal,
         "record": record,
+        **masks,
     }
 
 
@@ -446,7 +480,9 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--cohort", choices=("popi", "ldq", "abd", "liv", "dirlab", "copd"), required=True
+        "--cohort",
+        choices=("popi", "ldq", "abd", "liv", "dirlab", "copd", "lung250"),
+        required=True,
     )
     parser.add_argument("--case", required=True)
     parser.add_argument("--out", type=Path, required=True)

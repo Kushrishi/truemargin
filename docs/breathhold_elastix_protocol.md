@@ -78,6 +78,76 @@ for the two groups as well as pooled, and only the pooled result is the test.
 Tuning against automatic correspondences can favour settings that match how
 those correspondences were made.
 
+## Part 1 result and frozen setting
+
+Added on 2026-12-17, after Part 1 and before any landmark of the test set was
+downloaded. Part 1 ran on Kush's Mac; the operational choices below were written
+down before the eight settings were ranked.
+
+**How Part 1 was run.** Scan `_1` fixed and `_2` moving, the dataset's own
+direction. The same 2 mm analysis grid, centre pre-alignment and fill rule as the
+Lung-DIR-QA study. Par0011 means its affine file and its two B-spline files
+(`bspline1_s`, then `bspline2_s`) in published order. "Mask on" passes the
+dataset's lung mask of the fixed scan, nearest-neighbour on the grid, to every
+stage. In the affine stage `AutomaticTransformInitialization` is set to `"false"`:
+the images are already pre-aligned, and recentring would cancel the ensemble's
+starting offsets. Error of a pair is the mean distance over CorrField points
+inside the grid. Elastix ran with 4 threads and `RandomSeed` 1000.
+
+**Result on the 67 development pairs** (all 536 registrations valid; median of
+the per-pair mean error against CorrField points; 15.5 mm before registration):
+
+| Setting | Median (mm) |
+| --- | ---: |
+| Par0049 (current) | 6.43 |
+| Par0049, mask | 4.93 |
+| Par0049, affine | 5.68 |
+| Par0049, affine, mask | 4.06 |
+| Par0011 | 5.34 |
+| Par0011, mask | 3.06 |
+| Par0011, affine | 4.85 |
+| **Par0011, affine, mask** | **2.90** |
+
+No other setting is within 0.1 mm, so the rule picks **Par0011 with the affine
+stage and the fixed-image lung mask**. Second check on the 10 spent COPDgene
+cases (one registration per case; masks made by thresholding, because the
+archives hold none; the case 2 mask covers only 48% of its landmarks): mean
+landmark error 3.43 mm against 11.39 mm for Par0049 (23.4 mm before), lower in 10
+of 10 cases. That check did not enter the choice.
+
+**Deviations from the plan above.**
+
+1. Each candidate was scored with one registration per pair (zero offset), not
+   the nine-member ensemble: 67 pairs × 8 settings × 9 members did not fit on
+   one machine in a night. The ensemble is used unchanged in Part 2.
+2. The dataset's `corrfieldTr/case_103.csv` has one malformed value (line 71,
+   `75.6-`; identical on a fresh download). Rows that do not parse as six numbers
+   were dropped: 1 of 4,614 rows in case 103, none elsewhere.
+
+**Frozen for Part 2.** `elastix_backbone.BREATHHOLD_FILES`, ElastixModelZoo
+commit `da9f08f35ca3ff8cd6603559f8cc793ee6f91728`:
+
+* `models/Par0011/Parameters.Par0011.affine.txt`, SHA-256
+  `d02b9127eb96c22d00b99782607206e2548187fb202807f6fff5582822d45d6a`
+* `models/Par0011/Parameters.Par0011.bspline1_s.txt`, SHA-256
+  `6c0aae020db841e696f1e8944ce891e0efc7992624e0e8530c59fcf55a4d83a6`
+* `models/Par0011/Parameters.Par0011.bspline2_s.txt`, SHA-256
+  `0fb821968ca514ad1125eb1aef7493a7d45b356cb2eb3483814962ef956e337d`
+
+Forward registration uses the lung mask of scan `_1`, reverse the mask of `_2`,
+each from the dataset's `masksTs`. The nine offsets (`OFFSETS_MM`), seeds,
+threads, grid, scoring code and combined weight 0.4 are unchanged. The runner is
+`scripts/lung250_study.py`; its `landmarks` step refuses to run unless the
+checkout is clean and its commit is on `main`.
+
+**Loader check, made concrete.** The dataset paper reports initial distances for
+the validation set only pooled over its 17 pairs (supplement Table 3, "initial":
+mean 14.02, quartiles 8.18, 12.21 and 18.07 mm), not per pair. The check
+therefore computes the same four numbers over every pair in the landmark file and
+stops the study if any differs by more than 0.1 mm, if the file does not hold
+exactly 17 pairs, or if a test pair is missing. The landmark file is read without
+PyTorch by a reader that accepts only plain tensors.
+
 ## Record: a second tuning run in Actions (deviation, 2026-12-18)
 
 While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub
