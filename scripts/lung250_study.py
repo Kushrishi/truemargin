@@ -15,7 +15,8 @@ landmark file once, records its SHA-256 and runs the loader check, which stops t
 study on a mismatch with the paper. ``run`` registers each pair forward (fixed
 ``_1``) and in reverse with the breath-hold setting and scores it; finished steps
 are skipped and a failed step is recorded, not retried with other settings.
-``analyze`` writes ``lung250.json`` (H1, H2, the two scan groups and context) and
+``analyze`` writes ``lung250.json`` (H1, H2, the two scan groups, context and the
+secondary fixed review budget) and
 ``lung250_RUN.json``. Neither holds image data or landmark coordinates.
 """
 
@@ -34,6 +35,7 @@ from pathlib import Path
 from typing import Any
 
 from truemargin import lung250 as lu
+from truemargin import review_budget
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
@@ -165,6 +167,8 @@ def analyze(work: Path, root: Path, out: Path) -> dict[str, Any]:
     result = ranker.evaluate(cases)
     result["protocol"] = PROTOCOL
     result["hypotheses"] = hypotheses(result)
+    # Secondary, frozen before any error was computed (protocol amendment).
+    result["review_budget"] = review_budget.evaluate(cases)
     result["groups"] = {
         name: ranker.evaluate({k: v for k, v in cases.items() if k.split(":")[1] in ids})
         for name, ids in lu.GROUPS.items()

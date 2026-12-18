@@ -192,6 +192,34 @@ The same dry run could not register in this Linux cloud container: elastix
 without the lung mask. The tuning and the test run on Kush's Mac, where all 536
 tuning registrations completed.
 
+## Amendment: fixed review budget (secondary, 2026-12-18)
+
+Added after the landmark file was opened for the loader check (05:16 UTC,
+18 Dec) and before any test pair was registered or any landmark error computed.
+It reads only the per-landmark records the frozen runner already writes, so it
+changes no registration, score or primary rule. H1 stays the only new claim.
+
+**Question.** If a reader can check one landmark in ten, does the combined score
+point them to more of the large errors than the round-trip check alone?
+
+**Rule.** In each pair the 10% of landmarks with the highest signal (rounded up;
+ties broken by landmark order) are "reviewed". The outcome is the share of the
+pair's landmarks with error above 3 mm that fall in the reviewed set. Pairs with
+no landmark above 3 mm are left out and listed.
+
+* **S1:** combined score minus ICE, median over pairs of the paired difference,
+  same bootstrap as H1 (10,000 resamples, seed `BOOTSTRAP_SEED`), with a
+  two-sided sign test. "Better" only if the 95% interval is above 0.
+* **S2:** disagreement minus ICE, same rule.
+* **Context:** the same at 2 mm and 5 mm; registrations used per signal (spread
+  9, ICE and combined 18).
+
+The 3 mm threshold and 10% budget were set here, before any error existed, and
+are not tuned afterwards. With 15 pairs and 79 to 100 landmarks each, eight to ten landmarks
+are reviewed per pair, so the outcome moves in steps and the interval is coarse;
+a null result is reported as "not shown", not as no difference. Code:
+`src/truemargin/review_budget.py`, called from `scripts/lung250_study.py analyze`.
+
 ## Record: a second tuning run in Actions (deviation, 2026-12-18)
 
 While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub
