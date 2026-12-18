@@ -49,6 +49,9 @@ LOADER_TOLERANCE_MM = 0.1
 # The landmark file also holds the ten DIR-Lab COPDgene test pairs; the paper's
 # validation row covers the other 17, so the loader check leaves these out.
 COPD_TEST_PAIRS = range(104, 114)
+# Header spacing accepted as 1 mm. The L2R-LungCT pairs' headers differ by up to
+# 0.0037 mm (images) and 0.0015 mm (masks); the voxel grid is the 1 mm grid.
+SPACING_TOLERANCE_MM = 0.01
 
 
 def image_names(case: str) -> list[str]:
@@ -193,8 +196,11 @@ def load_case(case: str, root: Path, landmarks: dict[str, np.ndarray]) -> dict[s
         path = root / name
         files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
         image = sitk.ReadImage(str(path))
-        if not np.allclose(image.GetSpacing(), (1.0, 1.0, 1.0), atol=1e-4):
+        if not np.allclose(image.GetSpacing(), (1.0, 1.0, 1.0), atol=SPACING_TOLERANCE_MM):
             raise ValueError(f"{name} is not 1 mm isotropic: {image.GetSpacing()}")
+        # The dataset's landmarks and its own evaluation are in voxel units; the
+        # L2R-LungCT headers (054 to 056) differ from 1 mm by up to 0.004 mm.
+        image.SetSpacing((1.0, 1.0, 1.0))
         image.SetOrigin((0.0, 0.0, 0.0))
         image.SetDirection((1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0))
         images[name] = image

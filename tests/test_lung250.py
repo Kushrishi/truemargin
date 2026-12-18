@@ -307,3 +307,26 @@ def test_hypotheses_read_interval_lower_bound():
         "combined_minus_ice": {"median_difference_95": [0.0, 0.2]},
     }
     assert study.hypotheses(result) == {"H1_combined_vs_spread": True, "H2_combined_vs_ice": False}
+
+
+def test_near_1mm_headers_are_read_as_the_1mm_grid(monkeypatch, tmp_path):
+    """Fails if a L2R-LungCT header (spacing 0.998 to 1.0016 mm) is refused or kept."""
+    sitk = pytest.importorskip("SimpleITK")
+    spacing = {"image": (0.998272, 1.00163, 0.996894), "mask": (1.001478, 1.000359, 1.0)}
+    for name in lu.image_names("054"):
+        array = np.zeros((6, 7, 8), dtype=np.float32 if "images" in name else np.uint8)
+        img = sitk.GetImageFromArray(array)
+        img.SetSpacing(spacing["image" if "images" in name else "mask"])
+        img.SetOrigin((-150.0, -120.0, -300.0))
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        sitk.WriteImage(img, str(tmp_path / name))
+    points = {"54": np.ones((3, 6))}
+    case = lu.load_case("054", tmp_path, points)
+    for key in ("fixed", "moving", "fixed_mask", "moving_mask"):
+        assert case[key].GetSpacing() == (1.0, 1.0, 1.0)
+        assert case[key].GetOrigin() == (0.0, 0.0, 0.0)
+    far = sitk.GetImageFromArray(np.zeros((6, 7, 8), dtype=np.float32))
+    far.SetSpacing((1.02, 1.0, 1.0))
+    sitk.WriteImage(far, str(tmp_path / lu.image_names("054")[0]))
+    with pytest.raises(ValueError, match="not 1 mm"):
+        lu.load_case("054", tmp_path, points)

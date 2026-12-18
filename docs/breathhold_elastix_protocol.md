@@ -172,6 +172,26 @@ validation pairs. No test pair was registered, and no registration error,
 spread, ICE, combined score or other uncertainty signal was computed. No
 analysis arm was added after that time.
 
+## Amendment: header spacing of the L2R-LungCT pairs
+
+Added on 2026-12-18, before any registration of a test pair, after a dry run of
+the runner on two training pairs copied under test ids (no test landmark was
+used). The loader required every image and mask to be 1 mm within 0.0001 mm. The
+L2R-LungCT pairs' headers are not: test pairs 054 to 056 read 0.9983 to 1.0016 mm
+(images) and 0.9989 to 1.0015 mm (masks), as does training pair 057, so the loader
+would have refused all three and the run would have recorded them as failed. This
+was found by reading the image headers only. The dataset's landmarks are voxel
+indices and its own evaluation measures in voxels, which is why the loader check
+above matches the paper to 0.0035 mm. The loader now accepts headers within
+0.01 mm of 1 mm and sets every image and mask to exactly 1 mm, origin zero and
+identity direction, so a landmark index is its millimetre position. The other 12
+test pairs are exactly 1 mm and are unaffected.
+
+The same dry run could not register in this Linux cloud container: elastix
+(itk-elastix 0.25.4) crashed with a segmentation fault on full-size scans with and
+without the lung mask. The tuning and the test run on Kush's Mac, where all 536
+tuning registrations completed.
+
 ## Record: a second tuning run in Actions (deviation, 2026-12-18)
 
 While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub
