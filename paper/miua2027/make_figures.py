@@ -116,9 +116,7 @@ def draw(data: list[dict]) -> None:
         ax.plot([c["median"]] * 2, [y - 0.32, y + 0.32], color="#222222", lw=1.4)
     ax.axvline(0, color="#999999", lw=0.6, zorder=0)
     ax.set_yticks(range(n))
-    ax.set_yticklabels(
-        [f"{c['label']} ({len(c['rows'])})" for c in reversed(data)], fontsize=7.5
-    )
+    ax.set_yticklabels([f"{c['label']} ({len(c['rows'])})" for c in reversed(data)], fontsize=7.5)
     ax.set_xlabel(r"$\rho_{\mathrm{dis}} - \rho_{\mathrm{ICE}}$ per case")
     lo = min(min(s - i for _, s, i, _ in c["rows"]) for c in data)
     hi = max(max(s - i for _, s, i, _ in c["rows"]) for c in data)
@@ -126,8 +124,24 @@ def draw(data: list[dict]) -> None:
     ax.set_ylim(-0.6, n - 0.2)
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_title("(a) Disagreement against the round trip", fontsize=8, loc="left")
-    ax.annotate("disagreement\nbetter", xy=(0.98, 1.0), xycoords="axes fraction", ha="right", va="top", fontsize=6.5, color="#555555")
-    ax.annotate("round trip\nbetter", xy=(0.02, 1.0), xycoords="axes fraction", ha="left", va="top", fontsize=6.5, color="#555555")
+    ax.annotate(
+        "disagreement\nbetter",
+        xy=(0.98, 1.0),
+        xycoords="axes fraction",
+        ha="right",
+        va="top",
+        fontsize=6.5,
+        color="#555555",
+    )
+    ax.annotate(
+        "round trip\nbetter",
+        xy=(0.02, 1.0),
+        xycoords="axes fraction",
+        ha="left",
+        va="top",
+        fontsize=6.5,
+        color="#555555",
+    )
 
     # (b) rho against case mean error (post hoc)
     for c in data:
@@ -152,7 +166,15 @@ def draw(data: list[dict]) -> None:
     bx.set_title("(b) Ranking against accuracy (post hoc)", fontsize=8, loc="left")
     bx.scatter([], [], s=10, color=CLASSICAL, label="elastix")
     bx.scatter([], [], s=10, color=DEEP, label="uniGradICON")
-    bx.legend(loc="upper left", bbox_to_anchor=(0.0, -0.17), ncol=2, frameon=False, fontsize=7, handletextpad=0.2, columnspacing=0.8)
+    bx.legend(
+        loc="upper left",
+        bbox_to_anchor=(0.0, -0.17),
+        ncol=2,
+        frameon=False,
+        fontsize=7,
+        handletextpad=0.2,
+        columnspacing=0.8,
+    )
 
     fig.savefig(OUT.with_suffix(".pdf"), bbox_inches="tight")
     fig.savefig(OUT.with_suffix(".png"), dpi=300, bbox_inches="tight")
@@ -164,14 +186,19 @@ def main() -> None:
     args = parser.parse_args()
     data = cohorts()
     for c in data:
-        print(f"{c['label']:18s} {c['backbone']:12s} n={len(c['rows']):3d} median diff {c['median']:+.3f}")
+        print(
+            f"{c['label']:18s} {c['backbone']:12s} n={len(c['rows']):3d} "
+            f"median diff {c['median']:+.3f}"
+        )
     # Post hoc facts quoted in the Discussion next to Fig. 3b.
     rows = [(c["label"], case, s, e) for c in data for case, s, _, e in c["rows"]]
     accurate = [s for _, _, s, e in rows if e < 2.0]
     negative = [(lab, e) for lab, _, s, e in rows if s <= 0]
     print(f"cases with mean error < 2 mm: {len(accurate)}, all positive: {min(accurate) > 0}")
-    print(f"cases with rho <= 0: {len(negative)}, cohorts {sorted({lab for lab, _ in negative})}, "
-          f"mean error > 12 mm in {sum(e > 12 for _, e in negative)}")
+    print(
+        f"cases with rho <= 0: {len(negative)}, cohorts {sorted({lab for lab, _ in negative})}, "
+        f"mean error > 12 mm in {sum(e > 12 for _, e in negative)}"
+    )
     if not args.check:
         draw(data)
 
