@@ -6,7 +6,7 @@
 
 **When several ways of aligning two scans agree, is the alignment right?**
 
-When software aligns two medical scans (image registration), it gives no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong.
+When software aligns two medical scans (image registration), it gives no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong. Research software, not for clinical use.
 
 [Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Reproduce](docs/reproduction.md)
 
