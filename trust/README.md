@@ -22,6 +22,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Not shown | Level 4, independent data |
 | [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Shown | Level 4, independent data |
 | [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Shown | Level 4, independent data |
+| [On a second fresh test, does the combined score rank landmark error better than disagreement alone?](#lung250-combined-ranker) | Not shown | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -246,8 +247,22 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.088: median within-case difference in Spearman correlation, combined score minus round-trip check |
 | Uncertainty | 95% interval: 0.019 to 0.114 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): DIR-Lab COPDgene, 10 cases and 3,000 expert landmarks (Castillo et al. 2013); weight, plan and code fixed before any landmark was read. Plan fixed before the result was seen. |
-| Does not show | No better than disagreement alone (difference -0.002, -0.12 to 0.11). Sign test p = 0.11 (8 of 10 cases); the pre-set test was the bootstrap interval. Poor registration: mean error 11.5 mm, from 23.4 mm before registration. Ten cases from one centre. |
+| Does not show | No better than disagreement alone (difference -0.002, -0.12 to 0.11). Sign test p = 0.11 (8 of 10 cases); the pre-set test was the bootstrap interval. Poor registration: mean error 11.5 mm, from 23.4 mm before registration. Ten cases from one centre. Did not repeat on a second fresh set: on 15 Lung250M-4B pairs the gain over the round-trip check was +0.031 (-0.008 to 0.051), not shown. |
 | Details | [docs/combined_ranker_result.md](../docs/combined_ranker_result.md) |
+
+<a id="lung250-combined-ranker"></a>
+
+## On a second fresh test, does the combined score rank landmark error better than disagreement alone?
+
+**Not shown.** No. On 15 Lung250M-4B breath-hold pairs the combined score ranked landmark error about as well as disagreement alone (better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Disagreement alone does the same job with half the registrations.
+
+| | |
+| --- | --- |
+| Number | −0.008: median within-case difference in Spearman correlation, combined score minus disagreement |
+| Uncertainty | 95% interval: −0.020 to 0.033 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung250M-4B, 15 validation pairs with manual landmarks (Falta et al. 2023); setting, weight, runner and code fixed before any test pair was registered. Plan fixed before the result was seen. |
+| Does not show | Loader fixes (check scope, header spacing) were made after the landmark file was opened for the loader check and before any registration; see the protocol amendments. Two scan groups (5 inhale-exhale, 10 follow-up); per-group results are descriptive. No published uncertainty method has been run on Lung250M-4B, so there is no same-data comparator; Learn2Reg and the dataset paper rank registration accuracy only. |
+| Details | [docs/lung250_result.md](../docs/lung250_result.md) |
 
 ## Evidence levels
 
