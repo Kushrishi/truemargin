@@ -43,11 +43,14 @@ its own error within a pre-set margin of 0.10 of nine-member disagreement
 (+\RtpPrimDiff, \RtpPrimLo{} to \RtpPrimHi). This compares two checking
 pipelines, not two error bars for the same alignment, and the single alignment
 was less accurate. A rank average of the two signals, fixed in advance, beat the
-round trip on \CpdCases{} unseen cases, but only by the frozen bootstrap rule
-(sign test $p=\CpdIceSignP$). (3) Do error bars hold on new data? Ranking
+round trip on \CpdCases{} unseen COPDgene cases by the frozen bootstrap rule
+(sign test $p=\CpdIceSignP$), but on a second fresh test, \LtCases{} accurately
+registered Lung250M-4B pairs, it was not shown to beat disagreement alone
+(\LtOneDiff, \LtOneLo{} to \LtOneHi) or the round trip (+\LtTwoDiff, \LtTwoLo{}
+to \LtTwoHi). (3) Do error bars hold on new data? Ranking
 carried over to abdominal and liver CT, which were poorly registered, but a 90\%
 radius fitted on lung covered only \AbdCovMean{} of abdominal landmark errors
-per case. \slot{Lung250M-4B fresh test, 15 pairs: H1 combined vs disagreement, one sentence.}
+per case.
 
 \keywords{Image registration \and Uncertainty \and Quality assurance \and Lung CT}
 \end{abstract}
@@ -148,8 +151,8 @@ combined-score test. Lung250M-4B~\cite{falta2023lung250m}, the seventh set and
 the fresh test: the 15 validation pairs with manual landmarks and an open licence
 (79 to 100 landmarks each), registered with a
 breath-hold elastix setting chosen on the dataset's training pairs against
-automatic correspondences and frozen before any landmark was downloaded
-\slot{confirm pair count, landmark count and loader check after the run}. Cohorts
+automatic correspondences and frozen before any landmark was downloaded; all 15
+pairs passed the loader check against the dataset paper. Cohorts
 are never pooled. All analysis uses a 2\,mm isotropic grid on the fixed-image
 lattice.
 
@@ -270,7 +273,7 @@ DIR-Lab expert & 4DCT (\DlCases) & Dis.\ against ICE & n.e. & \SgDlIceK/\SgDlIce
 Single pair & LDQ (\RtpCases) & Pair round trip non-inferior to dis.\ (margin 0.10) & Yes: +\RtpPrimDiff{} [\RtpPrimLo, \RtpPrimHi] & \SgPairK/\SgPairN, \SgPairP \\
 Learned forest & LDQ even (15) & Beats dis.\ and ICE & Elastix yes (not blind); uniGradICON n.e.\ against dis. & \SgForestElxK/\SgForestElxN, \SgForestElxP; \SgForestUgiK/\SgForestUgiN, \SgForestUgiP \\
 Combined score & COPDgene (\CpdCases) & Combined beats ICE & Yes: +\CpdIceDiff{} [\CpdIceLo, \CpdIceHi] & \SgCopdIceK/\SgCopdIceN, \SgCopdIceP \\
-Lung250M-4B & 15 pairs & Combined beats dis.\ (H1) & \slot{H1; H2; review budget} & \\
+Lung250M-4B & 15 pairs & Combined beats dis.\ (H1) & No: \LtOneDiff{} [\LtOneLo, \LtOneHi]; against ICE n.e. & \LtOneBetter/\LtCases, \LtOneP \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Q3: do error bars hold on new data?}} \\
 Radius transfer & Abd., liver & Lung 90\% radius covers & Abdomen under-covers; liver holds & -- \\
@@ -330,7 +333,7 @@ Elastix & DIR-Lab 4DCT (\DlCases) & \DlTreInit & \DlTre{} & -- \\
 Elastix & COPDgene (\CpdCases) & \CpdTreInit & \CpdTre{} & -- \\
 Elastix & Abdomen (\AbdTreCases) & \AbdTreInit & \AbdTreMean{} $\pm$ \AbdTreSd & \AbdTreThirty \\
 Elastix & Liver (\LivTreCases) & \LivTreInit & \LivTreMean{} $\pm$ \LivTreSd & \LivTreThirty \\
-Elastix, breath-hold & Lung250M-4B (15) & \multicolumn{3}{l}{\slot{row after the run}} \\
+Elastix, breath-hold & Lung250M-4B (\LtCases) & \LtTreInit & \LtTre{} $\pm$ \LtTreSd & \LtTreThirty \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -371,7 +374,7 @@ Elastix & DIR-Lab (\DlCases) & \DlRho{} [\DlRhoLo, \DlRhoHi] & \DlIceRho & \DlRe
 Elastix & COPD (\CpdCases) & \CpdSpreadRho{} & \CpdIceRho & -- & -- & -- & -- \\
 Elastix & Abdomen (\AbdCases) & \AbdRho{} [\AbdRhoLo, \AbdRhoHi] & \AbdIceRho & \AbdResRho & \AbdJacRho & \AbdDispRho & \AbdNaurc{} / \AbdIceNaurc \\
 Elastix & Liver (\LivCases) & \LivRho{} [\LivRhoLo, \LivRhoHi] & \LivIceRho & \LivResRho & \LivJacRho & \LivDispRho & \LivNaurc{} / \LivIceNaurc \\
-Elastix & L250M (15) & \multicolumn{6}{l}{\slot{after the run}} \\
+Elastix & L250M (\LtCases) & \LtSpreadRho{} & \LtIceRho & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -484,15 +487,23 @@ better in \CpdIceBetter{} of \CpdCases{} cases) but not better than disagreement
 alone (\CpdSpreadDiff{} [\CpdSpreadLo, \CpdSpreadHi]). The frozen bootstrap rule
 was met, but the sign test on the same cases was not ($p=\CpdIceSignP$), so this
 is a modest result on ten poorly registered cases (mean TRE \CpdTre\,mm,
-\CpdTreInit\,mm before).
+\CpdTreInit\,mm before), and it did not repeat on Lung250M-4B (below).
 
-\emph{Second fresh test (Lung250M-4B).} \slot{15 pairs, breath-hold setting.
-H1: combined minus disagreement, median [95\% CI], cases better, sign test p.
-H2: combined minus ICE, same. Secondary review budget (frozen in the protocol
-before any error was computed, after the landmark file was opened for the loader
-check): share of errors above 3\,mm in the top 10\% of each signal, combined minus
-ICE and disagreement minus ICE. Results by group (inhale--exhale vs NLST
-follow-up) as context only. Blind spots. Mean TRE before/after.}
+\emph{Second fresh test (Lung250M-4B).} With the breath-hold setting frozen on
+the dataset's training pairs, mean TRE on the \LtCases{} test pairs was
+\LtTre\,mm (\LtTreInit\,mm before). The combined score was not shown to rank error
+better than disagreement alone (H1, primary: \LtOneDiff{} [\LtOneLo, \LtOneHi],
+better in \LtOneBetter{} of \LtCases{}) or than the round trip (H2: \LtTwoDiff{}
+[\LtTwoLo, \LtTwoHi], \LtTwoBetter{} of \LtCases); median correlations were
+\LtCombRho, \LtSpreadRho{} and \LtIceRho{} (combined, disagreement, ICE). The
+COPDgene gain over the round trip therefore did not repeat. The secondary review
+budget, frozen after the landmark file was opened for the loader check but before
+any error was computed, was not met either: in the 10\% of landmarks each signal
+ranked highest, the combined score caught a median \LtRbComb{} of errors above
+3\,mm against \LtRbIce{} for ICE (\LtSOneDiff{} percentage points
+[\LtSOneLo, \LtSOneHi]; disagreement minus ICE \LtSTwoDiff{} [\LtSTwoLo,
+\LtSTwoHi]). At 5\,mm, given as context only, the gap was \LtFiveDiff{} points
+[\LtFiveLo, \LtFiveHi].
 
 \subsection{Q3: Do error bars hold on new data?}
 With the conformal construction at 90\%, on held-out Lung-DIR-QA cases the mean of
@@ -582,20 +593,22 @@ directions in one pass, so its round trip is small wherever it is confident. We
 do not extend this to deep registration models in general. On cost, one
 forward--reverse pair flagged its own error within the margin of nine-member
 disagreement, but it does not stand in for the ensemble: it checks a different,
-slightly worse alignment. The two signals carry partly different information:
-their rank average beat the round trip on unseen COPDgene cases, by the frozen
-rule though not by a sign test, and not disagreement alone. Disagreement costs
+slightly worse alignment. Their rank average beat the round trip on unseen
+COPDgene cases, by the frozen rule though not by a sign test, it was never shown to
+beat disagreement alone, and on accurately registered Lung250M-4B pairs it beat
+neither signal. With elastix, adding the round trip, which doubles the
+registrations, was not shown to add to disagreement alone. Disagreement costs
 nine registrations per case; with uniGradICON this was about 30\,s each on a CPU.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A radius
 fitted on lung over-covered on DIR-Lab and under-covered on abdomen, so an error
 radius needs calibration on the body region and registration it is used for.
-\slot{One or two sentences on what Lung250M-4B adds or changes, after the run.}
 
 \emph{Limitations.} A 2\,mm grid. Lung-DIR-QA, abdomen and liver landmarks are
 registration-assisted, which may favour signals tied to the registration's own
-image match; DIR-Lab and COPDgene landmarks are expert-placed but only 19 cases.
-Abdomen, liver and COPDgene alignments were poor, and detecting relative error in
+image match; DIR-Lab, COPDgene and Lung250M-4B landmarks are expert-placed but
+only 34 cases.
+Abdomen, liver and COPDgene alignments were poor (Lung250M-4B's were not), and detecting relative error in
 a poor alignment is not the same as finding the errors that matter in a good one.
 At most six POPI cases; cases lost to runner limits; an exploratory error-bar
 analysis defined after the ranking results; the closed-form comparator
@@ -611,7 +624,8 @@ shown, and the round trip of a single forward--reverse pair ranked the error of
 its own, slightly less accurate alignment no worse than nine-member disagreement,
 within a margin of 0.10. With
 uniGradICON, disagreement ranked better than the round trip. A fixed rank average
-of the two beat the round trip on ten unseen cases. Ranking carried over to other
+of the two beat the round trip on ten unseen cases but not on fifteen more, and
+never beat disagreement alone. Ranking carried over to other
 body regions; a lung-fitted error radius did not cover abdominal error.
 
 \emph{Reproducibility.} Every result number in the text and tables is a macro

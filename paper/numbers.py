@@ -853,6 +853,43 @@ SPEC += [
     ("SmShipHi", SMC, f"{_SMS}.median_difference_95.1", ".3f"),
 ]
 
+LTB = "results/breathhold/lung250.json"
+_LH1 = "combined_minus_spread"
+_LH2 = "combined_minus_ice"
+_LRB = "review_budget.main"
+SPEC += [
+    ("LtCases", LTB, "cases", "int"),
+    ("LtCombRho", LTB, "median_rho.combined", ".2f"),
+    ("LtSpreadRho", LTB, "median_rho.spread", ".2f"),
+    ("LtIceRho", LTB, "median_rho.ice", ".2f"),
+    ("LtOneDiff", LTB, f"{_LH1}.median_difference", ".3f"),
+    ("LtOneLo", LTB, f"{_LH1}.median_difference_95.0", ".3f"),
+    ("LtOneHi", LTB, f"{_LH1}.median_difference_95.1", ".3f"),
+    ("LtOneBetter", LTB, f"{_LH1}.combined_better_cases", "int"),
+    ("LtOneP", LTB, f"{_LH1}.sign_test_two_sided_p", "pv"),
+    ("LtTwoDiff", LTB, f"{_LH2}.median_difference", ".3f"),
+    ("LtTwoLo", LTB, f"{_LH2}.median_difference_95.0", ".3f"),
+    ("LtTwoHi", LTB, f"{_LH2}.median_difference_95.1", ".3f"),
+    ("LtTwoBetter", LTB, f"{_LH2}.combined_better_cases", "int"),
+    ("LtTwoP", LTB, f"{_LH2}.sign_test_two_sided_p", "pv"),
+    ("LtTre", LTB, "context_tre.tre.mean", ".2f"),
+    ("LtTreSd", LTB, "context_tre.tre.std", ".2f"),
+    ("LtTreThirty", LTB, "context_tre.tre.tre30", ".2f"),
+    ("LtTreInit", LTB, "context_tre.initial_tre.mean", ".2f"),
+    ("LtRbComb", LTB, f"{_LRB}.median_caught.combined", "%"),
+    ("LtRbIce", LTB, f"{_LRB}.median_caught.ice", "%"),
+    ("LtRbSpread", LTB, f"{_LRB}.median_caught.spread", "%"),
+    ("LtSOneDiff", LTB, f"{_LRB}.combined_minus_ice.median_difference", "pp"),
+    ("LtSOneLo", LTB, f"{_LRB}.combined_minus_ice.median_difference_95.0", "pp"),
+    ("LtSOneHi", LTB, f"{_LRB}.combined_minus_ice.median_difference_95.1", "pp"),
+    ("LtSTwoDiff", LTB, f"{_LRB}.spread_minus_ice.median_difference", "pp"),
+    ("LtSTwoLo", LTB, f"{_LRB}.spread_minus_ice.median_difference_95.0", "pp"),
+    ("LtSTwoHi", LTB, f"{_LRB}.spread_minus_ice.median_difference_95.1", "pp"),
+    ("LtFiveDiff", LTB, "review_budget.context.5mm.combined_minus_ice.median_difference", "pp"),
+    ("LtFiveLo", LTB, "review_budget.context.5mm.combined_minus_ice.median_difference_95.0", "pp"),
+    ("LtFiveHi", LTB, "review_budget.context.5mm.combined_minus_ice.median_difference_95.1", "pp"),
+]
+
 
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:

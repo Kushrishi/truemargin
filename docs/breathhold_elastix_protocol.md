@@ -169,8 +169,9 @@ UTC, on Kush's Mac, from merged `main` 1fb90e2): the file's SHA-256; the list of
 pair ids it holds; the number of landmarks per pair; and the initial landmark
 distances (before any registration), pooled over all 27 pairs and over the 17
 validation pairs. No test pair was registered, and no registration error,
-spread, ICE, combined score or other uncertainty signal was computed. No
-analysis arm was added after that time.
+spread, ICE, combined score or other uncertainty signal was computed. The only
+analysis added after that time is the secondary review budget below, before any
+test pair was registered.
 
 ## Amendment: header spacing of the L2R-LungCT pairs
 
