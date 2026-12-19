@@ -97,7 +97,7 @@ def test_demo_summary_json_and_figure(tmp_path, capsys):
     figure = tmp_path / "demo.png"
     assert cli.main(["demo", "--json", "--figure", str(figure)]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["members"] == 8
+    assert payload["members"] == 9
     assert payload["image_size"] == [64, 64]
     assert -1.0 <= payload["spearman_spread_vs_error"] <= 1.0
     assert payload["median_error_px"] < payload["median_true_displacement_px"]
