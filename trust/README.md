@@ -8,6 +8,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- | --- |
 | [Does disagreement point to where a lung alignment is wrong?](#lung-landmarks) | Criterion met | Level 4, independent data |
 | [Does it beat a round-trip check built from the same registrations?](#lung-vs-simple-check) | Inconclusive | Level 3, held-out or reused data |
+| [Can one forward and one reverse registration flag their own errors no worse than nine registrations do?](#lung-single-pair) | Criterion met | Level 2, development data |
 | [With a pretrained AI registration, does disagreement beat the round-trip check?](#lung-ai-registration) | Criterion met | Level 3, held-out or reused data |
 | [Does a trained model of all the signals beat disagreement alone?](#lung-trained-combination) | Inconclusive | Level 3, held-out or reused data |
 | [Does disagreement point to where an abdominal alignment is wrong?](#abdomen-landmarks) | Criterion met | Level 4, independent data |
@@ -43,7 +44,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does it beat a round-trip check built from the same registrations?
 
-**Inconclusive.** No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.
+**Inconclusive.** No difference was shown. Mapping each point there and back (inverse consistency, through the mean of the nine forward and nine reverse registrations) did not rank errors differently within the interval; that is not proof they are equally good.
 
 | | |
 | --- | --- |
@@ -52,6 +53,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): the same 29 Lung-DIR-QA cases. Plan fixed before the result was seen. |
 | Does not show | The interval rules out a large advantage either way, not a small one. The same held on abdomen and liver (differences −0.01 to +0.01). |
 | Details | [docs/open_lung_elastix_result.md](../docs/open_lung_elastix_result.md) |
+
+<a id="lung-single-pair"></a>
+
+## Can one forward and one reverse registration flag their own errors no worse than nine registrations do?
+
+**Criterion met.** Within the pre-set margin, yes. The round trip of a single forward and reverse registration ranked that registration's own landmark error no worse than nine-member disagreement ranked the ensemble's error, within 0.10 in correlation. It was not shown to be better. This compares two checking pipelines: it ranks the error of its own, slightly worse alignment, not a cheaper error bar for the ensemble.
+
+| | |
+| --- | --- |
+| Number | 0.007: median within-case difference in Spearman correlation, single-pair round trip minus nine-member disagreement (non-inferiority margin 0.10) |
+| Uncertainty | 95% interval: −0.015 to 0.032 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): the same 29 Lung-DIR-QA cases, already examined in earlier tests; plan and code fixed before any single-pair value existed, and every rerun matched the recorded ensemble member exactly. Plan fixed before the result was seen. |
+| Does not show | Ranks the error of its own, slightly worse alignment, not a cheaper error bar for the ensemble. The single registration was less accurate (median case error 3.59 against 3.32 mm) and left more blind spots (423 against 330). Against the ensemble's error, the round trip of the averaged fields ranked better than the pair (-0.038, -0.073 to -0.033). Development data, elastix only; nothing is claimed for uniGradICON. |
+| Details | [docs/round_trip_pair_result.md](../docs/round_trip_pair_result.md) |
 
 <a id="lung-ai-registration"></a>
 
