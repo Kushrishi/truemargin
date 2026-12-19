@@ -117,10 +117,7 @@ def main() -> None:
     jobs = [
         (i, setting, c, delta, args.simulations)
         for i, (setting, c, delta) in enumerate(
-            (s, c, d)
-            for s in LANDMARK_SETTINGS
-            for c in SIGNAL_CORRELATIONS
-            for d in DELTAS
+            (s, c, d) for s in LANDMARK_SETTINGS for c in SIGNAL_CORRELATIONS for d in DELTAS
         )
     ]
     with Pool(args.processes) as pool:

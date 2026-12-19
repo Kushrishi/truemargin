@@ -208,3 +208,30 @@ weak evidence of no gain and will be reported as such.
 Fetch `BraTSReg_Training_Data.zip` from Zenodo on the runner, check size and
 md5, record SHA-256, run all 140 cases, then compare. The runner, loader and
 comparison script are written to this file and merged before the fetch.
+
+## Implementation notes (added 19 December 2026, before any BraTS-Reg file was downloaded)
+
+Code: `src/truemargin/bratsreg.py`, `scripts/bratsreg_study.py`,
+`scripts/bratsreg_compare.py`, `tests/test_bratsreg.py` and the workflow
+`.github/workflows/bratsreg-equal-cost-study.yml`. They fill in details the
+text above leaves open; none changes a choice above.
+
+* **Files** are chosen by member name only: `_00_` is the pre-operative scan,
+  `_01_` the follow-up; one `*_t1ce.nii.gz` and one `*landmark*.csv` per scan.
+  A case with a missing or doubled file is excluded and listed.
+* **Landmark files:** columns named x, y, z when there is a header, else the
+  last three numeric columns. Rows are paired by landmark id when both files
+  carry the same ids, else by row order; unequal counts exclude the case.
+* **Reading check** is pooled over all cases (summed landmark counts), per
+  scan; it runs in its own job before any registration and stops the study if
+  no reading is admissible. It writes counts only.
+* **Uncomputable landmarks:** a landmark whose mapped point leaves the grid
+  gets no error, spread or ICE and is dropped from that score; counts used are
+  recorded per score. A score needs at least four landmarks in a case.
+* **What leaves the runner:** per case and reading, the rho of each of the four
+  scores, the case mean error of each arm and of the identity field, landmark
+  counts, member failure reasons and timings, and SHA-256 of the files read.
+  No coordinates, per-landmark values or image data.
+* `unigradicon_backbone.run_unigradicon_ensemble` gained `offsets_mm` and
+  `modality` arguments; their defaults keep every earlier study's call
+  unchanged.
