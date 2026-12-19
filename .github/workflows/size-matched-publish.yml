@@ -1,0 +1,68 @@
+name: TrueMargin size-matched equivariance publish
+
+# Copies the per-case records of a finished size-matched-equivariance-study run
+# (all attempts) onto the branch this is dispatched from, unchanged, re-runs the
+# frozen comparison and commits the result. Needed because a results branch cut
+# from an older commit is refused when its workflow files differ from main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the size-matched-equivariance-study run"
+        required: true
+  push:
+    branches: [breathhold-tuning]
+    paths: [.github/workflows/size-matched-publish.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - name: Download the case records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || '49809075999' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" -R "${{ github.repository }}" \
+            -p 'size-matched-translation50-*' -p 'size-matched-offset50-*' -D dl
+          mkdir -p records
+          for d in dl/*/; do cp -rn "$d"* records/; done
+          find records -name '*.json' | wc -l
+      - name: Frozen paired comparisons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || '49809075999' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=results/size_matched_equivariance
+          mkdir -p "$out"
+          for name in translation50 offset50 offset9; do
+            [ -d "records/$name" ] || continue
+            mkdir -p "$out/$name"
+            cp "records/$name"/*.json "$out/$name/"
+          done
+          python scripts/size_matched_compare.py "$out" --out "$out/compare.json"
+          sha=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID" --jq .head_sha)
+          printf '{\n  "workflow": "size-matched-equivariance-study.yml",\n  "run_id": "%s",\n  "source_sha": "%s"\n}\n' "$RUN_ID" "$sha" > "$out/RUN.json"
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/size_matched_equivariance
+          git diff --cached --quiet || git commit -m "Size-matched equivariance records from run ${{ inputs.run_id || '49809075999' }}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push

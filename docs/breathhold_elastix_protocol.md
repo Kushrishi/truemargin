@@ -147,3 +147,106 @@ therefore computes the same four numbers over every pair in the landmark file an
 stops the study if any differs by more than 0.1 mm, if the file does not hold
 exactly 17 pairs, or if a test pair is missing. The landmark file is read without
 PyTorch by a reader that accepts only plain tensors.
+
+## Amendment: loader check scope
+
+Added on 2026-12-18, after the loader check stopped the run and before any
+registration of a test pair. The landmark file (SHA-256
+`668d6cb7c804c6b1ca6e00f4de58a4a798792ff87a33e7827ca430c0717c2c55`) holds 27 pairs:
+the 17 validation pairs and the 10 DIR-Lab COPDgene test pairs (104 to 113, 300
+landmarks each). The frozen check pooled all 27 (mean 15.45 mm) and stopped the
+study, as written. The paper's validation row covers the 17 validation pairs only,
+so the check now pools those and leaves out 104 to 113. Over the 17 pairs it gives
+14.0165, 8.1803, 12.2128 and 18.0678 mm against 14.02, 8.18, 12.21 and 18.07 (largest
+difference 0.0035 mm). These numbers were computed after the stop, to find its
+cause. They are initial distances only; no registration error and no uncertainty
+signal of a test pair has been computed. The test pairs carry 79 (case 054), 99
+(cases 055, 056) or 100 landmarks, not 100 each as written above. Nothing else
+changes.
+
+**What was computed when the landmark file was first opened** (2026-12-18, 05:16
+UTC, on Kush's Mac, from merged `main` 1fb90e2): the file's SHA-256; the list of
+pair ids it holds; the number of landmarks per pair; and the initial landmark
+distances (before any registration), pooled over all 27 pairs and over the 17
+validation pairs. No test pair was registered, and no registration error,
+spread, ICE, combined score or other uncertainty signal was computed. No
+analysis arm was added after that time.
+
+## Amendment: header spacing of the L2R-LungCT pairs
+
+Added on 2026-12-18, before any registration of a test pair, after a dry run of
+the runner on two training pairs copied under test ids (no test landmark was
+used). The loader required every image and mask to be 1 mm within 0.0001 mm. The
+L2R-LungCT pairs' headers are not: test pairs 054 to 056 read 0.9983 to 1.0016 mm
+(images) and 0.9989 to 1.0015 mm (masks), as does training pair 057, so the loader
+would have refused all three and the run would have recorded them as failed. This
+was found by reading the image headers only. The dataset's landmarks are voxel
+indices and its own evaluation measures in voxels, which is why the loader check
+above matches the paper to 0.0035 mm. The loader now accepts headers within
+0.01 mm of 1 mm and sets every image and mask to exactly 1 mm, origin zero and
+identity direction, so a landmark index is its millimetre position. The other 12
+test pairs are exactly 1 mm and are unaffected.
+
+The same dry run could not register in this Linux cloud container: elastix
+(itk-elastix 0.25.4) crashed with a segmentation fault on full-size scans with and
+without the lung mask. The tuning and the test run on Kush's Mac, where all 536
+tuning registrations completed.
+
+## Amendment: fixed review budget (secondary, 2026-12-18)
+
+Added after the landmark file was opened for the loader check (05:16 UTC,
+18 Dec) and before any test pair was registered or any landmark error computed.
+It reads only the per-landmark records the frozen runner already writes, so it
+changes no registration, score or primary rule. H1 stays the only new claim.
+
+**Question.** If a reader can check one landmark in ten, does the combined score
+point them to more of the large errors than the round-trip check alone?
+
+**Rule.** In each pair the 10% of landmarks with the highest signal (rounded up;
+ties broken by landmark order) are "reviewed". The outcome is the share of the
+pair's landmarks with error above 3 mm that fall in the reviewed set. Pairs with
+no landmark above 3 mm are left out and listed.
+
+* **S1:** combined score minus ICE, median over pairs of the paired difference,
+  same bootstrap as H1 (10,000 resamples, seed `BOOTSTRAP_SEED`), with a
+  two-sided sign test. "Better" only if the 95% interval is above 0.
+* **S2:** disagreement minus ICE, same rule.
+* **Context:** the same at 2 mm and 5 mm; registrations used per signal (spread
+  9, ICE and combined 18).
+
+The 3 mm threshold and 10% budget were set here, before any error existed, and
+are not tuned afterwards. With 15 pairs and 79 to 100 landmarks each, eight to ten landmarks
+are reviewed per pair, so the outcome moves in steps and the interval is coarse;
+a null result is reported as "not shown", not as no difference. Code:
+`src/truemargin/review_budget.py`, called from `scripts/lung250_study.py analyze`.
+
+## Record: a second tuning run in Actions (deviation, 2026-12-18)
+
+While Part 1 ran on Kush's Mac, a second implementation of Part 1 ran in GitHub
+Actions (run 50220281935; `src/truemargin/breathhold.py`,
+`scripts/breathhold_tune.py`, `results/breathhold/tuning.json`). It is kept as a
+record only. The frozen setting is the one above, merged first in #184.
+
+The two runs disagree because the Actions run could not register with the lung
+mask on Par0011: elastix stopped with an internal error on 65 of 66 pairs for
+both masked Par0011 settings, so they were not eligible there, and it chose
+Par0011 with the affine stage (median 5.27 mm). The Mac run completed all 536
+registrations, masked ones included. On the settings both ran, the Actions
+medians were close to the Mac ones (Par0049 6.45 against 6.43 mm; Par0011 5.41
+against 5.34 mm). The masked Par0049 results were not (7.73 and 7.46 against 4.93
+and 4.06 mm), so the Actions mask handling differs from the Mac's (for example
+which stages get the mask, or the B-spline sampler with a mask), and its masked
+numbers should not be read as evidence against the mask. Case 103 was missing in
+Actions (malformed CorrField row) and kept by the Mac run, which dropped the row.
+
+## Contrastive Discrepancy: exploratory only
+
+Contrastive Discrepancy (CD; Li, Li et al., Medical Image Analysis 113:104210,
+2026, doi 10.1016/j.media.2026.104210) chooses a registration setting per case
+without labels. An amendment adding it as a pre-registered secondary arm (per-case
+setting choice by CD against choice by ensemble disagreement, scored by landmark
+error) was written on 2026-12-18 but reached `main` only after the landmark file
+had been downloaded and its loader checks computed (#184 runner; no registration
+or error was computed). It is therefore not part of this test. If CD is run on
+these pairs, it is reported as an exploratory comparison added after the landmark
+file was opened.

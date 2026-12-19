@@ -18,6 +18,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does disagreement rank error when the true error is known exactly?](#known-answer-ranking) | Shown | Level 1, simulated |
 | [Can it give a usable error radius in millimetres?](#error-radius) | Not shown | Level 1, simulated |
 | [Does disagreement rank error as well as the newest training-free error bar (Tian et al. 2026)?](#vs-equivariance) | Not shown | Level 4, independent data |
+| [With the same number of members, does the published translation range rank error better than TrueMargin's range?](#vs-equivariance-size-matched) | Not shown | Level 4, independent data |
 | [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Not shown | Level 4, independent data |
 | [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Shown | Level 4, independent data |
 | [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Shown | Level 4, independent data |
@@ -189,8 +190,22 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.035: median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble |
 | Uncertainty | 95% interval: 0.027 to 0.044 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Lung-DIR-QA, 30 lung CT cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; both methods with settings fixed before the run. Plan fixed before the result was seen. |
-| Does not show | The published arm used 50 members and a wider shift range than TrueMargin's 9 members; the run cannot say which made the difference. One network only. Ranking is not accuracy. |
+| Does not show | On lung the published arm used 50 members and a wider shift range than TrueMargin's 9 members. A later size-matched test on abdomen and liver (claim vs-equivariance-size-matched) found no established difference at 50 members each. One network only. Ranking is not accuracy. |
 | Details | [docs/open_lung_equivariance_result.md](../docs/open_lung_equivariance_result.md) |
+
+<a id="vs-equivariance-size-matched"></a>
+
+## With the same number of members, does the published translation range rank error better than TrueMargin's range?
+
+**Not shown.** Not shown. With 50 members each on uniGradICON, the published translation range and TrueMargin's range ranked landmark error about equally on 70 abdomen and liver cases (better in 40 of 70). As shipped (50 against TrueMargin's 9 members), the published method still ranked better, so TrueMargin is second.
+
+| | |
+| --- | --- |
+| Number | 0.014: median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble, both 50 members |
+| Uncertainty | 95% interval: −0.007 to 0.027 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Abdominal-DIR-QA (30) and Liver-DIR-QA (40) cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; plan fixed before any of these cases was registered. Plan fixed before the result was seen. |
+| Does not show | No established difference is not equivalence; the interval allows a gap up to 0.027. Going from 9 to 50 TrueMargin members was not established to help pooled (+0.010, -0.002 to 0.019), only on liver alone. One network only. Ranking is not accuracy. |
+| Details | [docs/size_matched_equivariance_result.md](../docs/size_matched_equivariance_result.md) |
 
 <a id="vs-ruggieri"></a>
 

@@ -738,6 +738,20 @@ SPEC += [
     ("EqOffErr", EQB, "ldq.accuracy_mean_error.offset9_median_case_mean_error_mm", ".2f"),
 ]
 
+SMC = "results/size_matched_equivariance/compare.json"
+_SMP = "pairs.translation50_minus_offset50.primary.ranking_spread_rho"
+_SMS = "pairs.translation50_minus_offset9.primary.ranking_spread_rho"
+SPEC += [
+    ("SmCases", SMC, f"{_SMP}.cases", "int"),
+    ("SmDiff", SMC, f"{_SMP}.median_difference", ".3f"),
+    ("SmLo", SMC, f"{_SMP}.median_difference_95.0", ".3f"),
+    ("SmHi", SMC, f"{_SMP}.median_difference_95.1", ".3f"),
+    ("SmBetter", SMC, f"{_SMP}.translation50_better_cases", "int"),
+    ("SmShipDiff", SMC, f"{_SMS}.median_difference", ".3f"),
+    ("SmShipLo", SMC, f"{_SMS}.median_difference_95.0", ".3f"),
+    ("SmShipHi", SMC, f"{_SMS}.median_difference_95.1", ".3f"),
+]
+
 
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
