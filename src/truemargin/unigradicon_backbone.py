@@ -112,8 +112,13 @@ def register_member(
     *,
     spacing: tuple[float, ...],
     offset_xyz: np.ndarray,
+    modality: str = "ct",
 ) -> tuple[np.ndarray, np.ndarray]:
-    """One network registration; returns (forward, reverse) fields, each (3, z, y, x), x first."""
+    """One network registration; returns (forward, reverse) fields, each (3, z, y, x), x first.
+
+    ``modality`` is passed to the package's ``preprocess`` (``"ct"`` in every
+    lung, abdomen and liver study; ``"mri"`` in the BraTS-Reg study).
+    """
     import icon_registration.itk_wrapper as wrapper
     import unigradicon
     from scipy.ndimage import shift as nd_shift
@@ -129,8 +134,8 @@ def register_member(
     )
     fixed = _itk_image(fixed_hu_zyx, spacing, (0.0, 0.0, 0.0))
     moving = _itk_image(shifted, spacing, (0.0, 0.0, 0.0))
-    fixed_pre = unigradicon.preprocess(fixed, "ct")
-    moving_pre = unigradicon.preprocess(moving, "ct")
+    fixed_pre = unigradicon.preprocess(fixed, modality)
+    moving_pre = unigradicon.preprocess(moving, modality)
     phi_ab, phi_ba = wrapper.register_pair(net, moving_pre, fixed_pre, finetune_steps=None)
     forward = _field_on(phi_ab, fixed) - d
     reverse_lattice = _itk_image(np.zeros_like(fixed_hu_zyx), spacing, tuple(d))
@@ -174,8 +179,16 @@ def run_unigradicon_ensemble(
     *,
     spacing: tuple[float, ...],
     crop_diagonal_mm: float,
+    offsets_mm: np.ndarray | None = None,
+    modality: str = "ct",
 ) -> tuple[DirectionResult, DirectionResult, list[float]]:
-    """Nine offset members; returns forward and reverse summaries and member seconds."""
+    """Nine offset members; returns forward and reverse summaries and member seconds.
+
+    ``offsets_mm`` (nine rows, x y z) defaults to the frozen ``OFFSETS_MM``.
+    """
+    offsets = OFFSETS_MM if offsets_mm is None else np.asarray(offsets_mm, dtype=np.float64)
+    if offsets.shape != (MEMBERS, 3):
+        raise ValueError(f"offsets must be shaped ({MEMBERS}, 3)")
     expected_shape = (3, *fixed_hu_zyx.shape)
     kept: dict[str, list[np.ndarray]] = {"forward": [], "reverse": []}
     reasons: dict[str, list[str]] = {"forward": [], "reverse": []}
@@ -184,8 +197,16 @@ def run_unigradicon_ensemble(
     for k in range(MEMBERS):
         t0 = time.time()
         try:
+            # ``modality`` is passed only when it is not the CT default, so the
+            # call is unchanged for every earlier study.
+            extra = {} if modality == "ct" else {"modality": modality}
             pair = register_member(
-                net, fixed_hu_zyx, moving_hu_zyx, spacing=spacing, offset_xyz=OFFSETS_MM[k]
+                net,
+                fixed_hu_zyx,
+                moving_hu_zyx,
+                spacing=spacing,
+                offset_xyz=offsets[k],
+                **extra,
             )
         except Exception as exc:
             seconds.append(round(time.time() - t0, 1))
