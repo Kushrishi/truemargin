@@ -133,6 +133,8 @@ replicates, seed 20261213), count of cases better, two-sided sign test.
     combined ranker.
   * S4 accuracy: case mean error of each arm and of the identity field (the
     images are already rigidly aligned).
+  * S5 `tm9` minus `tm9_spread`: does the round trip add to the offset spread?
+    Both are ranked against `offset9` error. (Amendment 1, below.)
 
 ### Registration gate (fixed now)
 
@@ -235,3 +237,21 @@ text above leaves open; none changes a choice above.
 * `unigradicon_backbone.run_unigradicon_ensemble` gained `offsets_mm` and
   `modality` arguments; their defaults keep every earlier study's call
   unchanged.
+
+## Amendment 1 (19 December 2026, before any BraTS-Reg file was downloaded)
+
+Prompted by the Lung250M-4B fresh test (truemargin branch `lung250-result`,
+`docs/lung250_result.md`), where the combined score did not beat disagreement
+alone (-0.008, -0.020 to 0.033, 6 of 15), after COPDgene showed the same
+(-0.002). Added before the archive was fetched; no outcome of this study
+was known.
+
+* **S5** `tm9` minus `tm9_spread` is added as a secondary (code:
+  `scripts/bratsreg_compare.py`). It is the third test of "combined beats
+  disagreement", at no extra network calls.
+* **Reading H1 with S5 and S1.** H1 still decides the rank against Tian et al.
+  If H1 is above zero but S5 is not, the claim is "TrueMargin's nine-member
+  offset ensemble ranks first at equal cost"; it is not evidence that the
+  round trip helps, and the combined ranker is not made the default. If S1
+  (spread alone) is above zero and H1 is not, both are reported and the rank
+  is stated from H1, with S1 next to it as descriptive.

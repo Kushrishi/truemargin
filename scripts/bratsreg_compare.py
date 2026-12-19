@@ -30,6 +30,7 @@ COMPARISONS = (
     ("S1", "tian9", "tm9_spread"),
     ("S2", "tian9", "tian9_combined"),
     ("S3", "tian9_combined", "tm9"),
+    ("S5", "tm9_spread", "tm9"),  # amendment 1, 19 Dec 2026, before any data was read
 )
 ACCURACY = (("offset9", "identity"), ("translation9", "identity"), ("offset9", "translation9"))
 
