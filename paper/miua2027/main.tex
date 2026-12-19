@@ -262,7 +262,7 @@ uniGradICON & LDQ (\UgiLdqCases) & Same & \UgiLdqRho & \SgUgiRankK/\SgUgiRankN, 
 DIR-Lab expert & 4DCT (\DlCases) & Same & \DlRho & \SgDlRankK/\SgDlRankN, \SgDlRankP \\
 Abdomen, liver & \AbdCases, \LivCases & Same & \AbdRho, \LivRho & \SgAbdRankK/\SgAbdRankN, \SgAbdRankP; \SgLivRankK/\SgLivRankN, \SgLivRankP \\
 Equi\-variance~\cite{tian2025equivariance} & LDQ (\EqCases), uniGradICON & B-spline family against offsets & n.e.; translation family ranked better & \SgEqBsplK/\SgEqBsplN, \SgEqBsplP \\
-Size-matched & Abd., liver & Translation against offsets, 50 each & \slot{Sm*} & \\
+Size-matched & Abd., liver (\SmCases), uniGradICON & Translation against offsets, 50 each & n.e.: \SmDiff{} [\SmLo, \SmHi] & \SgSmK/\SgSmN, \SgSmP \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Q2: disagreement or the round trip (ICE), and at what cost?}} \\
 Elastix, uniGradICON & LDQ (\ElxLdqCases, \UgiLdqCases) & Dis.\ against ICE & Elastix n.e.; uniGradICON dis.\ better & \SgElxIceK/\SgElxIceN, \SgElxIceP; \SgUgiIceK/\SgUgiIceN, \SgUgiIceP \\
@@ -422,9 +422,12 @@ landmark error better than our nine-member offset ensemble (paired difference
 B-spline family, the frozen primary comparison, showed no established difference
 (\EqBsplDiff{} [\EqBsplLo, \EqBsplHi]) and degraded the mean field (median case
 error \EqBsplErr{} against \EqOffErr{}~mm). Our ensemble therefore ranks second of
-three. The translation arm also had more members and a wider range, so this
-run cannot say which of the two explains the gap.
-\slot{Size-matched test (Sm* macros, text on branch breathhold-tuning): replace the last sentence after that PR merges.}
+three. The translation arm also had more members and a wider range, so in a
+second frozen test we gave both families 50 members on \SmCases{} abdomen and
+liver cases neither had seen. Then no difference was established
+(\SmDiff{} [\SmLo, \SmHi], translation better in \SmBetter{} cases), while the
+configurations as shipped kept the same order (\SmShipDiff{}
+[\SmShipLo, \SmShipHi]).
 
 \subsection{Q2: Disagreement or the round trip, and at what cost?}
 With elastix, no difference between disagreement and ICE was established on

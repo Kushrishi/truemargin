@@ -818,6 +818,9 @@ SPEC += [
     ("SgEqBsplK", SEN, f"{_SG}.eq_bspline.better", "int"),
     ("SgEqBsplN", SEN, f"{_SG}.eq_bspline.cases", "int"),
     ("SgEqBsplP", SEN, f"{_SG}.eq_bspline.p", "pv"),
+    ("SgSmK", SEN, f"{_SG}.size_matched.better", "int"),
+    ("SgSmN", SEN, f"{_SG}.size_matched.cases", "int"),
+    ("SgSmP", SEN, f"{_SG}.size_matched.p", "pv"),
     ("SgSharpAbdK", SEN, f"{_SG}.sharp_abd.better", "int"),
     ("SgSharpAbdN", SEN, f"{_SG}.sharp_abd.cases", "int"),
     ("SgSharpAbdP", SEN, f"{_SG}.sharp_abd.p", "pv"),
@@ -834,6 +837,20 @@ SPEC += [
     ("RbHi", SEN, f"{_RB}.pair_minus_spread.ci.1", "pp"),
     ("RbTwoDiff", SEN, "review_budget_single_pair.2mm.pair_minus_spread.median", "pp"),
     ("RbFiveDiff", SEN, "review_budget_single_pair.5mm.pair_minus_spread.median", "pp"),
+]
+
+SMC = "results/size_matched_equivariance/compare.json"
+_SMP = "pairs.translation50_minus_offset50.primary.ranking_spread_rho"
+_SMS = "pairs.translation50_minus_offset9.primary.ranking_spread_rho"
+SPEC += [
+    ("SmCases", SMC, f"{_SMP}.cases", "int"),
+    ("SmDiff", SMC, f"{_SMP}.median_difference", ".3f"),
+    ("SmLo", SMC, f"{_SMP}.median_difference_95.0", ".3f"),
+    ("SmHi", SMC, f"{_SMP}.median_difference_95.1", ".3f"),
+    ("SmBetter", SMC, f"{_SMP}.translation50_better_cases", "int"),
+    ("SmShipDiff", SMC, f"{_SMS}.median_difference", ".3f"),
+    ("SmShipLo", SMC, f"{_SMS}.median_difference_95.0", ".3f"),
+    ("SmShipHi", SMC, f"{_SMS}.median_difference_95.1", ".3f"),
 ]
 
 

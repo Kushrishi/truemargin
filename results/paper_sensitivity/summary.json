@@ -137,6 +137,12 @@
       "p": 1.0,
       "ties": 0
     },
+    "size_matched": {
+      "better": 40,
+      "cases": 70,
+      "p": 0.22840022535329702,
+      "ties": null
+    },
     "ugi_ice": {
       "better": 24,
       "cases": 30,

@@ -87,6 +87,8 @@ def sign_tests() -> dict[str, Any]:
     lu = _load("results/open_lung_learned/unigradicon.json")["cohorts"]["ldq"]["cases"]
     eq = _load("results/open_lung_equivariance/bspline/compare_offset9.json")["ldq"]
     lc = _load("results/learned_vs_constant/abdomen_liver.json")["cohorts"]
+    sm = _load("results/size_matched_equivariance/compare.json")["pairs"]
+    sm = sm["translation50_minus_offset50"]["primary"]["ranking_spread_rho"]
 
     def forest(cases: dict[str, Any]) -> dict[str, Any]:
         return sign([v["learned_rho"] - v["spread_rho"] for _, v in sorted(cases.items())])
@@ -122,6 +124,13 @@ def sign_tests() -> dict[str, Any]:
         "eq_bspline": counted(
             eq["ranking_spread_rho"]["bspline_better_cases"], eq["ranking_spread_rho"]["cases"]
         ),
+        # Per-case values are not kept for this study; use its own sign test.
+        "size_matched": {
+            "better": int(sm["translation50_better_cases"]),
+            "cases": int(sm["cases"]),
+            "ties": None,
+            "p": float(sm["sign_test_two_sided_p"]),
+        },
         "sharp_abd": sharp(lc["abd:primary"]),
         "sharp_liv": sharp(lc["liv:primary"]),
     }
