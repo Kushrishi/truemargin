@@ -230,7 +230,7 @@
       "limits": [
         "The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments",
         "Liver median correlation 0.46 (0.31 to 0.56)",
-        "The round-trip check, built from the same nine registrations in each direction, ranked error about as well on both organs; no difference was established",
+        "The round-trip check, built from the same nine registrations in each direction, showed no established difference in ranking on either organ",
         "Ranking is not accuracy"
       ],
       "details": "docs/abdomen_liver_elastix_result.md"
@@ -635,7 +635,7 @@
       "id": "lung250-combined-ranker",
       "question": "On a second fresh test, does the combined score rank landmark error better than disagreement alone?",
       "status": "not shown",
-      "answer": "No. On 15 Lung250M-4B breath-hold pairs the combined score ranked landmark error about as well as disagreement alone (better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Disagreement alone does the same job with half the registrations.",
+      "answer": "No. On 15 Lung250M-4B breath-hold pairs the combined score was not shown to rank landmark error better than disagreement alone (-0.008, -0.020 to 0.033; better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Adding the round trip, which doubles the registrations, was not shown to add to disagreement alone.",
       "measure": "median within-case difference in Spearman correlation, combined score minus disagreement",
       "value": {
         "from": "results/breathhold/lung250.json#/combined_minus_spread/median_difference",

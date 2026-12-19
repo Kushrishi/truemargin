@@ -108,7 +108,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.67: median, across abdominal cases, of the Spearman correlation between disagreement and landmark error |
 | Uncertainty | 95% interval: 0.61 to 0.76 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Abdominal-DIR-QA, 27 of 30 abdominal CT cases (1,684 registration-assisted landmarks; 3 cases stopped when the cloud machine shut down) and Liver-DIR-QA, 37 of 40 cases; the same elastix lung settings, not tuned for abdomen. Plan fixed before the result was seen. |
-| Does not show | The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments. Liver median correlation 0.46 (0.31 to 0.56). The round-trip check, built from the same nine registrations in each direction, ranked error about as well on both organs; no difference was established. Ranking is not accuracy. |
+| Does not show | The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments. Liver median correlation 0.46 (0.31 to 0.56). The round-trip check, built from the same nine registrations in each direction, showed no established difference in ranking on either organ. Ranking is not accuracy. |
 | Details | [docs/abdomen_liver_elastix_result.md](../docs/abdomen_liver_elastix_result.md) |
 
 <a id="abdomen-trained-combination"></a>
@@ -269,7 +269,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## On a second fresh test, does the combined score rank landmark error better than disagreement alone?
 
-**Criterion not met.** No. On 15 Lung250M-4B breath-hold pairs the combined score ranked landmark error about as well as disagreement alone (better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Disagreement alone does the same job with half the registrations.
+**Criterion not met.** No. On 15 Lung250M-4B breath-hold pairs the combined score was not shown to rank landmark error better than disagreement alone (-0.008, -0.020 to 0.033; better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Adding the round trip, which doubles the registrations, was not shown to add to disagreement alone.
 
 | | |
 | --- | --- |

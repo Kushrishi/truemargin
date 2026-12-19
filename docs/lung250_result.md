@@ -22,10 +22,10 @@ alone. It was not shown to beat the round trip alone either, so the COPDgene res
 (combined better than the round trip, +0.088) did not repeat on these pairs.
 
 The combined score has now been run on two fresh sets, DIR-Lab COPDgene and
-Lung250M-4B. In both it ranked error about as well as disagreement alone (COPDgene
--0.002, Lung250M-4B -0.008). With elastix it needs the reverse registrations as
-well (18 in all against 9), so disagreement alone does the same job for half the
-registrations. This is the first pre-set failure of "combined beats disagreement"
+Lung250M-4B. In neither was it shown to rank error better than disagreement alone
+(COPDgene -0.002, Lung250M-4B -0.008). With elastix it needs the reverse registrations as
+well (18 in all against 9), so adding the round trip, which doubles the registrations, was not shown
+to add to disagreement alone. This is the first pre-set failure of "combined beats disagreement"
 as a primary question. On COPDgene it was a secondary question and was also not
 shown.
 
