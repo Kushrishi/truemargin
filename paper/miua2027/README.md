@@ -4,7 +4,7 @@
 
 - Result numbers come from `../numbers.tex`, which `../numbers.py` generates from the result files. `tests/test_paper_numbers.py` fails if the numbers are stale.
 - The abdomen and liver study (`docs/abdomen_liver_elastix_result.md`, run 49440826587 attempt 1) fills what were red slots, through the `Abd*`/`Liv*` macros in `numbers.py`. If the same-settings rerun of the six stopped cases completes, regenerate `numbers.tex` from its records.
-- The AI-use statement is still to be decided before submission (the orange TODO). Springer, the publisher of the proceedings, requires authors to declare generative-AI use.
+- AI-use statement approved by Kush (19 Dec) and in the text word for word; do not reword it. Springer requires declaring generative-AI use.
 - Bibliographic details in `../refs.bib` were checked against Crossref or Zenodo on 2026-12-15. Several works were read only at abstract level (each entry's `annote` says so); read them in full before submission.
 - Red `[SLOT: ...]` marks wait on the Lung250M-4B fresh test and on the size-matched equivariance result; fill them only from result files through `numbers.py` macros.
 - Fig. 1 (`docs/figures/miua_case_panels.pdf`) is drawn by `make_figures.py` from the result summaries. It stops if a median it computes differs from the one the summary reports, and it prints the post hoc counts quoted in the Discussion.
