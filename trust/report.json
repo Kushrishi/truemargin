@@ -70,7 +70,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "the same 29 Lung-DIR-QA cases",
         "plan_fixed_first": true
       },
@@ -107,7 +107,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 registration-assisted, expert-checked landmarks; the network was used as published, without retraining or tuning",
         "plan_fixed_first": true
       },
@@ -145,7 +145,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases",
         "plan_fixed_first": true
       },
@@ -424,7 +424,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 30 lung CT cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; both methods with settings fixed before the run",
         "plan_fixed_first": true
       },
@@ -439,7 +439,7 @@
       "id": "vs-equivariance-size-matched",
       "question": "With the same number of members, does the published translation range rank error better than TrueMargin's range?",
       "status": "not shown",
-      "answer": "Not shown. With 50 members each on uniGradICON, the published translation range and TrueMargin's range ranked landmark error about equally on 70 abdomen and liver cases (better in 40 of 70). As shipped (50 against TrueMargin's 9 members), the published method still ranked better, so TrueMargin is second.",
+      "answer": "Not shown. With 50 members each on uniGradICON, the published translation range and TrueMargin's range showed no difference in ranking landmark error on 70 abdomen and liver cases (TrueMargin better in 40 of 70). As shipped (50 against TrueMargin's 9 members), the published method still ranked better, so TrueMargin is second.",
       "measure": "median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble, both 50 members",
       "value": {
         "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference",
@@ -462,7 +462,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Abdominal-DIR-QA (30) and Liver-DIR-QA (40) cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; plan fixed before any of these cases was registered",
         "plan_fixed_first": true
       },
@@ -502,7 +502,7 @@
         "method": "case bootstrap, 2,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 29 lung CT cases and 30,839 registration-assisted, expert-checked landmarks, elastix fields; their method reimplemented from their public code",
         "plan_fixed_first": true
       },
