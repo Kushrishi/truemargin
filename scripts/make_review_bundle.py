@@ -49,7 +49,12 @@ DROP_FILES = {
 }
 
 REPLACEMENT = "Anonymous"
-LINK_PATTERN = rb"https?://(?:www\.)?(?:github\.com/kushrishi|kushrishi\.com)[^\s)\"'>\]]*"
+# A link ends before whitespace, a closing bracket or quote, and never on
+# trailing sentence punctuation.
+LINK_PATTERN = (
+    rb"https?://(?:www\.)?(?:github\.com/kushrishi|kushrishi\.com)"
+    rb"(?:[^\s)\"'>\]]*[^\s)\"'>\].,;:])?"
+)
 LINK_REPLACEMENT = b"https://anonymised.link"
 
 
