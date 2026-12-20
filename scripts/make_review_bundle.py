@@ -5,12 +5,12 @@ Usage::
     python scripts/make_review_bundle.py --ref HEAD --out truemargin_review.zip
 
 The bundle is the tracked files at ``--ref`` (no git history, no data), with
-the issue-template folder, CITATION.cff, SECURITY.md and the old preprint left
-out, and author names and links in text files replaced. The project name is
-kept by default: renaming it changes hash-pinned files (``--rename``). Every
-file in the finished zip, text or binary, is then scanned for the identifying
-patterns, and the script fails if any remain, so a bundle that is written is
-one that passed the check.
+the issue-template folder, CITATION.cff, SECURITY.md, the old preprint and this
+script with its test left out, and author names and links in text files
+replaced. The project name is kept by default: renaming it changes hash-pinned
+files (``--rename``). Every file in the finished zip, text or binary, is then
+scanned for the identifying patterns, and the script fails if any remain, so a
+bundle that is written is one that passed the check.
 
 The commit hash is not written into the bundle, because it can be searched on
 GitHub. ``REVIEW_BUNDLE.md`` lists each protocol with the SHA-256 of its
@@ -39,7 +39,14 @@ PATTERNS = [
 ]
 
 DROP_PREFIXES = (".github/ISSUE_TEMPLATE/",)
-DROP_FILES = {"CITATION.cff", "SECURITY.md", "paper/truemargin_preprint.tex"}
+DROP_FILES = {
+    "CITATION.cff",
+    "SECURITY.md",
+    "paper/truemargin_preprint.tex",
+    # This script and its test list the identifiers, so they cannot ship anonymised.
+    "scripts/make_review_bundle.py",
+    "tests/test_review_bundle.py",
+}
 
 REPLACEMENT = "Anonymous"
 LINK_PATTERN = rb"https?://(?:www\.)?(?:github\.com/kushrishi|kushrishi\.com)[^\s)\"'>\]]*"
