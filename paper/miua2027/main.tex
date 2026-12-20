@@ -424,8 +424,8 @@ landmark error better than our nine-member offset ensemble (paired difference
 \EqTransDiff{} [\EqTransLo, \EqTransHi], better in \EqTransBetter{} cases). The
 B-spline family, the frozen primary comparison, showed no established difference
 (\EqBsplDiff{} [\EqBsplLo, \EqBsplHi]) and degraded the mean field (median case
-error \EqBsplErr{} against \EqOffErr{}~mm). Our ensemble therefore ranks second of
-three. The translation arm also had more members and a wider range, so in a
+error \EqBsplErr{} against \EqOffErr{}~mm). On ranking (within-case Spearman) our ensemble is therefore second of
+three; calibration was not compared. The translation arm also had more members and a wider range, so in a
 second frozen test we gave both families 50 members on \SmCases{} abdomen and
 liver cases neither had seen. Then no difference was established
 (\SmDiff{} [\SmLo, \SmHi], translation better in \SmBetter{} cases), while the
@@ -573,8 +573,8 @@ had \RgLdqConstLece\,mm, lower than both. On abdomen (\RgAbdDiff{}
 form had the lower LECE. Disagreement ranked landmark error better (median
 within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung). LECE
 rewards an error bar that varies little, which is why a constant does so well;
-we therefore read it together with ranking. On LECE our error bar ranks second to
-the closed form; on ranking, first.
+we therefore read it together with ranking. On calibration (LECE) our error bar is second to
+the closed form; on ranking (Spearman), first.
 
 \section{Discussion}
 \emph{Q1.} Disagreement within an offset ensemble ranked where a registration is
@@ -597,7 +597,9 @@ slightly worse alignment. Their rank average beat the round trip on unseen
 COPDgene cases, by the frozen rule though not by a sign test, it was never shown to
 beat disagreement alone, and on accurately registered Lung250M-4B pairs it beat
 neither signal. With elastix, adding the round trip, which doubles the
-registrations, was not shown to add to disagreement alone. Disagreement costs
+registrations, was not shown to add to disagreement alone. After two pre-set
+tests without a gain over disagreement, and with no new data or method in hand,
+we stop testing the combined score and state this as a limit. Disagreement costs
 nine registrations per case; with uniGradICON this was about 30\,s each on a CPU.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A radius

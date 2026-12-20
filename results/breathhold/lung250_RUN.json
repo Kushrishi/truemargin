@@ -1,6 +1,8 @@
 {
  "protocol": "docs/breathhold_elastix_protocol.md",
- "source_sha": "1fb90e2270dc20621b9c0a3ae7baaa9cf98469f9",
+ "source_sha": "31b579925eddba58f96f98026f3ebd8421831f92",
+ "source_sha_as_written": "1fb90e2270dc20621b9c0a3ae7baaa9cf98469f9",
+ "source_sha_note": "Corrected 20 Dec 2026. The runner wrote the main commit at the loader check (18 Dec, 05:16 UTC); the registrations and analysis ran from 31b5799 (merge of #186).",
  "landmark_url": "https://raw.githubusercontent.com/multimodallearning/Lung250M-4B/53598ca8f64b13aeb774bc6e6ace486f78d73688/evaluation/lms_validation.pth",
  "first_download_utc": "2026-12-18T05:16:26.442139+00:00",
  "landmark_sha256": "668d6cb7c804c6b1ca6e00f4de58a4a798792ff87a33e7827ca430c0717c2c55",

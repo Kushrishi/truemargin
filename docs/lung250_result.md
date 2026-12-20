@@ -4,9 +4,9 @@
 (Part 2, with its amendments). Setting frozen in #184 (Par0011, affine stage, fixed
 lung mask). The combined score's weight (0.4 disagreement, 0.6 round trip) was fixed
 on Lung-DIR-QA in #178. Run once on a private machine from `main` at `31b5799`
-(merge of #186). The run record's `source_sha` field reads `1fb90e2`, the commit on
-`main` when the landmark file was first opened for the loader check; the
-registrations and the analysis ran from `31b5799`. The record is kept as written.
+(merge of #186). The run record was corrected: it first read 1fb90e2, the commit at the loader check.
+The original value is kept as `source_sha_as_written`; the registrations and the
+analysis ran from `31b5799`.
 
 | Pre-set question, 15 of 15 pairs | Median within-case difference in Spearman correlation (95% interval) | Answer |
 | --- | --- | --- |
@@ -69,7 +69,8 @@ pairs; it ranks warps, not error estimates.
 No published uncertainty or error-estimation method has been run on Lung250M-4B, so
 there is no same-data comparator for H1 and H2. Learn2Reg scores registration
 accuracy only. Tian et al. 2026 and Ruggieri et al. 2026 were compared on other
-cohorts: second of three against Tian as shipped, first on ranking against Ruggieri.
+cohorts: second of three on ranking against Tian as shipped; against Ruggieri, first on
+ranking (0.62 against 0.21 on lung) and second on calibration error.
 
 ## Deviations, all made before any test pair was registered
 
@@ -86,10 +87,10 @@ Missing pairs: none.
 ## Next step
 
 Disagreement alone stays the default ranker; the combined score is not
-recommended for elastix, where it doubles the registrations for no shown gain. No
-third test of the combined score on lung is planned. The Lung250M-4B pairs are
-spent for confirmatory use. The next fresh test is BraTS-Reg (brain MRI, #188), where the
-combined score and disagreement alone are both scored at nine network calls each.
+recommended for elastix, where it doubles the registrations for no shown gain. "Combined beats disagreement" is now a stated limit, not an open question: two
+pre-set tests (COPDgene, secondary; Lung250M-4B, primary) showed no gain, and no new
+data or method is planned for it, so it will not be tested again. The Lung250M-4B
+pairs are spent for confirmatory use.
 
 ## Limits
 
