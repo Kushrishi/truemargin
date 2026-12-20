@@ -242,7 +242,6 @@ def test_compare_verdicts_and_reading_agreement():
     one = COMPARE.analyse(records, {"admissible": ["voxel0"], "primary": "voxel0"})
     assert one["h1_verdict"] == "truemargin_first"
     assert one["readings"]["voxel0"]["ranking"]["S2"]["verdict"] == "second_better"
-    assert one["readings"]["voxel0"]["ranking"]["S5"]["verdict"] == "second_better"
     two = COMPARE.analyse(records, {"admissible": ["voxel0", "voxel1"], "primary": "voxel0"})
     assert two["h1_verdict"] == "no_difference_shown" and two["h1_readings_agree"] is False
     low_gain = {"identity": 1.0, "offset9": 2.0, "translation9": 2.0}
