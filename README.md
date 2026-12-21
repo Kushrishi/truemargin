@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Kushrishi/truemargin/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/truemargin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
+[![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12%20to%203.14-blue.svg)](pyproject.toml)
 
 **When several ways of aligning two scans agree, is the alignment right?**
 
@@ -47,19 +47,20 @@ The stronger-registration study has its own [protocol](docs/open_lung_elastix_pr
 
 ## Quick start
 
-Python 3.12, from a clone of this repository:
+One command, on Python 3.12 to 3.14:
 
 ```bash
-python -m pip install -e ".[realdata]"
+python -m pip install "truemargin @ git+https://github.com/Kushrishi/truemargin"
 truemargin demo     # a synthetic 2-D warp with a known answer, about 2 s
-truemargin check    # re-check the saved results below, one OK or FAIL line each
 ```
 
-`truemargin demo --figure demo.png` also saves a figure; `truemargin check --json` gives machine-readable output, and `truemargin trust` checks the [trust report](trust/README.md). `python -m truemargin` works the same way. The demo shows how the pieces fit; it is not a study result.
+The demo registers a warped image with nine registration settings and reports how well the spread of the results ranks the true error, plus a calibrated 90% error radius. It shows how the pieces fit; it is not a study result. From a clone, `truemargin check` re-checks the saved results below, one OK or FAIL line each, and `truemargin trust` checks the [trust report](trust/README.md).
+
+The [user guide](docs/guide/index.md) has a Python tutorial whose output is tested, the full command line and the API reference. `mkdocs serve` shows it as a site.
 
 ## Reproduce
 
-Python 3.12. To check the saved results without downloading images or rerunning registrations:
+Python 3.12 or later. To check the saved results without downloading images or rerunning registrations:
 
 ```bash
 python scripts/verify_m6_phase_a_result.py results/m6_phase_a
@@ -89,7 +90,7 @@ Using registration disagreement as an error signal is not new. Sokooti et al. us
 | `src/truemargin/` | Registration ensemble, signals and calibration code |
 | `scripts/` | Study runners and result checkers |
 | `tests/` | Unit and integration tests |
-| `docs/` | Protocols, results and the technical report ([index](docs/README.md)) |
+| `docs/` | Protocols, results and the technical report ([index](docs/README.md)); user guide in `docs/guide/` |
 | `results/` | Saved result records with hashes |
 | `research/` | Decision log, claims and related work |
 | `.github/workflows/` | CI, plus one workflow per study run |

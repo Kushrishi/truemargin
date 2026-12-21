@@ -10,10 +10,14 @@ registration accuracy or calibrated coverage on its own.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 import numpy as np
 
 SIMPLEITK_MISSING = (
-    "SimpleITK is not installed. Install the realdata extra: " 'pip install "truemargin[realdata]"'
+    "SimpleITK is not installed. It is a core dependency; reinstall with: "
+    "pip install --force-reinstall truemargin"
 )
 
 
@@ -129,52 +133,42 @@ def baseline_bspline_registration(
     center_first: bool = False,
     metric_bins: int = 50,
     gradient_convergence_tolerance: float = 1e-5,
-    progress_callback=None,
-    completion_callback=None,
-):
-    """Classic deformable (B-spline) registration via SimpleITK.
+    progress_callback: Callable[..., Any] | None = None,
+    completion_callback: Callable[..., Any] | None = None,
+) -> np.ndarray:
+    """Register ``moving`` to ``fixed`` with a B-spline transform (SimpleITK).
 
     Args:
-        fixed, moving: image arrays to register.
-        mesh_size: mesh intervals per dimension for the B-spline grid.
-            With the default cubic spline, mesh_size=8 in 3D gives
-            (8+3)^3 = 1331 control points and 3993 parameters.
-            Use a small value (e.g. 3-4) for quick dev/correctness checks on
-            real 3D data, and only raise it once you know the pipeline works.
-        max_iterations: cap on optimizer iterations. Also the main real-3D
-            runtime lever -- lower this for a fast first pass.
-        spacing: real voxel spacing in SimpleITK (x, y, z) order, i.e. exactly
-            what `sitk_image.GetSpacing()` returns on the ORIGINAL image
-            before it was converted to a numpy array. Defaults to None, which
-            SimpleITK then treats as isotropic (1,1,1) -- REAL DICOM SPACING
-            IS NOT ISOTROPIC (e.g. prostate MRI is often ~0.3-0.5mm in-plane
-            but several mm through-plane). Passing the true spacing here is
-            what makes the mesh geometry, optimizer behavior, and returned
-            displacement field actually correspond to real millimeters,
-            rather than to voxel-index units silently mislabeled as "mm"
-            downstream (found via independent code audit; see
-            the archived development record).
-            If you truly have isotropic 1mm data (e.g. some synthetic tests),
-            explicitly pass spacing=(1.0, 1.0, 1.0) rather than relying on
-            the default, to make that assumption visible at the call site.
-        center_first: if True, rigidly translate the moving image so its
-            intensity-weighted centroid lines up with the fixed image's before running
-            the B-spline optimizer (see `_center_moving_on_fixed`). Opt-in
-            (default False) so it doesn't silently change results for
-            existing checkpoints -- found to fix a stochastic "images do not
-            sufficiently overlap" crash on at least one real patient
-            (aaa0051); worth turning on generally once verified.
+        fixed: Fixed image array, 2-D or 3-D, in (z, y, x) or (y, x) index order.
+        moving: Moving image array with the same number of dimensions.
+        mesh_size: B-spline mesh intervals per dimension. With cubic splines,
+            ``mesh_size=8`` in 3-D gives (8 + 3)^3 = 1331 control points. Use 3 or 4
+            for quick checks on real volumes.
+        max_iterations: Cap on optimizer iterations, and the main runtime lever.
+        spacing: Voxel spacing in SimpleITK (x, y, z) order, as returned by
+            ``GetSpacing()`` on the original image. ``None`` means isotropic 1,
+            which is wrong for most clinical scans: pass the real spacing so the
+            displacement comes back in millimetres. For truly isotropic data, pass
+            ``(1.0, 1.0)`` or ``(1.0, 1.0, 1.0)`` to make that visible.
+        center_first: First translate the moving image so its intensity centroid
+            matches the fixed image. Off by default so saved results do not change;
+            it prevents "images do not sufficiently overlap" failures on badly
+            aligned pairs.
+        metric_bins: Histogram bins for Mattes mutual information.
+        gradient_convergence_tolerance: L-BFGS-B gradient convergence tolerance.
+        progress_callback: Optional hook called on each optimizer iteration. It
+            observes only and does not change the result.
+        completion_callback: Optional hook that receives the optimizer stop
+            description, final iteration and metric. A finite field does not by
+            itself mean the optimizer converged.
 
-        metric_bins: number of histogram bins used by Mattes mutual
-            information. Defaults to the historical/current value of 50.
-        gradient_convergence_tolerance: LBFGSB gradient convergence tolerance.
-            Defaults to the historical/current value of 1e-5.
-        progress_callback, completion_callback: optional observation-only hooks.
-            Completion reports the optimizer stop description, final iteration
-            and metric; a returned finite field does not imply convergence.
+    Returns:
+        Displacement field shaped ``(D, ...)`` on the fixed image grid, with
+            components in (x, y, z) order and in the units of ``spacing``.
 
-    Returns a displacement field shaped (D, ...) matching the image grid.
-    This returns the registration estimate used by downstream uncertainty/error studies.
+    Raises:
+        ValueError: If the images are not finite 2-D or 3-D arrays with matching
+            dimensions, or a setting is out of range.
     """
     validate_image_pair(fixed, moving, spacing)
     if metric_bins < 2:
