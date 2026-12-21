@@ -31,7 +31,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does disagreement point to where a lung alignment is wrong?
 
-**Criterion met.** Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.
+**Criterion met.** Yes, moderately, once the registration is good. With published elastix lung settings, disagreement was positively correlated with landmark error in all 29 lung CT pairs. With the first, coarser registration this held in only 23 of 30 cases.
 
 | | |
 | --- | --- |
@@ -94,14 +94,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 0.04: median paired difference in correlation on held-out cases, forest minus disagreement (uniGradICON registration) |
 | Uncertainty | 95% interval: −0.01 to 0.12 (case bootstrap, 10,000 resamples) |
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): 15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases. Plan fixed before the result was seen. |
-| Does not show | With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind. Five hand-made features; not the published models of Sokooti et al. Trained and tested on one dataset. On abdomen and liver, in a pre-registered test, a newer trained model did beat disagreement alone: see abdomen-trained-combination. |
+| Does not show | With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind. Five hand-made features; not the published models of Sokooti et al. Trained and tested on one dataset. On abdomen and liver, in a test fixed in advance, a newer trained model did beat disagreement alone: see abdomen-trained-combination. |
 | Details | [docs/open_lung_learned_result.md](../docs/open_lung_learned_result.md) |
 
 <a id="abdomen-landmarks"></a>
 
 ## Does disagreement point to where an abdominal alignment is wrong?
 
-**Criterion met.** Yes, on a new body region and a fresh, pre-registered test. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.
+**Criterion met.** Yes, on a new body region, in a fresh test fixed in advance. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.
 
 | | |
 | --- | --- |

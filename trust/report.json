@@ -8,7 +8,7 @@
       "id": "lung-landmarks",
       "question": "Does disagreement point to where a lung alignment is wrong?",
       "status": "shown",
-      "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.",
+      "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, disagreement was positively correlated with landmark error in all 29 lung CT pairs. With the first, coarser registration this held in only 23 of 30 cases.",
       "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho",
@@ -192,7 +192,7 @@
         "With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind",
         "Five hand-made features; not the published models of Sokooti et al.",
         "Trained and tested on one dataset",
-        "On abdomen and liver, in a pre-registered test, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
+        "On abdomen and liver, in a test fixed in advance, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
       ],
       "details": "docs/open_lung_learned_result.md"
     },
@@ -200,7 +200,7 @@
       "id": "abdomen-landmarks",
       "question": "Does disagreement point to where an abdominal alignment is wrong?",
       "status": "shown",
-      "answer": "Yes, on a new body region and a fresh, pre-registered test. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.",
+      "answer": "Yes, on a new body region, in a fresh test fixed in advance. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.",
       "measure": "median, across abdominal cases, of the Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/abdomen_liver_elastix/summary.json#/cohorts/abd/primary/summary/spread_median_rho",
