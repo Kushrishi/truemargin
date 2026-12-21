@@ -85,7 +85,7 @@ It held under both liver sensitivity readings (+0.14 and +0.14). Its
 millimetre estimates beat a constant guess (abdomen −3.8 mm mean absolute
 error, liver −2.0 mm) but were less accurate than v1's (abdomen 6.6 vs 5.3 mm).
 This turns the lung result (a trained model not established better than
-disagreement) into a pre-registered win on two new organs.
+disagreement) into a pre-specified win on two new organs.
 
 ## 4. Closure test (Baarda-style)
 

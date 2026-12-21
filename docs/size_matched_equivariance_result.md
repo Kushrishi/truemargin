@@ -55,7 +55,7 @@ did not differ between `translation50` and `offset50` on either organ.
   (+0.028 here, +0.035 on lung).
 * What is new: TrueMargin with 50 members is not shown to differ from the
   published method at 50 members. Whether shipping more members closes the gap
-  is a question for a fresh, pre-registered test, not this one.
+  is a question for a fresh, pre-specified test, not this one.
 
 ## Limits
 
