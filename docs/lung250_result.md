@@ -40,7 +40,7 @@ The group split was fixed in the plan but no test was set on it. On the ten
 follow-up pairs the combined score ranked error better than the round trip; on the
 five inhale-exhale pairs it did not. Five pairs cannot settle that difference.
 
-## Review budget (secondary, not pre-registered)
+## Review budget (secondary, not pre-specified)
 
 Added after the landmark file was opened (05:16 UTC, 18 December) and before any
 test pair was registered. Share of landmarks with error over 3 mm caught in each
@@ -80,7 +80,7 @@ ranking (0.62 against 0.21 on lung) and second on calibration error.
 4. Contrastive Discrepancy is exploratory only (added after the landmark file was
    opened) and was not run.
 5. Review budget (S1, S2): added after the landmark file was opened and before any
-   test pair was registered. It is not pre-registered. H1 and H2 are unaffected.
+   test pair was registered. It is not pre-specified. H1 and H2 are unaffected.
 
 Missing pairs: none.
 
