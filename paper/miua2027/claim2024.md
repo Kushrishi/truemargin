@@ -29,14 +29,14 @@ reported; **n/a** = does not apply.
 | 10 | Selection of data subsets | yes | Odd/even Lung-DIR-QA split, five folds by patient, the 10 mm subset for scaled error bars, and the abdomen/liver readings. |
 | 11 | De-identification | partly | Paper: "public de-identified releases". The method of de-identification is each provider's; nothing was re-identified. The ethics wording is under "Settled with the author". |
 | 12 | Missing data | yes | Accuracy: runner shutdowns are counted, not dropped, and the abdomen/liver case counts are given. Repo: `docs/abdomen_liver_elastix_result.md` (the lost cases failed again on rerun). |
-| 13 | Image acquisition protocol | partly | Not in the paper beyond citations and the 2 mm analysis grid. `datasets.md` gives each set's acquisition as its source reports it; POPI was not read. |
+| 13 | Image acquisition protocol | partly | Not in the paper beyond citations and the 2 mm analysis grid. `datasets.md` gives each set's acquisition as its source reports it. |
 | 14 | Reference standard definition | yes | Data: vessel-bifurcation landmarks (registration-assisted, expert-checked) or expert-placed landmarks, per set. |
 | 15 | Rationale for the reference standard | yes | Introduction: earlier work used synthetic deformations or reference registrations, so annotated anatomy is the point of this study. |
 | 16 | Source of annotations | yes | Data: from each dataset's authors; no annotation by us. |
 | 17 | Annotation of the test set | yes | Same as 16. Fresh sets (Table 1, †) were annotated by their providers, and the files were opened only after each protocol was committed. |
-| 18 | Inter- and intrarater variability | yes | Limitations: annotation error is included in landmark error and not subtracted. Reported: 0.6–1.1 mm between repeat observers on DIR-Lab and COPDgene, and 0.4–0.7 mm on phantoms for the registration-assisted sets. Per-set values and sources are in `datasets.md`. Lung250M-4B, BraTS-Reg and POPI give no figure in mm. |
+| 18 | Inter- and intrarater variability | yes | Limitations: annotation error is included in landmark error and not subtracted. Reported: 0.5–1.1 mm between repeat observers on POPI, DIR-Lab and COPDgene, and 0.4–0.7 mm on phantoms for the registration-assisted sets. Per-set values and sources are in `datasets.md`. BraTS-Reg and the Learn2Reg landmarks in Lung250M-4B give no figure in mm. |
 | 19 | How data were assigned to partitions | yes | Methods (Error Bars, Learned Predictor): odd/even cases, five folds by patient. Fresh sets were used only as test sets. |
-| 20 | Level at which partitions are disjoint | yes | By case and patient within each set. Data (added 22 Dec): the abdominal set's README lists 25 of its scans as also in the liver set; the only test that pooled them resampled cases, not patients. Repo: patient links in `src/truemargin/abdomen_good.py` on the abdomen-good-registration branch. |
+| 20 | Level at which partitions are disjoint | yes | By case and patient within each set. Data (added 22 Dec): the abdominal set's README lists 25 of its scans as also in the liver set; the only test that pooled them (size-matched, 70 cases) resampled cases. Resampling the 42 patients instead (post hoc, `docs/size_matched_equivariance_result.md`, `results/size_matched_equivariance/patient_cluster.json`, PR 206) changed no verdict. Repo: patient links in `src/truemargin/abdomen_good.py` on the abdomen-good-registration branch. |
 | 21 | Intended sample size | yes | Statistics (added 22 Dec): sample sizes were the open data available, and power was estimated in advance for the single-pair, COPDgene, Lung250M-4B and BraTS-Reg tests (each protocol in `docs/`). |
 | 22 | Model description | yes | Backbones and Ensembles; Signals and Error; Learned Predictor. |
 | 23 | Software libraries and versions | yes | SimpleITK 2.5.6, itk-elastix 0.25.4, uniGradICON 1.0.6. Repo: versions, seeds and parameter-file hashes are stored with each record. |
@@ -95,8 +95,7 @@ liver dataset papers were added to the references).
 
 ## Still open
 
-- POPI: annotation error and acquisition, from Vandemeulebroucke et al. 2011.
-- Lung250M-4B: per-cohort demographics and resolutions from that paper's
-  supplement.
 - Check each item's full wording against the CLAIM 2024 article (see the top of
   this file).
+- POPI and Lung250M-4B were checked on 22 Dec. Age and sex counts remain unknown
+  for every set, as recorded in `datasets.md`.

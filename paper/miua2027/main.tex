@@ -29,7 +29,7 @@
 Deformable registration is usually used without an error bar. A common workaround
 runs several registrations and reads their disagreement as uncertainty. We ask
 three questions against annotated landmarks in six open CT sets, with a seventh
-held back as a fresh test, and for each pre-specified test we committed its
+held back as a fresh test and a brain MRI set used for one comparison, and for each pre-specified test we committed its
 protocol and code before its errors were computed; five of these tests used
 data not examined before, and analyses added later are labelled exploratory. (1) Does disagreement rank real error within a scan?
 Yes: the median within-case Spearman correlation on Lung-DIR-QA was \ElxLdqRho{}
@@ -150,8 +150,9 @@ pairs passed the loader check against the dataset paper. BraTS-Reg~\cite{baheti2
 with expert landmarks, used only against~\cite{tian2025equivariance}. The study is retrospective, on
 public de-identified releases. The abdominal set's README lists 25 of its scans
 as also in the liver set, so those cohorts share patients; they are never pooled
-except in the size-matched test, where cases were resampled, not patients. All analysis uses a 2\,mm isotropic grid on the fixed-image
-lattice.
+except in the size-matched test, which resampled cases; resampling the 42
+patients instead (post hoc) changed no verdict. CT analysis uses a 2\,mm isotropic grid on the fixed-image lattice;
+BraTS-Reg uses its native 1\,mm grid.
 
 \subsection{Backbones and Ensembles}
 \emph{Baseline:} SimpleITK 2.5.6 B-spline (mesh 3, 15 iterations) with nine members
@@ -602,9 +603,9 @@ nine registrations per case; with uniGradICON this was about 30\,s each on a CPU
 fitted on lung over-covered on DIR-Lab and under-covered on abdomen, so an error
 radius needs calibration on the body region and registration it is used for.
 
-\emph{Limitations.} A 2\,mm grid. Landmark error includes annotation error, which we did not
-subtract: 0.6--1.1\,mm per case between repeat observers on DIR-Lab and
-COPDgene~\cite{castillo2009dirlab,castillo2013copdgene}, and, for the
+\emph{Limitations.} A 2\,mm grid for CT. Landmark error includes annotation error, which we did not
+subtract: 0.5--1.1\,mm between repeat observers on POPI, DIR-Lab and
+COPDgene~\cite{vandemeulebroucke2011popi,castillo2009dirlab,castillo2013copdgene}, and, for the
 registration-assisted sets~\cite{criscuolo2024ldq,criscuolo2025abdomenpaper,zhang2024liverpaper},
 0.4--0.7\,mm against phantom truth. Lung-DIR-QA, abdomen and liver landmarks are
 registration-assisted, which may favour signals tied to the registration's own
