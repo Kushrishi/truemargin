@@ -69,8 +69,8 @@ the test run's template). Files: `results/afids_round_trip/affine_repeat/`.
   different transform parameters, both within a job and between jobs. The mean
   fiducial error after the affine moved by up to 1.45 mm between three repeats
   of the same SNSX subject in one job (sub-C006: 3.75 to 5.20 mm; sub-C003: 4.38
-  to 5.76 mm). On LHSCPD it moved by up to 0.04 mm. (Even when the error is
-  equal to 0.001 mm, as on LHSCPD sub-107, the parameters still differ.)
+  to 5.76 mm). On LHSCPD it moved by up to 0.04 mm. (Even where the error agrees
+  to 0.001 mm, as on LHSCPD sub-107, the parameters still differ.)
 * **With one thread, every call matched**: identical parameter hashes in all
   three repeats and on both machines, for all seven subjects.
 
