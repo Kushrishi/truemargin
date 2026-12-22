@@ -60,7 +60,7 @@ reported; **n/a** = does not apply.
 | 41 | Implications for practice | partly | Discussion Q3: a radius needs calibration on the body region and registration it is used for. Limitations: no clinical endpoint. There is no statement of intended clinical use, because none is claimed. |
 | 42 | Full protocol reference | yes | The dated protocols are in the supplement (Reproducibility); each test's protocol is in `docs/`. |
 | 43 | Availability of software, model, data | yes | Reproducibility: code and records in the supplement, open data, and a public link in the final version. |
-| 44 | Funding and role of funders | no | Not in the review copy. See "Needs the author". |
+| 44 | Funding and role of funders | partly | None (author, 22 Dec). The line goes in the camera-ready version, since acknowledgements are left out of the anonymised copy. |
 
 ## Changed in the paper on 22 Dec 2026
 
@@ -83,9 +83,8 @@ reported; **n/a** = does not apply.
   de-identified. Whether to add "no ethics approval was required" is the author's
   call, and it depends on where the work was done. It belongs in the camera-ready
   version, not the anonymised copy.
-- **Funding (item 44).** The author said on 14 Dec 2026 that there was no funding.
-  For the camera-ready version, the planned line is "This work received no
-  specific funding." The author should confirm this.
+- **Funding (item 44): settled.** The author confirmed on 22 Dec 2026 that there was
+  no funding. The camera-ready line is "This work received no specific funding."
 
 ## Open, can be done here before submission
 
