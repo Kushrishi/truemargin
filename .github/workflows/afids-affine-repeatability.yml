@@ -1,0 +1,56 @@
+name: TrueMargin AFIDs affine repeatability (exploratory)
+
+# Plan: docs/afids_affine_repeatability_plan.md (written before this ran).
+# Spent AFIDs subjects only; started by hand. Two jobs = two runner machines.
+# Only parameter hashes, mean fiducial errors and run facts are uploaded.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TEMPLATE_URL: https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz
+
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [a, b]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y git-annex
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "datalad==1.1.6"
+          python -m pip freeze
+          nproc
+      - name: Fetch fiducials, images and template
+        run: |
+          bash scripts/afids_fetch.sh "$RUNNER_TEMP/afids" content
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/template_T1w.nii.gz" "$TEMPLATE_URL"
+          sha256sum "$RUNNER_TEMP/template_T1w.nii.gz"
+      - name: Subject list
+        run: |
+          mkdir -p rep
+          python scripts/afids_study.py list --fiducials "$RUNNER_TEMP/afids/afids-data" \
+            --images "$RUNNER_TEMP/afids/openneuro" --shards 1 --out rep/subjects.json
+      - name: Repeat the affine
+        run: |
+          python scripts/afids_affine_repeat.py --subjects rep/subjects.json \
+            --fiducials "$RUNNER_TEMP/afids/afids-data" --images "$RUNNER_TEMP/afids/openneuro" \
+            --template "$RUNNER_TEMP/template_T1w.nii.gz" --repeats 3 \
+            --out "rep/repeat-${{ matrix.machine }}.json"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: afids-affine-repeat-${{ matrix.machine }}
+          path: rep/repeat-${{ matrix.machine }}.json
+          if-no-files-found: error
+          retention-days: 90
