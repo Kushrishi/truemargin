@@ -86,8 +86,8 @@ was not designed on. (iii) For Q3, error bars tested on held-out cases, another
 body region and a published closed-form error bar~\cite{ruggieri2026closedform}.
 (iv) Every pre-specified test was committed before its errors were computed,
 five of them on data not examined before; Table~\ref{tab:prereg} lists each
-with its outcome, including the failures, and marks which used new data. We
-make no claim that any signal is new.
+with its outcome, including the failures, and marks which used new data. This is an
+evaluation study: every signal is already published, and none is claimed as new.
 
 \section{Related Work}
 \emph{Reviews.} Bierbrier et al.~\cite{bierbrier2022review} classify methods that
@@ -115,8 +115,9 @@ estimate its uncertainty from predictions under input perturbations, close to ou
 offset ensemble, scored against synthetic deformations and reference
 registrations. Contrastive Discrepancy~\cite{li2026contrastive} scores a whole
 registration by how far the results for a moving image and a scaled copy disagree,
-to pick hyperparameters per case; ours scores landmarks, and we did not compare
-them. Rivetti et al.~\cite{rivetti2024uncertainty} predict a Gaussian displacement
+to pick hyperparameters per case. Its public code evaluates it on DIR-Lab and on
+Lung250M-4B cases 114--123, ten of our fifteen fresh-test pairs; ours scores
+landmarks, and we did not compare them. Rivetti et al.~\cite{rivetti2024uncertainty} predict a Gaussian displacement
 distribution, judged against sampled transformations, not annotated anatomy.
 \emph{Conformal bounds.} CONReg~\cite{conreg2026} calibrates per-voxel
 displacement intervals from a trained network; our radius is a scalar bound on
