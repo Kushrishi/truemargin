@@ -36,6 +36,11 @@ and dura change the image the network sees after its fixed 99th-percentile
 intensity scaling. The protocol had no step for contrast; this was not checked
 before the run.
 
+Correction (22 Dec): the accuracy verdict labels in `compare.json` were
+reversed (a lower error was read as worse). They were relabelled from the
+stored records with no registration rerun; no number, ranking verdict or
+statement in this document changed.
+
 ## Ranking (median within-subject Spearman rho, nine network calls per method; descriptive)
 
 | Comparison | Median difference | 95% interval | Second better | Verdict (descriptive) |

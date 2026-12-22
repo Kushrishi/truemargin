@@ -251,3 +251,44 @@ def test_compare_verdicts_and_reading_agreement():
         bad.append({**r, "readings": {"voxel0": _summary(rhos, low_gain)}})
     gate = COMPARE.analyse(bad, {"admissible": ["voxel0"], "primary": "voxel0"})
     assert gate["registration_usable"] is False
+
+
+def test_accuracy_verdict_lower_error_is_better():
+    """Error differences: second minus first below zero means the second is more accurate."""
+    compare = COMPARE
+    lower = [-1.0 - 0.01 * i for i in range(30)]
+    acc = compare.paired(lower, better=30, lower_is_better=True)
+    assert acc["verdict"] == "second_better"
+    assert compare.paired([-d for d in lower], better=0, lower_is_better=True)["verdict"] == (
+        "first_better"
+    )
+    # Rho differences keep higher-is-better.
+    assert compare.paired([-d for d in lower], better=30)["verdict"] == "second_better"
+
+
+def test_accuracy_labels_in_compare_reading():
+    compare = COMPARE
+    records = []
+    for i in range(30):
+        scores = {k: {"rho": 0.3} for k in ("tian9", "tm9", "tm9_spread", "tian9_combined")}
+        records.append(
+            {
+                "case": f"c{i}",
+                "status": "complete",
+                "readings": {
+                    "physical": {
+                        "landmarks": 8,
+                        "scores": scores,
+                        "mean_error_mm": {
+                            "identity": 4.0 + 0.01 * i,
+                            "offset9": 2.0,
+                            "translation9": 2.0,
+                        },
+                    }
+                },
+            }
+        )
+    acc = compare.compare_reading(records, "physical")["accuracy"]
+    # identity has the higher error, so the first (the network arm) is better.
+    assert acc["identity_minus_offset9"]["verdict"] == "first_better"
+    assert acc["identity_minus_offset9"]["second_better_cases"] == 0

@@ -90,7 +90,7 @@
         ],
         "second_better_cases": 46,
         "sign_test_two_sided_p": 0.02446090732832437,
-        "verdict": "first_better",
+        "verdict": "second_better",
         "first": "offset9",
         "second": "identity",
         "note": "difference in case mean error, mm; second_better = lower error"
@@ -105,7 +105,7 @@
         ],
         "second_better_cases": 46,
         "sign_test_two_sided_p": 0.02446090732832437,
-        "verdict": "first_better",
+        "verdict": "second_better",
         "first": "translation9",
         "second": "identity",
         "note": "difference in case mean error, mm; second_better = lower error"
@@ -120,7 +120,7 @@
         ],
         "second_better_cases": 51,
         "sign_test_two_sided_p": 0.0005349642016498918,
-        "verdict": "first_better",
+        "verdict": "second_better",
         "first": "offset9",
         "second": "translation9",
         "note": "difference in case mean error, mm; second_better = lower error"
@@ -290,7 +290,7 @@
           ],
           "second_better_cases": 36,
           "sign_test_two_sided_p": 1.8570244719740003e-07,
-          "verdict": "first_better",
+          "verdict": "second_better",
           "first": "offset9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"
@@ -305,7 +305,7 @@
           ],
           "second_better_cases": 36,
           "sign_test_two_sided_p": 1.8570244719740003e-07,
-          "verdict": "first_better",
+          "verdict": "second_better",
           "first": "translation9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"
@@ -320,7 +320,7 @@
           ],
           "second_better_cases": 34,
           "sign_test_two_sided_p": 8.364584573428147e-06,
-          "verdict": "first_better",
+          "verdict": "second_better",
           "first": "offset9",
           "second": "translation9",
           "note": "difference in case mean error, mm; second_better = lower error"
@@ -457,7 +457,7 @@
           ],
           "second_better_cases": 10,
           "sign_test_two_sided_p": 0.050102459732443094,
-          "verdict": "second_better",
+          "verdict": "first_better",
           "first": "offset9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"
@@ -472,7 +472,7 @@
           ],
           "second_better_cases": 10,
           "sign_test_two_sided_p": 0.050102459732443094,
-          "verdict": "second_better",
+          "verdict": "first_better",
           "first": "translation9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"
