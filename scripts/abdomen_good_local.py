@@ -11,7 +11,7 @@ only how they run (see "Amendment 1" in the protocol):
 * each job is its own process, so a crash costs one job. A crashed job leaves no
   record, and ``select`` counts a missing record as a failure.
 
-    python scripts/abdomen_good_local.py all --root ROOT [--jobs 3]
+    python scripts/abdomen_good_local.py all --root ROOT
 """
 
 from __future__ import annotations
@@ -20,11 +20,11 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import time
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -85,33 +85,66 @@ def one(root: Path, step: str, cohort: str, case: str, setting: str | None) -> N
         study.tune(setting, cohort, case, root / "masks", work, root / "tune")
 
 
-def _launch(root: Path, step: str, case_id: str, setting: str | None = None) -> None:
+def _record(root: Path, case_id: str, setting: str | None) -> tuple[str, Path]:
     cohort, case = case_id.split(":")
     name = f"{cohort}_{case}" + (f"_{setting.replace('+', '-')}" if setting else "_masks")
-    record = root / ("tune" if setting else "masks") / f"{name}.json"
-    if record.exists():
-        return
+    return name, root / ("tune" if setting else "masks") / f"{name}.json"
+
+
+def _start(root: Path, step: str, case_id: str, setting: str | None = None) -> dict:
+    name, record = _record(root, case_id, setting)
     command = [sys.executable, "-X", "faulthandler", __file__, "one", "--root", str(root)]
     command += ["--step", step, "--case", case_id] + (["--setting", setting] if setting else [])
-    started = time.time()
     with (root / "logs" / f"{name}.log").open("w") as log:
-        code = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+    return {"name": name, "record": record, "process": process, "started": time.time()}
+
+
+def _finish(root: Path, job: dict, status: int, peak_kb: int) -> None:
+    job["process"].returncode = os.waitstatus_to_exitcode(status)
     line = {
-        "job": name,
-        "exit": code,
-        "record": record.exists(),
-        "seconds": round(time.time() - started, 1),
+        "job": job["name"],
+        "exit": job["process"].returncode,
+        "record": job["record"].exists(),
+        "peak_gb": round(peak_kb / 1e6, 1),
+        "seconds": round(time.time() - job["started"], 1),
         "ended": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     with (root / "logs/jobs.jsonl").open("a") as stream:
         stream.write(json.dumps(line) + "\n")
 
 
+def _run(root: Path, step: str, jobs: list[tuple[str, str | None, float]], limit_gb: float) -> None:
+    """Run jobs, largest that fits first, keeping estimated memory under the limit."""
+    waiting = [j for j in jobs if not _record(root, j[0], j[1])[1].exists()]
+    waiting.sort(key=lambda j: (j[2] > limit_gb, -j[2]))  # jobs that must run alone go last
+    running: dict[int, tuple[dict, float]] = {}
+    while waiting or running:
+        used = sum(gb for _, gb in running.values())
+        for item in list(waiting):
+            fits = used + item[2] <= limit_gb and len(running) < 4
+            if fits or not running:
+                job = _start(root, step, item[0], item[1])
+                running[job["process"].pid] = (job, item[2])
+                waiting.remove(item)
+                used += item[2]
+        pid, status, usage = os.wait4(-1, 0)
+        _finish(root, running.pop(pid)[0], status, usage.ru_maxrss)
+
+
+def _estimate_gb(setting, voxels_m: float) -> float:
+    """Rough peak memory, from the first runs on this machine."""
+    if setting.bspline == "par0049":
+        return (1.0 if setting.mask else 1.6) * voxels_m
+    return (0.45 if setting.mask else 0.9) * voxels_m + 1.0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("what", choices=("all", "one"))
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--jobs", type=int, default=3, help="Par0011 jobs at once (3 GB each)")
+    parser.add_argument("--limit-gb", type=float, default=13.0, help="memory shared by jobs")
+    parser.add_argument("--max-gb", type=float, default=17.5, help="skip jobs that need more")
     parser.add_argument("--cases", help="comma-separated subset, for the two-case check")
     parser.add_argument("--step", choices=("masks", "tune"))
     parser.add_argument("--case")
@@ -121,6 +154,8 @@ def main() -> int:
     if args.what == "one":
         one(root, args.step, *args.case.split(":"), args.setting)
         return 0
+    import numpy as np
+
     from truemargin import abdomen_good as ag
 
     for folder in ("logs", "masks", "tune", "work"):
@@ -130,15 +165,18 @@ def main() -> int:
     if args.cases:
         wanted = args.cases.split(",")
         cases = [c for c in cases if c in wanted]
+    _run(root, "masks", [(c, None, args.limit_gb) for c in cases], args.limit_gb)
+    jobs, too_big = [], []
     for case_id in cases:
-        _launch(root, "masks", case_id)
-    # Par0049 needs up to 12 GB, so those run one at a time.
-    for family, workers in (("par0011", args.jobs), ("par0049", 1)):
-        with ThreadPoolExecutor(workers) as pool:
-            for case_id in cases:
-                for setting in ag.SETTINGS:
-                    if setting.bspline == family:
-                        pool.submit(_launch, root, "tune", case_id, setting.name)
+        meta = json.loads(_record(root, case_id, None)[1].read_text("utf-8"))
+        voxels_m = float(np.prod(meta["grid_size_xyz"])) / 1e6
+        for setting in ag.SETTINGS:
+            need = _estimate_gb(setting, voxels_m)
+            (jobs if need <= args.max_gb else too_big).append((case_id, setting.name, need))
+    # Cheaper Par0011 and Par0049 jobs fill the memory left beside the large ones.
+    _run(root, "tune", jobs, args.limit_gb)
+    left = [_record(root, c, s)[0] for c, s, _ in too_big if not _record(root, c, s)[1].exists()]
+    (root / "NEEDS_MORE_MEMORY.json").write_text(json.dumps(left, indent=1) + "\n", "utf-8")
     with (root / "logs/jobs.jsonl").open("a") as stream:
         stream.write(json.dumps({"job": "ALL", "ended": time.strftime("%Y-%m-%dT%H:%M:%S%z")}))
         stream.write("\n")

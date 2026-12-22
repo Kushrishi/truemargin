@@ -179,3 +179,9 @@ landmark errors under the unamended threading. They are discarded and re-run.
 
 Runner: `python scripts/abdomen_good_local.py all --root ROOT`, then `select` as
 above.
+
+Memory: on 2026-12-21 one job (abdomen 21, Par0011) was killed by the system for
+lack of memory, not by elastix. Jobs killed that way, or held back because the
+machine has too little memory, are not setting failures. They are run again with
+more memory, and `select` runs only after all 272 jobs have been run to their
+own end. This rule was written before any tuning error was looked at.
