@@ -141,3 +141,15 @@ reported as such.
 * 7 T images (SNSX) may carry intensity inhomogeneity; no bias correction.
 * Only coordinate-free per-subject summaries are published; fiducial files and
   images stay on the runner.
+
+## Implementation (added 22 December 2026, before any AFIDs file was downloaded)
+
+`src/truemargin/afids.py` (fiducial files, file choice, frozen affine),
+`scripts/afids_study.py` (subject list by name; per-subject prealignment, then the
+BraTS-Reg study's unchanged `run_case` with template fixed and subject moving),
+`scripts/afids_compare.py` (the BraTS-Reg comparisons, read with S2 as primary,
+pooled and per cohort), `scripts/afids_fetch.sh`, `tests/test_afids.py` and the
+workflow `.github/workflows/afids-round-trip-study.yml` (GitHub runners). The
+subject list is built from file names only (fiducial repository structure and
+OpenNeuro object names); file contents are fetched only in the per-shard jobs,
+and SHA-256 of every image, fiducial file and the template is logged there.
