@@ -22,6 +22,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [With the same number of members, does the published translation range rank error better than TrueMargin's range?](#vs-equivariance-size-matched) | Criterion not met | Level 3, held-out or reused data |
 | [On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?](#vs-ruggieri) | Criterion not met | Level 3, held-out or reused data |
 | [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Criterion met | Level 4, independent data |
+| [At the same 90% coverage, is the disagreement radius narrower than a constant and than Ruggieri et al.'s error bar?](#radius-width-matched-coverage) | Criterion met | Level 3, held-out or reused data |
 | [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Criterion met | Level 4, independent data |
 | [On a second fresh test, does the combined score rank landmark error better than disagreement alone?](#lung250-combined-ranker) | Criterion not met | Level 4, independent data |
 | [With the same number of network registrations, does TrueMargin rank landmark error better than the newest training-free method (Tian et al. 2026)?](#bratsreg-equal-cost) | Criterion not met | Level 4, independent data |
@@ -252,6 +253,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): DIR-Lab 4DCT, 9 cases (case 7 excluded in advance) and 2,700 expert landmarks; plan and code fixed before any landmark was read. Plan fixed before the result was seen. |
 | Does not show | No better than the round-trip check (difference 0.003, -0.004 to 0.19). 31 blind spots in 8 of 9 cases. Learned parts showed no gain here. Ten cases from one centre. |
 | Details | [docs/dirlab_elastix_result.md](../docs/dirlab_elastix_result.md) |
+
+<a id="radius-width-matched-coverage"></a>
+
+## At the same 90% coverage, is the disagreement radius narrower than a constant and than Ruggieri et al.'s error bar?
+
+**Criterion met.** Yes, on re-used lung cases. Scaled so 90% of landmark errors fall inside, the disagreement radius was 0.64 of a constant's width and 0.70 of Ruggieri et al.'s on 29 Lung-DIR-QA cases (median 9.7 mm against 15.3 and 14.3 mm). On 5 POPI cases the order differed.
+
+| | |
+| --- | --- |
+| Number | 0.64: median over cases of the width ratio at matched 90% coverage, disagreement over constant |
+| Uncertainty | 95% interval: 0.48 to 0.78 (case bootstrap, 10,000 resamples, scale refitted in each) |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): Lung-DIR-QA, 29 cases and 36,941 landmarks examined in earlier tests; stored errors and error bars only; plan fixed before computing. Plan fixed before the result was seen. |
+| Does not show | Scale fitted on the same cases; a cross-fitted check gave the same order but over-covered (93 to 94%). Radii are wide (about 10 to 15 mm) because errors have long tails with this registration. On 5 well-registered POPI cases the order differed (disagreement 3.7 mm against constant 3.4). Abdomen and liver not tested yet: held back until the abdomen registration study reports. |
+| Details | [docs/radius_width_result.md](../docs/radius_width_result.md) |
 
 <a id="copdgene-combined-ranker"></a>
 

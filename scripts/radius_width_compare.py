@@ -138,9 +138,11 @@ def deployable(cases: list[dict]) -> dict:
                 radius = d[arm] * t if np.isfinite(t) else np.full(len(d[arm]), np.inf)
                 cov[j] = float(np.mean(d["error"] <= radius))
                 width[j] = float(np.mean(radius))
+        med = float(np.median(width))
         out[arm] = {
             "mean_case_coverage": float(np.mean(cov)),
-            "median_case_width_mm": float(np.median(width)),
+            # None = infinite threshold: too few calibration cases for 90%
+            "median_case_width_mm": med if np.isfinite(med) else None,
         }
     return out
 
@@ -180,6 +182,10 @@ def run(cohort: str, with_intervals: bool) -> dict:
                 "ci95": [float(np.quantile(q, 0.025)), float(np.quantile(q, 0.975))],
                 "ci975": [float(np.quantile(q, 0.0125)), float(np.quantile(q, 0.9875))],
                 "cases_narrower": int(np.sum(lr < 0)),
+                "width_ratio_ci95": [
+                    float(np.exp(np.quantile(q, 0.025))),
+                    float(np.exp(np.quantile(q, 0.975))),
+                ],
             }
         for k in ("W1_spread_vs_constant", "W2_spread_vs_sigma_h"):
             hi95, hi975 = comp[k]["ci95"][1], comp[k]["ci975"][1]
@@ -203,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     out = {"ldq": run("ldq", True), "popi": run("popi", False)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    args.out.write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n")
     return 0
 
 
