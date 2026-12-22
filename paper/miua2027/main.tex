@@ -30,7 +30,7 @@ Deformable registration is usually used without an error bar. A common workaroun
 runs several registrations and reads their disagreement as uncertainty. We ask
 three questions against annotated landmarks in six open CT sets, with a seventh
 held back as a fresh test, and for each pre-specified test we committed its
-protocol and code before its errors were computed; four of these tests used
+protocol and code before its errors were computed; five of these tests used
 data not examined before, and analyses added later are labelled exploratory. (1) Does disagreement rank real error within a scan?
 Yes: the median within-case Spearman correlation on Lung-DIR-QA was \ElxLdqRho{}
 with elastix and \UgiLdqRho{} with uniGradICON, positive in every case, and
@@ -85,7 +85,7 @@ forward--reverse pair and a rank average of both signals, each tested on data it
 was not designed on. (iii) For Q3, error bars tested on held-out cases, another
 body region and a published closed-form error bar~\cite{ruggieri2026closedform}.
 (iv) Every pre-specified test was committed before its errors were computed,
-four of them on data not examined before; Table~\ref{tab:prereg} lists each
+five of them on data not examined before; Table~\ref{tab:prereg} lists each
 with its outcome, including the failures, and marks which used new data. We
 make no claim that any signal is new.
 
@@ -153,7 +153,8 @@ the fresh test: the 15 validation pairs with manual landmarks and an open licenc
 (79 to 100 landmarks each), registered with a
 breath-hold elastix setting chosen on the dataset's training pairs against
 automatic correspondences and frozen before any landmark was downloaded; all 15
-pairs passed the loader check against the dataset paper. Cohorts
+pairs passed the loader check against the dataset paper. BraTS-Reg~\cite{baheti2021bratsreg}: 140 brain MRI pairs
+with expert landmarks, used only against~\cite{tian2025equivariance}. Cohorts
 are never pooled. All analysis uses a 2\,mm isotropic grid on the fixed-image
 lattice.
 
@@ -244,7 +245,7 @@ baseline results were known, the forest was not blind for the two classical
 backbones, and the scaled-error-bar analysis and Fig.~\ref{fig:panels}b are post
 hoc.
 
-\begin{table}[t]
+\begin{table}[!t]
 \centering
 \caption{Pre-specified tests, each committed before its landmark errors were
 computed, grouped by question; $^\dagger$data not examined before. Primary questions are as frozen; outcomes use the
@@ -267,6 +268,7 @@ DIR-Lab expert$^\dagger$ & 4DCT (\DlCases) & Same & \DlRho & \SgDlRankK/\SgDlRan
 Abdomen, liver$^\dagger$ & \AbdCases, \LivCases & Same & \AbdRho, \LivRho & \SgAbdRankK/\SgAbdRankN, \SgAbdRankP; \SgLivRankK/\SgLivRankN, \SgLivRankP \\
 Equi\-variance~\cite{tian2025equivariance} & LDQ (\EqCases), uniGradICON & B-spline family against offsets & n.e.; translation family ranked better & \SgEqBsplK/\SgEqBsplN, \SgEqBsplP \\
 Size-matched & Abd., liver (\SmCases), uniGradICON & Translation against offsets, 50 each & n.e.: \SmDiff{} [\SmLo, \SmHi] & \SgSmK/\SgSmN, \SgSmP \\
+Equal cost$^\dagger$ & BraTS-Reg MRI (\BrCases), uniGradICON & Combined against translation, 9 each & n.e.: \BrDiff{} [\BrLo, \BrHi] & \BrBetter/\BrCases, \BrP \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Q2: disagreement or the round trip (ICE), and at what cost?}} \\
 Elastix, uniGradICON & LDQ (\ElxLdqCases, \UgiLdqCases) & Dis.\ against ICE & Elastix n.e.; uniGradICON dis.\ better & \SgElxIceK/\SgElxIceN, \SgElxIceP; \SgUgiIceK/\SgUgiIceN, \SgUgiIceP \\
@@ -431,7 +433,11 @@ second frozen test we gave both families 50 members on \SmCases{} abdomen and
 liver cases neither had seen. Then no difference was established
 (\SmDiff{} [\SmLo, \SmHi], translation better in \SmBetter{} cases), while the
 configurations as shipped kept the same order (\SmShipDiff{}
-[\SmShipLo, \SmShipHi]).
+[\SmShipLo, \SmShipHi]). In a third frozen test, on \BrCases{} BraTS-Reg brain MRI
+pairs (\BrErr\,mm median case error, \BrErrInit\,mm before) with nine uniGradICON
+calls per method, our combined score and the translation family
+showed no difference at equal cost (\BrDiff{} [\BrLo, \BrHi], ours better in
+\BrBetter{} cases; underpowered, with few landmarks per pair).
 
 \subsection{Q2: Disagreement or the round trip, and at what cost?}
 With elastix, no difference between disagreement and ICE was established on

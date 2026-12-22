@@ -853,6 +853,20 @@ SPEC += [
     ("SmShipHi", SMC, f"{_SMS}.median_difference_95.1", ".3f"),
 ]
 
+BRC = "results/bratsreg_equal_cost/compare.json"
+_BRP = "readings.physical"
+_BRH = f"{_BRP}.ranking.H1"
+SPEC += [
+    ("BrCases", BRC, f"{_BRH}.cases", "int"),
+    ("BrDiff", BRC, f"{_BRH}.median_difference", ".3f"),
+    ("BrLo", BRC, f"{_BRH}.median_difference_95.0", ".3f"),
+    ("BrHi", BRC, f"{_BRH}.median_difference_95.1", ".3f"),
+    ("BrBetter", BRC, f"{_BRH}.second_better_cases", "int"),
+    ("BrP", BRC, f"{_BRH}.sign_test_two_sided_p", "pv"),
+    ("BrErr", BRC, f"{_BRP}.median_case_mean_error_mm.offset9", ".2f"),
+    ("BrErrInit", BRC, f"{_BRP}.median_case_mean_error_mm.identity", ".2f"),
+]
+
 LTB = "results/breathhold/lung250.json"
 _LH1 = "combined_minus_spread"
 _LH2 = "combined_minus_ice"
