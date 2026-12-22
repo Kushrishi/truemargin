@@ -146,3 +146,32 @@ the Mac would mix machines inside one comparison, so all of it runs on the Mac.
 `masks` runs for all 70 cases (step 2 may need them); `tune` refuses test-half
 cases. The step 2 runner is written, tested and merged after `step1.json` fixes
 the settings.
+
+## Amendment 1 (2026-12-21): machine and thread change
+
+Written before any step 1 run that counts. The Mac named above has been offline
+since 2026-12-19, and none of its partial outputs are used here. Steps 0 and 1
+restart from scratch on one Linux workstation (WSL2 Ubuntu 24.04, Ryzen 7
+9800X3D), so no comparison mixes machines. Masks still run on CPU, as frozen.
+
+A crash check on two tuning cases (abdomen 1, liver 1) with the runner unchanged
+gave: Par0049 without affine or mask completed on both; all four Par0011 settings
+crashed on both with a segmentation fault inside elastix (8 of 8). On abdomen 1,
+Par0011's affine stage alone completed and its first B-spline stage alone
+crashed. The two B-spline stages completed when elastix ran in one thread, and
+also with four threads and `UseMultiThreadingForMetrics` set to "false".
+
+Change: every registration, for all eight settings, runs with
+`UseMultiThreadingForMetrics` "false". This changes how the metric sum is
+computed, not the metric, sampler, grid, iterations or seed. Settings, split,
+seed, masks, scoring, selection rule and bars are unchanged. Step 2, if it runs,
+uses the same switch.
+
+Masks are made only for tuning-half cases in this step. Test-half landmarks are
+not read; their masks wait until step 1 has fixed the settings.
+
+The two crash-check registrations that completed (Par0049) wrote tuning-half
+landmark errors under the unamended threading. They are discarded and re-run.
+
+Runner: `python scripts/abdomen_good_local.py all --root ROOT`, then `select` as
+above.
