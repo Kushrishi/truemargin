@@ -67,9 +67,10 @@ the test run's template). Files: `results/afids_round_trip/affine_repeat/`.
 
 * **With the default thread count, no two calls matched.** All 42 calls gave
   different transform parameters, both within a job and between jobs. The mean
-  fiducial error after the affine moved by up to 1.37 mm between repeats of the
-  same SNSX subject in one job (sub-C003: 4.38 to 5.76 mm; sub-C006: 3.75 to
-  5.20 mm). On LHSCPD it moved by up to 0.04 mm.
+  fiducial error after the affine moved by up to 1.45 mm between three repeats
+  of the same SNSX subject in one job (sub-C006: 3.75 to 5.20 mm; sub-C003: 4.38
+  to 5.76 mm). On LHSCPD it moved by up to 0.04 mm. (Even when the error is
+  equal to 0.001 mm, as on LHSCPD sub-107, the parameters still differ.)
 * **With one thread, every call matched**: identical parameter hashes in all
   three repeats and on both machines, for all seven subjects.
 
@@ -79,7 +80,7 @@ the multithreaded metric. Future uses of this step run it with one thread
 
 What it touches: only the AFIDs test and its diagnosis. The test's affine
 errors are one draw from this variation, so they cannot be reproduced
-bit for bit, and the subject-level numbers on SNSX carry about ±1 mm of
+bit for bit, and the subject-level numbers on SNSX carry up to about 1.5 mm of
 run-to-run noise. No conclusion changes. The registration check failed by a
 wide margin (18.0 mm against 5.1 mm), and the LHSCPD failure lies in the
 network step. With the check failed, every ranking verdict was already
