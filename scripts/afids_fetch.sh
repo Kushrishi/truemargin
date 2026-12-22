@@ -7,6 +7,10 @@ set -euo pipefail
 dir="$1"
 mode="$2"
 mkdir -p "$dir/openneuro"
+# git-annex (used by datalad) needs a git identity to initialise the clone.
+git config --global user.name >/dev/null || git config --global user.name "github-actions[bot]"
+git config --global user.email >/dev/null \
+  || git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 if [ ! -d "$dir/afids-data" ]; then
   datalad clone https://github.com/afids/afids-data "$dir/afids-data"
   datalad get -r -n -d "$dir/afids-data" "$dir/afids-data" || true
