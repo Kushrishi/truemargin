@@ -54,6 +54,8 @@ Accuracy (S4): the two arms did not differ in case mean error.
   It is a secondary without multiplicity correction, so it is a lead, not a
   claim. It is frozen as its own change and tested on the unread AFIDs brain
   sets before anything is claimed.
+  Later: the AFIDs test did not settle it, because the network failed to
+  register one of its two cohorts ([result](afids_round_trip_result.md)).
 * S1 and S3 show the two shift schemes ranked alike, with or without the round
   trip. This suggests that what H1 and S2 carry comes from adding the round
   trip, not from the shifts.

@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-145",
+  "sha256": {
+    "sub-145_run-01_T1w.nii.gz": "12fd04f18f2c8ed2a32676b4274eb62cc7801b1ba94e510288a83aa50dd65a47",
+    "sub-145_space-T1w_desc-groundtruth_afids.fcsv": "c58dcd00185de45da54ea23b63d65899ba57992bc9222110bd4627cd3a673e2e"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        19.2,
+        20.9,
+        22.5,
+        23.7,
+        23.5,
+        24.0,
+        23.8,
+        23.4,
+        23.6
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        18.9,
+        21.6,
+        22.7,
+        23.6,
+        23.4,
+        23.5,
+        23.3,
+        23.5,
+        22.8
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": -0.21187683284457476,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": -0.32932982281373874,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": -0.36217008797653955,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": -0.3251466275659824,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 5.6973134845082685,
+        "offset9": 24.585155509775532,
+        "translation9": 24.30406092097516
+      }
+    }
+  },
+  "seconds": 438.5
+}

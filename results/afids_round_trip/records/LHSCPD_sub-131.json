@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-131",
+  "sha256": {
+    "sub-131_run-01_T1w.nii.gz": "d5eba9ac3c7d63cb14a92fb35d13bc60f7f17daf71842336ec3af2ed3939849f",
+    "sub-131_space-T1w_desc-groundtruth_afids.fcsv": "af438af6543e7e6b461c790295350da88f563068dc6e7140a4ac082d4f0f11f1"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        25.3,
+        30.2,
+        30.4,
+        31.0,
+        31.9,
+        32.5,
+        31.9,
+        31.8,
+        32.1
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        30.2,
+        30.9,
+        31.5,
+        32.0,
+        32.1,
+        32.6,
+        32.2,
+        32.6,
+        32.4
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": -0.23900293255131963,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": -0.4939494281505151,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": -0.1759530791788856,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": -0.5323187503498239,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 20.823937192904815,
+        "offset9": 18.359400066273402,
+        "translation9": 18.04477050651675
+      }
+    }
+  },
+  "seconds": 635.1
+}

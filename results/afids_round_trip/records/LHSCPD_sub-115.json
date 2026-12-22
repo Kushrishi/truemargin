@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-115",
+  "sha256": {
+    "sub-115_run-01_T1w.nii.gz": "340ce09e2b41839fe8a20e5a48f9a60064ae6e31fef7ac78996625e6c67164bb",
+    "sub-115_space-T1w_desc-groundtruth_afids.fcsv": "7ec657f2465a05ba8f1d6c9892989a292bc87674563f5cbc964d8bdff6912af1"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        21.0,
+        22.9,
+        23.6,
+        23.9,
+        23.8,
+        24.1,
+        24.2,
+        24.4,
+        24.1
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        20.1,
+        22.8,
+        24.1,
+        24.7,
+        24.7,
+        24.4,
+        24.5,
+        24.4,
+        25.0
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": 0.06085043988269794,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": -0.17788376064472872,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": -0.042155425219941346,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": -0.12777268775646572,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 7.053640650296729,
+        "offset9": 29.806300208048892,
+        "translation9": 29.793973796679317
+      }
+    }
+  },
+  "seconds": 453.3
+}
