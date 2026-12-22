@@ -24,6 +24,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does disagreement still rank error on independent expert landmarks?](#dirlab-expert-landmarks) | Criterion met | Level 4, independent data |
 | [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Criterion met | Level 4, independent data |
 | [On a second fresh test, does the combined score rank landmark error better than disagreement alone?](#lung250-combined-ranker) | Criterion not met | Level 4, independent data |
+| [With the same number of network registrations, does TrueMargin rank landmark error better than the newest training-free method (Tian et al. 2026)?](#bratsreg-equal-cost) | Criterion not met | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -278,6 +279,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Lung250M-4B, 15 validation pairs with manual landmarks (Falta et al. 2023); setting, weight, runner and code fixed before any test pair was registered. Plan fixed before the result was seen. |
 | Does not show | Loader fixes (check scope, header spacing) were made after the landmark file was opened for the loader check and before any registration; see the protocol amendments. Two scan groups (5 inhale-exhale, 10 follow-up); per-group results are descriptive. No published uncertainty method has been run on Lung250M-4B, so there is no same-data comparator; Learn2Reg and the dataset paper rank registration accuracy only. |
 | Details | [docs/lung250_result.md](../docs/lung250_result.md) |
+
+<a id="bratsreg-equal-cost"></a>
+
+## With the same number of network registrations, does TrueMargin rank landmark error better than the newest training-free method (Tian et al. 2026)?
+
+**Criterion not met.** Not shown. On 140 BraTS-Reg brain MRI pairs with expert landmarks, both methods got nine uniGradICON registrations per case. TrueMargin's score ranked landmark error better in 80 of 140 cases, but the interval reaches zero, so no difference is shown. With a median of 8 landmarks per pair the test had little power. The registration was useful (median case error 2.62 mm against 3.90 mm before registration).
+
+| | |
+| --- | --- |
+| Number | 0.057: median within-case difference in Spearman correlation, TrueMargin combined score minus the published translation ensemble, nine registrations each |
+| Uncertainty | 95% interval: 0.000 to 0.143 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): BraTS-Reg training set, 140 pre-operative and follow-up brain MRI pairs with 6 to 20 expert landmarks each (Baheti et al.); never used before by TrueMargin or uniGradICON; plan, runner and power check fixed before the archive was downloaded. Plan fixed before the result was seen. |
+| Does not show | Low power: 8 landmarks per pair (median); the power check fixed in advance gave about a 28% chance of detecting a gain of 0.045. No established difference is not equivalence; the interval allows a gap from 0 to 0.143. Secondary, no multiplicity correction: adding the round-trip check to the published translation ensemble ranked better than the published method (+0.077, 0.019 to 0.153); this is a lead to test on new data, not a claim. One network (uniGradICON without instance optimisation), one MRI sequence (contrast-enhanced T1). Ranking is not accuracy. |
+| Details | [docs/bratsreg_equal_cost_result.md](../docs/bratsreg_equal_cost_result.md) |
 
 ## Evidence levels
 

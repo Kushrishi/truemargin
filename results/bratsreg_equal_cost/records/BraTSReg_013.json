@@ -1,0 +1,112 @@
+{
+  "case": "BraTSReg_013",
+  "primary_reading": "physical",
+  "sha256": {
+    "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_01_0142_t1ce.nii.gz": "b1f233b70bac3817c366cced989c1e7622bb15d4ac26653e827f2bdd5a1b5c15",
+    "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_00_0000_t1ce.nii.gz": "059242534c3acab717a05325384ffcdd7a2d39922c8cb126a3c81cb8abbdf31d",
+    "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_01_0142_landmarks.csv": "d5fa0c7dce620407c994d3d38ca2b75f1694a629a2aa70575eebf430763900cf",
+    "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_00_0000_landmarks.csv": "64f149a393612782f802242575967c5556dafea0a3fc88a5d7cc9e105224d1f7"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        25.3,
+        26.5,
+        26.7,
+        27.8,
+        27.9,
+        26.8,
+        26.7,
+        27.1,
+        27.4
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        20.5,
+        25.9,
+        26.7,
+        27.9,
+        28.3,
+        28.3,
+        28.4,
+        28.0,
+        28.7
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 6,
+      "scores": {
+        "tian9": {
+          "rho": 0.08571428571428573,
+          "landmarks_used": 6
+        },
+        "tm9": {
+          "rho": 1.0,
+          "landmarks_used": 6
+        },
+        "tm9_spread": {
+          "rho": 0.48571428571428577,
+          "landmarks_used": 6
+        },
+        "tian9_combined": {
+          "rho": 0.9856107606091624,
+          "landmarks_used": 6
+        }
+      },
+      "mean_error_mm": {
+        "identity": 1.6832952137760104,
+        "offset9": 2.360213393170153,
+        "translation9": 2.3619388835426944
+      }
+    }
+  },
+  "seconds": 496.5
+}
