@@ -27,7 +27,7 @@ reported; **n/a** = does not apply.
 | 8 | Inclusion and exclusion criteria | yes | Data: DIR-Lab case 7 excluded in advance; Lung250M-4B limited to the 15 validation pairs with manual landmarks and an open licence; cases lost to runner limits counted (Accuracy). |
 | 9 | Data preprocessing | partly | Paper: the 2 mm isotropic grid on the fixed lattice, and the zero-based landmark reading. Repo: the loaders and protocols hold the rest (for example, the Lung250M-4B spacing tolerance). |
 | 10 | Selection of data subsets | yes | Odd/even Lung-DIR-QA split, five folds by patient, the 10 mm subset for scaled error bars, and the abdomen/liver readings. |
-| 11 | De-identification | partly | Paper: "public de-identified releases". The method of de-identification is each provider's; nothing was re-identified. See "Needs the author" for ethics. |
+| 11 | De-identification | partly | Paper: "public de-identified releases". The method of de-identification is each provider's; nothing was re-identified. The ethics wording is under "Settled with the author". |
 | 12 | Missing data | yes | Accuracy: runner shutdowns are counted, not dropped, and the abdomen/liver case counts are given. Repo: `docs/abdomen_liver_elastix_result.md` (the lost cases failed again on rerun). |
 | 13 | Image acquisition protocol | partly | Not in the paper; the dataset papers are cited. A short table of scanner and resolution per set could go here before submission. |
 | 14 | Reference standard definition | yes | Data: vessel-bifurcation landmarks (registration-assisted, expert-checked) or expert-placed landmarks, per set. |
@@ -77,7 +77,7 @@ reported; **n/a** = does not apply.
   caption, the Fig. 2 colour-scale note, and part of the reproducibility sentence.
   The page count is 15 and there are no overfull boxes.
 
-## Needs the author
+## Settled with the author (22 Dec 2026)
 
 - **Ethics (item 11): settled.** The camera-ready version states only what the
   records show: "The study used only public de-identified data and collected no new
