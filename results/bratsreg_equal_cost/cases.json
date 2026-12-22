@@ -1,0 +1,1149 @@
+{
+  "protocol": "docs/bratsreg_equal_cost_protocol.md",
+  "expected_cases": 140,
+  "cases": [
+    {
+      "case": "BraTSReg_001",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_001/BraTSReg_001_01_0106_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_001/BraTSReg_001_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_001/BraTSReg_001_01_0106_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_001/BraTSReg_001_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_002",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_002/BraTSReg_002_01_0262_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_002/BraTSReg_002_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_002/BraTSReg_002_01_0262_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_002/BraTSReg_002_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_003",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_003/BraTSReg_003_01_0029_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_003/BraTSReg_003_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_003/BraTSReg_003_01_0029_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_003/BraTSReg_003_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_004",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_004/BraTSReg_004_01_0277_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_004/BraTSReg_004_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_004/BraTSReg_004_01_0277_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_004/BraTSReg_004_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_005",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_005/BraTSReg_005_01_0231_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_005/BraTSReg_005_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_005/BraTSReg_005_01_0231_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_005/BraTSReg_005_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_006",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_006/BraTSReg_006_01_0285_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_006/BraTSReg_006_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_006/BraTSReg_006_01_0285_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_006/BraTSReg_006_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_007",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_007/BraTSReg_007_01_0373_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_007/BraTSReg_007_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_007/BraTSReg_007_01_0373_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_007/BraTSReg_007_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_008",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_008/BraTSReg_008_01_0193_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_008/BraTSReg_008_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_008/BraTSReg_008_01_0193_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_008/BraTSReg_008_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_009",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_009/BraTSReg_009_01_0311_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_009/BraTSReg_009_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_009/BraTSReg_009_01_0311_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_009/BraTSReg_009_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_010",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_010/BraTSReg_010_01_0083_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_010/BraTSReg_010_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_010/BraTSReg_010_01_0083_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_010/BraTSReg_010_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_011",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_011/BraTSReg_011_01_0062_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_011/BraTSReg_011_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_011/BraTSReg_011_01_0062_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_011/BraTSReg_011_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_012",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_012/BraTSReg_012_01_0146_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_012/BraTSReg_012_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_012/BraTSReg_012_01_0146_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_012/BraTSReg_012_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_013",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_01_0142_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_01_0142_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_013/BraTSReg_013_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_014",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_014/BraTSReg_014_01_0082_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_014/BraTSReg_014_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_014/BraTSReg_014_01_0082_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_014/BraTSReg_014_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_015",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_015/BraTSReg_015_01_0181_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_015/BraTSReg_015_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_015/BraTSReg_015_01_0181_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_015/BraTSReg_015_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_016",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_016/BraTSReg_016_01_0339_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_016/BraTSReg_016_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_016/BraTSReg_016_01_0339_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_016/BraTSReg_016_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_017",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_017/BraTSReg_017_01_0114_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_017/BraTSReg_017_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_017/BraTSReg_017_01_0114_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_017/BraTSReg_017_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_018",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_018/BraTSReg_018_01_0173_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_018/BraTSReg_018_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_018/BraTSReg_018_01_0173_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_018/BraTSReg_018_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_019",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_019/BraTSReg_019_01_0028_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_019/BraTSReg_019_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_019/BraTSReg_019_01_0028_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_019/BraTSReg_019_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_020",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_020/BraTSReg_020_01_0266_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_020/BraTSReg_020_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_020/BraTSReg_020_01_0266_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_020/BraTSReg_020_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_021",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_021/BraTSReg_021_01_0214_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_021/BraTSReg_021_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_021/BraTSReg_021_01_0214_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_021/BraTSReg_021_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_022",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_022/BraTSReg_022_01_0474_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_022/BraTSReg_022_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_022/BraTSReg_022_01_0474_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_022/BraTSReg_022_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_023",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_023/BraTSReg_023_01_0031_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_023/BraTSReg_023_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_023/BraTSReg_023_01_0031_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_023/BraTSReg_023_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_024",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_024/BraTSReg_024_01_0111_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_024/BraTSReg_024_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_024/BraTSReg_024_01_0111_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_024/BraTSReg_024_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_025",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_025/BraTSReg_025_01_0027_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_025/BraTSReg_025_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_025/BraTSReg_025_01_0027_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_025/BraTSReg_025_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_026",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_026/BraTSReg_026_01_0191_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_026/BraTSReg_026_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_026/BraTSReg_026_01_0191_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_026/BraTSReg_026_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_027",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_027/BraTSReg_027_01_0031_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_027/BraTSReg_027_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_027/BraTSReg_027_01_0031_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_027/BraTSReg_027_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_028",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_028/BraTSReg_028_01_0268_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_028/BraTSReg_028_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_028/BraTSReg_028_01_0268_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_028/BraTSReg_028_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_029",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_029/BraTSReg_029_01_0236_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_029/BraTSReg_029_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_029/BraTSReg_029_01_0236_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_029/BraTSReg_029_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_030",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_030/BraTSReg_030_01_0473_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_030/BraTSReg_030_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_030/BraTSReg_030_01_0473_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_030/BraTSReg_030_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_031",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_031/BraTSReg_031_01_0053_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_031/BraTSReg_031_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_031/BraTSReg_031_01_0053_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_031/BraTSReg_031_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_032",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_032/BraTSReg_032_01_0054_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_032/BraTSReg_032_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_032/BraTSReg_032_01_0054_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_032/BraTSReg_032_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_033",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_033/BraTSReg_033_01_0200_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_033/BraTSReg_033_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_033/BraTSReg_033_01_0200_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_033/BraTSReg_033_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_034",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_034/BraTSReg_034_01_0283_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_034/BraTSReg_034_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_034/BraTSReg_034_01_0283_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_034/BraTSReg_034_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_035",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_035/BraTSReg_035_01_0090_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_035/BraTSReg_035_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_035/BraTSReg_035_01_0090_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_035/BraTSReg_035_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_036",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_036/BraTSReg_036_01_0157_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_036/BraTSReg_036_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_036/BraTSReg_036_01_0157_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_036/BraTSReg_036_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_037",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_037/BraTSReg_037_01_0075_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_037/BraTSReg_037_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_037/BraTSReg_037_01_0075_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_037/BraTSReg_037_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_038",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_038/BraTSReg_038_01_0060_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_038/BraTSReg_038_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_038/BraTSReg_038_01_0060_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_038/BraTSReg_038_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_039",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_039/BraTSReg_039_01_0305_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_039/BraTSReg_039_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_039/BraTSReg_039_01_0305_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_039/BraTSReg_039_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_040",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_040/BraTSReg_040_01_0120_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_040/BraTSReg_040_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_040/BraTSReg_040_01_0120_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_040/BraTSReg_040_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_041",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_041/BraTSReg_041_01_0150_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_041/BraTSReg_041_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_041/BraTSReg_041_01_0150_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_041/BraTSReg_041_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_042",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_042/BraTSReg_042_01_0114_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_042/BraTSReg_042_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_042/BraTSReg_042_01_0114_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_042/BraTSReg_042_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_043",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_043/BraTSReg_043_01_0383_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_043/BraTSReg_043_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_043/BraTSReg_043_01_0383_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_043/BraTSReg_043_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_044",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_044/BraTSReg_044_01_0356_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_044/BraTSReg_044_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_044/BraTSReg_044_01_0356_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_044/BraTSReg_044_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_045",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_045/BraTSReg_045_01_0640_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_045/BraTSReg_045_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_045/BraTSReg_045_01_0640_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_045/BraTSReg_045_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_046",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_046/BraTSReg_046_01_0105_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_046/BraTSReg_046_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_046/BraTSReg_046_01_0105_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_046/BraTSReg_046_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_047",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_047/BraTSReg_047_01_0263_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_047/BraTSReg_047_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_047/BraTSReg_047_01_0263_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_047/BraTSReg_047_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_048",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_048/BraTSReg_048_01_0033_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_048/BraTSReg_048_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_048/BraTSReg_048_01_0033_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_048/BraTSReg_048_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_049",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_049/BraTSReg_049_01_0043_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_049/BraTSReg_049_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_049/BraTSReg_049_01_0043_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_049/BraTSReg_049_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_050",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_050/BraTSReg_050_01_0071_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_050/BraTSReg_050_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_050/BraTSReg_050_01_0071_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_050/BraTSReg_050_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_051",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_051/BraTSReg_051_01_0203_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_051/BraTSReg_051_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_051/BraTSReg_051_01_0203_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_051/BraTSReg_051_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_052",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_052/BraTSReg_052_01_0107_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_052/BraTSReg_052_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_052/BraTSReg_052_01_0107_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_052/BraTSReg_052_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_053",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_053/BraTSReg_053_01_0114_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_053/BraTSReg_053_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_053/BraTSReg_053_01_0114_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_053/BraTSReg_053_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_054",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_054/BraTSReg_054_01_0099_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_054/BraTSReg_054_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_054/BraTSReg_054_01_0099_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_054/BraTSReg_054_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_055",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_055/BraTSReg_055_01_0292_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_055/BraTSReg_055_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_055/BraTSReg_055_01_0292_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_055/BraTSReg_055_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_056",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_056/BraTSReg_056_01_0075_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_056/BraTSReg_056_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_056/BraTSReg_056_01_0075_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_056/BraTSReg_056_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_057",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_057/BraTSReg_057_01_0063_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_057/BraTSReg_057_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_057/BraTSReg_057_01_0063_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_057/BraTSReg_057_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_058",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_058/BraTSReg_058_01_0185_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_058/BraTSReg_058_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_058/BraTSReg_058_01_0185_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_058/BraTSReg_058_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_059",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_059/BraTSReg_059_01_0081_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_059/BraTSReg_059_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_059/BraTSReg_059_01_0081_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_059/BraTSReg_059_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_060",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_060/BraTSReg_060_01_0162_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_060/BraTSReg_060_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_060/BraTSReg_060_01_0162_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_060/BraTSReg_060_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_061",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_061/BraTSReg_061_01_0088_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_061/BraTSReg_061_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_061/BraTSReg_061_01_0088_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_061/BraTSReg_061_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_062",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_062/BraTSReg_062_01_0089_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_062/BraTSReg_062_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_062/BraTSReg_062_01_0089_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_062/BraTSReg_062_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_063",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_063/BraTSReg_063_01_0104_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_063/BraTSReg_063_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_063/BraTSReg_063_01_0104_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_063/BraTSReg_063_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_064",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_064/BraTSReg_064_01_0091_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_064/BraTSReg_064_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_064/BraTSReg_064_01_0091_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_064/BraTSReg_064_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_065",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_065/BraTSReg_065_01_0085_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_065/BraTSReg_065_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_065/BraTSReg_065_01_0085_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_065/BraTSReg_065_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_066",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_066/BraTSReg_066_01_0083_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_066/BraTSReg_066_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_066/BraTSReg_066_01_0083_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_066/BraTSReg_066_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_067",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_067/BraTSReg_067_01_0092_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_067/BraTSReg_067_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_067/BraTSReg_067_01_0092_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_067/BraTSReg_067_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_068",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_068/BraTSReg_068_01_0058_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_068/BraTSReg_068_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_068/BraTSReg_068_01_0058_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_068/BraTSReg_068_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_069",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_069/BraTSReg_069_01_0110_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_069/BraTSReg_069_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_069/BraTSReg_069_01_0110_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_069/BraTSReg_069_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_070",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_070/BraTSReg_070_01_0051_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_070/BraTSReg_070_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_070/BraTSReg_070_01_0051_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_070/BraTSReg_070_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_071",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_071/BraTSReg_071_01_0140_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_071/BraTSReg_071_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_071/BraTSReg_071_01_0140_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_071/BraTSReg_071_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_072",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_072/BraTSReg_072_01_0415_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_072/BraTSReg_072_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_072/BraTSReg_072_01_0415_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_072/BraTSReg_072_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_073",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_073/BraTSReg_073_01_0274_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_073/BraTSReg_073_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_073/BraTSReg_073_01_0274_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_073/BraTSReg_073_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_074",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_074/BraTSReg_074_01_0165_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_074/BraTSReg_074_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_074/BraTSReg_074_01_0165_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_074/BraTSReg_074_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_075",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_075/BraTSReg_075_01_0365_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_075/BraTSReg_075_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_075/BraTSReg_075_01_0365_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_075/BraTSReg_075_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_076",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_076/BraTSReg_076_01_0213_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_076/BraTSReg_076_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_076/BraTSReg_076_01_0213_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_076/BraTSReg_076_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_077",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_077/BraTSReg_077_01_0122_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_077/BraTSReg_077_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_077/BraTSReg_077_01_0122_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_077/BraTSReg_077_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_078",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_078/BraTSReg_078_01_0204_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_078/BraTSReg_078_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_078/BraTSReg_078_01_0204_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_078/BraTSReg_078_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_079",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_079/BraTSReg_079_01_0876_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_079/BraTSReg_079_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_079/BraTSReg_079_01_0876_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_079/BraTSReg_079_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_080",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_080/BraTSReg_080_01_0183_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_080/BraTSReg_080_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_080/BraTSReg_080_01_0183_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_080/BraTSReg_080_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_081",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_081/BraTSReg_081_01_0044_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_081/BraTSReg_081_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_081/BraTSReg_081_01_0044_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_081/BraTSReg_081_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_082",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_082/BraTSReg_082_01_1036_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_082/BraTSReg_082_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_082/BraTSReg_082_01_1036_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_082/BraTSReg_082_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_083",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_083/BraTSReg_083_01_0115_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_083/BraTSReg_083_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_083/BraTSReg_083_01_0115_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_083/BraTSReg_083_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_084",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_084/BraTSReg_084_01_0244_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_084/BraTSReg_084_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_084/BraTSReg_084_01_0244_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_084/BraTSReg_084_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_085",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_085/BraTSReg_085_01_0162_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_085/BraTSReg_085_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_085/BraTSReg_085_01_0162_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_085/BraTSReg_085_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_086",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_086/BraTSReg_086_01_0031_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_086/BraTSReg_086_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_086/BraTSReg_086_01_0031_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_086/BraTSReg_086_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_087",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_087/BraTSReg_087_01_0137_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_087/BraTSReg_087_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_087/BraTSReg_087_01_0137_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_087/BraTSReg_087_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_088",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_088/BraTSReg_088_01_0030_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_088/BraTSReg_088_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_088/BraTSReg_088_01_0030_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_088/BraTSReg_088_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_089",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_089/BraTSReg_089_01_0105_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_089/BraTSReg_089_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_089/BraTSReg_089_01_0105_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_089/BraTSReg_089_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_090",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_090/BraTSReg_090_01_0052_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_090/BraTSReg_090_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_090/BraTSReg_090_01_0052_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_090/BraTSReg_090_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_091",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_091/BraTSReg_091_01_0170_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_091/BraTSReg_091_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_091/BraTSReg_091_01_0170_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_091/BraTSReg_091_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_092",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_092/BraTSReg_092_01_0041_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_092/BraTSReg_092_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_092/BraTSReg_092_01_0041_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_092/BraTSReg_092_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_093",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_093/BraTSReg_093_01_0041_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_093/BraTSReg_093_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_093/BraTSReg_093_01_0041_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_093/BraTSReg_093_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_094",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_094/BraTSReg_094_01_0151_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_094/BraTSReg_094_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_094/BraTSReg_094_01_0151_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_094/BraTSReg_094_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_095",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_095/BraTSReg_095_01_0030_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_095/BraTSReg_095_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_095/BraTSReg_095_01_0030_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_095/BraTSReg_095_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_096",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_096/BraTSReg_096_01_0092_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_096/BraTSReg_096_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_096/BraTSReg_096_01_0092_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_096/BraTSReg_096_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_097",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_097/BraTSReg_097_01_0100_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_097/BraTSReg_097_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_097/BraTSReg_097_01_0100_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_097/BraTSReg_097_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_098",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_098/BraTSReg_098_01_0102_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_098/BraTSReg_098_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_098/BraTSReg_098_01_0102_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_098/BraTSReg_098_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_099",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_099/BraTSReg_099_01_0669_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_099/BraTSReg_099_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_099/BraTSReg_099_01_0669_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_099/BraTSReg_099_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_100",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_100/BraTSReg_100_01_0896_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_100/BraTSReg_100_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_100/BraTSReg_100_01_0896_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_100/BraTSReg_100_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_101",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_101/BraTSReg_101_01_0883_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_101/BraTSReg_101_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_101/BraTSReg_101_01_0883_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_101/BraTSReg_101_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_102",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_102/BraTSReg_102_01_1105_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_102/BraTSReg_102_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_102/BraTSReg_102_01_1105_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_102/BraTSReg_102_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_103",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_103/BraTSReg_103_01_0424_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_103/BraTSReg_103_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_103/BraTSReg_103_01_0424_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_103/BraTSReg_103_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_104",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_104/BraTSReg_104_01_0564_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_104/BraTSReg_104_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_104/BraTSReg_104_01_0564_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_104/BraTSReg_104_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_105",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_105/BraTSReg_105_01_0730_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_105/BraTSReg_105_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_105/BraTSReg_105_01_0730_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_105/BraTSReg_105_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_106",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_106/BraTSReg_106_01_0608_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_106/BraTSReg_106_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_106/BraTSReg_106_01_0608_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_106/BraTSReg_106_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_107",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_107/BraTSReg_107_01_0366_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_107/BraTSReg_107_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_107/BraTSReg_107_01_0366_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_107/BraTSReg_107_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_108",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_108/BraTSReg_108_01_0684_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_108/BraTSReg_108_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_108/BraTSReg_108_01_0684_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_108/BraTSReg_108_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_109",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_109/BraTSReg_109_01_0540_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_109/BraTSReg_109_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_109/BraTSReg_109_01_0540_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_109/BraTSReg_109_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_110",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_110/BraTSReg_110_01_0285_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_110/BraTSReg_110_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_110/BraTSReg_110_01_0285_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_110/BraTSReg_110_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_111",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_111/BraTSReg_111_01_0452_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_111/BraTSReg_111_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_111/BraTSReg_111_01_0452_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_111/BraTSReg_111_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_112",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_112/BraTSReg_112_01_0345_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_112/BraTSReg_112_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_112/BraTSReg_112_01_0345_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_112/BraTSReg_112_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_113",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_113/BraTSReg_113_01_0567_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_113/BraTSReg_113_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_113/BraTSReg_113_01_0567_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_113/BraTSReg_113_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_114",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_114/BraTSReg_114_01_0342_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_114/BraTSReg_114_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_114/BraTSReg_114_01_0342_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_114/BraTSReg_114_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_115",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_115/BraTSReg_115_01_0557_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_115/BraTSReg_115_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_115/BraTSReg_115_01_0557_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_115/BraTSReg_115_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_116",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_116/BraTSReg_116_01_0372_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_116/BraTSReg_116_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_116/BraTSReg_116_01_0372_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_116/BraTSReg_116_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_117",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_117/BraTSReg_117_01_0226_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_117/BraTSReg_117_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_117/BraTSReg_117_01_0226_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_117/BraTSReg_117_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_118",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_118/BraTSReg_118_01_0510_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_118/BraTSReg_118_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_118/BraTSReg_118_01_0510_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_118/BraTSReg_118_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_119",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_119/BraTSReg_119_01_0167_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_119/BraTSReg_119_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_119/BraTSReg_119_01_0167_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_119/BraTSReg_119_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_120",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_120/BraTSReg_120_01_0398_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_120/BraTSReg_120_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_120/BraTSReg_120_01_0398_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_120/BraTSReg_120_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_121",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_121/BraTSReg_121_01_0289_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_121/BraTSReg_121_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_121/BraTSReg_121_01_0289_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_121/BraTSReg_121_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_122",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_122/BraTSReg_122_01_0093_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_122/BraTSReg_122_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_122/BraTSReg_122_01_0093_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_122/BraTSReg_122_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_123",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_123/BraTSReg_123_01_0105_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_123/BraTSReg_123_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_123/BraTSReg_123_01_0105_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_123/BraTSReg_123_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_124",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_124/BraTSReg_124_01_0325_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_124/BraTSReg_124_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_124/BraTSReg_124_01_0325_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_124/BraTSReg_124_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_125",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_125/BraTSReg_125_01_0233_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_125/BraTSReg_125_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_125/BraTSReg_125_01_0233_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_125/BraTSReg_125_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_126",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_126/BraTSReg_126_01_0210_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_126/BraTSReg_126_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_126/BraTSReg_126_01_0210_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_126/BraTSReg_126_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_127",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_127/BraTSReg_127_01_0148_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_127/BraTSReg_127_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_127/BraTSReg_127_01_0148_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_127/BraTSReg_127_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_128",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_128/BraTSReg_128_01_0231_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_128/BraTSReg_128_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_128/BraTSReg_128_01_0231_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_128/BraTSReg_128_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_129",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_129/BraTSReg_129_01_0236_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_129/BraTSReg_129_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_129/BraTSReg_129_01_0236_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_129/BraTSReg_129_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_130",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_130/BraTSReg_130_01_0173_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_130/BraTSReg_130_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_130/BraTSReg_130_01_0173_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_130/BraTSReg_130_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_131",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_131/BraTSReg_131_01_0221_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_131/BraTSReg_131_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_131/BraTSReg_131_01_0221_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_131/BraTSReg_131_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_132",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_132/BraTSReg_132_01_0276_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_132/BraTSReg_132_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_132/BraTSReg_132_01_0276_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_132/BraTSReg_132_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_133",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_133/BraTSReg_133_01_0530_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_133/BraTSReg_133_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_133/BraTSReg_133_01_0530_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_133/BraTSReg_133_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_134",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_134/BraTSReg_134_01_0105_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_134/BraTSReg_134_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_134/BraTSReg_134_01_0105_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_134/BraTSReg_134_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_135",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_135/BraTSReg_135_01_0051_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_135/BraTSReg_135_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_135/BraTSReg_135_01_0051_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_135/BraTSReg_135_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_136",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_136/BraTSReg_136_01_0152_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_136/BraTSReg_136_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_136/BraTSReg_136_01_0152_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_136/BraTSReg_136_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_137",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_137/BraTSReg_137_01_0312_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_137/BraTSReg_137_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_137/BraTSReg_137_01_0312_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_137/BraTSReg_137_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_138",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_138/BraTSReg_138_01_0090_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_138/BraTSReg_138_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_138/BraTSReg_138_01_0090_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_138/BraTSReg_138_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_139",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_139/BraTSReg_139_01_0564_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_139/BraTSReg_139_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_139/BraTSReg_139_01_0564_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_139/BraTSReg_139_00_0000_landmarks.csv"
+    },
+    {
+      "case": "BraTSReg_140",
+      "fixed_image": "BraTSReg_Training_Data_v2/BraTSReg_140/BraTSReg_140_01_0185_t1ce.nii.gz",
+      "moving_image": "BraTSReg_Training_Data_v2/BraTSReg_140/BraTSReg_140_00_0000_t1ce.nii.gz",
+      "fixed_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_140/BraTSReg_140_01_0185_landmarks.csv",
+      "moving_landmarks": "BraTSReg_Training_Data_v2/BraTSReg_140/BraTSReg_140_00_0000_landmarks.csv"
+    }
+  ],
+  "excluded": {},
+  "shards": [
+    [
+      "BraTSReg_001",
+      "BraTSReg_011",
+      "BraTSReg_021",
+      "BraTSReg_031",
+      "BraTSReg_041",
+      "BraTSReg_051",
+      "BraTSReg_061",
+      "BraTSReg_071",
+      "BraTSReg_081",
+      "BraTSReg_091",
+      "BraTSReg_101",
+      "BraTSReg_111",
+      "BraTSReg_121",
+      "BraTSReg_131"
+    ],
+    [
+      "BraTSReg_002",
+      "BraTSReg_012",
+      "BraTSReg_022",
+      "BraTSReg_032",
+      "BraTSReg_042",
+      "BraTSReg_052",
+      "BraTSReg_062",
+      "BraTSReg_072",
+      "BraTSReg_082",
+      "BraTSReg_092",
+      "BraTSReg_102",
+      "BraTSReg_112",
+      "BraTSReg_122",
+      "BraTSReg_132"
+    ],
+    [
+      "BraTSReg_003",
+      "BraTSReg_013",
+      "BraTSReg_023",
+      "BraTSReg_033",
+      "BraTSReg_043",
+      "BraTSReg_053",
+      "BraTSReg_063",
+      "BraTSReg_073",
+      "BraTSReg_083",
+      "BraTSReg_093",
+      "BraTSReg_103",
+      "BraTSReg_113",
+      "BraTSReg_123",
+      "BraTSReg_133"
+    ],
+    [
+      "BraTSReg_004",
+      "BraTSReg_014",
+      "BraTSReg_024",
+      "BraTSReg_034",
+      "BraTSReg_044",
+      "BraTSReg_054",
+      "BraTSReg_064",
+      "BraTSReg_074",
+      "BraTSReg_084",
+      "BraTSReg_094",
+      "BraTSReg_104",
+      "BraTSReg_114",
+      "BraTSReg_124",
+      "BraTSReg_134"
+    ],
+    [
+      "BraTSReg_005",
+      "BraTSReg_015",
+      "BraTSReg_025",
+      "BraTSReg_035",
+      "BraTSReg_045",
+      "BraTSReg_055",
+      "BraTSReg_065",
+      "BraTSReg_075",
+      "BraTSReg_085",
+      "BraTSReg_095",
+      "BraTSReg_105",
+      "BraTSReg_115",
+      "BraTSReg_125",
+      "BraTSReg_135"
+    ],
+    [
+      "BraTSReg_006",
+      "BraTSReg_016",
+      "BraTSReg_026",
+      "BraTSReg_036",
+      "BraTSReg_046",
+      "BraTSReg_056",
+      "BraTSReg_066",
+      "BraTSReg_076",
+      "BraTSReg_086",
+      "BraTSReg_096",
+      "BraTSReg_106",
+      "BraTSReg_116",
+      "BraTSReg_126",
+      "BraTSReg_136"
+    ],
+    [
+      "BraTSReg_007",
+      "BraTSReg_017",
+      "BraTSReg_027",
+      "BraTSReg_037",
+      "BraTSReg_047",
+      "BraTSReg_057",
+      "BraTSReg_067",
+      "BraTSReg_077",
+      "BraTSReg_087",
+      "BraTSReg_097",
+      "BraTSReg_107",
+      "BraTSReg_117",
+      "BraTSReg_127",
+      "BraTSReg_137"
+    ],
+    [
+      "BraTSReg_008",
+      "BraTSReg_018",
+      "BraTSReg_028",
+      "BraTSReg_038",
+      "BraTSReg_048",
+      "BraTSReg_058",
+      "BraTSReg_068",
+      "BraTSReg_078",
+      "BraTSReg_088",
+      "BraTSReg_098",
+      "BraTSReg_108",
+      "BraTSReg_118",
+      "BraTSReg_128",
+      "BraTSReg_138"
+    ],
+    [
+      "BraTSReg_009",
+      "BraTSReg_019",
+      "BraTSReg_029",
+      "BraTSReg_039",
+      "BraTSReg_049",
+      "BraTSReg_059",
+      "BraTSReg_069",
+      "BraTSReg_079",
+      "BraTSReg_089",
+      "BraTSReg_099",
+      "BraTSReg_109",
+      "BraTSReg_119",
+      "BraTSReg_129",
+      "BraTSReg_139"
+    ],
+    [
+      "BraTSReg_010",
+      "BraTSReg_020",
+      "BraTSReg_030",
+      "BraTSReg_040",
+      "BraTSReg_050",
+      "BraTSReg_060",
+      "BraTSReg_070",
+      "BraTSReg_080",
+      "BraTSReg_090",
+      "BraTSReg_100",
+      "BraTSReg_110",
+      "BraTSReg_120",
+      "BraTSReg_130",
+      "BraTSReg_140"
+    ]
+  ]
+}
