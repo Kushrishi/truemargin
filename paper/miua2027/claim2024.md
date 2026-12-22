@@ -79,10 +79,11 @@ reported; **n/a** = does not apply.
 
 ## Needs the author
 
-- **Ethics statement (items 11 and 44).** The paper says the data are public and
-  de-identified. Whether to add "no ethics approval was required" is the author's
-  call, and it depends on where the work was done. It belongs in the camera-ready
-  version, not the anonymised copy.
+- **Ethics (item 11): settled.** The camera-ready version states only what the
+  records show: "The study used only public de-identified data and collected no new
+  patient data." It does not claim that approval was or was not required.
+- **Competing interests: settled.** The author has none to declare (22 Dec 2026).
+  The camera-ready line is "The author has no competing interests to declare."
 - **Funding (item 44): settled.** The author confirmed on 22 Dec 2026 that there was
   no funding. The camera-ready line is "This work received no specific funding."
 
