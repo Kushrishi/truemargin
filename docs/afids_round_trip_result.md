@@ -79,6 +79,31 @@ rho for `tian9` was 0.07.
    on OASIS-1 needs a data-use agreement, so the option waits for that or for
    another unseen landmark set.
 
+## Exploratory check of the LHSCPD failure (after the test, spent data)
+
+One unshifted network call per variant on 8 LHSCPD subjects that the affine
+had left under 8 mm, and 4 SNSX controls, picked by name before any variant ran
+(run [51002338620](https://github.com/Kushrishi/truemargin/actions/runs/51002338620),
+`results/afids_round_trip/diagnosis/`). Median subject mean error:
+
+| Cohort | Affine only | As in the test | Intensity capped | Template cut to scan coverage | Both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LHSCPD (8) | 4.3 mm | 24.4 mm | 6.5 mm | 22.0 mm | 5.8 mm |
+| SNSX (4) | 5.2 mm | 3.1 mm | 2.4 mm | 3.1 mm | 2.4 mm |
+
+"Intensity capped" limits the subject's intensities to the 90th percentile of its
+non-zero voxels before the network's own scaling. Capping removes most of the
+failure, while matching the coverage does almost nothing. The likely cause is
+therefore intensity scaling: the bright gadolinium-enhanced voxels set the top
+of the network's 99th-percentile range and compress the brain's contrast. Even
+when capped, the network did not beat the affine on LHSCPD (6.5 mm against 4.3 mm).
+
+This is exploratory and on spent data. No cap is adopted from it. A future MRI
+test would fix an intensity step on development data before it reads fresh
+data. One caveat: the affine-only error of three SNSX controls differed from the
+test run by 1 to 2 mm (for example, sub-C006 was 3.7 mm in the test and 5.1 mm
+here), so the frozen SimpleITK affine is not exactly repeatable between runs.
+
 ## Limits
 
 One network (uniGradICON 1.0.6, no instance optimisation). Subject-to-template
