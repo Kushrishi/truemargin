@@ -1,0 +1,110 @@
+{
+  "cohort": "SNSX",
+  "case": "sub-C015",
+  "sha256": {
+    "sub-C015_acq-MP2RAGE_run-01_T1w.nii.gz": "05bfa2e1c4444e48fd63ec3504d8c65b44ddbd36f369788a23f6a3a43462c942",
+    "sub-C015_acq-MP2RAGE_run-01_space-T1w_desc-groundtruth_afids.fcsv": "778ca404157ffb0615fc4c3e4d4780945d00656f941eb6328ba1768cc7ab8267"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        31.8,
+        33.7,
+        33.7,
+        34.2,
+        35.3,
+        35.4,
+        35.5,
+        35.4,
+        35.0
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        31.6,
+        33.2,
+        33.7,
+        34.2,
+        34.6,
+        34.8,
+        34.5,
+        35.0,
+        34.8
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": 0.4655425219941349,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": 0.4423870366198714,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": 0.4219208211143694,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": 0.44422038530043445,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 5.918963248873243,
+        "offset9": 3.1182699779102587,
+        "translation9": 3.163240181056734
+      }
+    }
+  },
+  "seconds": 661.8
+}

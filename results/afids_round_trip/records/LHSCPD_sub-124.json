@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-124",
+  "sha256": {
+    "sub-124_run-01_T1w.nii.gz": "3e9c2ce33e46d51b6aae6c41e47cc3f6dd9a8901cd85bdc644a314e9f599edff",
+    "sub-124_space-T1w_desc-groundtruth_afids.fcsv": "9b2363c01d6ffe60c1daa11168743d999ef0345d8cb246c264c941b708b4b7eb"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        33.8,
+        34.7,
+        35.1,
+        34.9,
+        34.8,
+        34.9,
+        35.0,
+        35.2,
+        35.2
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        32.8,
+        33.8,
+        34.4,
+        35.2,
+        35.0,
+        35.1,
+        35.1,
+        35.5,
+        35.3
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": -0.25329912023460405,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": -0.11326979472140761,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": -0.12390029325513194,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": -0.12155101752133224,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 4.582160014492835,
+        "offset9": 28.1020410139446,
+        "translation9": 28.13836036936982
+      }
+    }
+  },
+  "seconds": 661.8
+}

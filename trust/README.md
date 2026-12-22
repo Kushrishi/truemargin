@@ -25,6 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does combining disagreement with the round-trip check rank error better than the round-trip check alone?](#copdgene-combined-ranker) | Criterion met | Level 4, independent data |
 | [On a second fresh test, does the combined score rank landmark error better than disagreement alone?](#lung250-combined-ranker) | Criterion not met | Level 4, independent data |
 | [With the same number of network registrations, does TrueMargin rank landmark error better than the newest training-free method (Tian et al. 2026)?](#bratsreg-equal-cost) | Criterion not met | Level 4, independent data |
+| [Does adding TrueMargin's round-trip check to the published translation ensemble (Tian et al. 2026) rank landmark error better on new brain MRI?](#afids-round-trip) | Inconclusive | Level 4, independent data |
 
 **Next check:** Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.
 
@@ -293,6 +294,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): BraTS-Reg training set, 140 pre-operative and follow-up brain MRI pairs with 6 to 20 expert landmarks each (Baheti et al.); never used before by TrueMargin or uniGradICON; plan, runner and power check fixed before the archive was downloaded. Plan fixed before the result was seen. |
 | Does not show | Low power: 8 landmarks per pair (median); the power check fixed in advance gave about a 28% chance of detecting a gain of 0.045. No established difference is not equivalence; the interval allows a gap from 0 to 0.143. Secondary, no multiplicity correction: adding the round-trip check to the published translation ensemble ranked better than the published method (+0.077, 0.019 to 0.153); this is a lead to test on new data, not a claim. One network (uniGradICON without instance optimisation), one MRI sequence (contrast-enhanced T1). Ranking is not accuracy. |
 | Details | [docs/bratsreg_equal_cost_result.md](../docs/bratsreg_equal_cost_result.md) |
+
+<a id="afids-round-trip"></a>
+
+## Does adding TrueMargin's round-trip check to the published translation ensemble (Tian et al. 2026) rank landmark error better on new brain MRI?
+
+**Inconclusive.** Not settled. On 72 AFIDs brain MRI subjects with 32 expert fiducials each, the fixed check of whether the network registered usefully failed: uniGradICON made errors worse on 36 of the 40 contrast-enhanced 1.5 T scans, so every verdict is descriptive. The pooled difference was +0.010, with an interval from -0.052 to 0.092. The round trip is not added as an option.
+
+| | |
+| --- | --- |
+| Number | 0.010: median within-subject difference in Spearman correlation, translation ensemble with the round trip minus the translation ensemble alone, nine registrations |
+| Uncertainty | 95% interval: −0.052 to 0.092 (case bootstrap, 10,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): AFIDs LHSCPD (40, 1.5 T, gadolinium-enhanced) and SNSX (32, 7 T) T1w scans with expert fiducials, registered to MNI152NLin2009cAsym; never used before by TrueMargin; plan, runner and power check fixed before download. Plan fixed before the result was seen. |
+| Does not show | Registration check failed: median subject error 18.0 mm after the network against 5.1 mm after the affine alone, all on LHSCPD (25.8 against 7.0 mm); SNSX registered (3.3 against 4.3 mm). Cause of the LHSCPD failure not tested; likely the gadolinium contrast. SNSX alone (+0.070, 0.001 to 0.171) is a cohort read after the gate and is not evidence. One network (uniGradICON without instance optimisation). Ranking is not accuracy. |
+| Details | [docs/afids_round_trip_result.md](../docs/afids_round_trip_result.md) |
 
 ## Evidence levels
 
