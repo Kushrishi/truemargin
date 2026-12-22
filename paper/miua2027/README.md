@@ -14,7 +14,7 @@
 - Code for reviewers (Kush chose this on 20 Dec): an anonymised zip uploaded to CMT as supplementary material, built by `python scripts/make_review_bundle.py --ref <submitted commit> --out truemargin_review.zip`. The script removes names and links, and it fails if any identifier is left in any file. It writes no commit hash or dates: several protocols were frozen on branches and reached main later in a squash merge. The final version links the freezing commits. The package name `truemargin` is kept, because renaming it would change hash-pinned files. Build the bundle about a week before 24 March.
 - Check the page count and float placement after each rebuild. On 22 Dec it was 15 pages, with the main text ending on page 13 and the references after it. Until then, Tables 1 and 2 had been pushed past the references; Table 1 now uses `[!t]` so that it stays in place. MIUA allows 8 to 15 pages, so any addition must replace text.
 - BraTS-Reg (#193) appears only as the equal-cost comparison against Tian et al. (Table 1 and the Q1 paragraph). Its secondary result (adding the round trip to Tian's shifts) is not in the paper: the AFIDs follow-up (#197) did not settle it, because its registration check failed, so it stays a lead, not a claim.
-- `claim2024.md` is the CLAIM 2024 checklist for this draft (22 Dec), with the items still open and the two that need the author.
+- `claim2024.md` is the CLAIM 2024 checklist for this draft (22 Dec). `datasets.md` gives each dataset's acquisition, annotation error and demographics as its source reports them.
 
 Build:
 

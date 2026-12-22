@@ -29,12 +29,12 @@ reported; **n/a** = does not apply.
 | 10 | Selection of data subsets | yes | Odd/even Lung-DIR-QA split, five folds by patient, the 10 mm subset for scaled error bars, and the abdomen/liver readings. |
 | 11 | De-identification | partly | Paper: "public de-identified releases". The method of de-identification is each provider's; nothing was re-identified. The ethics wording is under "Settled with the author". |
 | 12 | Missing data | yes | Accuracy: runner shutdowns are counted, not dropped, and the abdomen/liver case counts are given. Repo: `docs/abdomen_liver_elastix_result.md` (the lost cases failed again on rerun). |
-| 13 | Image acquisition protocol | partly | Not in the paper; the dataset papers are cited. A short table of scanner and resolution per set could go here before submission. |
+| 13 | Image acquisition protocol | partly | Not in the paper beyond citations and the 2 mm analysis grid. `datasets.md` gives each set's acquisition as its source reports it; POPI was not read. |
 | 14 | Reference standard definition | yes | Data: vessel-bifurcation landmarks (registration-assisted, expert-checked) or expert-placed landmarks, per set. |
 | 15 | Rationale for the reference standard | yes | Introduction: earlier work used synthetic deformations or reference registrations, so annotated anatomy is the point of this study. |
 | 16 | Source of annotations | yes | Data: from each dataset's authors; no annotation by us. |
 | 17 | Annotation of the test set | yes | Same as 16. Fresh sets (Table 1, †) were annotated by their providers, and the files were opened only after each protocol was committed. |
-| 18 | Inter- and intrarater variability | partly | Limitations: "Landmark error includes the annotators' own placement error, which we did not subtract" (added 22 Dec). The observer errors that each dataset paper reports are not quoted; this could be added here once checked against those papers. |
+| 18 | Inter- and intrarater variability | yes | Limitations: annotation error is included in landmark error and not subtracted. Reported: 0.6–1.1 mm between repeat observers on DIR-Lab and COPDgene, and 0.4–0.7 mm on phantoms for the registration-assisted sets. Per-set values and sources are in `datasets.md`. Lung250M-4B, BraTS-Reg and POPI give no figure in mm. |
 | 19 | How data were assigned to partitions | yes | Methods (Error Bars, Learned Predictor): odd/even cases, five folds by patient. Fresh sets were used only as test sets. |
 | 20 | Level at which partitions are disjoint | yes | By case and patient within each set. Data (added 22 Dec): the abdominal set's README lists 25 of its scans as also in the liver set; the only test that pooled them resampled cases, not patients. Repo: patient links in `src/truemargin/abdomen_good.py` on the abdomen-good-registration branch. |
 | 21 | Intended sample size | yes | Statistics (added 22 Dec): sample sizes were the open data available, and power was estimated in advance for the single-pair, COPDgene, Lung250M-4B and BraTS-Reg tests (each protocol in `docs/`). |
@@ -52,7 +52,7 @@ reported; **n/a** = does not apply.
 | 33 | Testing on external data | yes | Table 1, † rows: DIR-Lab, abdomen/liver, COPDgene, Lung250M-4B, BraTS-Reg. |
 | 34 | Clinical trial registration | n/a | Not a trial. Statistics says the protocols are in version history, not a public registry. |
 | 35 | Patients or examinations included and excluded | partly | Case counts are given in every table, along with losses and exclusions. There is no flow diagram; the counts are spread across the Data and Accuracy sections. |
-| 36 | Demographic and clinical characteristics | no | Not reported; see the dataset papers. Could be a supplement table if the dataset papers give them. |
+| 36 | Demographic and clinical characteristics | partly | No source we read gives age or sex; the disease context per set is in `datasets.md`. The paper reports none. |
 | 37 | Performance with statistical uncertainty | yes | Every primary result has a 95% interval; Table 1 also has sign tests. |
 | 38 | Diagnostic performance | n/a | No diagnostic task. |
 | 39 | Failure analysis | yes | Blind spots (Fig. 2, DIR-Lab count); the eight negative-correlation cases (Q1); failed tests are kept in Table 1. |
@@ -87,11 +87,16 @@ reported; **n/a** = does not apply.
 - **Funding (item 44): settled.** The author confirmed on 22 Dec 2026 that there was
   no funding. The camera-ready line is "This work received no specific funding."
 
-## Open, can be done here before submission
+## Done on 22 Dec 2026 (items 13, 18, 36)
 
-- Item 13: a table of scanner and resolution per set, from the dataset papers.
-- Item 18: the observer errors that each dataset paper reports, checked against
-  the papers.
-- Item 36: demographics, where the dataset papers give them.
+`datasets.md` was compiled from the dataset papers and pages. The annotation-error
+floor is now in the paper's Limitations, with three citations (the abdominal and
+liver dataset papers were added to the references).
+
+## Still open
+
+- POPI: annotation error and acquisition, from Vandemeulebroucke et al. 2011.
+- Lung250M-4B: per-cohort demographics and resolutions from that paper's
+  supplement.
 - Check each item's full wording against the CLAIM 2024 article (see the top of
   this file).

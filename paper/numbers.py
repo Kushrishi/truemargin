@@ -853,6 +853,23 @@ SPEC += [
     ("SmShipHi", SMC, f"{_SMS}.median_difference_95.1", ".3f"),
 ]
 
+RWC = "results/radius_width/lung.json"
+_RWM = "ldq.matched"
+_RW2 = "ldq.comparisons.W2_spread_vs_sigma_h"
+SPEC += [
+    ("RwCases", RWC, "ldq.cases", "int"),
+    ("RwSpread", RWC, f"{_RWM}.spread.median_case_width_mm", ".1f"),
+    ("RwSig", RWC, f"{_RWM}.sigma_h.median_case_width_mm", ".1f"),
+    ("RwConst", RWC, f"{_RWM}.constant.median_case_width_mm", ".1f"),
+    ("RwRatio", RWC, f"{_RW2}.width_ratio", ".2f"),
+    ("RwLo", RWC, f"{_RW2}.width_ratio_ci95.0", ".2f"),
+    ("RwHi", RWC, f"{_RW2}.width_ratio_ci95.1", ".2f"),
+    ("RwBetter", RWC, f"{_RW2}.cases_narrower", "int"),
+    ("RwPopiCases", RWC, "popi.cases", "int"),
+    ("RwPopiSpread", RWC, "popi.matched.spread.median_case_width_mm", ".1f"),
+    ("RwPopiSig", RWC, "popi.matched.sigma_h.median_case_width_mm", ".1f"),
+]
+
 BRC = "results/bratsreg_equal_cost/compare.json"
 _BRP = "readings.physical"
 _BRH = f"{_BRP}.ranking.H1"
