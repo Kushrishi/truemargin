@@ -38,7 +38,12 @@ def load(directory: Path) -> list[dict[str, Any]]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(directory.glob("*.json"))]
 
 
-def paired(diffs: list[float], better: int) -> dict[str, Any]:
+def paired(diffs: list[float], better: int, lower_is_better: bool = False) -> dict[str, Any]:
+    """Paired summary of ``second - first``; ``better`` counts cases where the second wins.
+
+    Rho differences: positive favours the second. Error differences
+    (``lower_is_better``): negative favours the second.
+    """
     from scipy.stats import binomtest
 
     if not diffs:
@@ -52,12 +57,15 @@ def paired(diffs: list[float], better: int) -> dict[str, Any]:
         "median_difference_95": [low, high],
         "second_better_cases": better,
         "sign_test_two_sided_p": float(binomtest(better, nonzero, 0.5).pvalue) if nonzero else None,
-        "verdict": (
-            "second_better"
-            if low > 0
-            else "first_better" if high < 0 else "no_established_difference"
-        ),
+        "verdict": _verdict(low, high, lower_is_better),
     }
+
+
+def _verdict(low: float, high: float, lower_is_better: bool) -> str:
+    second_wins, first_wins = (high < 0, low > 0) if lower_is_better else (low > 0, high < 0)
+    if second_wins:
+        return "second_better"
+    return "first_better" if first_wins else "no_established_difference"
 
 
 def compare_reading(records: list[dict[str, Any]], reading: str) -> dict[str, Any]:
@@ -108,7 +116,7 @@ def compare_reading(records: list[dict[str, Any]], reading: str) -> dict[str, An
                 continue
             diffs.append(m[b] - m[a])
             better += int(m[b] < m[a])
-        result = paired(diffs, better)
+        result = paired(diffs, better, lower_is_better=True)
         result.update(
             first=a, second=b, note="difference in case mean error, mm; second_better = lower error"
         )

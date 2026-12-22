@@ -95,7 +95,7 @@
           ],
           "second_better_cases": 24,
           "sign_test_two_sided_p": 1.1506721740809353e-15,
-          "verdict": "second_better",
+          "verdict": "first_better",
           "first": "offset9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"
@@ -110,7 +110,7 @@
           ],
           "second_better_cases": 24,
           "sign_test_two_sided_p": 1.1506721740809353e-15,
-          "verdict": "second_better",
+          "verdict": "first_better",
           "first": "translation9",
           "second": "identity",
           "note": "difference in case mean error, mm; second_better = lower error"

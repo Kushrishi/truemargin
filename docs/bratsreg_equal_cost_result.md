@@ -42,6 +42,11 @@ landmarks take few distinct values), so by the frozen rule nothing is claimed.
 
 Accuracy (S4): the two arms did not differ in case mean error.
 
+Correction (22 Dec): the accuracy verdict labels in `compare.json` were
+reversed (a lower error was read as worse). They were relabelled from the
+stored records with no registration rerun; no number, ranking verdict or
+statement in this document changed.
+
 ## How this is read (as fixed in the protocol)
 
 * **Rank against Tian et al.: no difference shown at equal cost** on expert
