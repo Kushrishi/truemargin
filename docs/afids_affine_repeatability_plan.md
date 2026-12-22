@@ -58,3 +58,30 @@ Only the AFIDs test (and its diagnosis). BraTS-Reg pairs were already rigidly
 aligned and went straight to the network. The lung, abdomen and liver studies
 use elastix or the network, not this step. The older SimpleITK B-spline
 baseline (`registration.py`) uses dense sampling, not this affine.
+
+## Result (run 51104619706, added after the run)
+
+Both jobs ran on the same CPU type (AMD EPYC 9V74, 4 cores, SimpleITK default
+4 threads) with the same template file (SHA-256 `0eccb9ad…`, which also matches
+the test run's template). Files: `results/afids_round_trip/affine_repeat/`.
+
+* **With the default thread count, no two calls matched.** All 42 calls gave
+  different transform parameters, both within a job and between jobs. The mean
+  fiducial error after the affine moved by up to 1.45 mm between three repeats
+  of the same SNSX subject in one job (sub-C006: 3.75 to 5.20 mm; sub-C003: 4.38
+  to 5.76 mm). On LHSCPD it moved by up to 0.04 mm. (Even where the error agrees
+  to 0.001 mm, as on LHSCPD sub-107, the parameters still differ.)
+* **With one thread, every call matched**: identical parameter hashes in all
+  three repeats and on both machines, for all seven subjects.
+
+By the reading fixed in the plan, the cause is **thread-order variation** in
+the multithreaded metric. Future uses of this step run it with one thread
+(about 2.5 to 3 times slower here).
+
+What it touches: only the AFIDs test and its diagnosis. The test's affine
+errors are one draw from this variation, so they cannot be reproduced
+bit for bit, and the subject-level numbers on SNSX carry up to about 1.5 mm of
+run-to-run noise. No conclusion changes. The registration check failed by a
+wide margin (18.0 mm against 5.1 mm), and the LHSCPD failure lies in the
+network step. With the check failed, every ranking verdict was already
+descriptive. The frozen protocol, its workflow and the test results are unchanged.
