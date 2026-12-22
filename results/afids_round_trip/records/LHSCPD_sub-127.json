@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-127",
+  "sha256": {
+    "sub-127_run-01_T1w.nii.gz": "8b9cf52d5ad05e83c1180a6f40a7efee8e46a8bea3ed8bb93086d0f393594175",
+    "sub-127_space-T1w_desc-groundtruth_afids.fcsv": "8b532ddd72d498cdad5e79b0c67784b04b2039daaa155eb438820b64945752f7"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        26.7,
+        28.4,
+        29.0,
+        29.3,
+        30.3,
+        30.9,
+        31.2,
+        31.1,
+        31.3
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        24.5,
+        28.5,
+        29.3,
+        30.7,
+        31.2,
+        31.0,
+        31.0,
+        31.0,
+        31.3
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": 0.46810850439882695,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": 0.4879479444927476,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": 0.38782991202346034,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": 0.4673753665689148,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 4.270062917523385,
+        "offset9": 17.196892017749114,
+        "translation9": 17.188387405228976
+      }
+    }
+  },
+  "seconds": 582.3
+}
