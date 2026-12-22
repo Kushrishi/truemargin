@@ -63,3 +63,30 @@ did not differ between `translation50` and `offset50` on either organ.
 * Ranking is not accuracy; accuracy did not differ between the 50-member arms.
 * "No established difference" is not equivalence; the primary interval allows
   a gap of up to 0.027 in rho.
+
+## Post hoc sensitivity: resampling by patient (22 December 2026)
+
+This was added after the result and is not part of the frozen plan. The primary
+above stays as reported.
+
+The two sets share patients. The abdominal set's README lists 25 of its scans
+as also in the liver set, and identical fixed-image headers link three more
+pairs. The intervals above resample cases, so a patient who appears twice counts
+twice. Here the same stored per-case values are resampled by patient instead:
+the same median, the same seed and 10,000 replicates. Script:
+[`scripts/patient_cluster_sensitivity.py`](../scripts/patient_cluster_sensitivity.py).
+Numbers: [`patient_cluster.json`](../results/size_matched_equivariance/patient_cluster.json).
+With case resampling, the script reproduces the intervals above exactly.
+
+The 70 cases come from 45 patients if only the table links are used, and from
+42 patients if the header links are added.
+
+| Comparison, pooled | By case (as reported) | By patient, table + header (42) | By patient, table only (45) |
+|---|---|---|---|
+| `translation50` minus `offset50` (primary) | -0.007 to 0.027 | -0.003 to 0.030 | -0.005 to 0.030 |
+| `offset50` minus `offset9` | -0.002 to 0.019 | -0.002 to 0.020 | -0.002 to 0.019 |
+| `translation50` minus `offset9` | 0.003 to 0.042 | 0.007 to 0.042 | 0.004 to 0.042 |
+
+Every verdict is unchanged, including the two liver index-base readings and the
+per-organ results (`patient_cluster.json`). Shared patients do not change any
+conclusion of this test.
