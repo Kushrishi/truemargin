@@ -67,6 +67,9 @@ rho for `tian9` was 0.07.
 1. Cause, on the spent LHSCPD scans only: check whether the network's error
    comes from the contrast (for example, compare its output with and without
    clipping the enhanced voxels). Nothing tuned there is tested there.
+   Script: `scripts/afids_lhscpd_diagnosis.py`, workflow
+   `afids-lhscpd-diagnosis.yml` (exploratory; also checks the scans' shorter
+   head-to-foot coverage as a second possible cause).
 2. Fresh test: no further open brain set with expert landmarks is known. AFIDs
    on OASIS-1 needs a data-use agreement, so the option waits for that or for
    another unseen landmark set.

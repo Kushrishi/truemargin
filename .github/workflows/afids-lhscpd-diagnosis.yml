@@ -1,0 +1,60 @@
+name: TrueMargin AFIDs LHSCPD diagnosis (exploratory)
+
+# Exploratory check on already-used AFIDs subjects of why uniGradICON failed on
+# LHSCPD (docs/afids_round_trip_result.md). Nothing here is a test result.
+# Started by hand only. Only per-subject mean errors are uploaded.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WEIGHTS_URL: https://github.com/uncbiag/uniGradICON/releases/download/unigradicon_weights/Step_2_final.trch
+  WEIGHTS_SHA256: 1fcfa02214540915cad7b768570add2b4247c22c516d75a21e0e8258f50254a6
+  TEMPLATE_URL: https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (CPU torch)
+        run: |
+          sudo apt-get update && sudo apt-get install -y git-annex
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "unigradicon==1.0.6" "icon_registration==1.1.9" "datalad==1.1.6" \
+            "itk==5.4.8" "torch==2.15.0" "torchvision==0.29.2"
+      - name: Download and check the pretrained weights
+        run: |
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/Step_2_final.trch" "$WEIGHTS_URL"
+          echo "$WEIGHTS_SHA256  $RUNNER_TEMP/Step_2_final.trch" | sha256sum -c -
+      - name: Fetch fiducials, images and template
+        run: |
+          bash scripts/afids_fetch.sh "$RUNNER_TEMP/afids" content
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/template_T1w.nii.gz" "$TEMPLATE_URL"
+      - name: Subject list
+        run: |
+          mkdir -p diag
+          python scripts/afids_study.py list --fiducials "$RUNNER_TEMP/afids/afids-data" \
+            --images "$RUNNER_TEMP/afids/openneuro" --shards 1 --out diag/subjects.json
+      - name: Variants on the picked subjects
+        run: |
+          python scripts/afids_lhscpd_diagnosis.py --subjects diag/subjects.json \
+            --fiducials "$RUNNER_TEMP/afids/afids-data" --images "$RUNNER_TEMP/afids/openneuro" \
+            --template "$RUNNER_TEMP/template_T1w.nii.gz" \
+            --weights "$RUNNER_TEMP/Step_2_final.trch" --out diag/diagnosis.json
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: afids-lhscpd-diagnosis
+          path: diag/diagnosis.json
+          if-no-files-found: error
+          retention-days: 90

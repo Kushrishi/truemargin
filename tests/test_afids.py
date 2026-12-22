@@ -186,3 +186,19 @@ def test_subject_end_to_end_with_a_stand_in_network(tmp_path):
     s = record["readings"]["physical"]
     assert record["status"] == "complete" and s["landmarks"] == 32
     assert s["mean_error_mm"]["identity"] < 1.0  # prealignment undid the shift
+
+
+def test_diagnosis_variants():
+    path = Path(__file__).resolve().parents[1] / "scripts" / "afids_lhscpd_diagnosis.py"
+    spec = importlib.util.spec_from_file_location("afids_lhscpd_diagnosis", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    fixed = np.ones((2, 2, 5))
+    moving = np.array([0.0] + list(range(1, 19)) + [100.0]).reshape(2, 2, 5)
+    f, m = module.variant_inputs(fixed, moving, "as_run")
+    assert np.array_equal(f, fixed) and np.array_equal(m, moving)
+    f, m = module.variant_inputs(fixed, moving, "clip")
+    assert m.max() < 100 and np.array_equal(f, fixed)
+    f, m = module.variant_inputs(fixed, moving, "both")
+    assert f[moving == 0].sum() == 0 and f[moving > 0].min() == 1
