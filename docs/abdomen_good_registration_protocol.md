@@ -163,7 +163,11 @@ also with four threads and `UseMultiThreadingForMetrics` set to "false".
 
 Change: every registration, for all eight settings, runs with
 `UseMultiThreadingForMetrics` "false". This changes how the metric sum is
-computed, not the metric, sampler, grid, iterations or seed. Settings, split,
+computed, not the metric, sampler, grid, iterations or seed. Repeating the two
+B-spline stages on abdomen 1 gave an identical field for each workaround. The two
+workarounds differ from each other (body voxels: median 0.09 mm, 99th percentile
+1.2 mm, maximum 21 mm), so small rounding differences can grow in places and one
+fixed way of running is used throughout. No landmark was used in this check. Settings, split,
 seed, masks, scoring, selection rule and bars are unchanged. Step 2, if it runs,
 uses the same switch.
 
