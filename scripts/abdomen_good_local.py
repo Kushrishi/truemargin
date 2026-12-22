@@ -106,7 +106,7 @@ def _finish(root: Path, job: dict, status: int, peak_kb: int) -> None:
         "job": job["name"],
         "exit": job["process"].returncode,
         "record": job["record"].exists(),
-        "peak_gb": round(peak_kb / 1e6, 1),
+        "peak_gb": round(peak_kb / 2**20, 1),
         "seconds": round(time.time() - job["started"], 1),
         "ended": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
@@ -122,7 +122,7 @@ def _run(root: Path, step: str, jobs: list[tuple[str, str | None, float]], limit
     while waiting or running:
         used = sum(gb for _, gb in running.values())
         for item in list(waiting):
-            fits = used + item[2] <= limit_gb and len(running) < 4
+            fits = used + item[2] <= limit_gb and len(running) < 6
             if fits or not running:
                 job = _start(root, step, item[0], item[1])
                 running[job["process"].pid] = (job, item[2])
@@ -133,18 +133,18 @@ def _run(root: Path, step: str, jobs: list[tuple[str, str | None, float]], limit
 
 
 def _estimate_gb(setting, voxels_m: float) -> float:
-    """Rough peak memory, from the first runs on this machine."""
-    if setting.bspline == "par0049":
-        return (1.0 if setting.mask else 1.6) * voxels_m
-    return (0.45 if setting.mask else 0.9) * voxels_m + 1.0
+    """Peak memory (GiB): a line above the peaks of the first 172 jobs on this machine."""
+    if setting.mask:
+        return 0.42 * voxels_m + 2.4
+    return 1.2 * voxels_m + 2.3 if setting.bspline == "par0049" else voxels_m + 2.7
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("what", choices=("all", "one"))
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--limit-gb", type=float, default=13.0, help="memory shared by jobs")
-    parser.add_argument("--max-gb", type=float, default=17.5, help="skip jobs that need more")
+    parser.add_argument("--limit-gb", type=float, default=21.5, help="memory shared by jobs")
+    parser.add_argument("--max-gb", type=float, default=22.5, help="skip jobs that need more")
     parser.add_argument("--cases", help="comma-separated subset, for the two-case check")
     parser.add_argument("--step", choices=("masks", "tune"))
     parser.add_argument("--case")
