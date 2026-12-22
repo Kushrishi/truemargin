@@ -105,31 +105,24 @@ Both were evaluated on accurate registrations and we did not run them.
 \emph{Closed-form error bars.} Ruggieri et al.~\cite{ruggieri2026closedform}
 fit one scale to a closed-form map built from an image residual and Jacobian
 deviation, on four open CT landmark sets and four engines, including elastix and
-uniGradICON. Their abstract reports calibration error within the range of earlier
-work (as was a constant error bar's), better held-out likelihood than a constant in
-13 of 16 dataset--engine pairs, and Spearman correlations with landmark error from
-\CalRefRhoLo{} to \CalRefRhoHi. We read the abstract and the public code; the full
-text was not accessible to us.
+uniGradICON. Their abstract reports better held-out likelihood than a constant in 13 of 16
+dataset--engine pairs and Spearman correlations with landmark error from
+\CalRefRhoLo{} to \CalRefRhoHi; we read the abstract and the public code, not the
+full text.
 \emph{Perturbation of pretrained networks.} uniGradICON~\cite{tian2024unigradicon}
 registers many anatomies without retraining. Tian et al.~\cite{tian2025equivariance}
 estimate its uncertainty from predictions under input perturbations, close to our
-offset ensemble, and score it against synthetic deformations and reference
-registrations with correlation and normalized AURC. Contrastive
-Discrepancy~\cite{li2026contrastive} registers a moving image and a scaled copy and
-scores the registration, per case, by how far the two results disagree; it is
-validated against target registration error and used to pick hyperparameters per
-case. Ours is a landmark-level score, so the two answer different questions, and
-we did not compare them. Rivetti et al.~\cite{rivetti2024uncertainty} predict a
-Gaussian displacement distribution and evaluate it by divergence from sampled
-transformations and by contour propagation, that is, the spread of plausible
-transformations rather than error against annotated anatomy.
-\emph{Conformal bounds.} CONReg~\cite{conreg2026} calibrates quantile-regression
-displacement intervals with conformal prediction and reports per-voxel intervals
-and keypoint bounding boxes from a trained network. Our radius is a scalar bound on
-the 3-D landmark error distance, built from the disagreement of an unchanged
-registration. Jonkers et al.~\cite{jonkers2026landmark} build multi-output
-conformal regions for landmark localization; they localize rather than register,
-but face the same question of what a spatial coverage target guarantees.
+offset ensemble, scored against synthetic deformations and reference
+registrations. Contrastive Discrepancy~\cite{li2026contrastive} scores a whole
+registration by how far the results for a moving image and a scaled copy disagree,
+to pick hyperparameters per case; ours scores landmarks, and we did not compare
+them. Rivetti et al.~\cite{rivetti2024uncertainty} predict a Gaussian displacement
+distribution, judged against sampled transformations, not annotated anatomy.
+\emph{Conformal bounds.} CONReg~\cite{conreg2026} calibrates per-voxel
+displacement intervals from a trained network; our radius is a scalar bound on
+the 3-D landmark error of an unchanged registration. Jonkers et
+al.~\cite{jonkers2026landmark} build conformal regions for landmark localization
+and face the same question of what a spatial coverage target guarantees.
 \emph{Benchmarks.} Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10}
 and DIR-Lab~\cite{castillo2009dirlab} rank accuracy, not error prediction.
 
@@ -389,9 +382,7 @@ Elastix & L250M (\LtCases) & \LtSpreadRho{} & \LtIceRho & -- & -- & -- & -- \\
 \includegraphics[width=\linewidth]{miua_case_panels.pdf}
 \caption{Every assessable case. (a) Within-case Spearman correlation of
 disagreement with landmark error minus that of the round trip (ICE); bars: median
-of paired differences, as in the text. Blue: elastix; orange: uniGradICON. With
-elastix the medians sit near zero on every cohort; with uniGradICON they sit to the
-right. (b) Post hoc: disagreement's correlation against the case's mean landmark
+of paired differences, as in the text. Blue: elastix; orange: uniGradICON. (b) Post hoc: disagreement's correlation against the case's mean landmark
 error. All 35 cases with mean error below 2\,mm had positive correlations, so the
 signal is not only a detector of failed alignments.}
 \label{fig:panels}
@@ -577,7 +568,12 @@ form had the lower LECE. Disagreement ranked landmark error better (median
 within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung). LECE
 rewards an error bar that varies little, which is why a constant does so well;
 we therefore read it together with ranking. On calibration (LECE) our error bar is second to
-the closed form; on ranking (Spearman), first.
+the closed form; on ranking (Spearman), first. On width (exploratory, same lung
+cases), with each bar scaled to cover 90\% of landmark errors, disagreement needed
+narrower radii (median case width \RwSpread{} against \RwSig\,mm; constant
+\RwConst; ratio \RwRatio{} [\RwLo, \RwHi], narrower in \RwBetter{} of \RwCases),
+still about a centimetre; on \RwPopiCases{} well-registered POPI cases the order
+reversed (\RwPopiSpread{} against \RwPopiSig\,mm).
 
 \section{Discussion}
 \emph{Q1.} Disagreement within an offset ensemble ranked where a registration is
@@ -606,8 +602,11 @@ nine registrations per case; with uniGradICON this was about 30\,s each on a CPU
 fitted on lung over-covered on DIR-Lab and under-covered on abdomen, so an error
 radius needs calibration on the body region and registration it is used for.
 
-\emph{Limitations.} A 2\,mm grid. Landmark error includes the annotators' own placement error,
-which we did not subtract. Lung-DIR-QA, abdomen and liver landmarks are
+\emph{Limitations.} A 2\,mm grid. Landmark error includes annotation error, which we did not
+subtract: 0.6--1.1\,mm per case between repeat observers on DIR-Lab and
+COPDgene~\cite{castillo2009dirlab,castillo2013copdgene}, and, for the
+registration-assisted sets~\cite{criscuolo2024ldq,criscuolo2025abdomenpaper,zhang2024liverpaper},
+0.4--0.7\,mm against phantom truth. Lung-DIR-QA, abdomen and liver landmarks are
 registration-assisted, which may favour signals tied to the registration's own
 image match; DIR-Lab, COPDgene and Lung250M-4B landmarks are expert-placed but
 only 34 cases.
@@ -622,14 +621,10 @@ the forest; no clinical endpoint.
 
 \section{Conclusion}
 Ensemble disagreement ranked real landmark error within lung, abdominal and liver
-CT. With classical registration, no difference from the round-trip error was
-shown, and the round trip of a single forward--reverse pair ranked the error of
-its own, slightly less accurate alignment no worse than nine-member disagreement,
-within a margin of 0.10. With
-uniGradICON, disagreement ranked better than the round trip. A fixed rank average
-of the two beat the round trip on ten unseen cases but not on fifteen more, and
-never beat disagreement alone. Ranking carried over to other
-body regions; a lung-fitted error radius did not cover abdominal error.
+CT. It was not shown to differ from the round-trip error with classical
+registration, and ranked better with uniGradICON. A fixed rank average of the two
+never beat disagreement alone. Ranking carried over to other body regions; a
+lung-fitted error radius did not cover abdominal error.
 
 \emph{Reproducibility.} Every result number in the text and tables is a macro
 written by one script from per-landmark records, and a test fails if any is stale;
