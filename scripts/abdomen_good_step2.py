@@ -335,9 +335,7 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
     old = disagreement_rhos(old_records, "primary", expected)
     # H3 and the review budget compare signals on the landmarks where all are defined.
     keep = {f"{COHORT}:{c}" for c in expected}
-    cases = {
-        k: v for k, v in ranker.load_cases(records, f"{COHORT}_*.json").items() if k in keep
-    }
+    cases = {k: v for k, v in ranker.load_cases(records, f"{COHORT}_*.json").items() if k in keep}
     spread_shared, ice = _rhos(cases, lambda v: v[1]), _rhos(cases, lambda v: v[2])
     combined = _rhos(cases, lambda v: cr.score(v[1], v[2]))
     both = [c for c in expected if c in spread and c in old]
