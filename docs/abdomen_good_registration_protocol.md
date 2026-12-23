@@ -185,3 +185,46 @@ lack of memory, not by elastix. Jobs killed that way, or held back because the
 machine has too little memory, are not setting failures. They are run again with
 more memory, and `select` runs only after all 272 jobs have been run to their
 own end. This rule was written before any tuning error was looked at.
+
+## Amendment 2 (2026-12-22): step 2 for liver only
+
+Written after step 1 (`docs/abdomen_good_step1_result.md`) and before step 2. No
+test-half landmark has been read under the new settings, and no test-half case
+has been registered with them. The earlier test's results on these cases, at the
+lung setting, are public and were known.
+
+**What goes on.** Step 1 gave "good" for liver (Par0011, affine, mask) and "stop"
+for abdomen. Step 2 runs on the 21 test-half liver cases. The setting is
+`STEP2_SETTING` in `src/truemargin/abdomen_good.py`; the runner is
+`scripts/abdomen_good_step2.py`, which refuses to start before it is merged.
+
+**H1 with one organ.** The plan corrected for two organs with Holm. Only one is
+left, but the threshold is not relaxed: liver has to pass the first Holm step for
+two organs. All of these must hold:
+
+* two-sided sign test p < 0.025, over all 21 cases, with a majority positive
+  (17 of 21 or more);
+* the 97.5% bootstrap interval of the median rho lies above 0 (the 95% interval
+  is reported too);
+* at most two of the 21 cases could not be assessed. A case that could not be
+  assessed counts as not positive.
+
+The plan did not say one-sided or two-sided; two-sided is the stricter reading.
+Nothing is claimed for abdomen, and the claim is never worded as covering both.
+
+**Unchanged.** H2 (margin -0.15), H3, the secondary list, the bootstrap seed and
+resamples, the nine-member ensemble and the scoring code. H3 stays secondary: two
+earlier tests did not show the combined score to beat disagreement alone.
+
+**Fixed now, reported next to H1 and not part of the pass rule.** Some test
+patients appear in more than one liver case, so H1's median and interval are also
+given with one value per patient (the mean over that patient's cases).
+
+**Running.** The mask of the image that is held fixed is used: the fixed scan's
+mask forward, the moving scan's in reverse. A mask that is too small makes that
+direction incomplete. `UseMultiThreadingForMetrics` is "false", as in Amendment 1.
+Jobs stopped for lack of memory are run again. `analyze` runs only when every job
+has reached its own end.
+
+    python scripts/abdomen_good_step2.py run --root ROOT
+    python scripts/abdomen_good_step2.py analyze --root ROOT --out results/abdomen_good/step2.json

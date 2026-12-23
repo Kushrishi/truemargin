@@ -92,6 +92,11 @@ SETTINGS = tuple(
     Setting(b, a, m) for b in ("par0049", "par0011") for a in (False, True) for m in (False, True)
 )
 LUNG_SETTING = Setting("par0049", False, False)  # what the earlier test used
+# Fixed by step 1 (results/abdomen_good/step1.json). Abdomen reached no bar, so it has none.
+STEP2_SETTING = {"liv": Setting("par0011", True, True)}
+# Amendment 2: the first Holm step for two organs, kept although only liver goes on.
+STEP2_ALPHA = 0.05 / 2
+STEP2_MAX_MISSING = 2  # more unassessable cases than this and H1 is not established
 
 
 def table_links() -> list[tuple[str, str]]:
