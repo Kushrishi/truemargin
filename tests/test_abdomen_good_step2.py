@@ -117,6 +117,24 @@ def test_analysis_on_made_up_records(tmp_path):
     json.dumps(out, allow_nan=False)
 
 
+def test_a_failed_reverse_direction_does_not_cost_h1_a_case(tmp_path):
+    step2 = _step2()
+    rng = np.random.default_rng(1)
+    expected = step2.test_cases()
+    for case in expected:
+        error = rng.gamma(2.0, 1.0, 40)
+        _record(tmp_path / "new", case, error, error, error)
+        _record(tmp_path / "old", case, error, error, error)
+    path = tmp_path / "new" / f"liv_{expected[0]}.json"
+    record = json.loads(path.read_text())
+    for reading in record["readings"].values():
+        reading["values"]["ice_mm"] = None
+    path.write_text(json.dumps(record))
+    out = step2.analyse(tmp_path / "new", tmp_path / "old", expected)
+    assert out["H1_disagreement_ranks_error"]["cases"] == 21
+    assert out["H3_combined_minus_disagreement"]["cases"] == 20
+
+
 def test_analyze_waits_for_every_job(tmp_path):
     with pytest.raises(SystemExit, match="own end"):
         _step2().analyze(tmp_path, tmp_path / "out.json")

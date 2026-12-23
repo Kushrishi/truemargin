@@ -33,7 +33,7 @@ import numpy as np
 from truemargin import abdomen_good as ag
 from truemargin import combined_ranker as cr
 from truemargin import elastix_backbone as eb
-from truemargin import open_lung, review_budget
+from truemargin import review_budget
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -310,19 +310,36 @@ def _rhos(cases: dict[str, tuple], pick) -> dict[str, float]:
     return {k: v for k, v in out.items() if np.isfinite(v)}
 
 
+def disagreement_rhos(directory: Path, reading: str, expected: list[str]) -> dict[str, float]:
+    """Within-case rho of disagreement. A failed reverse direction does not matter here."""
+    out = {}
+    for case in expected:
+        path = directory / f"{COHORT}_{case}.json"
+        record = json.loads(path.read_text("utf-8")) if path.exists() else {}
+        if record.get("status") != "complete":
+            continue
+        values = record["readings"][reading]["values"]
+        error = np.asarray(values["error_mm"], dtype=np.float64)
+        spread = np.asarray(values["spread_mm"], dtype=np.float64)
+        keep = np.isfinite(error) & np.isfinite(spread)
+        rho = cr.case_rho(error[keep], spread[keep]) if keep.sum() >= 4 else float("nan")
+        if np.isfinite(rho):
+            out[case] = rho
+    return out
+
+
 def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, Any]:
     ranker, transfer = _module("combined_ranker"), _module("abdomen_liver_transfer")
-    pattern = f"{COHORT}_*.json"
+    # H1 and H2 need the forward direction only.
+    spread = disagreement_rhos(records, "primary", expected)
+    old = disagreement_rhos(old_records, "primary", expected)
+    # H3 and the review budget compare signals on the landmarks where all are defined.
     keep = {f"{COHORT}:{c}" for c in expected}
-    readings = {
-        r: {k: v for k, v in ranker.load_cases(records, pattern, r).items() if k in keep}
-        for r in READINGS
+    cases = {
+        k: v for k, v in ranker.load_cases(records, f"{COHORT}_*.json").items() if k in keep
     }
-    cases = readings["primary"]
-    spread, ice = _rhos(cases, lambda v: v[1]), _rhos(cases, lambda v: v[2])
+    spread_shared, ice = _rhos(cases, lambda v: v[1]), _rhos(cases, lambda v: v[2])
     combined = _rhos(cases, lambda v: cr.score(v[1], v[2]))
-    old_cases = {k: v for k, v in ranker.load_cases(old_records, pattern).items() if k in keep}
-    old = _rhos(old_cases, lambda v: v[1])
     both = [c for c in expected if c in spread and c in old]
     result: dict[str, Any] = {
         "protocol": "docs/abdomen_good_registration_protocol.md",
@@ -332,7 +349,7 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
         "expected_cases": expected,
         "H1_disagreement_ranks_error": h1(spread, expected),
     }
-    if not cases:
+    if not spread or not cases:
         return result
     groups = json.loads(SPLIT.read_text("utf-8"))["groups"]
     by_patient = np.asarray(list(patient_means(spread, groups).values()))
@@ -342,7 +359,7 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
         "median_rho_95": interval(by_patient),
     }
     result["H1_other_readings"] = {
-        r: h1(_rhos(readings[r], lambda v: v[1]), expected) for r in READINGS[1:]
+        r: h1(disagreement_rhos(records, r, expected), expected) for r in READINGS[1:]
     }
     if both:
         h2 = paired([spread[c] - old[c] for c in both])
@@ -351,7 +368,7 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
         h2["holds_up"] = bool(h2["median_difference_95"][0] > ag.HOLDS_UP_MARGIN)
         h2["left_out"] = [c for c in expected if c not in both]
         result["H2_new_minus_lung_setting"] = h2
-    for name, other in (("disagreement", spread), ("round_trip", ice)):
+    for name, other in (("disagreement", spread_shared), ("round_trip", ice)):
         shared = [c for c in expected if c in combined and c in other]
         if shared:
             block = paired([combined[c] - other[c] for c in shared])
