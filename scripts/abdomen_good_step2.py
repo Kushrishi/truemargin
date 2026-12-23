@@ -216,7 +216,6 @@ def run(root: Path, limit_gb: float) -> None:
     start = {
         "source_sha": detail,
         "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "machine": platform.node(),
         "platform": platform.platform(),
         "limit_gb": limit_gb,
     }

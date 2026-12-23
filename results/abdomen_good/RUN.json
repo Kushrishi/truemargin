@@ -1,7 +1,7 @@
 {
  "code_head": "a20bab791bfca3d9c32a9e26f805fdd8a1f1ce1a",
  "started": "2026-12-21T19:53:48-0700",
- "machine": "DESKTOP-F338GKL",
+ "machine": "research workstation",
  "os": "Ubuntu 24.04.5 LTS 6.18.58.1-microsoft-standard-WSL2",
  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
  "gpu": "NVIDIA GeForce RTX 5080, 621.47",
