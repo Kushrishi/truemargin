@@ -8,7 +8,7 @@
       "id": "lung-landmarks",
       "question": "Does disagreement point to where a lung alignment is wrong?",
       "status": "shown",
-      "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.",
+      "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, disagreement was positively correlated with landmark error in all 29 lung CT pairs. With the first, coarser registration this held in only 23 of 30 cases.",
       "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/spread_median_rho",
@@ -47,7 +47,7 @@
       "id": "lung-vs-simple-check",
       "question": "Does it beat a round-trip check built from the same registrations?",
       "status": "unclear",
-      "answer": "No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.",
+      "answer": "No difference was shown. Mapping each point there and back (inverse consistency, through the mean of the nine forward and nine reverse registrations) did not rank errors differently within the interval; that is not proof they are equally good.",
       "measure": "median paired difference in correlation, disagreement minus round-trip check",
       "value": {
         "from": "results/open_lung_elastix/summary.json#/cohorts/ldq/primary/summary/comparators/ice/spread_minus_comparator_median",
@@ -70,7 +70,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "the same 29 Lung-DIR-QA cases",
         "plan_fixed_first": true
       },
@@ -79,6 +79,45 @@
         "The same held on abdomen and liver (differences −0.01 to +0.01)"
       ],
       "details": "docs/open_lung_elastix_result.md"
+    },
+    {
+      "id": "lung-single-pair",
+      "question": "Can one forward and one reverse registration flag their own errors no worse than nine registrations do?",
+      "status": "shown",
+      "answer": "Within the pre-set margin, yes. The round trip of a single forward and reverse registration ranked that registration's own landmark error no worse than nine-member disagreement ranked the ensemble's error, within 0.10 in correlation. It was not shown to be better. This compares two checking pipelines: it ranks the error of its own, slightly worse alignment, not a cheaper error bar for the ensemble.",
+      "measure": "median within-case difference in Spearman correlation, single-pair round trip minus nine-member disagreement (non-inferiority margin 0.10)",
+      "value": {
+        "from": "results/round_trip_pair/compare.json#/H1_pair_own_minus_spread/median_difference",
+        "shown": 0.007,
+        "digits": 3
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/round_trip_pair/compare.json#/H1_pair_own_minus_spread/median_difference_95/0",
+          "shown": -0.015,
+          "digits": 3
+        },
+        "high": {
+          "from": "results/round_trip_pair/compare.json#/H1_pair_own_minus_spread/median_difference_95/1",
+          "shown": 0.032,
+          "digits": 3
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "the same 29 Lung-DIR-QA cases, already examined in earlier tests; plan and code fixed before any single-pair value existed, and every rerun matched the recorded ensemble member exactly",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Ranks the error of its own, slightly worse alignment, not a cheaper error bar for the ensemble",
+        "The single registration was less accurate (median case error 3.59 against 3.32 mm) and left more blind spots (423 against 330)",
+        "Against the ensemble's error, the round trip of the averaged fields ranked better than the pair (-0.038, -0.073 to -0.033)",
+        "Development data, elastix only; nothing is claimed for uniGradICON"
+      ],
+      "details": "docs/round_trip_pair_result.md"
     },
     {
       "id": "lung-ai-registration",
@@ -107,7 +146,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 registration-assisted, expert-checked landmarks; the network was used as published, without retraining or tuning",
         "plan_fixed_first": true
       },
@@ -145,7 +184,7 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases",
         "plan_fixed_first": true
       },
@@ -153,7 +192,7 @@
         "With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind",
         "Five hand-made features; not the published models of Sokooti et al.",
         "Trained and tested on one dataset",
-        "On abdomen and liver, in a pre-registered test, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
+        "On abdomen and liver, in a test fixed in advance, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
       ],
       "details": "docs/open_lung_learned_result.md"
     },
@@ -161,7 +200,7 @@
       "id": "abdomen-landmarks",
       "question": "Does disagreement point to where an abdominal alignment is wrong?",
       "status": "shown",
-      "answer": "Yes, on a new body region and a fresh, pre-registered test. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.",
+      "answer": "Yes, on a new body region, in a fresh test fixed in advance. On abdominal CT, places where the nine registrations disagreed more had larger landmark errors in 25 of 27 cases; on liver CT the link was weaker but held under all three readings of the landmark files.",
       "measure": "median, across abdominal cases, of the Spearman correlation between disagreement and landmark error",
       "value": {
         "from": "results/abdomen_liver_elastix/summary.json#/cohorts/abd/primary/summary/spread_median_rho",
@@ -191,7 +230,7 @@
       "limits": [
         "The lung settings registered abdomen poorly (median case error about 12 mm), so this shows ranking on hard cases, not on clinical-quality alignments",
         "Liver median correlation 0.46 (0.31 to 0.56)",
-        "The round-trip check, built from the same nine registrations in each direction, ranked error about as well on both organs; no difference was established",
+        "The round-trip check, built from the same nine registrations in each direction, showed no established difference in ranking on either organ",
         "Ranking is not accuracy"
       ],
       "details": "docs/abdomen_liver_elastix_result.md"
@@ -424,16 +463,55 @@
         "method": "case bootstrap, 10,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 30 lung CT cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; both methods with settings fixed before the run",
         "plan_fixed_first": true
       },
       "limits": [
-        "The published arm used 50 members and a wider shift range than TrueMargin's 9 members; the run cannot say which made the difference",
+        "On lung the published arm used 50 members and a wider shift range than TrueMargin's 9 members. A later size-matched test on abdomen and liver (claim vs-equivariance-size-matched) found no established difference at 50 members each",
         "One network only",
         "Ranking is not accuracy"
       ],
       "details": "docs/open_lung_equivariance_result.md"
+    },
+    {
+      "id": "vs-equivariance-size-matched",
+      "question": "With the same number of members, does the published translation range rank error better than TrueMargin's range?",
+      "status": "not shown",
+      "answer": "Not shown. With 50 members each on uniGradICON, the published translation range and TrueMargin's range showed no difference in ranking landmark error on 70 abdomen and liver cases (TrueMargin better in 40 of 70). As shipped (50 against TrueMargin's 9 members), the published method still ranked better, so TrueMargin is second.",
+      "measure": "median paired difference in correlation, published translation ensemble minus TrueMargin offset ensemble, both 50 members",
+      "value": {
+        "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference",
+        "shown": 0.014,
+        "digits": 3
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference_95/0",
+          "shown": -0.007,
+          "digits": 3
+        },
+        "high": {
+          "from": "results/size_matched_equivariance/compare.json#/pairs/translation50_minus_offset50/primary/ranking_spread_rho/median_difference_95/1",
+          "shown": 0.027,
+          "digits": 3
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 3,
+        "data": "Abdominal-DIR-QA (30) and Liver-DIR-QA (40) cases with registration-assisted, expert-checked landmarks; uniGradICON used as published; plan fixed before any of these cases was registered",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "No established difference is not equivalence; the interval allows a gap up to 0.027",
+        "Going from 9 to 50 TrueMargin members was not established to help pooled (+0.010, -0.002 to 0.019), only on liver alone",
+        "One network only",
+        "Ranking is not accuracy"
+      ],
+      "details": "docs/size_matched_equivariance_result.md"
     },
     {
       "id": "vs-ruggieri",
@@ -463,7 +541,7 @@
         "method": "case bootstrap, 2,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "Lung-DIR-QA, 29 lung CT cases and 30,839 registration-assisted, expert-checked landmarks, elastix fields; their method reimplemented from their public code",
         "plan_fixed_first": true
       },
@@ -514,6 +592,45 @@
       "details": "docs/dirlab_elastix_result.md"
     },
     {
+      "id": "radius-width-matched-coverage",
+      "question": "At the same 90% coverage, is the disagreement radius narrower than a constant and than Ruggieri et al.'s error bar?",
+      "status": "shown",
+      "answer": "Yes, on re-used lung cases. Scaled so 90% of landmark errors fall inside, the disagreement radius was 0.64 of a constant's width and 0.70 of Ruggieri et al.'s on 29 Lung-DIR-QA cases (median 9.7 mm against 15.3 and 14.3 mm). On 5 POPI cases the order differed.",
+      "measure": "median over cases of the width ratio at matched 90% coverage, disagreement over constant",
+      "value": {
+        "from": "results/radius_width/lung.json#/ldq/comparisons/W1_spread_vs_constant/width_ratio",
+        "shown": 0.64,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/radius_width/lung.json#/ldq/comparisons/W1_spread_vs_constant/width_ratio_ci95/0",
+          "shown": 0.48,
+          "digits": 2
+        },
+        "high": {
+          "from": "results/radius_width/lung.json#/ldq/comparisons/W1_spread_vs_constant/width_ratio_ci95/1",
+          "shown": 0.78,
+          "digits": 2
+        },
+        "method": "case bootstrap, 10,000 resamples, scale refitted in each"
+      },
+      "evidence": {
+        "level": 3,
+        "data": "Lung-DIR-QA, 29 cases and 36,941 landmarks examined in earlier tests; stored errors and error bars only; plan fixed before computing",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Scale fitted on the same cases; a cross-fitted check gave the same order but over-covered (93 to 94%)",
+        "Radii are wide (about 10 to 15 mm) because errors have long tails with this registration",
+        "On 5 well-registered POPI cases the order differed (disagreement 3.7 mm against constant 3.4)",
+        "Abdomen and liver not tested yet: held back until the abdomen registration study reports"
+      ],
+      "details": "docs/radius_width_result.md"
+    },
+    {
       "id": "copdgene-combined-ranker",
       "question": "Does combining disagreement with the round-trip check rank error better than the round-trip check alone?",
       "status": "shown",
@@ -548,9 +665,128 @@
         "No better than disagreement alone (difference -0.002, -0.12 to 0.11)",
         "Sign test p = 0.11 (8 of 10 cases); the pre-set test was the bootstrap interval",
         "Poor registration: mean error 11.5 mm, from 23.4 mm before registration",
-        "Ten cases from one centre"
+        "Ten cases from one centre",
+        "Did not repeat on a second fresh set: on 15 Lung250M-4B pairs the gain over the round-trip check was +0.031 (-0.008 to 0.051), not shown"
       ],
       "details": "docs/combined_ranker_result.md"
+    },
+    {
+      "id": "lung250-combined-ranker",
+      "question": "On a second fresh test, does the combined score rank landmark error better than disagreement alone?",
+      "status": "not shown",
+      "answer": "No. On 15 Lung250M-4B breath-hold pairs the combined score was not shown to rank landmark error better than disagreement alone (-0.008, -0.020 to 0.033; better in 6 of 15). It was not shown to beat the round-trip check either (+0.031, -0.008 to 0.051), so the COPDgene gain did not repeat. The registration was good (mean error 2.9 mm). Adding the round trip, which doubles the registrations, was not shown to add to disagreement alone.",
+      "measure": "median within-case difference in Spearman correlation, combined score minus disagreement",
+      "value": {
+        "from": "results/breathhold/lung250.json#/combined_minus_spread/median_difference",
+        "shown": -0.008,
+        "digits": 3
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "results/breathhold/lung250.json#/combined_minus_spread/median_difference_95/0",
+          "shown": -0.02,
+          "digits": 3
+        },
+        "high": {
+          "from": "results/breathhold/lung250.json#/combined_minus_spread/median_difference_95/1",
+          "shown": 0.033,
+          "digits": 3
+        },
+        "method": "case bootstrap, 10,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "Lung250M-4B, 15 validation pairs with manual landmarks (Falta et al. 2023); setting, weight, runner and code fixed before any test pair was registered",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Loader fixes (check scope, header spacing) were made after the landmark file was opened for the loader check and before any registration; see the protocol amendments",
+        "Two scan groups (5 inhale-exhale, 10 follow-up); per-group results are descriptive",
+        "No published uncertainty method has been run on Lung250M-4B, so there is no same-data comparator; Learn2Reg and the dataset paper rank registration accuracy only"
+      ],
+      "details": "docs/lung250_result.md"
+    },
+    {
+      "id": "bratsreg-equal-cost",
+      "question": "With the same number of network registrations, does TrueMargin rank landmark error better than the newest training-free method (Tian et al. 2026)?",
+      "answer": "Not shown. On 140 BraTS-Reg brain MRI pairs with expert landmarks, both methods got nine uniGradICON registrations per case. TrueMargin's score ranked landmark error better in 80 of 140 cases, but the interval reaches zero, so no difference is shown. With a median of 8 landmarks per pair the test had little power. The registration was useful (median case error 2.62 mm against 3.90 mm before registration).",
+      "measure": "median within-case difference in Spearman correlation, TrueMargin combined score minus the published translation ensemble, nine registrations each",
+      "value": {
+        "digits": 3,
+        "from": "results/bratsreg_equal_cost/compare.json#/readings/physical/ranking/H1/median_difference",
+        "shown": 0.057
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "method": "case bootstrap, 10,000 resamples",
+        "low": {
+          "digits": 3,
+          "from": "results/bratsreg_equal_cost/compare.json#/readings/physical/ranking/H1/median_difference_95/0",
+          "shown": 0.0
+        },
+        "high": {
+          "digits": 3,
+          "from": "results/bratsreg_equal_cost/compare.json#/readings/physical/ranking/H1/median_difference_95/1",
+          "shown": 0.143
+        }
+      },
+      "evidence": {
+        "level": 4,
+        "plan_fixed_first": true,
+        "data": "BraTS-Reg training set, 140 pre-operative and follow-up brain MRI pairs with 6 to 20 expert landmarks each (Baheti et al.); never used before by TrueMargin or uniGradICON; plan, runner and power check fixed before the archive was downloaded"
+      },
+      "status": "not shown",
+      "limits": [
+        "Low power: 8 landmarks per pair (median); the power check fixed in advance gave about a 28% chance of detecting a gain of 0.045",
+        "No established difference is not equivalence; the interval allows a gap from 0 to 0.143",
+        "Secondary, no multiplicity correction: adding the round-trip check to the published translation ensemble ranked better than the published method (+0.077, 0.019 to 0.153); this is a lead to test on new data, not a claim",
+        "One network (uniGradICON without instance optimisation), one MRI sequence (contrast-enhanced T1)",
+        "Ranking is not accuracy"
+      ],
+      "details": "docs/bratsreg_equal_cost_result.md"
+    },
+    {
+      "id": "afids-round-trip",
+      "question": "Does adding TrueMargin's round-trip check to the published translation ensemble (Tian et al. 2026) rank landmark error better on new brain MRI?",
+      "answer": "Not settled. On 72 AFIDs brain MRI subjects with 32 expert fiducials each, the fixed check of whether the network registered usefully failed: uniGradICON made errors worse on 36 of the 40 contrast-enhanced 1.5 T scans, so every verdict is descriptive. The pooled difference was +0.010, with an interval from -0.052 to 0.092. The round trip is not added as an option.",
+      "measure": "median within-subject difference in Spearman correlation, translation ensemble with the round trip minus the translation ensemble alone, nine registrations",
+      "value": {
+        "digits": 3,
+        "from": "results/afids_round_trip/compare.json#/pooled/ranking/S2/median_difference",
+        "shown": 0.01
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "method": "case bootstrap, 10,000 resamples",
+        "low": {
+          "digits": 3,
+          "from": "results/afids_round_trip/compare.json#/pooled/ranking/S2/median_difference_95/0",
+          "shown": -0.052
+        },
+        "high": {
+          "digits": 3,
+          "from": "results/afids_round_trip/compare.json#/pooled/ranking/S2/median_difference_95/1",
+          "shown": 0.092
+        }
+      },
+      "evidence": {
+        "level": 4,
+        "plan_fixed_first": true,
+        "data": "AFIDs LHSCPD (40, 1.5 T, gadolinium-enhanced) and SNSX (32, 7 T) T1w scans with expert fiducials, registered to MNI152NLin2009cAsym; never used before by TrueMargin; plan, runner and power check fixed before download"
+      },
+      "status": "unclear",
+      "limits": [
+        "Registration check failed: median subject error 18.0 mm after the network against 5.1 mm after the affine alone, all on LHSCPD (25.8 against 7.0 mm); SNSX registered (3.3 against 4.3 mm)",
+        "Cause of the LHSCPD failure not tested; likely the gadolinium contrast",
+        "SNSX alone (+0.070, 0.001 to 0.171) is a cohort read after the gate and is not evidence",
+        "One network (uniGradICON without instance optimisation)",
+        "Ranking is not accuracy"
+      ],
+      "details": "docs/afids_round_trip_result.md"
     }
   ]
 }

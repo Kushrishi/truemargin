@@ -1,0 +1,196 @@
+name: TrueMargin BraTS-Reg equal-cost study
+
+# Protocol: docs/bratsreg_equal_cost_protocol.md (frozen before any BraTS-Reg
+# file was downloaded). Started by hand only, after the protocol and this code
+# are merged. The archive is fetched from Zenodo on each runner, checked by size
+# and md5, and deleted with the runner. Only coordinate-free per-case summaries
+# are uploaded or pushed (CC BY-ND 4.0; the challenge terms forbid
+# redistribution).
+#
+# 1. qualify: case list from member names, landmark reading check from images
+#    and landmark files only. Stops the study if no reading is admissible.
+# 2. case: both arms (offset9, translation9; 18 uniGradICON calls) per case,
+#    cases split into shards.
+# 3. aggregate: frozen comparisons, results branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Number of shards (cases are dealt round-robin)"
+        required: true
+        default: "10"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truemargin-bratsreg-equal-cost-study
+  cancel-in-progress: false
+
+env:
+  ZIP_URL: https://zenodo.org/records/14642405/files/BraTSReg_Training_Data.zip?download=1
+  ZIP_BYTES: "3722386869"
+  ZIP_MD5: 3a3026d6b8de4699b22e6edf0472bdd2
+  WEIGHTS_URL: https://github.com/uncbiag/uniGradICON/releases/download/unigradicon_weights/Step_2_final.trch
+  WEIGHTS_SHA256: 1fcfa02214540915cad7b768570add2b4247c22c516d75a21e0e8258f50254a6
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - name: Free disk for the archive
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP"
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6"
+      - name: Fetch and check the archive
+        run: |
+          curl -sSfL --retry 6 --retry-delay 30 -o "$RUNNER_TEMP/brats.zip" "$ZIP_URL"
+          test "$(stat -c %s "$RUNNER_TEMP/brats.zip")" = "$ZIP_BYTES"
+          echo "$ZIP_MD5  $RUNNER_TEMP/brats.zip" | md5sum -c -
+          sha256sum "$RUNNER_TEMP/brats.zip" | tee archive.sha256
+      - name: Case list and landmark reading check (no registration)
+        run: |
+          mkdir -p qualify-out
+          python scripts/bratsreg_study.py list --zip "$RUNNER_TEMP/brats.zip" \
+            --shards "${{ inputs.shards }}" --out qualify-out/cases.json
+          cp archive.sha256 qualify-out/
+          python scripts/bratsreg_study.py qualify --zip "$RUNNER_TEMP/brats.zip" \
+            --cases qualify-out/cases.json --out qualify-out/qualify.json \
+            --workdir "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: bratsreg-qualify
+          path: qualify-out/
+          if-no-files-found: error
+          retention-days: 90
+      - id: shards
+        run: |
+          python -c "import json; n=len(json.load(open('qualify-out/cases.json'))['shards']); print('shards=' + json.dumps(list(range(n))))" >> "$GITHUB_OUTPUT"
+
+  case:
+    needs: qualify
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.qualify.outputs.shards) }}
+    steps:
+      - name: Free disk for the archive
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP"
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "unigradicon==1.0.6" "icon_registration==1.1.9" \
+            "itk==5.4.8" "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip freeze
+      - name: Download and check the pretrained weights
+        run: |
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/Step_2_final.trch" "$WEIGHTS_URL"
+          echo "$WEIGHTS_SHA256  $RUNNER_TEMP/Step_2_final.trch" | sha256sum -c -
+      - name: Re-run the study's checks (network convention included)
+        env:
+          UNIGRADICON_WEIGHTS: ${{ runner.temp }}/Step_2_final.trch
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov -W ignore tests/test_bratsreg.py tests/test_open_lung_learned.py
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: bratsreg-qualify
+          path: qualify-out
+      - name: Fetch and check the archive
+        run: |
+          curl -sSfL --retry 6 --retry-delay 30 -o "$RUNNER_TEMP/brats.zip" "$ZIP_URL"
+          test "$(stat -c %s "$RUNNER_TEMP/brats.zip")" = "$ZIP_BYTES"
+          echo "$ZIP_MD5  $RUNNER_TEMP/brats.zip" | md5sum -c -
+      - name: Both arms on this shard's cases
+        run: |
+          python scripts/bratsreg_study.py case --zip "$RUNNER_TEMP/brats.zip" \
+            --cases qualify-out/cases.json --shard "${{ matrix.shard }}" \
+            --qualify qualify-out/qualify.json \
+            --weights "$RUNNER_TEMP/Step_2_final.trch" \
+            --out case-records --workdir "$RUNNER_TEMP"
+      - name: Delete the archive
+        if: always()
+        run: rm -f "$RUNNER_TEMP/brats.zip"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: bratsreg-records-${{ matrix.shard }}
+          path: case-records/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  aggregate:
+    needs: [qualify, case]
+    if: ${{ always() && needs.qualify.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: bratsreg-qualify
+          path: results/bratsreg_equal_cost
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: bratsreg-records-*
+          path: results/bratsreg_equal_cost/records
+          merge-multiple: true
+      - name: Frozen comparisons
+        run: |
+          out=results/bratsreg_equal_cost
+          python scripts/bratsreg_compare.py "$out/records" --qualify "$out/qualify.json" \
+            --out "$out/compare.json"
+          python - <<'PY'
+          import json
+          json.dump(
+              {
+                  "workflow": "bratsreg-equal-cost-study.yml",
+                  "run_id": "${{ github.run_id }}",
+                  "run_attempt": "${{ github.run_attempt }}",
+                  "source_sha": "${{ github.sha }}",
+              },
+              open("results/bratsreg_equal_cost/RUN.json", "w"),
+              indent=2,
+          )
+          PY
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: bratsreg-summary-attempt-${{ github.run_attempt }}
+          path: results/bratsreg_equal_cost/
+          retention-days: 90
+      - name: Push summaries to a results branch
+        run: |
+          branch="bratsreg-equal-cost-results-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results/bratsreg_equal_cost
+          git commit -m "Add BraTS-Reg equal-cost summaries from run ${{ github.run_id }}"
+          git push origin "$branch"

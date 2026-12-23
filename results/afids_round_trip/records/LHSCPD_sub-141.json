@@ -1,0 +1,110 @@
+{
+  "cohort": "LHSCPD",
+  "case": "sub-141",
+  "sha256": {
+    "sub-141_run-01_T1w.nii.gz": "95012cb1248373887d7547d38c3a17f5e7a1de31cd546deb6ec68a0ec6b0d488",
+    "sub-141_space-T1w_desc-groundtruth_afids.fcsv": "65608beb95b37d710d73ed265ca38a356659933457aea7403060ca37de0888e6"
+  },
+  "members": {
+    "offset9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        27.5,
+        32.8,
+        33.2,
+        34.6,
+        34.8,
+        35.1,
+        35.2,
+        35.3,
+        35.0
+      ]
+    },
+    "translation9": {
+      "forward": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "reverse": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "seconds": [
+        31.2,
+        33.1,
+        33.4,
+        34.3,
+        35.0,
+        35.2,
+        35.4,
+        34.6,
+        34.9
+      ]
+    }
+  },
+  "status": "complete",
+  "readings": {
+    "physical": {
+      "landmarks": 32,
+      "scores": {
+        "tian9": {
+          "rho": 0.4127565982404692,
+          "landmarks_used": 32
+        },
+        "tm9": {
+          "rho": 0.3198239985200071,
+          "landmarks_used": 32
+        },
+        "tm9_spread": {
+          "rho": 0.32404692082111436,
+          "landmarks_used": 32
+        },
+        "tian9_combined": {
+          "rho": 0.3703024810158691,
+          "landmarks_used": 32
+        }
+      },
+      "mean_error_mm": {
+        "identity": 3.772385451796646,
+        "offset9": 17.8519236050129,
+        "translation9": 17.955486392411025
+      }
+    }
+  },
+  "seconds": 649.9
+}

@@ -205,7 +205,9 @@ def build_parser() -> argparse.ArgumentParser:
         "the ensemble, and report how well the ensemble spread ranks the true error.",
     )
     demo.add_argument("--figure", type=Path, help="also save a PNG figure here")
-    demo.add_argument("--seed", type=int, default=0, help="image and ensemble seed (default 0)")
+    demo.add_argument(
+        "--seed", type=int, default=0, help="seed for the synthetic image (default 0)"
+    )
     demo.add_argument("--json", action="store_true", help="print the summary as JSON")
     demo.set_defaults(func=cmd_demo)
 

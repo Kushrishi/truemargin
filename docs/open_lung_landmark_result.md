@@ -28,7 +28,7 @@ disagree.
   error falls from 15.8 mm to 7.4 mm on Lung-DIR-QA (range after 2.1 to 29.5 mm)
   and from 7.3 mm to 6.8 mm on POPI. Published lung methods reach about 1 to 2 mm
   on DIR-Lab. The ranking result is therefore about the error of a weak
-  registration; a [second, pre-registered study](open_lung_elastix_protocol.md)
+  registration; a [second, pre-specified study](open_lung_elastix_protocol.md)
   repeats it with a stronger published backbone.
 * **Calibrated radii are not useful here.** At 90% nominal, the spread-based
   radius covers 94.9% of landmarks on average but only 45.0% in the worst case,

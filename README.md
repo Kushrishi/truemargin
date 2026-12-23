@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/Kushrishi/truemargin/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/truemargin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
+[![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12%20to%203.14-blue.svg)](pyproject.toml)
 
 **When several ways of aligning two scans agree, is the alignment right?**
 
-When software aligns two medical scans (image registration), it gives no error bar. TrueMargin tests a common shortcut: run several slightly different registrations and treat the places where they disagree as the places where the alignment is probably wrong.
+Image registration software aligns two medical scans but gives no error bar. TrueMargin tests a shortcut: run several different registrations and treat places where they disagree as where the alignment is probably wrong. Research software, not for clinical use.
 
 [Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Reproduce](docs/reproduction.md)
 
@@ -24,13 +24,15 @@ When software aligns two medical scans (image registration), it gives no error b
 | With a stronger registration? | Same lung landmarks, published elastix lung settings; 29 Lung-DIR-QA and 5 POPI cases | Registration error fell (median 3.3 mm against 7.2 mm on Lung-DIR-QA; 1.4 mm against 6.8 mm on POPI), and disagreement ranked error better: median 0.61 (0.56 to 0.70), positive in all 29 Lung-DIR-QA cases. Still no established difference from inverse consistency. |
 | On landmarks placed by experts elsewhere? | DIR-Lab lung 4DCT, 9 cases (case 7 excluded in advance), 2,700 expert landmarks, elastix settings unchanged; fixed in advance, images and coordinates not published | Yes: median 0.57 (0.41 to 0.61), positive in all 9 cases. Still no better than inverse consistency (0.45; difference not established), 31 blind spots in 8 cases, and the lung-fitted 90% radius over-covers (95.6%). The learned parts showed no gain. [Result](docs/dirlab_elastix_result.md) |
 | Does combining two signals rank error better? | A score mixing disagreement and inverse consistency, weight fixed on Lung-DIR-QA, tested on DIR-Lab COPDgene ([Castillo et al. 2013](https://doi.org/10.1088/0031-9155/58/9/2861)), 10 cases, 3,000 expert landmarks; fixed in advance, images and coordinates not published | Better than inverse consistency alone: +0.088 (0.019 to 0.114), better in 8 of 10 cases (sign test p = 0.11). Not better than disagreement alone (−0.002, −0.12 to 0.11). The registration was poor on these cases (mean error 11.5 mm, from 23.4 mm). [Result](docs/combined_ranker_result.md) |
+| Does that hold on a second fresh set? | Same score, tested on Lung250M-4B ([Falta et al. 2023](https://github.com/multimodallearning/Lung250M-4B)), 15 breath-hold pairs with manual landmarks, elastix setting fixed on training pairs; fixed in advance | No. Not better than disagreement alone (−0.008, −0.020 to 0.033), and the gain over inverse consistency did not repeat (+0.031, −0.008 to 0.051). Mean error 2.9 mm. Adding the round trip, which doubles the registrations, was not shown to add to disagreement alone. [Result](docs/lung250_result.md) |
 | With an AI registration and a trained error model? | Same lung landmarks; the pretrained uniGradICON network, all 30 Lung-DIR-QA and 6 POPI cases | The network was about as accurate as elastix on Lung-DIR-QA (median 2.5 mm) and its disagreement ranked error best so far: median 0.66 (0.62 to 0.72), and better than inverse consistency (difference 0.15, 0.08 to 0.18). A random forest combining all signals, tested on held-out cases, beat both single signals with elastix (by about 0.05) but not disagreement with uniGradICON. |
 | Is it a usable error bar, scored like the newest published method? | Same lung results, scored with the metrics of [Ruggieri et al. 2026](https://doi.org/10.1088/1361-6560/aec10c); exploratory | Yes, better than a constant error bar on held-out likelihood in 19 of 21 (elastix) and 23 of 27 (uniGradICON) Lung-DIR-QA cases, with calibration error 0.97 and 0.86 mm. A constant error bar also lands in that paper's reported calibration range (1.26 and 1.31 mm), so likelihood and ranking, not calibration error alone, are what separate them. [Result](docs/open_lung_calibration_result.md) |
 | How does it rank against that error bar on the same cases? | Their error bar reimplemented from their code and run on our 98 elastix lung, POPI, abdomen and liver cases, same calibration and metric; fixed in advance | Second. On lung the two are not separable (calibration error 0.66 against 0.35 mm, difference not established), and theirs is lower on abdomen and liver. A constant error bar beats both on lung. Disagreement ranks the worse landmarks far better (0.62 against 0.21 on lung). [Result](docs/ruggieri_head_to_head_result.md) |
-| How does it rank against the newest network method? | The two transformed-input methods of Tian, Hu and Iglesias 2026 on uniGradICON, 50 members each, 30 Lung-DIR-QA cases; fixed in advance | Second of three. Their translation version ranks error a little better (+0.035, 0.027 to 0.044); their B-spline version does not, and it made the registration less accurate. [Result](docs/open_lung_equivariance_result.md) |
+| How wide is each error bar at the same coverage? | Same 29 Lung-DIR-QA cases and stored error bars, each scaled to cover 90% of landmark errors; fixed in advance; re-used data, exploratory | Disagreement needed narrower radii: 0.64 of a constant's width (0.48 to 0.78) and 0.70 of their error bar's (0.53 to 0.83), median 9.7 mm against 15.3 and 14.3. On 5 POPI cases the order differed. Abdomen and liver wait for the abdomen registration study. [Result](docs/radius_width_result.md) |
+| How does it rank against the newest network method? | The two transformed-input methods of Tian, Hu and Iglesias 2026 on uniGradICON, 50 members each, 30 Lung-DIR-QA cases; fixed in advance | Second of three. Their translation version ranks error a little better (+0.035, 0.027 to 0.044); their B-spline version does not, and it made the registration less accurate. [Result](docs/open_lung_equivariance_result.md). With 50 members each on 70 abdomen and liver cases, no difference was shown between their range and ours (+0.014, -0.007 to 0.027); as shipped, theirs still ranks better (+0.028, 0.003 to 0.042). [Result](docs/size_matched_equivariance_result.md). At equal cost (nine registrations each) on 140 BraTS-Reg brain MRI pairs with expert landmarks, no difference was shown (+0.057, 0.000 to 0.143; few landmarks per pair, so a weak test). [Result](docs/bratsreg_equal_cost_result.md) A follow-up on 72 AFIDs brain scans did not settle whether adding our round-trip check to their method helps: the network failed to register one of the two cohorts. [Result](docs/afids_round_trip_result.md) |
 | On a new body region? | Abdominal-DIR-QA (27 cases) and Liver-DIR-QA (37 cases), elastix lung settings unchanged; fixed in advance | Yes: median 0.67 (0.61 to 0.76) on abdomen, positive in 25 of 27 cases, and 0.46 (0.31 to 0.56) on liver under all three landmark readings. Again no established difference from inverse consistency. An error model trained only on lung beat disagreement on both organs (+0.05 and +0.12). The lung-fitted 90% radius covered 79% on abdomen (did not transfer) and 90% on liver. The lung settings aligned abdomen poorly (median 11.9 mm error), so these are hard cases. |
 
-Registration disagreement carries real information about where an alignment is wrong, and with the two stronger registrations it ranked error better than with the coarse first one. A round-trip check built from the same nine registrations run in each direction (18 runs in all) scored about the same in most studies; the exception was the AI registration. A single forward and reverse pair was not tested, so the round trip is not shown to be cheaper. Disagreement still misses some large errors. Its error radii also fall short in the worst cases: at a 90% target, one held-out lung case had 80% coverage with the AI registration. None of this has been tested in a clinical task.
+Registration disagreement carries real information about where an alignment is wrong, and with the two stronger registrations it ranked error better than with the coarse first one. A round-trip check built from the same nine registrations run in each direction (18 runs in all) scored about the same in most studies; the exception was the AI registration. A single forward and reverse pair (two registrations) was later tested on the same 29 Lung-DIR-QA cases, so this is development evidence, not a fresh test. It ranked its own alignment's error within a pre-set margin of 0.10 of nine-member disagreement (+0.007, -0.015 to 0.032). That alignment was less accurate (3.59 against 3.32 mm) and had more blind spots, and the pair ranked the ensemble's error worse than the averaged round trip, so it does not replace the ensemble's own check ([result](docs/round_trip_pair_result.md)). Disagreement still misses some large errors. Its error radii also fall short in the worst cases: at a 90% target, one held-out lung case had 80% coverage with the AI registration. None of this has been tested in a clinical task.
 
 Each study's protocol was frozen before its outcome was computed. Details: [ranking](docs/hyperparameter_known_gt_result.md), [where it fails](docs/m5_informativeness_characterization.md), [error radii](docs/m6_phase_b_evaluation_result.md) and [why they are wide](docs/m6_failure_diagnostics.md), [lung landmarks](docs/open_lung_landmark_result.md), and a [post-hoc ranking analysis](docs/post_hoc_ranking_metrics.md).
 
@@ -46,19 +48,20 @@ The stronger-registration study has its own [protocol](docs/open_lung_elastix_pr
 
 ## Quick start
 
-Python 3.12, from a clone of this repository:
+One command, on Python 3.12 to 3.14:
 
 ```bash
-python -m pip install -e ".[realdata]"
+python -m pip install "truemargin @ git+https://github.com/Kushrishi/truemargin"
 truemargin demo     # a synthetic 2-D warp with a known answer, about 2 s
-truemargin check    # re-check the saved results below, one OK or FAIL line each
 ```
 
-`truemargin demo --figure demo.png` also saves a figure; `truemargin check --json` gives machine-readable output, and `truemargin trust` checks the [trust report](trust/README.md). `python -m truemargin` works the same way. The demo shows how the pieces fit; it is not a study result.
+The demo registers a warped image with nine registration settings and reports how well the spread of the results ranks the true error, plus a calibrated 90% error radius. It shows how the pieces fit; it is not a study result. From a clone, `truemargin check` re-checks the saved results below, one OK or FAIL line each, and `truemargin trust` checks the [trust report](trust/README.md).
+
+The [user guide](docs/guide/index.md) has a Python tutorial whose output is tested, the full command line and the API reference. `mkdocs serve` shows it as a site.
 
 ## Reproduce
 
-Python 3.12. To check the saved results without downloading images or rerunning registrations:
+Python 3.12 or later. To check the saved results without downloading images or rerunning registrations:
 
 ```bash
 python scripts/verify_m6_phase_a_result.py results/m6_phase_a
@@ -88,7 +91,7 @@ Using registration disagreement as an error signal is not new. Sokooti et al. us
 | `src/truemargin/` | Registration ensemble, signals and calibration code |
 | `scripts/` | Study runners and result checkers |
 | `tests/` | Unit and integration tests |
-| `docs/` | Protocols, results and the technical report ([index](docs/README.md)) |
+| `docs/` | Protocols, results and the technical report ([index](docs/README.md)); user guide in `docs/guide/` |
 | `results/` | Saved result records with hashes |
 | `research/` | Decision log, claims and related work |
 | `.github/workflows/` | CI, plus one workflow per study run |
@@ -97,7 +100,7 @@ File names keep short study codes (`m4`, `m5`, `m6`) so existing links and check
 
 ## How I work
 
-I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. I use AI coding assistants to help write and fix code, improve the documentation and suggest ideas; the commit history shows where, I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
+I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. I use AI coding assistants to help write and fix code, improve the documentation and suggest ideas; I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
 
 ## Cite and license
 

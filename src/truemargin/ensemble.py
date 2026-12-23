@@ -166,8 +166,9 @@ def ensemble_uncertainty(
     """Estimate registration uncertainty from a deterministic perturbation ensemble.
 
     Args:
-        fixed, moving: image arrays passed to the registration unchanged except
-            for the per-member additive perturbation.
+        fixed: Fixed image array, passed to the registration unchanged except for
+            the per-member additive perturbation.
+        moving: Moving image array, perturbed the same way.
         n: number of ensemble members. The RNG is initialized once per call, so
             calls with the same inputs/settings/seed are nested: the first five
             members of ``n=20`` are exactly the same perturbations as ``n=5``.
@@ -178,8 +179,11 @@ def ensemble_uncertainty(
             relative mode. Zero is allowed to measure the registration
             repeatability floor.
         seed: base NumPy RNG seed used for member perturbations.
-        mesh_size, max_iterations, spacing, center_first: forwarded unchanged to
-            ``baseline_bspline_registration``.
+        mesh_size: Forwarded to ``baseline_bspline_registration``.
+        max_iterations: Forwarded to ``baseline_bspline_registration``.
+        spacing: Voxel spacing in (x, y, z) order, forwarded to
+            ``baseline_bspline_registration``. Pass the real spacing for real scans.
+        center_first: Forwarded to ``baseline_bspline_registration``.
 
     Returns:
         ``(u_mean, sigma)`` using the same scalar RMS-across-axes convention as

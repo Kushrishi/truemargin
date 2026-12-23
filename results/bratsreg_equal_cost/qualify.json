@@ -1,0 +1,448 @@
+{
+  "protocol": "docs/bratsreg_equal_cost_protocol.md",
+  "rule": "share on non-zero voxels >= 0.95 in both scans, pooled",
+  "counts": {
+    "voxel0": {
+      "fixed_hits": 0,
+      "moving_hits": 0,
+      "landmarks": 1252
+    },
+    "voxel1": {
+      "fixed_hits": 0,
+      "moving_hits": 0,
+      "landmarks": 1252
+    },
+    "physical": {
+      "fixed_hits": 1252,
+      "moving_hits": 1252,
+      "landmarks": 1252
+    }
+  },
+  "admissible": [
+    "physical"
+  ],
+  "primary": "physical",
+  "cases": {
+    "BraTSReg_001": {
+      "landmarks": 6
+    },
+    "BraTSReg_002": {
+      "landmarks": 6
+    },
+    "BraTSReg_003": {
+      "landmarks": 6
+    },
+    "BraTSReg_004": {
+      "landmarks": 6
+    },
+    "BraTSReg_005": {
+      "landmarks": 6
+    },
+    "BraTSReg_006": {
+      "landmarks": 6
+    },
+    "BraTSReg_007": {
+      "landmarks": 6
+    },
+    "BraTSReg_008": {
+      "landmarks": 6
+    },
+    "BraTSReg_009": {
+      "landmarks": 6
+    },
+    "BraTSReg_010": {
+      "landmarks": 6
+    },
+    "BraTSReg_011": {
+      "landmarks": 6
+    },
+    "BraTSReg_012": {
+      "landmarks": 6
+    },
+    "BraTSReg_013": {
+      "landmarks": 6
+    },
+    "BraTSReg_014": {
+      "landmarks": 6
+    },
+    "BraTSReg_015": {
+      "landmarks": 6
+    },
+    "BraTSReg_016": {
+      "landmarks": 6
+    },
+    "BraTSReg_017": {
+      "landmarks": 6
+    },
+    "BraTSReg_018": {
+      "landmarks": 6
+    },
+    "BraTSReg_019": {
+      "landmarks": 6
+    },
+    "BraTSReg_020": {
+      "landmarks": 6
+    },
+    "BraTSReg_021": {
+      "landmarks": 6
+    },
+    "BraTSReg_022": {
+      "landmarks": 6
+    },
+    "BraTSReg_023": {
+      "landmarks": 6
+    },
+    "BraTSReg_024": {
+      "landmarks": 6
+    },
+    "BraTSReg_025": {
+      "landmarks": 6
+    },
+    "BraTSReg_026": {
+      "landmarks": 6
+    },
+    "BraTSReg_027": {
+      "landmarks": 6
+    },
+    "BraTSReg_028": {
+      "landmarks": 6
+    },
+    "BraTSReg_029": {
+      "landmarks": 6
+    },
+    "BraTSReg_030": {
+      "landmarks": 6
+    },
+    "BraTSReg_031": {
+      "landmarks": 6
+    },
+    "BraTSReg_032": {
+      "landmarks": 6
+    },
+    "BraTSReg_033": {
+      "landmarks": 6
+    },
+    "BraTSReg_034": {
+      "landmarks": 6
+    },
+    "BraTSReg_035": {
+      "landmarks": 6
+    },
+    "BraTSReg_036": {
+      "landmarks": 6
+    },
+    "BraTSReg_037": {
+      "landmarks": 6
+    },
+    "BraTSReg_038": {
+      "landmarks": 6
+    },
+    "BraTSReg_039": {
+      "landmarks": 6
+    },
+    "BraTSReg_040": {
+      "landmarks": 6
+    },
+    "BraTSReg_041": {
+      "landmarks": 6
+    },
+    "BraTSReg_042": {
+      "landmarks": 6
+    },
+    "BraTSReg_043": {
+      "landmarks": 6
+    },
+    "BraTSReg_044": {
+      "landmarks": 6
+    },
+    "BraTSReg_045": {
+      "landmarks": 6
+    },
+    "BraTSReg_046": {
+      "landmarks": 6
+    },
+    "BraTSReg_047": {
+      "landmarks": 6
+    },
+    "BraTSReg_048": {
+      "landmarks": 6
+    },
+    "BraTSReg_049": {
+      "landmarks": 6
+    },
+    "BraTSReg_050": {
+      "landmarks": 6
+    },
+    "BraTSReg_051": {
+      "landmarks": 10
+    },
+    "BraTSReg_052": {
+      "landmarks": 11
+    },
+    "BraTSReg_053": {
+      "landmarks": 10
+    },
+    "BraTSReg_054": {
+      "landmarks": 11
+    },
+    "BraTSReg_055": {
+      "landmarks": 10
+    },
+    "BraTSReg_056": {
+      "landmarks": 15
+    },
+    "BraTSReg_057": {
+      "landmarks": 10
+    },
+    "BraTSReg_058": {
+      "landmarks": 10
+    },
+    "BraTSReg_059": {
+      "landmarks": 16
+    },
+    "BraTSReg_060": {
+      "landmarks": 10
+    },
+    "BraTSReg_061": {
+      "landmarks": 11
+    },
+    "BraTSReg_062": {
+      "landmarks": 10
+    },
+    "BraTSReg_063": {
+      "landmarks": 11
+    },
+    "BraTSReg_064": {
+      "landmarks": 10
+    },
+    "BraTSReg_065": {
+      "landmarks": 10
+    },
+    "BraTSReg_066": {
+      "landmarks": 10
+    },
+    "BraTSReg_067": {
+      "landmarks": 10
+    },
+    "BraTSReg_068": {
+      "landmarks": 10
+    },
+    "BraTSReg_069": {
+      "landmarks": 10
+    },
+    "BraTSReg_070": {
+      "landmarks": 10
+    },
+    "BraTSReg_071": {
+      "landmarks": 20
+    },
+    "BraTSReg_072": {
+      "landmarks": 11
+    },
+    "BraTSReg_073": {
+      "landmarks": 11
+    },
+    "BraTSReg_074": {
+      "landmarks": 10
+    },
+    "BraTSReg_075": {
+      "landmarks": 20
+    },
+    "BraTSReg_076": {
+      "landmarks": 18
+    },
+    "BraTSReg_077": {
+      "landmarks": 19
+    },
+    "BraTSReg_078": {
+      "landmarks": 9
+    },
+    "BraTSReg_079": {
+      "landmarks": 17
+    },
+    "BraTSReg_080": {
+      "landmarks": 17
+    },
+    "BraTSReg_081": {
+      "landmarks": 18
+    },
+    "BraTSReg_082": {
+      "landmarks": 18
+    },
+    "BraTSReg_083": {
+      "landmarks": 19
+    },
+    "BraTSReg_084": {
+      "landmarks": 10
+    },
+    "BraTSReg_085": {
+      "landmarks": 11
+    },
+    "BraTSReg_086": {
+      "landmarks": 11
+    },
+    "BraTSReg_087": {
+      "landmarks": 12
+    },
+    "BraTSReg_088": {
+      "landmarks": 20
+    },
+    "BraTSReg_089": {
+      "landmarks": 10
+    },
+    "BraTSReg_090": {
+      "landmarks": 10
+    },
+    "BraTSReg_091": {
+      "landmarks": 8
+    },
+    "BraTSReg_092": {
+      "landmarks": 17
+    },
+    "BraTSReg_093": {
+      "landmarks": 8
+    },
+    "BraTSReg_094": {
+      "landmarks": 7
+    },
+    "BraTSReg_095": {
+      "landmarks": 10
+    },
+    "BraTSReg_096": {
+      "landmarks": 8
+    },
+    "BraTSReg_097": {
+      "landmarks": 10
+    },
+    "BraTSReg_098": {
+      "landmarks": 8
+    },
+    "BraTSReg_099": {
+      "landmarks": 10
+    },
+    "BraTSReg_100": {
+      "landmarks": 6
+    },
+    "BraTSReg_101": {
+      "landmarks": 8
+    },
+    "BraTSReg_102": {
+      "landmarks": 9
+    },
+    "BraTSReg_103": {
+      "landmarks": 10
+    },
+    "BraTSReg_104": {
+      "landmarks": 9
+    },
+    "BraTSReg_105": {
+      "landmarks": 10
+    },
+    "BraTSReg_106": {
+      "landmarks": 10
+    },
+    "BraTSReg_107": {
+      "landmarks": 10
+    },
+    "BraTSReg_108": {
+      "landmarks": 10
+    },
+    "BraTSReg_109": {
+      "landmarks": 10
+    },
+    "BraTSReg_110": {
+      "landmarks": 10
+    },
+    "BraTSReg_111": {
+      "landmarks": 10
+    },
+    "BraTSReg_112": {
+      "landmarks": 10
+    },
+    "BraTSReg_113": {
+      "landmarks": 10
+    },
+    "BraTSReg_114": {
+      "landmarks": 10
+    },
+    "BraTSReg_115": {
+      "landmarks": 10
+    },
+    "BraTSReg_116": {
+      "landmarks": 10
+    },
+    "BraTSReg_117": {
+      "landmarks": 10
+    },
+    "BraTSReg_118": {
+      "landmarks": 10
+    },
+    "BraTSReg_119": {
+      "landmarks": 10
+    },
+    "BraTSReg_120": {
+      "landmarks": 8
+    },
+    "BraTSReg_121": {
+      "landmarks": 8
+    },
+    "BraTSReg_122": {
+      "landmarks": 8
+    },
+    "BraTSReg_123": {
+      "landmarks": 8
+    },
+    "BraTSReg_124": {
+      "landmarks": 8
+    },
+    "BraTSReg_125": {
+      "landmarks": 8
+    },
+    "BraTSReg_126": {
+      "landmarks": 8
+    },
+    "BraTSReg_127": {
+      "landmarks": 8
+    },
+    "BraTSReg_128": {
+      "landmarks": 8
+    },
+    "BraTSReg_129": {
+      "landmarks": 8
+    },
+    "BraTSReg_130": {
+      "landmarks": 8
+    },
+    "BraTSReg_131": {
+      "landmarks": 8
+    },
+    "BraTSReg_132": {
+      "landmarks": 8
+    },
+    "BraTSReg_133": {
+      "landmarks": 8
+    },
+    "BraTSReg_134": {
+      "landmarks": 8
+    },
+    "BraTSReg_135": {
+      "landmarks": 8
+    },
+    "BraTSReg_136": {
+      "landmarks": 8
+    },
+    "BraTSReg_137": {
+      "landmarks": 8
+    },
+    "BraTSReg_138": {
+      "landmarks": 8
+    },
+    "BraTSReg_139": {
+      "landmarks": 8
+    },
+    "BraTSReg_140": {
+      "landmarks": 8
+    }
+  },
+  "excluded": {}
+}

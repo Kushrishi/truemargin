@@ -1,0 +1,170 @@
+name: TrueMargin AFIDs round-trip study
+
+# Protocol: docs/afids_round_trip_protocol.md (fixed before any AFIDs file was
+# downloaded). Started by hand only, after the protocol and this code are merged.
+# Images: OpenNeuro ds004471 (LHSCPD) and ds004470 (SNSX), CC0. Fiducials:
+# github.com/afids/afids-data, CC BY 4.0. Template: TemplateFlow
+# MNI152NLin2009cAsym 1 mm T1w. Only coordinate-free per-subject summaries are
+# uploaded or pushed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Number of shards"
+        required: true
+        default: "6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truemargin-afids-round-trip-study
+  cancel-in-progress: false
+
+env:
+  WEIGHTS_URL: https://github.com/uncbiag/uniGradICON/releases/download/unigradicon_weights/Step_2_final.trch
+  WEIGHTS_SHA256: 1fcfa02214540915cad7b768570add2b4247c22c516d75a21e0e8258f50254a6
+  TEMPLATE_URL: https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y git-annex
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "datalad==1.1.6"
+      - name: Fetch fiducial files and image names (no image content)
+        run: bash scripts/afids_fetch.sh "$RUNNER_TEMP/afids" names
+      - name: Subject list by file name only
+        run: |
+          mkdir -p afids-out
+          python scripts/afids_study.py list --fiducials "$RUNNER_TEMP/afids/afids-data" \
+            --images "$RUNNER_TEMP/afids/openneuro" --shards "${{ inputs.shards }}" \
+            --out afids-out/subjects.json
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: afids-subjects
+          path: afids-out/
+          if-no-files-found: error
+          retention-days: 90
+      - id: shards
+        run: |
+          python -c "import json; n=len(json.load(open('afids-out/subjects.json'))['shards']); print('shards=' + json.dumps(list(range(n))))" >> "$GITHUB_OUTPUT"
+
+  case:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.list.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (CPU torch)
+        run: |
+          sudo apt-get update && sudo apt-get install -y git-annex
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "unigradicon==1.0.6" "icon_registration==1.1.9" "datalad==1.1.6" \
+            "itk==5.4.8" "torch==2.15.0" "torchvision==0.29.2"
+          python -m pip freeze
+      - name: Download and check the pretrained weights
+        run: |
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/Step_2_final.trch" "$WEIGHTS_URL"
+          echo "$WEIGHTS_SHA256  $RUNNER_TEMP/Step_2_final.trch" | sha256sum -c -
+      - name: Re-run the study's checks
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov -W ignore tests/test_afids.py tests/test_bratsreg.py
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: afids-subjects
+          path: afids-out
+      - name: Fetch fiducials, images and template
+        run: |
+          bash scripts/afids_fetch.sh "$RUNNER_TEMP/afids" content
+          curl -sSfL --retry 4 -o "$RUNNER_TEMP/template_T1w.nii.gz" "$TEMPLATE_URL"
+          sha256sum "$RUNNER_TEMP/template_T1w.nii.gz"
+      - name: Both arms on this shard's subjects
+        run: |
+          python scripts/afids_study.py case --subjects afids-out/subjects.json \
+            --shard "${{ matrix.shard }}" --fiducials "$RUNNER_TEMP/afids/afids-data" \
+            --images "$RUNNER_TEMP/afids/openneuro" --template "$RUNNER_TEMP/template_T1w.nii.gz" \
+            --weights "$RUNNER_TEMP/Step_2_final.trch" --out case-records
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: afids-records-${{ matrix.shard }}
+          path: case-records/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  aggregate:
+    needs: [list, case]
+    if: ${{ always() && needs.list.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: afids-subjects
+          path: results/afids_round_trip
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: afids-records-*
+          path: results/afids_round_trip/records
+          merge-multiple: true
+      - name: Frozen comparisons
+        run: |
+          out=results/afids_round_trip
+          python scripts/afids_compare.py "$out/records" --out "$out/compare.json"
+          python - <<'PY'
+          import json
+          json.dump(
+              {
+                  "workflow": "afids-round-trip-study.yml",
+                  "run_id": "${{ github.run_id }}",
+                  "run_attempt": "${{ github.run_attempt }}",
+                  "source_sha": "${{ github.sha }}",
+              },
+              open("results/afids_round_trip/RUN.json", "w"),
+              indent=2,
+          )
+          PY
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: afids-summary-attempt-${{ github.run_attempt }}
+          path: results/afids_round_trip/
+          retention-days: 90
+      - name: Push summaries to a results branch
+        run: |
+          branch="afids-round-trip-results-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results/afids_round_trip
+          git commit -m "Add AFIDs round-trip summaries from run ${{ github.run_id }}"
+          git push origin "$branch"

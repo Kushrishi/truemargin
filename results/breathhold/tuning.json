@@ -1,0 +1,3383 @@
+{
+ "protocol": "docs/breathhold_elastix_protocol.md",
+ "data": "Lung250M-4B training pairs (CC-BY subsets), CorrField correspondences",
+ "missing_cases": [
+  "103"
+ ],
+ "selection": {
+  "chosen": "par0011+affine",
+  "median_mean_error_mm": {
+   "par0049": 6.453960892713983,
+   "par0049+mask": 7.732747284262064,
+   "par0049+affine": 6.098742089283908,
+   "par0049+affine+mask": 7.4561112197107455,
+   "par0011": 5.407132315663553,
+   "par0011+affine": 5.266580379634266
+  },
+  "tied_within_0_1_mm": [
+   "par0011+affine"
+  ],
+  "failed_cases": {
+   "par0049": 0,
+   "par0049+mask": 0,
+   "par0049+affine": 0,
+   "par0049+affine+mask": 0,
+   "par0011": 0,
+   "par0011+mask": 65,
+   "par0011+affine": 0,
+   "par0011+affine+mask": 65
+  },
+  "eligible": [
+   "par0049",
+   "par0049+mask",
+   "par0049+affine",
+   "par0049+affine+mask",
+   "par0011",
+   "par0011+affine"
+  ],
+  "cases_scored": 66,
+  "cases_total": 66
+ },
+ "by_subset": {
+  "l2r-lungct": {
+   "chosen": "par0011+affine",
+   "median_mean_error_mm": {
+    "par0049": 10.022359281213456,
+    "par0049+mask": 11.100079456799476,
+    "par0049+affine": 9.132118658421737,
+    "par0049+affine+mask": 9.76695647066522,
+    "par0011": 9.114288263447134,
+    "par0011+affine": 8.314452429863938
+   },
+   "tied_within_0_1_mm": [
+    "par0011+affine"
+   ],
+   "failed_cases": {
+    "par0049": 0,
+    "par0049+mask": 0,
+    "par0049+affine": 0,
+    "par0049+affine+mask": 0,
+    "par0011": 0,
+    "par0011+mask": 26,
+    "par0011+affine": 0,
+    "par0011+affine+mask": 26
+   },
+   "eligible": [
+    "par0049",
+    "par0049+mask",
+    "par0049+affine",
+    "par0049+affine+mask",
+    "par0011",
+    "par0011+affine"
+   ],
+   "cases_scored": 27,
+   "cases_total": 27
+  },
+  "tcia-nlst": {
+   "chosen": "par0011+affine",
+   "median_mean_error_mm": {
+    "par0049": 4.643429326661472,
+    "par0049+mask": 7.052324672766673,
+    "par0049+affine": 4.3216722801151,
+    "par0049+affine+mask": 6.81930937526379,
+    "par0011": 4.035075428326836,
+    "par0011+affine": 3.676921518556735
+   },
+   "tied_within_0_1_mm": [
+    "par0011+affine"
+   ],
+   "failed_cases": {
+    "par0049": 0,
+    "par0049+mask": 0,
+    "par0049+affine": 0,
+    "par0049+affine+mask": 0,
+    "par0011": 0,
+    "par0011+mask": 22,
+    "par0011+affine": 0,
+    "par0011+affine+mask": 22
+   },
+   "eligible": [
+    "par0049",
+    "par0049+mask",
+    "par0049+affine",
+    "par0049+affine+mask",
+    "par0011",
+    "par0011+affine"
+   ],
+   "cases_scored": 22,
+   "cases_total": 22
+  },
+  "tcia-ventilation": {
+   "chosen": "par0011",
+   "median_mean_error_mm": {
+    "par0049": 4.458811150207039,
+    "par0049+mask": 6.9685820501954465,
+    "par0049+affine": 4.2063047297656855,
+    "par0049+affine+mask": 6.907326422703082,
+    "par0011": 3.4997719868161608,
+    "par0011+affine": 3.423011465071499
+   },
+   "tied_within_0_1_mm": [
+    "par0011",
+    "par0011+affine"
+   ],
+   "failed_cases": {
+    "par0049": 0,
+    "par0049+mask": 0,
+    "par0049+affine": 0,
+    "par0049+affine+mask": 0,
+    "par0011": 0,
+    "par0011+mask": 17,
+    "par0011+affine": 0,
+    "par0011+affine+mask": 17
+   },
+   "eligible": [
+    "par0049",
+    "par0049+mask",
+    "par0049+affine",
+    "par0049+affine+mask",
+    "par0011",
+    "par0011+affine"
+   ],
+   "cases_scored": 17,
+   "cases_total": 17
+  }
+ },
+ "initial_median_mean_error_mm": 15.510380603133129,
+ "cases": [
+  {
+   "case": "012",
+   "subset": "tcia-nlst",
+   "points": 6525,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.83340820891329,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.443582208033046,
+     "median_error_mm": 2.4734728777675756,
+     "seconds": 110.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.144093720358051,
+     "median_error_mm": 6.479925587795349,
+     "seconds": 56.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.326866564563554,
+     "median_error_mm": 2.3743791244636965,
+     "seconds": 105.8
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.217584626640537,
+     "median_error_mm": 6.510844235913109,
+     "seconds": 60.0
+    },
+    "par0011": {
+     "mean_error_mm": 3.85030758365244,
+     "median_error_mm": 2.084789199665069,
+     "seconds": 621.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x6456054f8700): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 225.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.7730334546828566,
+     "median_error_mm": 2.056473308965098,
+     "seconds": 735.2
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x6456054f8700): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 318.8
+    }
+   }
+  },
+  {
+   "case": "013",
+   "subset": "tcia-nlst",
+   "points": 5159,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.656266439388943,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.9479427364971413,
+     "median_error_mm": 1.3348742374849158,
+     "seconds": 91.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.022220901640917,
+     "median_error_mm": 3.6413864255065866,
+     "seconds": 44.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.892976077779264,
+     "median_error_mm": 1.3269411869031869,
+     "seconds": 84.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.752417319087398,
+     "median_error_mm": 3.625451338428894,
+     "seconds": 46.3
+    },
+    "par0011": {
+     "mean_error_mm": 2.635482243704432,
+     "median_error_mm": 1.247226612729564,
+     "seconds": 527.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x63e1b4b46430): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 195.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.609051422491588,
+     "median_error_mm": 1.2561693392808295,
+     "seconds": 624.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x63e1b4b46430): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 285.3
+    }
+   }
+  },
+  {
+   "case": "014",
+   "subset": "tcia-nlst",
+   "points": 7644,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 11.197261693348565,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.85998429265286,
+     "median_error_mm": 2.2768614039251163,
+     "seconds": 173.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.960555625175296,
+     "median_error_mm": 6.111383753374448,
+     "seconds": 65.4
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.825944336660241,
+     "median_error_mm": 2.2711866679685784,
+     "seconds": 166.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.70487263649354,
+     "median_error_mm": 5.9109378682519775,
+     "seconds": 67.6
+    },
+    "par0011": {
+     "mean_error_mm": 4.219843273001232,
+     "median_error_mm": 1.8636678440778152,
+     "seconds": 626.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5585d5bbf290): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 199.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.215385371133283,
+     "median_error_mm": 1.8894257175590496,
+     "seconds": 727.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5585d5bbf290): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 286.2
+    }
+   }
+  },
+  {
+   "case": "015",
+   "subset": "tcia-nlst",
+   "points": 5387,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 10.070860441186051,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 3.2532365256357774,
+     "median_error_mm": 1.6507048314411266,
+     "seconds": 106.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.586721145058754,
+     "median_error_mm": 4.363242052020686,
+     "seconds": 47.7
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.3107171776043622,
+     "median_error_mm": 1.6379026502369214,
+     "seconds": 100.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 5.699269901408147,
+     "median_error_mm": 4.484011123176605,
+     "seconds": 51.8
+    },
+    "par0011": {
+     "mean_error_mm": 2.785370145368619,
+     "median_error_mm": 1.4043527583120687,
+     "seconds": 752.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x64de613d6700): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 285.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.765469762262224,
+     "median_error_mm": 1.392740588342432,
+     "seconds": 901.7
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x64de613d6700): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 415.2
+    }
+   }
+  },
+  {
+   "case": "016",
+   "subset": "tcia-nlst",
+   "points": 10845,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.702210275121944,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 5.34945915907639,
+     "median_error_mm": 2.7729846110916934,
+     "seconds": 217.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 8.177610182204589,
+     "median_error_mm": 6.760737894386654,
+     "seconds": 84.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 5.086707567057778,
+     "median_error_mm": 2.474301822711959,
+     "seconds": 209.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.115048120460894,
+     "median_error_mm": 5.62067153085351,
+     "seconds": 86.2
+    },
+    "par0011": {
+     "mean_error_mm": 4.419989674368097,
+     "median_error_mm": 2.1566657074033597,
+     "seconds": 688.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556d872da8f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 206.6
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.303967764779458,
+     "median_error_mm": 1.9770631222961594,
+     "seconds": 786.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556d872da8f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 291.5
+    }
+   }
+  },
+  {
+   "case": "017",
+   "subset": "tcia-nlst",
+   "points": 10191,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 17.065974658333655,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.724379311885018,
+     "median_error_mm": 5.550118158225969,
+     "seconds": 167.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.38476793612229,
+     "median_error_mm": 7.601079392956387,
+     "seconds": 69.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 9.383323255119059,
+     "median_error_mm": 5.403780266398844,
+     "seconds": 162.9
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 11.101955149549427,
+     "median_error_mm": 7.96885480002261,
+     "seconds": 72.5
+    },
+    "par0011": {
+     "mean_error_mm": 7.815870778013625,
+     "median_error_mm": 4.808167405503006,
+     "seconds": 691.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55632e5d3cd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 231.0
+    },
+    "par0011+affine": {
+     "mean_error_mm": 7.534707801150575,
+     "median_error_mm": 4.465068319634538,
+     "seconds": 794.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55632e5d3cd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 320.9
+    }
+   }
+  },
+  {
+   "case": "018",
+   "subset": "tcia-nlst",
+   "points": 9335,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 26.979175169403526,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 24.386088176593944,
+     "median_error_mm": 19.811042332653457,
+     "seconds": 176.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 32.01800840118659,
+     "median_error_mm": 26.720883271860906,
+     "seconds": 74.5
+    },
+    "par0049+affine": {
+     "mean_error_mm": 22.327424858103903,
+     "median_error_mm": 17.8412228472471,
+     "seconds": 166.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 29.97630111942948,
+     "median_error_mm": 24.20557097003853,
+     "seconds": 75.7
+    },
+    "par0011": {
+     "mean_error_mm": 22.838374195698684,
+     "median_error_mm": 18.275750231924274,
+     "seconds": 631.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563604071ea0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 202.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 21.02042784421582,
+     "median_error_mm": 16.171641526709756,
+     "seconds": 740.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563604071ea0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 291.8
+    }
+   }
+  },
+  {
+   "case": "019",
+   "subset": "tcia-nlst",
+   "points": 7144,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.01026056924887,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.145834614374136,
+     "median_error_mm": 1.0642664949089284,
+     "seconds": 104.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 3.9153617635540634,
+     "median_error_mm": 3.289406877782814,
+     "seconds": 49.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.1351724247273838,
+     "median_error_mm": 1.0579030077617237,
+     "seconds": 98.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 3.860648683048432,
+     "median_error_mm": 3.2800367425229524,
+     "seconds": 51.2
+    },
+    "par0011": {
+     "mean_error_mm": 1.7467567082179332,
+     "median_error_mm": 0.8849945504501842,
+     "seconds": 620.2
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x6400ab327590): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 227.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 1.8212631322414246,
+     "median_error_mm": 0.9144642187197964,
+     "seconds": 722.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x6400ab327590): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 318.8
+    }
+   }
+  },
+  {
+   "case": "020",
+   "subset": "tcia-nlst",
+   "points": 8876,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 14.183090632655155,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.007735757471998,
+     "median_error_mm": 3.683957052706657,
+     "seconds": 167.6
+    },
+    "par0049+mask": {
+     "mean_error_mm": 12.131534084467212,
+     "median_error_mm": 7.983215707693834,
+     "seconds": 73.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 8.140488832755745,
+     "median_error_mm": 3.378748893343273,
+     "seconds": 157.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 13.518237306337511,
+     "median_error_mm": 8.849237978127961,
+     "seconds": 75.7
+    },
+    "par0011": {
+     "mean_error_mm": 6.636935718617955,
+     "median_error_mm": 2.7657194695303966,
+     "seconds": 796.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55f07b0879f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 277.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.855366776010673,
+     "median_error_mm": 2.950536481827697,
+     "seconds": 919.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55f07b0879f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 386.3
+    }
+   }
+  },
+  {
+   "case": "021",
+   "subset": "tcia-nlst",
+   "points": 6212,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 8.297065133837783,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.332634956659154,
+     "median_error_mm": 1.305996030277393,
+     "seconds": 121.3
+    },
+    "par0049+mask": {
+     "mean_error_mm": 4.159131320660854,
+     "median_error_mm": 3.285071155079569,
+     "seconds": 54.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.2824964000375116,
+     "median_error_mm": 1.2892528608816654,
+     "seconds": 116.8
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.205962376051665,
+     "median_error_mm": 3.2870177681933317,
+     "seconds": 57.9
+    },
+    "par0011": {
+     "mean_error_mm": 1.9893278412637465,
+     "median_error_mm": 1.129308597049072,
+     "seconds": 645.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x562eb3ff9e70): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 229.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 1.9954942978482788,
+     "median_error_mm": 1.1321798172315938,
+     "seconds": 754.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x562eb3ff9e70): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 320.8
+    }
+   }
+  },
+  {
+   "case": "022",
+   "subset": "tcia-nlst",
+   "points": 7884,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.93996049645702,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 5.752721751341271,
+     "median_error_mm": 2.7971858535337715,
+     "seconds": 154.6
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.291583151371225,
+     "median_error_mm": 5.452165737426405,
+     "seconds": 74.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 5.552213290204629,
+     "median_error_mm": 2.715066294394731,
+     "seconds": 147.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.3010798373037815,
+     "median_error_mm": 5.745720167784349,
+     "seconds": 77.7
+    },
+    "par0011": {
+     "mean_error_mm": 4.980286618716076,
+     "median_error_mm": 2.1959041885240715,
+     "seconds": 784.0
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561018499820): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 279.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.865945691347107,
+     "median_error_mm": 2.142750123213398,
+     "seconds": 918.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561018499820): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 391.6
+    }
+   }
+  },
+  {
+   "case": "023",
+   "subset": "tcia-nlst",
+   "points": 5753,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 6.339806935302082,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.898573686675553,
+     "median_error_mm": 1.6770909920895514,
+     "seconds": 71.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 3.9409533423889442,
+     "median_error_mm": 3.1501483861018817,
+     "seconds": 34.8
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.8548843049638957,
+     "median_error_mm": 1.6643565091542505,
+     "seconds": 66.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 3.9405394003509957,
+     "median_error_mm": 3.1331242235195815,
+     "seconds": 34.8
+    },
+    "par0011": {
+     "mean_error_mm": 2.255618153944704,
+     "median_error_mm": 1.3893220520429885,
+     "seconds": 451.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5582734820c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 170.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.186689091388138,
+     "median_error_mm": 1.4046476010432338,
+     "seconds": 534.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5582734820c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 242.6
+    }
+   }
+  },
+  {
+   "case": "024",
+   "subset": "tcia-nlst",
+   "points": 5276,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 10.15227295707541,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.0650006001124033,
+     "median_error_mm": 1.1103804352030484,
+     "seconds": 106.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 3.8291486202373917,
+     "median_error_mm": 3.3741112424605575,
+     "seconds": 41.7
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.036812094990122,
+     "median_error_mm": 1.0598527902305677,
+     "seconds": 98.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 3.81977349035572,
+     "median_error_mm": 3.4362805367546776,
+     "seconds": 43.7
+    },
+    "par0011": {
+     "mean_error_mm": 1.8322994371223,
+     "median_error_mm": 0.9779540382989833,
+     "seconds": 553.0
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5563e35c0e50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 196.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 1.7724849867412933,
+     "median_error_mm": 0.9419694017325535,
+     "seconds": 657.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5563e35c0e50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 285.6
+    }
+   }
+  },
+  {
+   "case": "025",
+   "subset": "tcia-nlst",
+   "points": 4614,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 5.613310359490815,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.9156981893052203,
+     "median_error_mm": 1.4379563268444358,
+     "seconds": 104.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 4.632741105076326,
+     "median_error_mm": 3.7411929311492726,
+     "seconds": 46.5
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.8904481058366267,
+     "median_error_mm": 1.416862204693191,
+     "seconds": 98.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.4936059200911656,
+     "median_error_mm": 3.72209826810034,
+     "seconds": 51.1
+    },
+    "par0011": {
+     "mean_error_mm": 2.5054161311393246,
+     "median_error_mm": 1.2606073556100874,
+     "seconds": 749.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5645fb09f790): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 285.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.4546512345349014,
+     "median_error_mm": 1.2076748204322367,
+     "seconds": 907.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5645fb09f790): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 415.6
+    }
+   }
+  },
+  {
+   "case": "026",
+   "subset": "tcia-nlst",
+   "points": 7042,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 13.595530200242106,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.267073645457084,
+     "median_error_mm": 2.054268244056381,
+     "seconds": 145.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.61155823394536,
+     "median_error_mm": 5.441409919676284,
+     "seconds": 59.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.316477995666647,
+     "median_error_mm": 2.034664847273703,
+     "seconds": 139.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.304738913128889,
+     "median_error_mm": 5.286842794380252,
+     "seconds": 64.3
+    },
+    "par0011": {
+     "mean_error_mm": 3.5455389355035667,
+     "median_error_mm": 1.6132330136670197,
+     "seconds": 736.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b3282e6950): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 254.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.5259779368407926,
+     "median_error_mm": 1.6031453058817262,
+     "seconds": 867.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b3282e6950): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 375.7
+    }
+   }
+  },
+  {
+   "case": "027",
+   "subset": "tcia-nlst",
+   "points": 5078,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 9.00060019912027,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 3.1366933150422063,
+     "median_error_mm": 1.5553647806293802,
+     "seconds": 105.4
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.241945988198275,
+     "median_error_mm": 4.5803511579754295,
+     "seconds": 46.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.0695468536141672,
+     "median_error_mm": 1.4971123258391659,
+     "seconds": 99.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 5.2260621036502695,
+     "median_error_mm": 4.59864680434037,
+     "seconds": 48.8
+    },
+    "par0011": {
+     "mean_error_mm": 2.6726018278320924,
+     "median_error_mm": 1.3131764374197221,
+     "seconds": 591.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5564af6f5800): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 218.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.5889637830626477,
+     "median_error_mm": 1.2967511325044287,
+     "seconds": 713.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5564af6f5800): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 318.8
+    }
+   }
+  },
+  {
+   "case": "028",
+   "subset": "tcia-nlst",
+   "points": 9671,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 22.19893903691997,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 5.886997762562716,
+     "median_error_mm": 2.2656461325354216,
+     "seconds": 186.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.7926730215542515,
+     "median_error_mm": 6.002638389658046,
+     "seconds": 78.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.124468623319159,
+     "median_error_mm": 1.594526323944955,
+     "seconds": 177.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.387522660886332,
+     "median_error_mm": 4.983600047704872,
+     "seconds": 78.6
+    },
+    "par0011": {
+     "mean_error_mm": 5.031228756712339,
+     "median_error_mm": 1.8054910674977205,
+     "seconds": 646.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563fcfccf0e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 202.0
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.5717995489170598,
+     "median_error_mm": 1.3873943913542053,
+     "seconds": 739.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563fcfccf0e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 289.7
+    }
+   }
+  },
+  {
+   "case": "029",
+   "subset": "tcia-nlst",
+   "points": 7480,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 17.82432844761438,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 21.024524308195115,
+     "median_error_mm": 14.027219435231045,
+     "seconds": 158.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 17.652378316521773,
+     "median_error_mm": 14.269972567620115,
+     "seconds": 61.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 21.028193928803823,
+     "median_error_mm": 14.297176009449565,
+     "seconds": 151.7
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 16.26127687063208,
+     "median_error_mm": 13.141781749014346,
+     "seconds": 61.6
+    },
+    "par0011": {
+     "mean_error_mm": 19.711629893620106,
+     "median_error_mm": 12.205727917200576,
+     "seconds": 607.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55dab3d0e4f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 198.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 19.726887081780976,
+     "median_error_mm": 12.164008394216491,
+     "seconds": 706.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55dab3d0e4f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 286.9
+    }
+   }
+  },
+  {
+   "case": "030",
+   "subset": "tcia-nlst",
+   "points": 8481,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.47982270617181,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 21.631549415546345,
+     "median_error_mm": 12.905660780563847,
+     "seconds": 159.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 21.152026474423817,
+     "median_error_mm": 17.435083967569025,
+     "seconds": 72.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 22.286138436406628,
+     "median_error_mm": 14.010149479541369,
+     "seconds": 152.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 20.564853604597264,
+     "median_error_mm": 17.018718375249588,
+     "seconds": 76.3
+    },
+    "par0011": {
+     "mean_error_mm": 20.306595269050575,
+     "median_error_mm": 12.065933618401763,
+     "seconds": 782.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55ba21c2d330): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 278.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 20.962372673878633,
+     "median_error_mm": 12.68896688543441,
+     "seconds": 901.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55ba21c2d330): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 382.5
+    }
+   }
+  },
+  {
+   "case": "031",
+   "subset": "tcia-nlst",
+   "points": 9749,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.752195988054671,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.843276445289898,
+     "median_error_mm": 2.6685456024070002,
+     "seconds": 137.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 8.658505974398073,
+     "median_error_mm": 7.084650364247992,
+     "seconds": 60.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.400578879584476,
+     "median_error_mm": 2.4498631002721534,
+     "seconds": 132.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.456940275778339,
+     "median_error_mm": 6.452370545342505,
+     "seconds": 61.6
+    },
+    "par0011": {
+     "mean_error_mm": 4.339280648869606,
+     "median_error_mm": 2.481841722954109,
+     "seconds": 511.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5577c8db08c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 165.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.9653947707854065,
+     "median_error_mm": 2.302614204699285,
+     "seconds": 595.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5577c8db08c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 236.4
+    }
+   }
+  },
+  {
+   "case": "032",
+   "subset": "tcia-nlst",
+   "points": 11209,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.637862617396847,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 6.249124155760189,
+     "median_error_mm": 3.7842080543946577,
+     "seconds": 206.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 8.198428667207184,
+     "median_error_mm": 6.537555774514371,
+     "seconds": 82.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 5.464795613432575,
+     "median_error_mm": 3.123754389977418,
+     "seconds": 196.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 8.190106829475505,
+     "median_error_mm": 6.6538769323998075,
+     "seconds": 85.3
+    },
+    "par0011": {
+     "mean_error_mm": 5.136480050192407,
+     "median_error_mm": 2.8911292598252167,
+     "seconds": 837.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55e486f1f180): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 275.1
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.639728432550956,
+     "median_error_mm": 2.5562119335974414,
+     "seconds": 964.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55e486f1f180): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 382.5
+    }
+   }
+  },
+  {
+   "case": "033",
+   "subset": "tcia-nlst",
+   "points": 8276,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.122706871814604,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.073108576242613,
+     "median_error_mm": 2.215270836933441,
+     "seconds": 162.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.933903237584016,
+     "median_error_mm": 5.725748268451368,
+     "seconds": 71.4
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.0569275985244655,
+     "median_error_mm": 2.107877897259848,
+     "seconds": 153.5
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.93374611403404,
+     "median_error_mm": 5.570740464384884,
+     "seconds": 74.4
+    },
+    "par0011": {
+     "mean_error_mm": 3.6375599631998092,
+     "median_error_mm": 1.8845403057592822,
+     "seconds": 763.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x558541e91f70): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 271.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.5808095824306134,
+     "median_error_mm": 1.8380243928950928,
+     "seconds": 893.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x558541e91f70): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 378.3
+    }
+   }
+  },
+  {
+   "case": "057",
+   "subset": "l2r-lungct",
+   "points": 5488,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 13.976440239023798,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.042650400250087,
+     "median_error_mm": 1.80994975940481,
+     "seconds": 67.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.479942394022902,
+     "median_error_mm": 5.491480426223166,
+     "seconds": 29.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.7845674293822955,
+     "median_error_mm": 1.6514514340155593,
+     "seconds": 61.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.3188165659400335,
+     "median_error_mm": 5.284003777273114,
+     "seconds": 32.4
+    },
+    "par0011": {
+     "mean_error_mm": 3.3795724889694667,
+     "median_error_mm": 1.490235834902284,
+     "seconds": 440.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561a32e7f4a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 165.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.1974005389158857,
+     "median_error_mm": 1.4523551882225474,
+     "seconds": 528.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561a32e7f4a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 242.2
+    }
+   }
+  },
+  {
+   "case": "058",
+   "subset": "l2r-lungct",
+   "points": 8408,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 18.863833481823104,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 12.48568003247016,
+     "median_error_mm": 11.550114648147783,
+     "seconds": 178.3
+    },
+    "par0049+mask": {
+     "mean_error_mm": 15.581733255559781,
+     "median_error_mm": 14.659411977380195,
+     "seconds": 78.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 11.887383382729556,
+     "median_error_mm": 10.488316683573483,
+     "seconds": 173.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 12.855579149515904,
+     "median_error_mm": 11.688204994601975,
+     "seconds": 82.3
+    },
+    "par0011": {
+     "mean_error_mm": 11.207456132127442,
+     "median_error_mm": 9.997141715898767,
+     "seconds": 782.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56114bf48fe0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 264.1
+    },
+    "par0011+affine": {
+     "mean_error_mm": 10.434752879823472,
+     "median_error_mm": 8.724452294816967,
+     "seconds": 924.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56114bf48fe0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 380.8
+    }
+   }
+  },
+  {
+   "case": "059",
+   "subset": "l2r-lungct",
+   "points": 8239,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 22.771852215607517,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 16.353223922098028,
+     "median_error_mm": 14.551556476797545,
+     "seconds": 164.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 16.173180847966915,
+     "median_error_mm": 15.3012051098411,
+     "seconds": 75.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 14.343531007604938,
+     "median_error_mm": 12.849170172507861,
+     "seconds": 156.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 14.21904365402339,
+     "median_error_mm": 13.269659247932164,
+     "seconds": 75.7
+    },
+    "par0011": {
+     "mean_error_mm": 14.260077594206042,
+     "median_error_mm": 12.820500419195836,
+     "seconds": 748.5
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b27d1f0ab0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 260.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 13.09980299997301,
+     "median_error_mm": 11.959268478589502,
+     "seconds": 895.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b27d1f0ab0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 376.3
+    }
+   }
+  },
+  {
+   "case": "060",
+   "subset": "l2r-lungct",
+   "points": 7905,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 14.606046111775996,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 7.486073204354857,
+     "median_error_mm": 5.710848686493665,
+     "seconds": 111.6
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.634108798570466,
+     "median_error_mm": 7.104971237032636,
+     "seconds": 53.7
+    },
+    "par0049+affine": {
+     "mean_error_mm": 6.804540576930639,
+     "median_error_mm": 5.056843664940405,
+     "seconds": 105.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.83616423496356,
+     "median_error_mm": 6.718700859980464,
+     "seconds": 56.6
+    },
+    "par0011": {
+     "mean_error_mm": 6.744674739824278,
+     "median_error_mm": 4.759138480567004,
+     "seconds": 711.2
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55a0ea77c2f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 269.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 5.827588059682981,
+     "median_error_mm": 3.965158822176377,
+     "seconds": 844.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55a0ea77c2f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 378.3
+    }
+   }
+  },
+  {
+   "case": "061",
+   "subset": "l2r-lungct",
+   "points": 7023,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 16.978162131070157,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.523305522615221,
+     "median_error_mm": 6.847387722759529,
+     "seconds": 67.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.496808523643242,
+     "median_error_mm": 10.046797453352523,
+     "seconds": 30.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.639212012013863,
+     "median_error_mm": 6.326741118076519,
+     "seconds": 60.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.761949252039644,
+     "median_error_mm": 9.003650421145359,
+     "seconds": 31.1
+    },
+    "par0011": {
+     "mean_error_mm": 6.880257477588695,
+     "median_error_mm": 5.1419563170158264,
+     "seconds": 423.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d1b135e2d0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 163.0
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.20223769699712,
+     "median_error_mm": 4.646465233147751,
+     "seconds": 523.7
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d1b135e2d0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 243.4
+    }
+   }
+  },
+  {
+   "case": "062",
+   "subset": "l2r-lungct",
+   "points": 8480,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 23.84845875569672,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 12.125268563828923,
+     "median_error_mm": 11.6372631746473,
+     "seconds": 174.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 14.093894255775458,
+     "median_error_mm": 12.701489316313962,
+     "seconds": 80.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 11.938211704040144,
+     "median_error_mm": 11.305458835027714,
+     "seconds": 167.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 14.954703813627745,
+     "median_error_mm": 13.084955077229154,
+     "seconds": 81.7
+    },
+    "par0011": {
+     "mean_error_mm": 11.06651808016508,
+     "median_error_mm": 10.551603251035587,
+     "seconds": 642.5
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556a8a63d6b0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 203.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 10.54259864146032,
+     "median_error_mm": 9.91925813140443,
+     "seconds": 726.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556a8a63d6b0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 287.6
+    }
+   }
+  },
+  {
+   "case": "063",
+   "subset": "l2r-lungct",
+   "points": 4519,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.599130516909538,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.68528549262281,
+     "median_error_mm": 4.290014277554314,
+     "seconds": 91.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.10984620290316,
+     "median_error_mm": 5.162435590643661,
+     "seconds": 45.8
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.137416383029482,
+     "median_error_mm": 3.84875074606202,
+     "seconds": 85.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.906051247302159,
+     "median_error_mm": 4.828855470649731,
+     "seconds": 49.0
+    },
+    "par0011": {
+     "mean_error_mm": 6.436815760067174,
+     "median_error_mm": 3.323666149959574,
+     "seconds": 661.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56535f3da150): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 256.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.231969730733947,
+     "median_error_mm": 3.2972592200602704,
+     "seconds": 797.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56535f3da150): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 371.7
+    }
+   }
+  },
+  {
+   "case": "064",
+   "subset": "l2r-lungct",
+   "points": 7236,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 22.031314043476772,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 11.367849742598134,
+     "median_error_mm": 8.291539311691261,
+     "seconds": 101.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 11.892207825996474,
+     "median_error_mm": 10.30911142614643,
+     "seconds": 47.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 9.132118658421737,
+     "median_error_mm": 5.499879438740599,
+     "seconds": 96.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 11.931971123734218,
+     "median_error_mm": 10.474050404746894,
+     "seconds": 50.3
+    },
+    "par0011": {
+     "mean_error_mm": 9.581744567292406,
+     "median_error_mm": 6.054698322488152,
+     "seconds": 611.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5ee268880bf0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 231.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 7.982485820877739,
+     "median_error_mm": 4.273770736394727,
+     "seconds": 726.7
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5ee268880bf0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 318.6
+    }
+   }
+  },
+  {
+   "case": "065",
+   "subset": "l2r-lungct",
+   "points": 7949,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 23.506561527368977,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 12.211986390494248,
+     "median_error_mm": 8.901181979650227,
+     "seconds": 159.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 16.700937370521807,
+     "median_error_mm": 13.468033866045552,
+     "seconds": 73.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 10.339390178413637,
+     "median_error_mm": 7.427083015320055,
+     "seconds": 153.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 15.103005461696766,
+     "median_error_mm": 12.430037951311387,
+     "seconds": 74.5
+    },
+    "par0011": {
+     "mean_error_mm": 11.1373915091948,
+     "median_error_mm": 7.936030688640522,
+     "seconds": 612.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55af38c0dbd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 200.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 9.29889462182459,
+     "median_error_mm": 6.446931761662794,
+     "seconds": 729.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55af38c0dbd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 290.7
+    }
+   }
+  },
+  {
+   "case": "066",
+   "subset": "l2r-lungct",
+   "points": 5528,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 19.329144877202808,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.136187099066275,
+     "median_error_mm": 4.985076117679203,
+     "seconds": 69.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 11.100079456799476,
+     "median_error_mm": 9.002715098761083,
+     "seconds": 34.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 8.291839857393313,
+     "median_error_mm": 5.204627996797495,
+     "seconds": 61.9
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.484742747535051,
+     "median_error_mm": 7.970375157984524,
+     "seconds": 36.4
+    },
+    "par0011": {
+     "mean_error_mm": 7.047155720593926,
+     "median_error_mm": 3.888737730737967,
+     "seconds": 452.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563db26f8fd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 178.6
+    },
+    "par0011+affine": {
+     "mean_error_mm": 7.115161203822567,
+     "median_error_mm": 3.994077633967898,
+     "seconds": 546.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563db26f8fd0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 244.7
+    }
+   }
+  },
+  {
+   "case": "067",
+   "subset": "l2r-lungct",
+   "points": 5076,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 19.635441821960157,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.509477664336304,
+     "median_error_mm": 7.210543108834695,
+     "seconds": 68.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 9.730127242593417,
+     "median_error_mm": 9.111839746349556,
+     "seconds": 33.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.583138870702418,
+     "median_error_mm": 6.263239420838056,
+     "seconds": 63.5
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.098740411889798,
+     "median_error_mm": 8.50529961272155,
+     "seconds": 36.5
+    },
+    "par0011": {
+     "mean_error_mm": 7.048239582378691,
+     "median_error_mm": 5.567411463425113,
+     "seconds": 421.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5fe78ba3d170): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 162.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.192308676994621,
+     "median_error_mm": 4.666270012906068,
+     "seconds": 512.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5fe78ba3d170): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 239.8
+    }
+   }
+  },
+  {
+   "case": "068",
+   "subset": "l2r-lungct",
+   "points": 6725,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 25.57421105563897,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 10.022359281213456,
+     "median_error_mm": 6.706117204455889,
+     "seconds": 98.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 13.777350286688174,
+     "median_error_mm": 11.74280139202044,
+     "seconds": 46.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 9.623274681419453,
+     "median_error_mm": 5.80316249682721,
+     "seconds": 89.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 13.669580349765829,
+     "median_error_mm": 12.047444844691212,
+     "seconds": 50.4
+    },
+    "par0011": {
+     "mean_error_mm": 9.238087924200329,
+     "median_error_mm": 5.446816638290176,
+     "seconds": 682.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x555ef2f72300): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 267.6
+    },
+    "par0011+affine": {
+     "mean_error_mm": 9.025583278680408,
+     "median_error_mm": 5.083714250859306,
+     "seconds": 820.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x555ef2f72300): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 377.5
+    }
+   }
+  },
+  {
+   "case": "069",
+   "subset": "l2r-lungct",
+   "points": 3731,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 7.633636507124994,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 3.331349487204491,
+     "median_error_mm": 1.4371562595613245,
+     "seconds": 56.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.1714299425979044,
+     "median_error_mm": 4.797658769888403,
+     "seconds": 29.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.2704437560632105,
+     "median_error_mm": 1.3737631565939545,
+     "seconds": 50.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 5.20734705924411,
+     "median_error_mm": 4.817711452620291,
+     "seconds": 31.8
+    },
+    "par0011": {
+     "mean_error_mm": 2.68513027034948,
+     "median_error_mm": 1.4256555980690262,
+     "seconds": 537.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x57a1c4b66e50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 219.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.6349485351428625,
+     "median_error_mm": 1.429328755319102,
+     "seconds": 647.2
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x57a1c4b66e50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 312.0
+    }
+   }
+  },
+  {
+   "case": "070",
+   "subset": "l2r-lungct",
+   "points": 7776,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 24.293178058893556,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 23.89423754725029,
+     "median_error_mm": 21.848741026528238,
+     "seconds": 166.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 18.344900404970605,
+     "median_error_mm": 16.784966832661716,
+     "seconds": 72.6
+    },
+    "par0049+affine": {
+     "mean_error_mm": 22.98044943091185,
+     "median_error_mm": 20.940479618319365,
+     "seconds": 164.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 17.84087663478775,
+     "median_error_mm": 16.64274496367252,
+     "seconds": 74.0
+    },
+    "par0011": {
+     "mean_error_mm": 22.039749211259547,
+     "median_error_mm": 19.88409923696965,
+     "seconds": 639.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5586f9b9dc60): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 198.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 20.409928673302424,
+     "median_error_mm": 18.358288136546488,
+     "seconds": 721.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5586f9b9dc60): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 287.1
+    }
+   }
+  },
+  {
+   "case": "071",
+   "subset": "l2r-lungct",
+   "points": 5049,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 9.406791051726922,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.579753088173787,
+     "median_error_mm": 1.659310858723393,
+     "seconds": 66.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.198331173408343,
+     "median_error_mm": 5.4079996295530695,
+     "seconds": 31.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.407391017261014,
+     "median_error_mm": 1.515580251199608,
+     "seconds": 60.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 5.953930418524255,
+     "median_error_mm": 5.0266466555797855,
+     "seconds": 34.7
+    },
+    "par0011": {
+     "mean_error_mm": 3.7088565578458605,
+     "median_error_mm": 1.410278129894446,
+     "seconds": 561.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d1a9d01c50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 228.6
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.611038780727127,
+     "median_error_mm": 1.3982110799642993,
+     "seconds": 692.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d1a9d01c50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 324.4
+    }
+   }
+  },
+  {
+   "case": "072",
+   "subset": "l2r-lungct",
+   "points": 5590,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 24.990736188625934,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 22.75641940163791,
+     "median_error_mm": 21.295729277166377,
+     "seconds": 71.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 26.587255862611457,
+     "median_error_mm": 24.52199934281561,
+     "seconds": 37.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 19.172857030090046,
+     "median_error_mm": 15.260941154387403,
+     "seconds": 66.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 24.459730587451304,
+     "median_error_mm": 19.275788030688716,
+     "seconds": 39.8
+    },
+    "par0011": {
+     "mean_error_mm": 19.992902654844887,
+     "median_error_mm": 17.29947008321793,
+     "seconds": 569.0
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d27a81aab0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 223.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 17.585136339039217,
+     "median_error_mm": 13.569441011928378,
+     "seconds": 678.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55d27a81aab0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 314.2
+    }
+   }
+  },
+  {
+   "case": "073",
+   "subset": "l2r-lungct",
+   "points": 6806,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 26.653135903247215,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 12.596359228439487,
+     "median_error_mm": 10.503654002367716,
+     "seconds": 127.4
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.297389858053227,
+     "median_error_mm": 9.301189981369937,
+     "seconds": 57.8
+    },
+    "par0049+affine": {
+     "mean_error_mm": 11.928982014580846,
+     "median_error_mm": 9.44564135970662,
+     "seconds": 122.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.76695647066522,
+     "median_error_mm": 8.907526664414883,
+     "seconds": 60.9
+    },
+    "par0011": {
+     "mean_error_mm": 10.615774278022023,
+     "median_error_mm": 8.266487396502932,
+     "seconds": 577.2
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563ff8e38870): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 198.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 10.342568476144557,
+     "median_error_mm": 7.845061907067372,
+     "seconds": 683.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563ff8e38870): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 288.0
+    }
+   }
+  },
+  {
+   "case": "074",
+   "subset": "l2r-lungct",
+   "points": 5454,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 25.39204393812039,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 9.719169612115662,
+     "median_error_mm": 8.452467817559253,
+     "seconds": 92.4
+    },
+    "par0049+mask": {
+     "mean_error_mm": 13.280801062813422,
+     "median_error_mm": 12.37161403176491,
+     "seconds": 45.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 9.062767179802444,
+     "median_error_mm": 7.55475864858057,
+     "seconds": 83.5
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 12.971811679041299,
+     "median_error_mm": 11.94643645038036,
+     "seconds": 47.9
+    },
+    "par0011": {
+     "mean_error_mm": 8.83247778384395,
+     "median_error_mm": 7.3091221365162635,
+     "seconds": 672.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55c370a67d20): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 264.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 8.314452429863938,
+     "median_error_mm": 6.423561434754241,
+     "seconds": 808.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55c370a67d20): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 371.4
+    }
+   }
+  },
+  {
+   "case": "075",
+   "subset": "l2r-lungct",
+   "points": 8611,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 18.02775123642411,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 13.114459343967091,
+     "median_error_mm": 11.653776746506615,
+     "seconds": 147.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 14.463685988080531,
+     "median_error_mm": 13.01199618346605,
+     "seconds": 64.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 10.708988639145344,
+     "median_error_mm": 9.100478935323926,
+     "seconds": 139.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 13.224420833352768,
+     "median_error_mm": 11.897933680858158,
+     "seconds": 67.9
+    },
+    "par0011": {
+     "mean_error_mm": 10.510524117547638,
+     "median_error_mm": 8.838689117350183,
+     "seconds": 776.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x564414613db0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 279.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 8.643675524661417,
+     "median_error_mm": 6.744521336897424,
+     "seconds": 919.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x564414613db0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 391.5
+    }
+   }
+  },
+  {
+   "case": "076",
+   "subset": "l2r-lungct",
+   "points": 6596,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 26.094757762425246,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 12.573826171122256,
+     "median_error_mm": 9.994167394991372,
+     "seconds": 111.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 14.267410289275286,
+     "median_error_mm": 11.830476013109411,
+     "seconds": 60.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 10.562857432079031,
+     "median_error_mm": 8.03201861364415,
+     "seconds": 102.7
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 12.821581893356552,
+     "median_error_mm": 11.186523878288959,
+     "seconds": 65.8
+    },
+    "par0011": {
+     "mean_error_mm": 10.7422275805981,
+     "median_error_mm": 8.417453006216448,
+     "seconds": 684.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563f1b8be8a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 260.1
+    },
+    "par0011+affine": {
+     "mean_error_mm": 9.528797609091956,
+     "median_error_mm": 6.998285835299278,
+     "seconds": 799.4
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563f1b8be8a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 410.9
+    }
+   }
+  },
+  {
+   "case": "077",
+   "subset": "l2r-lungct",
+   "points": 6461,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 14.545532276126552,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 13.154207309232815,
+     "median_error_mm": 11.61242283024343,
+     "seconds": 94.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.232212039498064,
+     "median_error_mm": 8.772847982857943,
+     "seconds": 41.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 11.61103236514464,
+     "median_error_mm": 10.480050698812892,
+     "seconds": 78.8
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.558485595290495,
+     "median_error_mm": 8.003828386333987,
+     "seconds": 41.6
+    },
+    "par0011": {
+     "mean_error_mm": 11.372783173891236,
+     "median_error_mm": 9.919432052911517,
+     "seconds": 541.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x559d536254f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 200.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 9.93986098626697,
+     "median_error_mm": 8.866125552194516,
+     "seconds": 650.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x559d536254f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 290.5
+    }
+   }
+  },
+  {
+   "case": "078",
+   "subset": "l2r-lungct",
+   "points": 9426,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 26.14551338616483,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 16.816084843987134,
+     "median_error_mm": 13.614308602359326,
+     "seconds": 149.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 17.384110817142147,
+     "median_error_mm": 16.4318206098179,
+     "seconds": 75.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 16.59913073393852,
+     "median_error_mm": 13.418248022735312,
+     "seconds": 142.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 16.346880668574187,
+     "median_error_mm": 14.317733437443422,
+     "seconds": 78.1
+    },
+    "par0011": {
+     "mean_error_mm": 15.710649847069538,
+     "median_error_mm": 12.912648881739125,
+     "seconds": 770.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b90550aac0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 278.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 15.42155353690433,
+     "median_error_mm": 12.372143249014801,
+     "seconds": 907.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55b90550aac0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 388.5
+    }
+   }
+  },
+  {
+   "case": "079",
+   "subset": "l2r-lungct",
+   "points": 7151,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 21.135819233888117,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.40580974085918,
+     "median_error_mm": 6.8440295921750405,
+     "seconds": 114.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 9.959619013184767,
+     "median_error_mm": 9.001942125519891,
+     "seconds": 58.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.026855068619339,
+     "median_error_mm": 5.557585148510021,
+     "seconds": 120.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.18029088221067,
+     "median_error_mm": 8.095683763058977,
+     "seconds": 69.1
+    },
+    "par0011": {
+     "mean_error_mm": 6.929793306101412,
+     "median_error_mm": 5.018412155081329,
+     "seconds": 727.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x559ee7fb8c20): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 269.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.079054599770035,
+     "median_error_mm": 4.398982267908927,
+     "seconds": 855.7
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x559ee7fb8c20): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 375.8
+    }
+   }
+  },
+  {
+   "case": "080",
+   "subset": "l2r-lungct",
+   "points": 6704,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 19.478716614858698,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.435032816741563,
+     "median_error_mm": 5.466954871916805,
+     "seconds": 86.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 11.414793015895764,
+     "median_error_mm": 9.978929804964281,
+     "seconds": 36.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 8.057125150472611,
+     "median_error_mm": 5.371260862114955,
+     "seconds": 80.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 10.625778479838536,
+     "median_error_mm": 8.753648424147524,
+     "seconds": 40.3
+    },
+    "par0011": {
+     "mean_error_mm": 7.495384057238803,
+     "median_error_mm": 4.403186214018747,
+     "seconds": 525.2
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563c7e70e7a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 196.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 7.296952195419914,
+     "median_error_mm": 4.4059667748415,
+     "seconds": 632.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563c7e70e7a0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 285.4
+    }
+   }
+  },
+  {
+   "case": "081",
+   "subset": "l2r-lungct",
+   "points": 5086,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 21.689941380848605,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.783835370787474,
+     "median_error_mm": 1.1061987677259428,
+     "seconds": 93.4
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.378408921802234,
+     "median_error_mm": 3.9573381568484076,
+     "seconds": 50.4
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.776614441824444,
+     "median_error_mm": 1.105311361084091,
+     "seconds": 87.2
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.161183697973792,
+     "median_error_mm": 3.0889404666743716,
+     "seconds": 53.8
+    },
+    "par0011": {
+     "mean_error_mm": 2.6044024662050496,
+     "median_error_mm": 1.1689498880718157,
+     "seconds": 688.5
+    },
+    "par0011+mask": {
+     "mean_error_mm": 5.903840208889075,
+     "median_error_mm": 4.757709589739852,
+     "seconds": 614.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.555009974040579,
+     "median_error_mm": 1.1690237838109696,
+     "seconds": 818.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": 4.7216047032255135,
+     "median_error_mm": 3.8788575222145685,
+     "seconds": 738.7
+    }
+   }
+  },
+  {
+   "case": "082",
+   "subset": "l2r-lungct",
+   "points": 6368,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 17.898540791226786,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.150737882939135,
+     "median_error_mm": 5.415791662872063,
+     "seconds": 108.2
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.223346304647638,
+     "median_error_mm": 9.042868392002793,
+     "seconds": 48.4
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.407414943337384,
+     "median_error_mm": 4.600374600759761,
+     "seconds": 100.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.15024807295642,
+     "median_error_mm": 8.068121025611333,
+     "seconds": 51.7
+    },
+    "par0011": {
+     "mean_error_mm": 6.56649972283493,
+     "median_error_mm": 3.7550384457549826,
+     "seconds": 701.0
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x558cafac1180): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 267.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 5.987731740648688,
+     "median_error_mm": 3.3573428065306166,
+     "seconds": 834.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x558cafac1180): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 377.2
+    }
+   }
+  },
+  {
+   "case": "083",
+   "subset": "l2r-lungct",
+   "points": 7833,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.671787481951489,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 10.897512503113433,
+     "median_error_mm": 9.074817509779415,
+     "seconds": 129.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 10.244537736516488,
+     "median_error_mm": 9.782343750839466,
+     "seconds": 64.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 10.474045542838951,
+     "median_error_mm": 8.58488848778128,
+     "seconds": 124.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 9.702888035112077,
+     "median_error_mm": 9.260367595896215,
+     "seconds": 67.5
+    },
+    "par0011": {
+     "mean_error_mm": 9.114288263447134,
+     "median_error_mm": 7.47261243153446,
+     "seconds": 756.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55782d18b2b0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 278.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 8.75051523736096,
+     "median_error_mm": 7.0753806380386735,
+     "seconds": 883.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55782d18b2b0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 385.2
+    }
+   }
+  },
+  {
+   "case": "084",
+   "subset": "tcia-ventilation",
+   "points": 5761,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 18.785494586889683,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 5.232418647813625,
+     "median_error_mm": 4.1246488907648935,
+     "seconds": 108.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.019034372123568,
+     "median_error_mm": 5.871293962836362,
+     "seconds": 51.4
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.469415165618162,
+     "median_error_mm": 3.3352573947885955,
+     "seconds": 104.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.9586914327255105,
+     "median_error_mm": 5.910545740356102,
+     "seconds": 54.5
+    },
+    "par0011": {
+     "mean_error_mm": 3.602236264866696,
+     "median_error_mm": 2.5897012411095517,
+     "seconds": 694.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5931b8ba8ac0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 260.1
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.4424025374831513,
+     "median_error_mm": 2.488913060736224,
+     "seconds": 831.8
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5931b8ba8ac0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 368.9
+    }
+   }
+  },
+  {
+   "case": "085",
+   "subset": "tcia-ventilation",
+   "points": 6768,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 3.6874035551370428,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 0.8267459168100684,
+     "median_error_mm": 0.528159403446838,
+     "seconds": 101.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 2.283664117349441,
+     "median_error_mm": 1.5435845362560852,
+     "seconds": 47.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 0.8208386590833071,
+     "median_error_mm": 0.5361195028930528,
+     "seconds": 97.5
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 2.2659685749786935,
+     "median_error_mm": 1.5276477544591311,
+     "seconds": 53.0
+    },
+    "par0011": {
+     "mean_error_mm": 0.7487370534653942,
+     "median_error_mm": 0.514568901581696,
+     "seconds": 612.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557944fac9e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 226.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 0.7486174227182546,
+     "median_error_mm": 0.5173575495767626,
+     "seconds": 727.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557944fac9e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 317.6
+    }
+   }
+  },
+  {
+   "case": "086",
+   "subset": "tcia-ventilation",
+   "points": 7225,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 1.9415975627778368,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 0.6914650654672942,
+     "median_error_mm": 0.4463801737217942,
+     "seconds": 115.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 1.3833174944577786,
+     "median_error_mm": 0.87322569759471,
+     "seconds": 40.5
+    },
+    "par0049+affine": {
+     "mean_error_mm": 0.6806502943519407,
+     "median_error_mm": 0.44231571743719766,
+     "seconds": 111.8
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 1.3907538474877272,
+     "median_error_mm": 0.8717988341659844,
+     "seconds": 46.2
+    },
+    "par0011": {
+     "mean_error_mm": 0.6073290412106302,
+     "median_error_mm": 0.3943421731286532,
+     "seconds": 680.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5a548bf9cc30): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 249.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 0.6078799974683836,
+     "median_error_mm": 0.39437843644400794,
+     "seconds": 826.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5a548bf9cc30): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 368.0
+    }
+   }
+  },
+  {
+   "case": "087",
+   "subset": "tcia-ventilation",
+   "points": 7553,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 11.248085816608098,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 6.784328934988617,
+     "median_error_mm": 2.0030368829529355,
+     "seconds": 105.3
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.9685820501954465,
+     "median_error_mm": 5.232479526501915,
+     "seconds": 41.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 6.707906382040062,
+     "median_error_mm": 1.8699545703859677,
+     "seconds": 102.0
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.907326422703082,
+     "median_error_mm": 5.20648657689175,
+     "seconds": 44.9
+    },
+    "par0011": {
+     "mean_error_mm": 6.421113246684286,
+     "median_error_mm": 1.6872758534279004,
+     "seconds": 551.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5618b747a810): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 194.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.350984855138005,
+     "median_error_mm": 1.646695275091609,
+     "seconds": 655.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5618b747a810): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 284.5
+    }
+   }
+  },
+  {
+   "case": "088",
+   "subset": "tcia-ventilation",
+   "points": 5544,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 18.343805244313973,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 8.213146135242248,
+     "median_error_mm": 3.777418856588836,
+     "seconds": 164.9
+    },
+    "par0049+mask": {
+     "mean_error_mm": 11.558257144431728,
+     "median_error_mm": 8.65896578484036,
+     "seconds": 55.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 7.795032278943133,
+     "median_error_mm": 3.4383659679965737,
+     "seconds": 158.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 11.245251820915854,
+     "median_error_mm": 8.407261452808324,
+     "seconds": 59.1
+    },
+    "par0011": {
+     "mean_error_mm": 6.6718846830283445,
+     "median_error_mm": 2.6490783172959507,
+     "seconds": 757.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557579ae65e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 258.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 6.260835524045752,
+     "median_error_mm": 2.450834205773283,
+     "seconds": 901.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557579ae65e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 372.0
+    }
+   }
+  },
+  {
+   "case": "089",
+   "subset": "tcia-ventilation",
+   "points": 7474,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 11.666321472304217,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 6.658797629667777,
+     "median_error_mm": 2.7741581045993104,
+     "seconds": 153.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.518385256191032,
+     "median_error_mm": 6.091323685747346,
+     "seconds": 66.5
+    },
+    "par0049+affine": {
+     "mean_error_mm": 6.601049963057702,
+     "median_error_mm": 2.675312206848261,
+     "seconds": 145.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.455282163643153,
+     "median_error_mm": 5.796748611044745,
+     "seconds": 71.5
+    },
+    "par0011": {
+     "mean_error_mm": 5.653363191661926,
+     "median_error_mm": 2.0689017724147876,
+     "seconds": 787.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x62d12a7807f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 277.8
+    },
+    "par0011+affine": {
+     "mean_error_mm": 5.667215067921425,
+     "median_error_mm": 2.0367175847726884,
+     "seconds": 920.2
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x62d12a7807f0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 385.0
+    }
+   }
+  },
+  {
+   "case": "090",
+   "subset": "tcia-ventilation",
+   "points": 7203,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 7.201150811019074,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.241655540678485,
+     "median_error_mm": 0.8466285920262528,
+     "seconds": 157.6
+    },
+    "par0049+mask": {
+     "mean_error_mm": 4.993186604732278,
+     "median_error_mm": 4.1329321709986555,
+     "seconds": 64.9
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.250846677534206,
+     "median_error_mm": 0.8583538984775473,
+     "seconds": 152.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.9645180831215825,
+     "median_error_mm": 4.107433080988011,
+     "seconds": 67.7
+    },
+    "par0011": {
+     "mean_error_mm": 2.033994591179545,
+     "median_error_mm": 0.7996453439336856,
+     "seconds": 740.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557c64e73650): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 252.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.065855362206319,
+     "median_error_mm": 0.8069223950401442,
+     "seconds": 886.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557c64e73650): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 374.0
+    }
+   }
+  },
+  {
+   "case": "091",
+   "subset": "tcia-ventilation",
+   "points": 7223,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 12.865147879446239,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 5.862658093324777,
+     "median_error_mm": 1.6687414491928154,
+     "seconds": 109.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.672821546969876,
+     "median_error_mm": 5.589656547344811,
+     "seconds": 52.1
+    },
+    "par0049+affine": {
+     "mean_error_mm": 5.596434215510114,
+     "median_error_mm": 1.6113003896312965,
+     "seconds": 101.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.120601614295878,
+     "median_error_mm": 5.144657501830492,
+     "seconds": 55.4
+    },
+    "par0011": {
+     "mean_error_mm": 5.160901439665181,
+     "median_error_mm": 1.496867063745074,
+     "seconds": 704.2
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557f3362cbe0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 267.7
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.718834150250112,
+     "median_error_mm": 1.4000023657707934,
+     "seconds": 838.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557f3362cbe0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 376.3
+    }
+   }
+  },
+  {
+   "case": "092",
+   "subset": "tcia-ventilation",
+   "points": 5073,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 15.540938500094446,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 3.8670934333482663,
+     "median_error_mm": 1.6477345739451965,
+     "seconds": 91.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 4.688517584707033,
+     "median_error_mm": 3.939677734317092,
+     "seconds": 43.8
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.6221797800163755,
+     "median_error_mm": 1.5573163332098048,
+     "seconds": 84.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.795457647737569,
+     "median_error_mm": 4.060062807064887,
+     "seconds": 47.7
+    },
+    "par0011": {
+     "mean_error_mm": 3.1001341576949573,
+     "median_error_mm": 1.3950906671857684,
+     "seconds": 673.6
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561c6c68b380): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 264.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.9616964422099894,
+     "median_error_mm": 1.3921936532193053,
+     "seconds": 807.0
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x561c6c68b380): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 373.6
+    }
+   }
+  },
+  {
+   "case": "093",
+   "subset": "tcia-ventilation",
+   "points": 5466,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 22.56491156231857,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 19.853161850199925,
+     "median_error_mm": 16.488201626492035,
+     "seconds": 145.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 13.557653961563604,
+     "median_error_mm": 12.918805638367623,
+     "seconds": 67.7
+    },
+    "par0049+affine": {
+     "mean_error_mm": 18.83568044471974,
+     "median_error_mm": 16.215853995229878,
+     "seconds": 139.3
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 13.106597185890491,
+     "median_error_mm": 12.367608377400177,
+     "seconds": 72.2
+    },
+    "par0011": {
+     "mean_error_mm": 18.231872983787408,
+     "median_error_mm": 15.027603797722296,
+     "seconds": 761.5
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x555a1b627c00): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 271.9
+    },
+    "par0011+affine": {
+     "mean_error_mm": 17.503044095387214,
+     "median_error_mm": 14.587916266814013,
+     "seconds": 890.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x555a1b627c00): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 383.3
+    }
+   }
+  },
+  {
+   "case": "095",
+   "subset": "tcia-ventilation",
+   "points": 8346,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 11.644572068522306,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.7752203492277,
+     "median_error_mm": 2.509946459799245,
+     "seconds": 170.1
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.461491517355072,
+     "median_error_mm": 5.700873752852466,
+     "seconds": 73.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.716357126088661,
+     "median_error_mm": 2.4390041004760943,
+     "seconds": 164.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.695256587525197,
+     "median_error_mm": 5.828523409726605,
+     "seconds": 77.2
+    },
+    "par0011": {
+     "mean_error_mm": 4.027338156738375,
+     "median_error_mm": 1.9533588225625689,
+     "seconds": 783.7
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56304ada61c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 274.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 4.0073321939694715,
+     "median_error_mm": 1.925496230971595,
+     "seconds": 914.5
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x56304ada61c0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 382.5
+    }
+   }
+  },
+  {
+   "case": "096",
+   "subset": "tcia-ventilation",
+   "points": 6327,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 5.213301833323921,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.3198563214868653,
+     "median_error_mm": 0.9261904700743883,
+     "seconds": 102.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 4.918397798320626,
+     "median_error_mm": 4.242433696145315,
+     "seconds": 47.3
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.342461445971752,
+     "median_error_mm": 0.9237726291752538,
+     "seconds": 95.4
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.898397380437047,
+     "median_error_mm": 4.22953024174726,
+     "seconds": 50.7
+    },
+    "par0011": {
+     "mean_error_mm": 1.8472138671787273,
+     "median_error_mm": 0.7676270588278831,
+     "seconds": 695.5
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556bbbc2ab00): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 267.4
+    },
+    "par0011+affine": {
+     "mean_error_mm": 1.9588061857570314,
+     "median_error_mm": 0.8314346901381996,
+     "seconds": 828.9
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x556bbbc2ab00): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 379.1
+    }
+   }
+  },
+  {
+   "case": "098",
+   "subset": "tcia-ventilation",
+   "points": 6888,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 9.84043489355905,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 3.407472361608407,
+     "median_error_mm": 1.5211681076064645,
+     "seconds": 78.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 5.14498283044782,
+     "median_error_mm": 4.5298584447791885,
+     "seconds": 36.2
+    },
+    "par0049+affine": {
+     "mean_error_mm": 3.360150323337443,
+     "median_error_mm": 1.4173662033252112,
+     "seconds": 72.1
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 4.902551709005082,
+     "median_error_mm": 4.398325536665887,
+     "seconds": 36.6
+    },
+    "par0011": {
+     "mean_error_mm": 2.578742797766717,
+     "median_error_mm": 1.144762915583867,
+     "seconds": 447.9
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557e10bcb480): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 173.5
+    },
+    "par0011+affine": {
+     "mean_error_mm": 2.5078953957647423,
+     "median_error_mm": 1.1093301216827847,
+     "seconds": 531.7
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557e10bcb480): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 245.2
+    }
+   }
+  },
+  {
+   "case": "099",
+   "subset": "tcia-ventilation",
+   "points": 4283,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 14.886948006312489,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.458811150207039,
+     "median_error_mm": 2.8961436152470634,
+     "seconds": 54.8
+    },
+    "par0049+mask": {
+     "mean_error_mm": 6.326133071707222,
+     "median_error_mm": 5.328460656112878,
+     "seconds": 26.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.2063047297656855,
+     "median_error_mm": 2.6016380529916447,
+     "seconds": 48.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 6.3797770881316955,
+     "median_error_mm": 5.297927149585804,
+     "seconds": 28.0
+    },
+    "par0011": {
+     "mean_error_mm": 3.4997719868161608,
+     "median_error_mm": 2.1574658486821527,
+     "seconds": 406.8
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557ea316f0e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 158.0
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.423011465071499,
+     "median_error_mm": 2.138737029249533,
+     "seconds": 490.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x557ea316f0e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 226.6
+    }
+   }
+  },
+  {
+   "case": "100",
+   "subset": "tcia-ventilation",
+   "points": 4591,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 8.464584853237186,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 2.3220124456937636,
+     "median_error_mm": 0.8766720865224588,
+     "seconds": 107.7
+    },
+    "par0049+mask": {
+     "mean_error_mm": 3.4001490308718316,
+     "median_error_mm": 2.7412077934537655,
+     "seconds": 48.7
+    },
+    "par0049+affine": {
+     "mean_error_mm": 2.3795149437302054,
+     "median_error_mm": 0.867672251753977,
+     "seconds": 100.8
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 3.3357385343279295,
+     "median_error_mm": 2.8054702881266667,
+     "seconds": 52.6
+    },
+    "par0011": {
+     "mean_error_mm": 1.81963538517377,
+     "median_error_mm": 0.7990548740566473,
+     "seconds": 682.3
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563f49bd64e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 257.3
+    },
+    "par0011+affine": {
+     "mean_error_mm": 1.8362083298828926,
+     "median_error_mm": 0.798019906144218,
+     "seconds": 819.1
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x563f49bd64e0): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 372.7
+    }
+   }
+  },
+  {
+   "case": "101",
+   "subset": "tcia-ventilation",
+   "points": 7641,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 16.134144888425723,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 10.978443531202721,
+     "median_error_mm": 8.129268750288901,
+     "seconds": 172.5
+    },
+    "par0049+mask": {
+     "mean_error_mm": 9.394844770439237,
+     "median_error_mm": 8.315954741007177,
+     "seconds": 70.8
+    },
+    "par0049+affine": {
+     "mean_error_mm": 10.802423914885072,
+     "median_error_mm": 7.887431332478874,
+     "seconds": 171.2
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 8.455193327519186,
+     "median_error_mm": 7.598223531478105,
+     "seconds": 74.4
+    },
+    "par0011": {
+     "mean_error_mm": 9.77093720697761,
+     "median_error_mm": 6.873716432056515,
+     "seconds": 845.1
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55e954545b50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 290.2
+    },
+    "par0011+affine": {
+     "mean_error_mm": 9.501930762197855,
+     "median_error_mm": 6.459293260147118,
+     "seconds": 1001.3
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x55e954545b50): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 421.4
+    }
+   }
+  },
+  {
+   "case": "102",
+   "subset": "tcia-ventilation",
+   "points": 4605,
+   "points_outside_grid": 0,
+   "initial_mean_error_mm": 14.676396907281227,
+   "settings": {
+    "par0049": {
+     "mean_error_mm": 4.290730093720938,
+     "median_error_mm": 3.42734725719344,
+     "seconds": 63.0
+    },
+    "par0049+mask": {
+     "mean_error_mm": 7.352548388581469,
+     "median_error_mm": 6.089089784641394,
+     "seconds": 29.0
+    },
+    "par0049+affine": {
+     "mean_error_mm": 4.1230881539230095,
+     "median_error_mm": 3.3063341247688958,
+     "seconds": 57.6
+    },
+    "par0049+affine+mask": {
+     "mean_error_mm": 7.327629633207475,
+     "median_error_mm": 6.089131072410372,
+     "seconds": 30.7
+    },
+    "par0011": {
+     "mean_error_mm": 3.4956104321482893,
+     "median_error_mm": 2.624560863419227,
+     "seconds": 436.4
+    },
+    "par0011+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5ce746697040): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 165.6
+    },
+    "par0011+affine": {
+     "mean_error_mm": 3.365068971838199,
+     "median_error_mm": 2.5349755244786993,
+     "seconds": 522.6
+    },
+    "par0011+affine+mask": {
+     "mean_error_mm": null,
+     "failure": "RuntimeError: /work/build/cp311-abi3-linux_x86_64/_deps/elx-src/Core/Main/itkElastixRegistrationMethod.hxx:389:\nITK ERROR: ElastixRegistrationMethod(0x5ce746697040): Internal elastix error: See elastix log (use LogToConsoleOn() or LogToFileOn()).",
+     "seconds": 242.6
+    }
+   }
+  }
+ ]
+}

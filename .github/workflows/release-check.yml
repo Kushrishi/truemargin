@@ -1,0 +1,108 @@
+name: Release check
+
+# A release dry run: build the package, check its metadata, install the wheel in a
+# clean environment and run it, and build the user guide. Nothing is published.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          ls -l dist
+
+      - name: Check package metadata
+        run: twine check --strict dist/*
+
+      - name: Wheel holds the package and its type marker
+        run: |
+          python -m zipfile -l dist/*.whl > contents.txt
+          grep -q "truemargin/__init__.py" contents.txt
+          grep -q "truemargin/py.typed" contents.txt
+          grep -q "entry_points.txt" contents.txt
+
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # Hosted Apple-silicon runners often never pick a job up, so macOS runs
+        # only on the weekly schedule and when started by hand.
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
+        python-version: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: dist
+          path: dist
+
+      - name: Install the wheel in a clean environment
+        shell: bash
+        run: |
+          python -m venv clean
+          if [ -x clean/bin/python ]; then PY=clean/bin/python; else PY=clean/Scripts/python.exe; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install dist/*.whl
+
+      - name: Run it from outside the source tree
+        shell: bash
+        run: |
+          "$PY" -m truemargin --version
+          "$PY" -m truemargin demo --json > demo.json
+          "$PY" -c "import json; r = json.load(open('demo.json')); assert r['members'] == 9 and r['pixels_scored'] > 0, r"
+          "$PY" -c "import truemargin as tm; f, m, u = tm.synthetic_pair(); print(tm.__version__, f.shape)"
+          # check needs a clone: it must say so and exit 2, not crash.
+          set +e; "$PY" -m truemargin check; status=$?; set -e
+          test "$status" -eq 2
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Build the user guide (warnings fail the build)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[docs]"
+          mkdocs build --strict
