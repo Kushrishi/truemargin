@@ -91,12 +91,12 @@ a CNN predicted lung registration error, including on POPI~\cite{eppenhof2018err
 Both were evaluated on accurate registrations and we did not run them; Sokooti
 et al.\ used the same elastix parameter file, including on DIR-Lab.
 \emph{Consistency metrics in radiotherapy.} On DIR-Lab, which we also use,
-Vickress et al.~\cite{vickress2017dose} set a sphere at each landmark with radius
-from ICE, transitivity or the distance discordance metric (DDM, the scatter of
-points across several scans of one patient~\cite{saleh2014ddm}); DDM came closest
-to the true error in dose inclusion (86\% against 97\%). DDM also predicted
-thoracic 4DCT landmark error better than ICE and transitivity~\cite{juancruz2021metrics}.
-Both abstracts (full texts not read) are silent on within-case scoring.
+Vickress et al.~\cite{vickress2017dose} regressed landmark error, pooled over all
+3{,}000 landmarks, on ICE, transitivity and the distance discordance metric (the
+scatter of points through a patient's other scans~\cite{saleh2014ddm}), and used
+each fit as a sphere radius; the true dose lay in the sphere's dose range for
+86--88\% of landmarks with each signal (97\% with the true error). They did not
+score within each case or calibrate on held-out cases.
 \emph{Closed-form error bars.} Ruggieri et al.~\cite{ruggieri2026closedform}
 fit one scale to a closed-form map built from an image residual and Jacobian
 deviation, on four open CT landmark sets and four engines, including elastix and
