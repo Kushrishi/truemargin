@@ -22,12 +22,18 @@ def _module(name: str):
 check = _module("ruggieri_code_check")
 
 
-def _case(map_gap=0.0, lm_gap=0.0, rho=1.0, masks=True):
+def _case(map_gap=0.0, lm_gap=0.0, rho=1.0, masks=True, drift=0.0):
     return {
         "fixed_body_masks_identical": masks,
         "moving_body_masks_identical": True,
         "map": {"max_abs_difference_in_body": map_gap},
-        "readings": {"primary": {"max_abs_difference": lm_gap, "spearman_ours_theirs": rho}},
+        "readings": {
+            "primary": {
+                "max_abs_difference": lm_gap,
+                "spearman_ours_theirs": rho,
+                "ours_vs_original_run_max_gap": drift,
+            }
+        },
     }
 
 
@@ -38,6 +44,10 @@ def test_case_grades() -> None:
     assert check.case_grade(_case(0.5, 0.01, rho=0.995)) == "small_differences"
     assert check.case_grade(_case(0.5, 0.011)) == "material"
     assert check.case_grade(_case(0.5, 0.005, rho=0.98)) == "material"
+    assert check.case_grade(_case(drift=0.002)) == "small_differences"
+    assert check.case_grade(_case(drift=0.02)) == "material"
+    assert check.case_grade(_case(drift=None)) == "material"
+    assert check.case_grade({"their_error": "ValueError: x"}) == "their_error"
 
 
 def test_metrics() -> None:
@@ -83,14 +93,28 @@ def test_calibration_check_matches_itself() -> None:
                         np.concatenate([cases[i][arm] for i in train]),
                     )
                 )
-            lece = rs.compute_lece(tre, np.concatenate(h2h._oof(cases, arm)))
-            arms[arm] = {"fold_scalars": scalars, "lece_pooled_out_of_fold_mm": lece}
+            oof = h2h._oof(cases, arm)
+            lece = rs.compute_lece(tre, np.concatenate(oof))
+            fold_lece = [
+                rs.compute_lece(
+                    np.concatenate([cases[i]["tre"] for i in t]),
+                    np.concatenate([oof[i] for i in t]),
+                )
+                for t in folds
+            ]
+            arms[arm] = {
+                "fold_scalars": scalars,
+                "lece_pooled_out_of_fold_mm": lece,
+                "kfold_calibrate_scalars": list(scalars),
+                "kfold_calibrate_test_lece_mm": fold_lece,
+                "kfold_calibrate_test_cases": folds,
+            }
         theirs[key] = {"folds": folds, "arms": arms}
     out = check.calibration_check(theirs, only="popi/")
     assert out["blocks"]
     assert out["matches"] is True
     key = next(iter(theirs))
-    theirs[key]["arms"]["spread"]["fold_scalars"][0] += 1e-3
+    theirs[key]["arms"]["spread"]["kfold_calibrate_test_lece_mm"][0] += 1e-3
     assert check.calibration_check(theirs, only="popi/")["matches"] is False
 
 

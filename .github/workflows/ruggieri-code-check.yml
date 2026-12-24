@@ -83,7 +83,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 8  # Zenodo refused downloads to 20 parallel jobs on 24 Dec
       matrix:
         include: ${{ fromJSON(needs.matrix.outputs.cases) }}
     steps:

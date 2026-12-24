@@ -42,7 +42,8 @@ MATCH_TOLERANCE = 1e-3  # sigma_h is unitless in [0, 1]
 MATERIAL = 0.01
 MIN_SPEARMAN = 0.99
 CALIBRATION_TOLERANCE = 1e-6
-MAX_FAILED_SHARE = 0.10
+MIN_CHECKED_SHARE_OTHER = 0.90  # every Lung-DIR-QA case must be checked
+MIN_CONVENTION_PASS_LDQ = 0.90
 
 
 def _h2h() -> Any:
@@ -106,6 +107,7 @@ def inputs(cohort: str, case: str, fields: Path, record_path: Path, out: Path, w
         body_moving_ours=body_m,
         readings=np.asarray(sorted(points)),
         **{f"points|{k}": v for k, v in points.items()},
+        **{f"voxels|{k}": v / np.asarray(spacing, dtype=float) for k, v in points.items()},
         meta=json.dumps({"cohort": cohort, "case": case}),
     )
     return path
@@ -134,57 +136,75 @@ def landmark_metrics(ours: np.ndarray, theirs: np.ndarray) -> dict[str, Any]:
 def case_check(inputs_path: Path, theirs_path: Path, out: Path) -> dict[str, Any]:
     data, theirs = np.load(inputs_path), np.load(theirs_path)
     meta = json.loads(str(data["meta"]))
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{meta['cohort']}_{meta['case']}.json"
+    if "error" in theirs.files:
+        result = {**meta, "their_error": str(theirs["error"])}
+        path.write_text(json.dumps(result, sort_keys=True) + "\n", encoding="utf-8")
+        return result
     body_ours = data["body_ours"]
+    their_map = theirs["sigma"].astype(np.float64)
     result: dict[str, Any] = {
         **meta,
         "fixed_body_masks_identical": bool(np.array_equal(body_ours, theirs["body"])),
         "moving_body_masks_identical": bool(
             np.array_equal(data["body_moving_ours"], theirs["body_moving"])
         ),
-        "map": map_metrics(data["sigma_ours"], theirs["sigma"].astype(np.float64), body_ours),
+        "conventions": json.loads(str(theirs["conventions"])),
+        "map": map_metrics(data["sigma_ours"], their_map, body_ours),
         "map_their_code_on_our_masks": map_metrics(
             data["sigma_ours"], theirs["sigma_on_our_masks"].astype(np.float64), body_ours
+        ),
+        "diagnostic_their_map_clip_r_099": map_metrics(
+            their_map, theirs["sigma_clip_r_099"].astype(np.float64), body_ours
         ),
         "readings": {},
         "theirs_at_landmarks": {},
     }
     spacing = tuple(float(v) for v in data["spacing_xyz"])
+    saved_all = json.loads(
+        (ORIGINAL / "sigma_h" / f"{meta['cohort']}_{meta['case']}.json").read_text()
+    )["sigma_h"]
     for reading in [str(r) for r in data["readings"]]:
         pts = data[f"points|{reading}"]
-        ours_v = comparators.sample_scalar_physical(data["sigma_ours"], pts, spacing)
-        theirs_v = comparators.sample_scalar_physical(
-            theirs["sigma"].astype(np.float64), pts, spacing
-        )
-        result["readings"][reading] = landmark_metrics(np.asarray(ours_v), np.asarray(theirs_v))
-        result["theirs_at_landmarks"][reading] = [round(float(v), 6) for v in theirs_v]
-        saved = json.loads(
-            (ORIGINAL / "sigma_h" / f"{meta['cohort']}_{meta['case']}.json").read_text()
-        )["sigma_h"].get(reading)
-        result["readings"][reading]["ours_vs_original_run_max_gap"] = (
+        ours_v = np.asarray(comparators.sample_scalar_physical(data["sigma_ours"], pts, spacing))
+        theirs_v = np.asarray(comparators.sample_scalar_physical(their_map, pts, spacing))
+        entry = landmark_metrics(ours_v, theirs_v)
+        their_sampler = np.asarray(theirs[f"their_sampler|{reading}"], dtype=float)
+        entry["their_sampler_vs_ours_max_gap"] = float(np.max(np.abs(their_sampler - theirs_v)))
+        saved = saved_all.get(reading)
+        entry["ours_vs_original_run_max_gap"] = (
             None
             if saved is None or len(saved) != len(ours_v)
-            else float(np.max(np.abs(np.asarray(saved) - np.asarray(ours_v))))
+            else float(np.max(np.abs(np.asarray(saved) - ours_v)))
         )
-    out.mkdir(parents=True, exist_ok=True)
-    (out / f"{meta['cohort']}_{meta['case']}.json").write_text(
-        json.dumps(result, sort_keys=True) + "\n", encoding="utf-8"
-    )
+        result["readings"][reading] = entry
+        result["theirs_at_landmarks"][reading] = [round(float(v), 6) for v in theirs_v]
+    path.write_text(json.dumps(result, sort_keys=True) + "\n", encoding="utf-8")
     return result
 
 
 def case_grade(check: dict[str, Any]) -> str:
-    """matches / small_differences / material for one case (protocol, Outcomes)."""
+    """matches / small_differences / material / their_error for one case (protocol).
+
+    "Small differences" looks at the landmark values, which are what the head-to-head
+    used; the map difference is reported beside it."""
+    if "their_error" in check:
+        return "their_error"
     masks = check["fixed_body_masks_identical"] and check["moving_body_masks_identical"]
-    lm = check["readings"].values()
+    lm = list(check["readings"].values())
     worst = max([v["max_abs_difference"] for v in lm] + [0.0])
+    drift = [v.get("ours_vs_original_run_max_gap") for v in lm]
+    worst_drift = max([np.inf if d is None else d for d in drift] + [0.0])
     rhos = [v["spearman_ours_theirs"] for v in lm if v["spearman_ours_theirs"] is not None]
     if (
         masks
         and check["map"]["max_abs_difference_in_body"] <= MATCH_TOLERANCE
-        and (worst <= MATCH_TOLERANCE)
+        and worst <= MATCH_TOLERANCE
+        and worst_drift <= MATCH_TOLERANCE
     ):
         return "matches"
-    if worst <= MATERIAL and all(r >= MIN_SPEARMAN for r in rhos):
+    if worst <= MATERIAL and worst_drift <= MATERIAL and all(r >= MIN_SPEARMAN for r in rhos):
         return "small_differences"
     return "material"
 
@@ -254,15 +274,54 @@ def calibration_check(theirs: dict[str, Any], only: str | None = None) -> dict[s
                 )
             oof = h2h._oof(cases, arm)
             lece = rs.compute_lece(tre, np.concatenate(oof))
+            fold_lece = [
+                rs.compute_lece(
+                    np.concatenate([cases[i]["tre"] for i in test]),
+                    np.concatenate([oof[i] for i in test]),
+                )
+                for test in rs.kfold_splits(n)
+            ]
             t = theirs[key]["arms"][arm]
             entry[arm] = {
                 "max_scalar_gap": float(np.max(np.abs(np.subtract(scalars, t["fold_scalars"])))),
                 "lece_gap_mm": abs(lece - t["lece_pooled_out_of_fold_mm"]),
+                "mean_fold_test_lece_ours_mm": float(np.mean(fold_lece)),
             }
-            if (
-                entry[arm]["max_scalar_gap"] > CALIBRATION_TOLERANCE
-                or entry[arm]["lece_gap_mm"] > CALIBRATION_TOLERANCE
-            ):
+            gaps = [entry[arm]["max_scalar_gap"], entry[arm]["lece_gap_mm"]]
+            if "kfold_calibrate_test_lece_mm" in t:
+                ours_by_cases = {
+                    tuple(sorted(int(i) for i in test)): (c, fl)
+                    for test, c, fl in zip(rs.kfold_splits(n), scalars, fold_lece, strict=True)
+                }
+                direct = [ours_by_cases.get(tuple(tc)) for tc in t["kfold_calibrate_test_cases"]]
+                if any(d is None for d in direct):
+                    entry[arm]["kfold_calibrate_folds_identical"] = False
+                    out["matches"] = False
+                else:
+                    entry[arm]["kfold_calibrate_folds_identical"] = True
+                    entry[arm]["kfold_calibrate_max_scalar_gap"] = float(
+                        max(
+                            abs(d[0] - c)
+                            for d, c in zip(direct, t["kfold_calibrate_scalars"], strict=True)
+                        )
+                    )
+                    entry[arm]["kfold_calibrate_max_fold_lece_gap_mm"] = float(
+                        max(
+                            abs(d[1] - v)
+                            for d, v in zip(direct, t["kfold_calibrate_test_lece_mm"], strict=True)
+                        )
+                    )
+                    entry[arm]["mean_fold_test_lece_theirs_mm"] = float(
+                        np.mean(t["kfold_calibrate_test_lece_mm"])
+                    )
+                    gaps += [
+                        entry[arm]["kfold_calibrate_max_scalar_gap"],
+                        entry[arm]["kfold_calibrate_max_fold_lece_gap_mm"],
+                    ]
+            else:
+                entry[arm]["kfold_calibrate_error"] = t.get("kfold_calibrate_error")
+                out["matches"] = False
+            if max(gaps) > CALIBRATION_TOLERANCE:
                 out["matches"] = False
         if not entry["folds_identical"]:
             out["matches"] = False
@@ -281,9 +340,40 @@ def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]
         if path.exists():
             found[(cohort, case)] = json.loads(path.read_text(encoding="utf-8"))
     grades = {f"{c}_{k}": case_grade(v) for (c, k), v in found.items()}
-    failed = sorted(f"{c}_{k}" for c, k in planned if (c, k) not in found)
+    unchecked = sorted(
+        f"{c}_{k}"
+        for c, k in planned
+        if grades.get(f"{c}_{k}", "no_record") == "their_error" or (c, k) not in found
+    )
+    errors = {
+        key: found[tuple(key.split("_", 1))]["their_error"]
+        for key, g in grades.items()
+        if g == "their_error"
+    }
     calib = calibration_check(json.loads(calibration_theirs.read_text(encoding="utf-8")))
-    if len(failed) > MAX_FAILED_SHARE * len(planned):
+    coverage = {}
+    for cohort in sorted({c for c, _ in planned}):
+        total = sum(1 for c, _ in planned if c == cohort)
+        checked = sum(
+            1
+            for c, k in planned
+            if c == cohort and grades.get(f"{c}_{k}") not in (None, "their_error")
+        )
+        coverage[cohort] = {"planned": total, "checked": checked}
+    ldq_conv = [
+        found[(c, k)]["conventions"]
+        for c, k in planned
+        if c == "ldq" and grades.get(f"{c}_{k}") not in (None, "their_error")
+    ]
+    conv_pass = float(np.mean([v["check_warp_pass"] for v in ldq_conv])) if ldq_conv else 0.0
+    floors_met = coverage.get("ldq", {}).get("checked") == coverage.get("ldq", {}).get(
+        "planned"
+    ) and all(
+        v["checked"] >= MIN_CHECKED_SHARE_OTHER * v["planned"]
+        for k, v in coverage.items()
+        if k != "ldq"
+    )
+    if not floors_met or conv_pass < MIN_CONVENTION_PASS_LDQ:
         outcome = "not_established"
     elif "material" in grades.values():
         outcome = "materially_different"
@@ -295,15 +385,24 @@ def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]
         "protocol": "docs/ruggieri_code_check_protocol.md",
         "their_code": "github.com/ruruggi/dir-uncertainty v1.0.0 (796f2f6d)",
         "cases_planned": len(planned),
-        "cases_checked": len(found),
-        "cases_without_a_check": failed,
+        "cases_checked": sum(1 for g in grades.values() if g != "their_error"),
+        "cases_without_a_check": unchecked,
+        "their_code_errors": errors,
+        "coverage_by_cohort": coverage,
+        "convention_check_ldq_pass_share": conv_pass,
+        "convention_control_ldq_pass_count": sum(v["reversed_channels_pass"] for v in ldq_conv),
         "case_grades": grades,
         "largest_landmark_difference": max(
-            (v["max_abs_difference"] for f in found.values() for v in f["readings"].values()),
+            (
+                v["max_abs_difference"]
+                for f in found.values()
+                for v in f.get("readings", {}).values()
+            ),
             default=None,
         ),
         "largest_map_difference_in_body": max(
-            (f["map"]["max_abs_difference_in_body"] for f in found.values()), default=None
+            (f["map"]["max_abs_difference_in_body"] for f in found.values() if "map" in f),
+            default=None,
         ),
         "calibration": calib,
         "outcome": outcome,
@@ -316,6 +415,8 @@ def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]
         their_sigma = out / "sigma_h_their_code"
         their_sigma.mkdir(exist_ok=True)
         for (cohort, case), check in found.items():
+            if "theirs_at_landmarks" not in check:
+                continue
             original = json.loads((ORIGINAL / "sigma_h" / f"{cohort}_{case}.json").read_text())
             original["method"] = "Ruggieri et al. 2026 sigma_body_local (their code, v1.0.0)"
             original["sigma_h"] = check["theirs_at_landmarks"]

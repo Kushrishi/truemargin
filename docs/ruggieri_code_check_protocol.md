@@ -1,7 +1,9 @@
 # Does our Ruggieri sigma_h match their released code? Protocol
 
 Written on 2026-12-24, before their code has been run on any input. Frozen when
-merged. Kush approved running their released implementation on 24 Dec 2026.
+merged. Kush approved running their released implementation on 24 Dec 2026. Revised
+before freezing after an internal review
+(`truemargin/ruggieri-code-check-plan-review-2026-12-24.md` in the project files).
 
 ## Question
 
@@ -67,30 +69,57 @@ Per case:
   largest absolute difference, and the Spearman correlation between the two;
 * that our rerun reproduces the original run's stored landmark values (reported).
 
-Diagnostic, no verdict: their map computed on our body masks, to tell a mask
-difference from a map difference.
+* that our rebuild today reproduces the landmark values the original head-to-head
+  stored and used (largest gap), because a match with a drifted rebuild would verify
+  something the head-to-head never used;
+* their own landmark sampler (`predict_landmark_sigma`) on their map, against ours on
+  their map (largest gap), so their error bar at the landmarks is their code end to end;
+* their own convention check, `check_warp` in `conventions_check.py`, on the same
+  arrays: the warped moving image must leave at most 0.7 of the unwarped residual in
+  the body. Identical inputs cannot catch a convention error both sides share (axis or
+  channel order, sign, field direction); this can. Its known-bad control, the field
+  channels reversed, is run too and should fail.
+
+A case where their code raises an error is reported with the error; a crash on our
+inputs is itself a compatibility finding.
+
+Diagnostics, no verdict: their map on our body masks (mask versus map difference);
+their map with the R clip at 0.99 (see "What the code cannot settle"). A likely
+source of small differences, for information: their warp uses `grid_sample` with zero
+padding and corner alignment, which blends with zero up to one voxel outside the
+volume, while ours uses SciPy's constant mode.
 
 Calibration, once, on the arrays the original comparison used (every cohort,
 reading and regime with at least five cases, all four arms): whether the fold
 partitions are identical, the largest gap between the scalars fitted per fold by
-their `fit_c_grid` and ours, and the gap in pooled out-of-fold LECE between their
-`compute_lece` and ours.
+their `fit_c_grid` and ours, the gap in pooled out-of-fold LECE between their
+`compute_lece` and ours, and, by calling their `kfold_calibrate` itself, the gaps in
+its per-fold scalars and per-fold test LECE (its mean is what their tables report).
 
 ## Outcomes, fixed now
 
 Per case:
 
 * **matches:** both masks identical, largest map difference in the body at most
-  0.001, and largest landmark difference at most 0.001;
-* **small differences:** not a match, but every landmark difference at most 0.01 and
-  every Spearman between the two at least 0.99;
-* **material:** anything else.
+  0.001, largest landmark difference at most 0.001, and our rebuild within 0.001 of
+  the stored head-to-head values;
+* **small differences:** not a match, but every landmark difference at most 0.01, our
+  rebuild within 0.01 of the stored values, and every Spearman between the two maps'
+  landmark values at least 0.99 (readings where either is constant have no Spearman).
+  This grade looks at the landmark values, which the head-to-head used; the map
+  difference is reported beside it;
+* **material:** anything else;
+* **their error:** their code raised an error; the case counts as unchecked.
 
 Overall:
 
-* **not established:** more than 10% of the 98 cases have no check (their code fails,
-  or a job ends with no record after one unchanged rerun of failed jobs). Said in
-  those words, with the reasons.
+* **not established:** any Lung-DIR-QA case (the primary cohort) has no check, or fewer
+  than 90% of the cases of POPI, abdomen or liver have one (their code fails, or a job
+  ends with no record after one unchanged rerun of failed jobs); or their `check_warp`
+  passes on fewer than 90% of the Lung-DIR-QA cases. Said in those words, with the
+  unchecked cases named and their errors quoted. Abdomen and liver cases can fail
+  `check_warp` for honest reasons (registrations that got worse) and are reported
+  without a rule.
 * **materially different:** any case is material.
 * **small differences:** otherwise, if any case has small differences, or the
   calibration check finds a fold, scalar (above 1e-6) or LECE (above 1e-6 mm) gap.
@@ -98,9 +127,11 @@ Overall:
 
 ## What happens under each outcome
 
-* **Matches:** the paper and site may say our implementation reproduced their released
-  code (v1.0.0) on our 98 cases within 0.001. Nothing is rerun. The head-to-head
-  result stands as it is.
+* **Matches:** the paper and site may say, with N the number of cases checked and any
+  unchecked cases named: "On N of our 98 cases, our reimplementation gave the same
+  sigma_h as their released code (v1.0.0) on the same inputs, within 0.001. This does
+  not reproduce their published results, which used their own registrations and
+  grids." Nothing is rerun. The head-to-head result stands as it is.
 * **Small differences or materially different:** the original head-to-head is rerun
   with their landmark values in place of ours, using the unchanged frozen compare
   code and rules (`scripts/ruggieri_head_to_head.py compare`), for every cohort. Both
@@ -116,7 +147,14 @@ Overall:
 
 The paper is behind a paywall and was not read in full. We cannot confirm from the
 code alone that `sigma_body_local` with these defaults is exactly what produced every
-number in the published paper, only that their rebuild script uses it. Their own
+number in the published paper. Their README maps Algorithm 1 to `sigma_body_local`, and
+`q22_recompute_sigma_BL.py` calls it with its defaults (no clip of R). But that script's
+docstring says "clip R/J = 0.99/0.95", it writes `ratio_clip_percentile: 0.99` into its
+output metadata from a dictionary it never passes, the function's comment says
+`clip_r=0.99` reproduces an earlier version, and the module docstring calls
+`sigma_body_local` a "candidate, not yet approved". So whether the published tables
+used the R clip is open; the clip diagnostic above shows how much it would change the
+map. Their own
 registrations, native-resolution grids and landmarks are not used here, so this
 check says nothing about reproducing their published LECE values.
 
@@ -125,7 +163,8 @@ check says nothing about reproducing their published LECE values.
 `.github/workflows/ruggieri-code-check.yml`, started by hand from `main` after this
 protocol is merged. One job per case writes the inputs with our code, runs their
 code in a separate environment, and compares. The last job runs the calibration
-check and the summary, and commits `results/ruggieri_code_check/` to branch
-`ruggieri-code-check-results`. It never overwrites an existing summary. On pull
+check and the summary, and commits `results/ruggieri_code_check/` to a new branch
+`ruggieri-code-check-results-<run>-<attempt>`. The first run whose summary job
+completes is the result; a later run is not used to replace it. On pull
 requests, one job runs both implementations on a made-up phantom to check the code
 path (shape and finite values only, no case data).
