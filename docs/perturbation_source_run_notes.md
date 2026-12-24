@@ -19,3 +19,6 @@ changes a case, arm, setting or analysis.
   job still without a record as a lost case, under the protocol's rule. The
   original workflow's own comparison job did not run, because not all its jobs
   succeeded.
+* 2026-12-24, fill run 51582092360 (from 0ead813): the 10 missing jobs all wrote a
+  record; the aggregate job committed 87 records and `compare.json` to branch
+  `perturbation-source-study` (fe717de). No case was lost.
