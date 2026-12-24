@@ -70,3 +70,21 @@ cannot say whether an error bar finds the bad landmarks.
   width, not LECE.
 * Whether sigma_h's rho differs from the spread's by more than chance; no
   interval was set for it in advance.
+
+## Note added 24 Dec 2026, after reading the full paper
+
+The protocol calls the 10 mm limit "their convergence regime". It is not the same
+limit. Ours drops landmarks with error above 10 mm. Theirs (Section 2.2 and Table 2
+of the paper, and the per-case RMS TRE filter in their released code) drops whole
+cases whose RMS landmark error is above 10 mm and keeps every landmark of the cases it
+retains. So the primary regime here is a landmark-limited regime of our own, not
+theirs; the "all landmarks" rows are unaffected. They also repeat the five-fold split
+over 50 partitions, where this comparison uses one. The protocol and results above
+are unchanged.
+
+Their paper reports ranking only as one Spearman over the pooled landmarks of each
+dataset and engine (-0.11 to +0.34) and as a correlation between patients. It does
+not report a within-case correlation, and it states that sigma_h gives the overall
+size of the error, not which regions are unreliable. The median within-case rho
+above (0.62 against 0.21 on lung) therefore measures a property their paper does not
+claim for sigma_h. It is descriptive and should be quoted that way.
