@@ -517,7 +517,7 @@
       "id": "vs-ruggieri",
       "question": "On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?",
       "status": "not shown",
-      "answer": "No. Scored their way on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks far better (correlation 0.62 against 0.21 on lung).",
+      "answer": "No. Scored their way on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks better (correlation 0.62 against 0.21 on lung; descriptive, no test was set for ranking).",
       "measure": "difference in landmark calibration error (Smolders et al. 2023), disagreement minus Ruggieri sigma_h, landmarks with error up to 10 mm",
       "unit": "mm",
       "value": {
