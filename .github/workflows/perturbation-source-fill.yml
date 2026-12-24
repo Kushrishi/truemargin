@@ -1,0 +1,178 @@
+name: TrueMargin perturbation source study, missing jobs
+
+# Run notes: docs/perturbation_source_run_notes.md. The one allowed rerun of the
+# jobs that left no record in a perturbation-source-study run (protocol:
+# docs/perturbation_source_protocol.md). Infrastructure only: same cases, arms,
+# settings, code and comparison. Zenodo refused downloads when 20 jobs read the
+# Lung-DIR-QA archive at once, so one job fetches the needed files once, slowly,
+# and the missing jobs (at most 5 at a time) read that copy; every file is still
+# checked against the saved SHA-256. The comparison then uses the records of both
+# runs, with any job still missing counted as lost (--final). Started by hand,
+# from branch perturbation-source-study, with the first run's id.
+
+on:
+  workflow_dispatch:
+    inputs:
+      first_run:
+        description: "run id of the perturbation-source-study run"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: truemargin-perturbation-source-study
+  cancel-in-progress: false
+
+jobs:
+  missing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      jobs: ${{ steps.find.outputs.jobs }}
+      cases: ${{ steps.find.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Protocol, notes and code must be merged
+        run: |
+          git fetch -q origin main
+          git diff --exit-code origin/main HEAD -- docs/perturbation_source_protocol.md \
+            docs/perturbation_source_run_notes.md scripts/perturbation_source_case.py \
+            scripts/perturbation_source_compare.py scripts/open_lung_run_case.py \
+            .github/workflows/perturbation-source-study.yml \
+            .github/workflows/perturbation-source-fill.yml
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIRST: ${{ inputs.first_run }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FIRST" --jq .path)" = \
+            ".github/workflows/perturbation-source-study.yml"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FIRST" --jq .status)" = completed
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FIRST/artifacts?per_page=100" \
+            --jq '.artifacts[].name' > present.txt
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          s = json.load(open("results/open_lung_elastix/summary.json"))
+          cases = sorted(c for c, v in s["cohorts"]["ldq"]["primary"]["cases"].items()
+                         if v.get("status") == "complete")
+          assert len(cases) == 29, len(cases)
+          present = set(open("present.txt").read().split())
+          jobs = [{"case": c, "arm": a} for c in cases for a in ("planned", "seed_only", "offset_only")
+                  if f"perturbation-source-{c}-{a}" not in present]
+          print("jobs=" + json.dumps(jobs))
+          print("cases=" + ",".join(sorted({j["case"] for j in jobs})))
+          PY
+
+  cache:
+    needs: missing
+    if: ${{ needs.missing.outputs.cases != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+      - name: Fetch each needed file once, one at a time
+        run: python scripts/perturbation_source_case.py cache --case "${{ needs.missing.outputs.cases }}" --out ldq-cache
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ldq-cache
+          path: ldq-cache/
+          if-no-files-found: error
+          retention-days: 1
+
+  arm:
+    needs: [missing, cache]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.missing.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "remotezip==0.12.3" "itk-elastix==0.25.4" "pytest>=8,<9" "pytest-cov>=5,<6"
+      - name: Synthetic and comparison checks
+        run: pytest -q --no-cov -W ignore tests/test_open_lung_elastix.py tests/test_perturbation_source.py
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          name: ldq-cache
+          path: ldq-cache
+      - name: Nine-member forward ensemble for this arm, scored
+        env:
+          TRUEMARGIN_LDQ_CACHE: ${{ github.workspace }}/ldq-cache
+        run: |
+          python scripts/perturbation_source_case.py run --case "${{ matrix.case }}" \
+            --arm "${{ matrix.arm }}" --out arm-records --workdir "$RUNNER_TEMP/open-lung"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: perturbation-source-${{ matrix.case }}-${{ matrix.arm }}
+          path: arm-records/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  aggregate:
+    needs: [missing, arm]
+    if: ${{ always() && needs.missing.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - run: python -m pip install -c requirements-m6.txt -e .
+      - uses: actions/download-artifact@v8.0.1
+        with:
+          pattern: perturbation-source-*
+          path: arm-records
+          merge-multiple: true
+          run-id: ${{ inputs.first_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8.0.1
+        continue-on-error: true
+        with:
+          pattern: perturbation-source-*
+          path: arm-records
+          merge-multiple: true
+      - name: Frozen comparison (missing jobs count as lost)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=results/perturbation_source
+          if [ -e "$out/compare.json" ]; then echo "comparison already exists"; exit 1; fi
+          mkdir -p "$out/cases"
+          cp arm-records/*.json "$out/cases/"
+          python scripts/perturbation_source_compare.py --cases "$out/cases" \
+            --out "$out/compare.json" --final
+          printf '{\n  "workflow": "perturbation-source-study.yml + perturbation-source-fill.yml",\n  "first_run_id": "%s",\n  "fill_run_id": "%s",\n  "source_sha": "%s"\n}\n' \
+            "${{ inputs.first_run }}" "${{ github.run_id }}" "${{ github.sha }}" > "$out/RUN.json"
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/perturbation_source
+          git commit -m "Perturbation source records from runs ${{ inputs.first_run }} and ${{ github.run_id }}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

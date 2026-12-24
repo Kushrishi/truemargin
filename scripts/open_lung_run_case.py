@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
@@ -86,6 +87,12 @@ def load_popi(case: str, workdir: Path) -> dict[str, Any]:
 
 
 def _ldq_member(name: str, attempts: int = 6) -> bytes:
+    """One file of the Lung-DIR-QA archive. If ``TRUEMARGIN_LDQ_CACHE`` names a folder
+    holding the file (filled once from the same archive), it is read from there; the
+    callers compare every file's SHA-256 with the saved records."""
+    cache = os.environ.get("TRUEMARGIN_LDQ_CACHE")
+    if cache and (Path(cache) / name).is_file():
+        return (Path(cache) / name).read_bytes()
     from remotezip import RemoteZip
 
     last: Exception | None = None

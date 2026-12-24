@@ -210,3 +210,11 @@ def test_real_runner_has_the_calls_used() -> None:
     assert callable(runner.prepare_case) and callable(runner.score_case)
     source = (ROOT / "scripts" / "perturbation_source_case.py").read_text(encoding="utf-8")
     assert "runner.RUNNER" not in source
+
+
+def test_ldq_cache_is_read_when_set(tmp_path: Path, monkeypatch) -> None:
+    case = _module("perturbation_source_case")
+    runner = case._runner()
+    (tmp_path / "case1_landmarks1.txt").write_bytes(b"1 2 3\n")
+    monkeypatch.setenv("TRUEMARGIN_LDQ_CACHE", str(tmp_path))
+    assert runner._ldq_member("case1_landmarks1.txt") == b"1 2 3\n"
