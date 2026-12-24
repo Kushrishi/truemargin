@@ -18,7 +18,7 @@ Start with the [technical report](technical_report.md) for the two controlled pr
 | Does it hold on real lung landmarks? | [Result](open_lung_landmark_result.md) | [Protocol](open_lung_landmark_protocol.md) |
 | Does a stronger registration change that? | [Result](open_lung_elastix_result.md) | [Protocol](open_lung_elastix_protocol.md) |
 | With an AI registration or a trained error model? | [Result](open_lung_learned_result.md) | [Protocol](open_lung_learned_protocol.md) |
-| Can abdomen and liver be registered well enough to test this on small errors? | [Step 1 result](abdomen_good_step1_result.md): liver yes, abdomen no. [Step 2 result](abdomen_good_step2_result.md): on liver the ranking holds. [Second abdomen method](abdomen_second_family_result.md): better, not yet good | [Protocol](abdomen_good_registration_protocol.md), [second method](abdomen_second_family_plan.md) |
+| Can abdomen and liver be registered well enough to test this on small errors? | [Step 1 result](abdomen_good_step1_result.md): liver yes, abdomen no. [Step 2 result](abdomen_good_step2_result.md): on liver the ranking holds. [Second abdomen method](abdomen_second_family_result.md): better, not yet good. [Held-out abdomen](abdomen_heldout_result.md): the ranking holds, with limits | [Protocol](abdomen_good_registration_protocol.md), [second method](abdomen_second_family_plan.md), [held-out plan](abdomen_heldout_plan.md) |
 | Scored like the 2026 closed-form predictor? | [Result](open_lung_calibration_result.md) | Exploratory; not pre-specified |
 | Post-hoc ranking curves | [Analysis](post_hoc_ranking_metrics.md) | Chosen after results; not pre-specified |
 | What do the results add? | [Contribution review](m4_m6_contribution_review.md) | |

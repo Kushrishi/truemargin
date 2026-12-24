@@ -1,0 +1,274 @@
+{
+  "by_set": {
+    "Abdomen (elastix)": {
+      "10mm_or_more": {
+        "cases": 15,
+        "median_rho": 0.6368787515006001,
+        "positive_cases": 13
+      },
+      "2_to_5mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "5_to_10mm": {
+        "cases": 12,
+        "median_rho": 0.7351682690808922,
+        "positive_cases": 12
+      },
+      "under_2mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      }
+    },
+    "DIR-Lab 4DCT (elastix)": {
+      "10mm_or_more": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "2_to_5mm": {
+        "cases": 6,
+        "median_rho": 0.5644321251675724,
+        "positive_cases": 6
+      },
+      "5_to_10mm": {
+        "cases": 1,
+        "median_rho": 0.6993081477145802,
+        "positive_cases": 1
+      },
+      "under_2mm": {
+        "cases": 2,
+        "median_rho": 0.4809761427447958,
+        "positive_cases": 2
+      }
+    },
+    "DIR-Lab COPDgene (elastix)": {
+      "10mm_or_more": {
+        "cases": 7,
+        "median_rho": 0.3287512083467594,
+        "positive_cases": 7
+      },
+      "2_to_5mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "5_to_10mm": {
+        "cases": 3,
+        "median_rho": 0.2937930421449127,
+        "positive_cases": 3
+      },
+      "under_2mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      }
+    },
+    "Held-out abdomen (ConvexAdam)": {
+      "10mm_or_more": {
+        "cases": 3,
+        "median_rho": 0.47089499647639177,
+        "positive_cases": 2
+      },
+      "2_to_5mm": {
+        "cases": 11,
+        "median_rho": 0.669568427204774,
+        "positive_cases": 11
+      },
+      "5_to_10mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "under_2mm": {
+        "cases": 1,
+        "median_rho": 0.4129580653236251,
+        "positive_cases": 1
+      }
+    },
+    "Held-out liver (elastix, own setting)": {
+      "10mm_or_more": {
+        "cases": 5,
+        "median_rho": 0.4852941176470589,
+        "positive_cases": 5
+      },
+      "2_to_5mm": {
+        "cases": 8,
+        "median_rho": 0.724982083134257,
+        "positive_cases": 8
+      },
+      "5_to_10mm": {
+        "cases": 2,
+        "median_rho": 0.8568783409821413,
+        "positive_cases": 2
+      },
+      "under_2mm": {
+        "cases": 6,
+        "median_rho": 0.4495957103709132,
+        "positive_cases": 5
+      }
+    },
+    "Liver (elastix)": {
+      "10mm_or_more": {
+        "cases": 9,
+        "median_rho": 0.30830039525691705,
+        "positive_cases": 5
+      },
+      "2_to_5mm": {
+        "cases": 8,
+        "median_rho": 0.5217653057329357,
+        "positive_cases": 7
+      },
+      "5_to_10mm": {
+        "cases": 20,
+        "median_rho": 0.4713015752413263,
+        "positive_cases": 19
+      },
+      "under_2mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      }
+    },
+    "Lung-DIR-QA (elastix)": {
+      "10mm_or_more": {
+        "cases": 5,
+        "median_rho": 0.6451126991611997,
+        "positive_cases": 5
+      },
+      "2_to_5mm": {
+        "cases": 7,
+        "median_rho": 0.7229078261792532,
+        "positive_cases": 7
+      },
+      "5_to_10mm": {
+        "cases": 6,
+        "median_rho": 0.6084083436540122,
+        "positive_cases": 6
+      },
+      "under_2mm": {
+        "cases": 11,
+        "median_rho": 0.5604481249096279,
+        "positive_cases": 11
+      }
+    },
+    "Lung-DIR-QA (uniGradICON)": {
+      "10mm_or_more": {
+        "cases": 2,
+        "median_rho": 0.5717456685955431,
+        "positive_cases": 2
+      },
+      "2_to_5mm": {
+        "cases": 7,
+        "median_rho": 0.7119649570574179,
+        "positive_cases": 7
+      },
+      "5_to_10mm": {
+        "cases": 7,
+        "median_rho": 0.791221239414398,
+        "positive_cases": 7
+      },
+      "under_2mm": {
+        "cases": 14,
+        "median_rho": 0.6413095005946848,
+        "positive_cases": 14
+      }
+    },
+    "POPI (elastix)": {
+      "10mm_or_more": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "2_to_5mm": {
+        "cases": 1,
+        "median_rho": 0.6288508850885087,
+        "positive_cases": 1
+      },
+      "5_to_10mm": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "under_2mm": {
+        "cases": 4,
+        "median_rho": 0.38817749893486964,
+        "positive_cases": 4
+      }
+    },
+    "POPI (uniGradICON)": {
+      "10mm_or_more": {
+        "cases": 0,
+        "median_rho": null,
+        "positive_cases": 0
+      },
+      "2_to_5mm": {
+        "cases": 1,
+        "median_rho": 0.700023511432434,
+        "positive_cases": 1
+      },
+      "5_to_10mm": {
+        "cases": 1,
+        "median_rho": 0.7338613861386137,
+        "positive_cases": 1
+      },
+      "under_2mm": {
+        "cases": 4,
+        "median_rho": 0.348046804680468,
+        "positive_cases": 4
+      }
+    }
+  },
+  "heldout_without_10mm_or_more": {
+    "Held-out abdomen (ConvexAdam)": {
+      "cases": 12,
+      "dropped": 3,
+      "median_rho": 0.6501152240553487,
+      "median_rho_95": [
+        0.5806981556633948,
+        0.7502883728326788
+      ]
+    },
+    "Held-out liver (elastix, own setting)": {
+      "cases": 16,
+      "dropped": 5,
+      "median_rho": 0.7082501708202971,
+      "median_rho_95": [
+        0.4918767507002802,
+        0.7785733768571298
+      ]
+    }
+  },
+  "pooled_case_analyses": {
+    "10mm_or_more": {
+      "cases": 46,
+      "median_rho": 0.48132970733851344,
+      "positive_cases": 39
+    },
+    "2_to_5mm": {
+      "cases": 49,
+      "median_rho": 0.6306620209059234,
+      "positive_cases": 48
+    },
+    "5_to_10mm": {
+      "cases": 52,
+      "median_rho": 0.6241800434697801,
+      "positive_cases": 51
+    },
+    "under_2mm": {
+      "cases": 42,
+      "median_rho": 0.5218424735023612,
+      "positive_cases": 41
+    }
+  },
+  "status": "exploratory, post hoc (internal review, 24 Dec 2026); not a test",
+  "under_2mm_not_positive": [
+    {
+      "case": "case8",
+      "rho": -0.04615384615384616,
+      "set": "Held-out liver (elastix, own setting)"
+    }
+  ]
+}

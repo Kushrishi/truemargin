@@ -1,0 +1,74 @@
+{
+ "cases": [
+  {
+   "case": "case1",
+   "mean_field_repeat_gap_median_mm": 0.00472625158727169,
+   "reasons": [
+    [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   ],
+   "spread_median_mm": 0.6685064435005188,
+   "spread_p95_mm": 1.56339430809021,
+   "spread_repeat_gap_median_mm": 0.0011107325553894043
+  },
+  {
+   "case": "case7",
+   "mean_field_repeat_gap_median_mm": 0.00448470376431942,
+   "reasons": [
+    [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   ],
+   "spread_median_mm": 0.6890428066253662,
+   "spread_p95_mm": 1.168825387954712,
+   "spread_repeat_gap_median_mm": 0.0011429190635681152
+  }
+ ],
+ "software": {
+  "SimpleITK": "2.5.6",
+  "convexAdam": "0.2.0",
+  "nibabel": "5.5.0",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "torch": "2.12.1+cu130"
+ }
+}
