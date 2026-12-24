@@ -28,14 +28,14 @@
 \begin{abstract}
 Deformable registration usually comes without an error bar; a common workaround
 reads the disagreement of several registrations, a published signal, as
-uncertainty. We test it against annotated landmarks in six open CT sets, a
+uncertainty. We test it against landmarks in six open CT sets, a
 held-back seventh and a brain MRI set. Each pre-specified test had its protocol
 and code committed before its errors were computed; five used data not examined
 before. (1) Does disagreement rank real error within a scan? The median
 within-case Spearman correlation was \DlRho{} on DIR-Lab expert landmarks and, on
 Lung-DIR-QA, \ElxLdqRho{} with elastix and \UgiLdqRho{} with uniGradICON, positive in
-every case but lower in the most accurate cases. A resampling-only control kept
-most of the signal, so we show instability under small perturbations. (2) Does it beat the round-trip (inverse-consistency) error? With
+every case but lower in the most accurate cases. A resampling-only control on abdomen
+kept most of the signal, so we show instability under small perturbations. (2) Does it beat the round-trip (inverse-consistency) error? With
 elastix no difference was shown on five cohorts, which is not equivalence; with
 uniGradICON disagreement ranked better (+\UgiLdqIceDiff, \UgiLdqIceLo{} to
 \UgiLdqIceHi). Combining the two beat the round trip on \CpdCases{} COPDgene cases by the frozen rule
@@ -44,8 +44,8 @@ held-out liver (\LgRho, \LgPos{} of \LgCases) and abdomen (\AhRho, \AhPos{} of
 \AhCases) cases, but these re-used landmarks, shared 12 scan pairs, had only
 \LgGood{} and \AhGood{} cases within 3\,mm, and abdomen needed a second method. A
 90\% radius fitted on lung covered only \AhCov{} of abdominal and \LgCov{} of liver
-errors and is wider than registration tolerances, so disagreement can
-order a visual review but cannot certify an alignment.
+errors and is wider than registration tolerances: disagreement can order a visual review,
+not certify an alignment.
 \keywords{Image registration \and Uncertainty \and Quality assurance \and Lung CT}
 \end{abstract}
 
