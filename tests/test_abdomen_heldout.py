@@ -139,6 +139,25 @@ def test_blur_arm_is_not_displaced_and_whole_voxel_arm_is_not_blurred():
         assert np.allclose(whole[inner], np.roll(image, (z, y, x), (0, 1, 2))[inner])
 
 
+def test_blur_arm_on_the_held_out_cases_follows_the_control(tmp_path):
+    control = json.loads(Path("results/abdomen_good/heldout/blur_control.json").read_text())
+    assert control["decision"]["rule"] == "offset-and-resampling ensemble"
+    runner = _runner()
+    assert "blur" in runner.STEPS
+    expected = _made_up(tmp_path, runner, 1.0)
+    (tmp_path / "blur").mkdir()
+    for i, case in enumerate(expected):
+        record = {"complete": i > 0, "error_mm": [1.0, 2, 3, 4], "spread_mm": [1.0, 2, 4, 3]}
+        (tmp_path / f"blur/abd_{case}.json").write_text(json.dumps(record))
+    out = runner.analyse(tmp_path / "new", tmp_path / "old", expected, tmp_path / "blur")
+    blur = out["blur_only_secondary"]
+    assert blur["cases"] == 14 and blur["left_out"] == expected[:1]
+    assert blur["median_rho"] == pytest.approx(0.8)
+    assert blur["planned_minus_blur"]["cases"] == 14
+    assert out["H1_disagreement_ranks_error"]["cases"] == 15
+    json.dumps(out, allow_nan=False)
+
+
 def test_blur_rule():
     def rule(offset, blur):
         return ac.blur_decision({"offset": {"a": offset}, "blur": {"a": blur}})["rule"]

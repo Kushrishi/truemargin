@@ -1,0 +1,11 @@
+{
+ "complete": true,
+ "graphics_peak_gb": 3.7,
+ "graphics_total_gb": 15.89,
+ "grid_size_xyz": [
+  242,
+  242,
+  244
+ ],
+ "largest_case": "case26"
+}

@@ -39,6 +39,7 @@ from truemargin import open_lung  # noqa: E402
 
 COHORT = "abd"
 DIRECTIONS = ("forward", "reverse")
+STEPS = (*DIRECTIONS, "blur", "score")  # blur: the secondary the blur control called for
 SPACING = (2.0, 2.0, 2.0)
 PLAN = "docs/abdomen_heldout_plan.md"
 
@@ -72,6 +73,8 @@ def _scorer(step1_root: Path) -> Any:
 
 
 def _output(root: Path, step: str, case: str) -> Path:
+    if step == "blur":
+        return root / f"blur/{COHORT}_{case}.json"
     folder = "cases" if step == "score" else "fields"
     suffix = "" if step == "score" else f"_{step}"
     return root / folder / f"{COHORT}_{case}{suffix}.json"
@@ -112,6 +115,29 @@ def register(root: Path, step1_root: Path, case: str, direction: str) -> None:
     family._write(_output(root, direction, case), meta)  # last: the job reached its end
 
 
+def blur_arm(root: Path, step1_root: Path, case: str) -> None:
+    """Fixed secondary: the blur-only ensemble, forward, kept at the landmarks only."""
+    work = root / f"work/{case}-blur"
+    work.mkdir(parents=True, exist_ok=True)
+    prepared = _scorer(step1_root).RUNNER.prepare_case(COHORT, case, work)
+    meta: dict[str, Any] = {"cohort": COHORT, "case": case, "arm": "blur", **_backbone()}
+    meta["files_sha256"] = prepared["record"]["files_sha256"]
+    family._write(work / "started.json", meta)
+    result = ac.run_ensemble(
+        family._method(),
+        prepared["fixed_zyx"],
+        prepared["moving_zyx"],
+        prepared["spacing"],
+        prepared["diagonal"],
+        eb.OFFSETS_MM,
+        "blur",
+    )
+    meta.update(complete=result["complete"], member_reasons=result["member_reasons"])
+    if result["complete"]:
+        meta.update(landmark_values(prepared, result))
+    family._write(_output(root, "blur", case), meta)
+
+
 def score(root: Path, step1_root: Path, case: str) -> None:
     work = root / f"work/{case}-score"
     work.mkdir(parents=True, exist_ok=True)
@@ -124,7 +150,7 @@ def run(root: Path, step1_root: Path) -> int:
     family._module("abdomen_good_local")._check_zips(step1_root)
     (root / "logs").mkdir(parents=True, exist_ok=True)
     cases = heldout_cases()
-    for step, case in [(d, c) for c in cases for d in DIRECTIONS] + [("score", c) for c in cases]:
+    for step, case in [(s, c) for c in cases for s in STEPS]:
         output = _output(root, step, case)
         command = [sys.executable, __file__, "one", "--root", str(root), "--case", case]
         command += ["--step1-root", str(step1_root), "--step", step]
@@ -282,7 +308,35 @@ def control(root: Path, step1_root: Path, out: Path) -> dict[str, Any]:
     return result
 
 
-def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, Any]:
+def blur_secondary(folder: Path, planned: dict[str, float], expected: list[str]) -> dict[str, Any]:
+    """Blur-only rho, and the planned ensemble's rho minus it, on the same cases."""
+    from truemargin import combined_ranker as cr
+
+    blur = {}
+    for case in expected:
+        record = json.loads((folder / f"{COHORT}_{case}.json").read_text("utf-8"))
+        if record["complete"]:
+            rho = cr.case_rho(np.asarray(record["error_mm"]), np.asarray(record["spread_mm"]))
+            if np.isfinite(rho):
+                blur[case] = float(rho)
+    shared = [c for c in expected if c in blur and c in planned]
+    out: dict[str, Any] = {"cases": len(blur), "left_out": [c for c in expected if c not in blur]}
+    if blur:
+        values = np.asarray(list(blur.values()))
+        out.update(
+            median_rho=float(np.median(values)),
+            median_rho_95=step2.interval(values),
+            positive_cases=int((values > 0).sum()),
+            per_case=blur,
+        )
+    if shared:
+        out["planned_minus_blur"] = step2.paired([planned[c] - blur[c] for c in shared])
+    return out
+
+
+def analyse(
+    records: Path, old_records: Path, expected: list[str], blur: Path | None = None
+) -> dict[str, Any]:
     step2.COHORT = COHORT
     result = step2.analyse(records, old_records, expected)
     h1 = result["H1_disagreement_ranks_error"]
@@ -290,10 +344,14 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
     h1["verdict"] = ac.verdict(h1)
     if h1["cases"] and h1["alpha"] != ac.TEST_ALPHA:
         raise RuntimeError("the shared test code uses another threshold than the plan")
+    if blur is not None:
+        planned = step2.disagreement_rhos(records, "primary", expected)
+        result["blur_only_secondary"] = blur_secondary(blur, planned, expected)
     lung = json.loads(family.STEP1.read_text("utf-8"))[COHORT]["lung_setting_median_mm"]
     after = result.get("secondary", {}).get("median_case_mean_error_mm", {}).get("after")
     result.update(
         protocol=PLAN,
+        ensemble="offset-and-resampling ensemble",
         setting=ac.TEST_SETTING.name,
         registration_label=ac.heldout_label(after, lung),
         evidence="re-used test landmarks, new registrations, method chosen on other patients",
@@ -303,13 +361,12 @@ def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, 
 
 def analyze(root: Path, out: Path) -> dict[str, Any]:
     expected = heldout_cases()
-    steps = (*DIRECTIONS, "score")
-    absent = [f"{c}-{s}" for c in expected for s in steps if not _output(root, s, c).exists()]
+    absent = [f"{c}-{s}" for c in expected for s in STEPS if not _output(root, s, c).exists()]
     if absent:
         raise SystemExit(f"not every job has reached its own end: {absent}")
     if out.exists():
         raise SystemExit(f"{out} exists; the tests are applied once")
-    result = analyse(root / "cases", step2.OLD_RECORDS, expected)
+    result = analyse(root / "cases", step2.OLD_RECORDS, expected, root / "blur")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
@@ -322,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("action", choices=("check", "memory", "control", "run", "one", "analyze"))
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--step1-root", type=Path)
-    parser.add_argument("--step", choices=(*DIRECTIONS, "score"))
+    parser.add_argument("--step", choices=STEPS)
     parser.add_argument("--case")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
@@ -354,6 +411,8 @@ def main(argv: list[str] | None = None) -> int:
     family._require_merged()
     if args.step == "score":
         score(root, step1_root, args.case)
+    elif args.step == "blur":
+        blur_arm(root, step1_root, args.case)
     else:
         register(root, step1_root, args.case, args.step)
     return 0

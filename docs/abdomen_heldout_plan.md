@@ -44,7 +44,8 @@ chosen on other patients.
 * **One difference from elastix.** ConvexAdam has no image origin, so the shift is made by
   linear resampling. That blurs each member slightly differently, and some of the spread
   will come from it. See "Blur control".
-* Forward and reverse, then the unchanged scoring code. 270 registrations.
+* Forward and reverse, then the unchanged scoring code: 270 registrations. The blur arm,
+  forward only, adds 135.
 
 **Checked before freezing, on tuning cases 1 and 7, reading no landmark**
 (`results/abdomen_good/heldout/check.json`): all members completed, the median spread is
@@ -52,7 +53,8 @@ chosen on other patients.
 The spread is not repeat noise from the graphics card.
 
 **Memory.** One random volume the size of the largest held-out case, taken from image
-headers only, runs before freezing (`results/abdomen_good/heldout/memory.json`).
+headers only, was run before freezing: 3.7 GB of the 15.9 GB on the graphics card
+(`results/abdomen_good/heldout/memory.json`).
 
 ## Blur control, on the 15 tuning cases
 
@@ -80,7 +82,24 @@ The rule, fixed now, compares median rho across the cases both arms complete:
 The planned ensemble stays the main test in the first two branches, whichever arm ranks
 best. No arm is chosen for its rho.
 
-**Result:** not run yet.
+**Result, 2026-12-23** (rule committed as `77db7bb`, run from that commit;
+`results/abdomen_good/heldout/blur_control.json`). All 15 cases completed in each arm.
+
+| Arm | Median rho (95% interval) | Positive | Median spread, range over cases |
+| --- | --- | --- | --- |
+| offset | 0.70 (0.66 to 0.75) | 15 of 15 | 0.58 to 0.87 mm |
+| blur | 0.61 (0.57 to 0.62) | 15 of 15 | 0.16 to 0.45 mm |
+| whole voxel | 0.67 (0.62 to 0.71) | 15 of 15 | 0.63 to 0.95 mm |
+
+Blur is 86% of offset, so the **second branch** applies. The method is called an
+"offset-and-resampling ensemble" in every claim, and the blur arm runs on the held-out
+cases as a fixed secondary: its median rho, and the planned rho minus the blur rho per
+case with a 95% interval. It has no threshold and cannot change H1.
+
+What this suggests, on tuning cases only: resampling alone makes this method disagree with
+itself in the places where it is wrong. Displacement without blur ranks error about as
+well, so blur is not the only cause. A pass on H1 would show that small changes to the
+input reveal unreliable places. It would not show that shifting the image is what matters.
 
 ## Main test (H1)
 
@@ -131,6 +150,7 @@ evidence of no effect.
 * **A case is unassessable for H1** if its forward direction failed, if fewer than four
   landmarks have both an error and a spread, or if rho is undefined. It stays in the 15
   and counts as not positive.
+* A failed blur arm does not affect H1. That case is left out of the blur secondary only.
 * A failed reverse direction does not affect H1 or H2. That case is left out of H3 and the
   review budget, and the count is reported.
 * A badly registered case is not a failure. It stays in every test and is listed with its
@@ -155,7 +175,7 @@ evidence of no effect.
 ## What is reported in each branch
 
 * **Pass:** "On 15 held-out abdomen cases with better, not yet good, registrations,
-  disagreement ranked landmark error." With the evidence level above, the label rule and
+  disagreement within an offset-and-resampling ensemble ranked landmark error." With the evidence level above, the label rule and
   the shared scans.
 * **Fail:** disagreement did not rank error on abdomen with this method. The earlier
   lung-setting result is then reported next to it, not instead of it.
