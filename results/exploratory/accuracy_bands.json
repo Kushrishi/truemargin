@@ -221,6 +221,106 @@
       }
     }
   },
+  "heldout_other_signals": {
+    "Held-out abdomen (ConvexAdam)": {
+      "displacement_mm": {
+        "cases": 15,
+        "median_rho": -0.12153375937760491
+      },
+      "ice_mm": {
+        "cases": 15,
+        "median_rho": 0.6640484931272944
+      },
+      "jacobian_deviation": {
+        "cases": 15,
+        "median_rho": 0.2059196617336152
+      },
+      "residual": {
+        "cases": 15,
+        "median_rho": 0.5752560829308807
+      },
+      "spread_minus_displacement_mm": {
+        "cases": 15,
+        "median": 0.7814523589269196,
+        "median_95": [
+          0.423862405882501,
+          0.9078632953598224
+        ],
+        "spread_higher": 15
+      },
+      "spread_minus_jacobian_deviation": {
+        "cases": 15,
+        "median": 0.285972850678733,
+        "median_95": [
+          0.237744105015801,
+          0.508966747669876
+        ],
+        "spread_higher": 14
+      },
+      "spread_minus_residual": {
+        "cases": 15,
+        "median": 0.06136197908163821,
+        "median_95": [
+          0.008070876491929058,
+          0.18255070853014732
+        ],
+        "spread_higher": 12
+      },
+      "spread_mm": {
+        "cases": 15,
+        "median_rho": 0.6306620209059234
+      }
+    },
+    "Held-out liver (elastix, own setting)": {
+      "displacement_mm": {
+        "cases": 21,
+        "median_rho": 0.0305668016194332
+      },
+      "ice_mm": {
+        "cases": 19,
+        "median_rho": 0.5955793850530693
+      },
+      "jacobian_deviation": {
+        "cases": 21,
+        "median_rho": 0.15500875935658545
+      },
+      "residual": {
+        "cases": 21,
+        "median_rho": 0.22436974789915967
+      },
+      "spread_minus_displacement_mm": {
+        "cases": 21,
+        "median": 0.5230897471519868,
+        "median_95": [
+          0.25888501742160275,
+          0.7403964456596035
+        ],
+        "spread_higher": 17
+      },
+      "spread_minus_jacobian_deviation": {
+        "cases": 21,
+        "median": 0.4465116279069766,
+        "median_95": [
+          0.26263542658107375,
+          0.5678058783321941
+        ],
+        "spread_higher": 19
+      },
+      "spread_minus_residual": {
+        "cases": 21,
+        "median": 0.3235294117647059,
+        "median_95": [
+          0.2663021189336978,
+          0.49681261213116007
+        ],
+        "spread_higher": 20
+      },
+      "spread_mm": {
+        "cases": 21,
+        "median_rho": 0.6597249992309823
+      }
+    }
+  },
   "heldout_without_10mm_or_more": {
     "Held-out abdomen (ConvexAdam)": {
       "cases": 12,
