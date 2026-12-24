@@ -1,0 +1,318 @@
+name: TrueMargin Ruggieri check, regenerate elastix inputs (Amendment 1)
+
+# Amendment: docs/ruggieri_code_check_amendment_1.md (frozen before any regenerated
+# value was seen). Started by hand from main, once. Each (case, direction) job runs the
+# ORIGINAL study's register step at the commit that made the original records
+# (59acefb lung, f59324d abdomen and liver), unchanged; each case is rescored with that
+# commit's score step. Fields and records are kept 90 days with SHA-256 sums and job
+# provenance; the last job writes a manifest and pushes it, the records and the
+# provenance to branch ruggieri-regenerated-<run>-<attempt>. No outcome is computed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: truemargin-ruggieri-fields-regenerate
+  cancel-in-progress: false
+
+env:
+  LUNG_COMMIT: "59acefb89cb48a186249f83d2c2f5c990775c66c"
+  ABL_COMMIT: "f59324d989f360c143758877cfefd109cb9cda1a"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      lung: ${{ steps.build.outputs.lung }}
+      abl: ${{ steps.build.outputs.abl }}
+      cases: ${{ steps.build.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Amendment and code must be merged
+        run: |
+          test "${{ github.ref }}" = "refs/heads/main"
+          git fetch -q origin main
+          git diff --exit-code origin/main HEAD -- docs/ruggieri_code_check_amendment_1.md \
+            .github/workflows/ruggieri-fields-regenerate.yml
+      - name: One regeneration only (a rerun of failed jobs keeps the same run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others=$(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-fields-regenerate.yml/runs?per_page=100" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+          echo "other regeneration runs: $others"
+          test "$others" = "0"
+      - id: build
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          lung, abl, cases = [], [], []
+          for path in sorted(pathlib.Path("results/ruggieri_head_to_head/sigma_h").glob("*.json")):
+              r = json.loads(path.read_text())
+              c, k = r["cohort"], r["case"]
+              is_lung = c in ("ldq", "popi")
+              row = {"cohort": c, "case": k,
+                     "commit": "${{ env.LUNG_COMMIT }}" if is_lung else "${{ env.ABL_COMMIT }}",
+                     "prefix": "elx-fields" if is_lung else "abl-fields",
+                     "tests": ("tests/test_open_lung.py tests/test_open_lung_elastix.py"
+                               + ("" if is_lung else " tests/test_abdomen_liver_study.py"))}
+              cases.append(row)
+              for d in ("forward", "reverse"):
+                  (lung if is_lung else abl).append(dict(row, direction=d))
+          assert len(cases) == 98, len(cases)
+          print("lung=" + json.dumps(lung))
+          print("abl=" + json.dumps(abl))
+          print("cases=" + json.dumps(cases))
+          PY
+
+  register-lung:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 4  # Zenodo refused 20 parallel Lung-DIR-QA downloads on 24 Dec
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.lung) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (as the original study)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "remotezip==0.12.3" "itk-elastix==0.25.4"
+      - name: Re-run the original study's synthetic checks
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov -W ignore ${{ matrix.tests }}
+      - name: Register one direction of one case (original code)
+        run: |
+          python scripts/open_lung_elastix_case.py register --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --direction "${{ matrix.direction }}" \
+            --out fields --workdir "$RUNNER_TEMP/regen"
+      - name: Checksums and provenance
+        run: |
+          mkdir -p prov
+          (cd fields && sha256sum *) > "prov/${{ matrix.cohort }}_${{ matrix.case }}_${{ matrix.direction }}.sha256"
+          {
+            echo "commit=${{ matrix.commit }}"
+            echo "run_id=${{ github.run_id }} attempt=${{ github.run_attempt }}"
+            echo "image_os=${ImageOS:-} image_version=${ImageVersion:-}"
+            echo "runner=$(uname -a)"
+            lscpu | grep -E "Model name|^CPU\(s\)"
+            python --version
+            python -c "import itk; print('itk', itk.__version__)" 2>/dev/null || true
+            echo "--- pip freeze"
+            python -m pip freeze
+          } > "prov/${{ matrix.cohort }}_${{ matrix.case }}_${{ matrix.direction }}.txt"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ${{ matrix.prefix }}-${{ matrix.cohort }}-${{ matrix.case }}-${{ matrix.direction }}
+          path: fields/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: regen-prov-${{ matrix.cohort }}-${{ matrix.case }}-${{ matrix.direction }}
+          path: prov/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  register-abl:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.abl) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (as the original study)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" \
+            "remotezip==0.12.3" "itk-elastix==0.25.4"
+      - name: Re-run the original study's synthetic checks
+        run: |
+          python -m pip install "pytest>=8,<9" "pytest-cov>=5,<6"
+          pytest -q --no-cov -W ignore ${{ matrix.tests }}
+      - name: Register one direction of one case (original code)
+        run: |
+          python scripts/open_lung_elastix_case.py register --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --direction "${{ matrix.direction }}" \
+            --out fields --workdir "$RUNNER_TEMP/regen"
+      - name: Checksums and provenance
+        run: |
+          mkdir -p prov
+          (cd fields && sha256sum *) > "prov/${{ matrix.cohort }}_${{ matrix.case }}_${{ matrix.direction }}.sha256"
+          {
+            echo "commit=${{ matrix.commit }}"
+            echo "run_id=${{ github.run_id }} attempt=${{ github.run_attempt }}"
+            echo "image_os=${ImageOS:-} image_version=${ImageVersion:-}"
+            echo "runner=$(uname -a)"
+            lscpu | grep -E "Model name|^CPU\(s\)"
+            python --version
+            python -c "import itk; print('itk', itk.__version__)" 2>/dev/null || true
+            echo "--- pip freeze"
+            python -m pip freeze
+          } > "prov/${{ matrix.cohort }}_${{ matrix.case }}_${{ matrix.direction }}.txt"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ${{ matrix.prefix }}-${{ matrix.cohort }}-${{ matrix.case }}-${{ matrix.direction }}
+          path: fields/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: regen-prov-${{ matrix.cohort }}-${{ matrix.case }}-${{ matrix.direction }}
+          path: prov/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+
+  score:
+    needs: [matrix, register-lung, register-abl]
+    if: ${{ always() && needs.matrix.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Install pinned runtime (as the original study)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+      - uses: actions/download-artifact@v8.0.1
+        continue-on-error: true
+        with:
+          pattern: ${{ matrix.prefix }}-${{ matrix.cohort }}-${{ matrix.case }}-*
+          path: fields
+          merge-multiple: true
+      - name: Score one case with the original scoring code
+        run: |
+          mkdir -p fields
+          python scripts/open_lung_elastix_case.py score --cohort "${{ matrix.cohort }}" \
+            --case "${{ matrix.case }}" --fields fields --out case-records \
+            --workdir "$RUNNER_TEMP/regen"
+          (cd case-records && sha256sum *) > "case-records/${{ matrix.cohort }}_${{ matrix.case }}.record.sha256"
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: regen-record-${{ matrix.cohort }}-${{ matrix.case }}
+          path: case-records/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
+  manifest:
+    needs: [matrix, score]
+    if: ${{ always() && needs.matrix.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.1
+        continue-on-error: true
+        with:
+          pattern: regen-record-*
+          path: records
+          merge-multiple: true
+      - uses: actions/download-artifact@v8.0.1
+        continue-on-error: true
+        with:
+          pattern: regen-prov-*
+          path: prov
+          merge-multiple: true
+      - name: Manifest of every saved artifact (names, sizes, digests, expiry)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASES: ${{ needs.matrix.outputs.cases }}
+        run: |
+          set -euo pipefail
+          out=results/ruggieri_regenerated
+          mkdir -p "$out/records" "$out/provenance" records prov
+          cp records/*.json "$out/records/" 2>/dev/null || true
+          cat records/*.sha256 > "$out/records.sha256" 2>/dev/null || true
+          cp prov/* "$out/provenance/" 2>/dev/null || true
+          for p in 1 2 3 4 5 6; do
+            gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100&page=$p" \
+              --jq '.artifacts[] | [.id, .name, .size_in_bytes, .digest, .expires_at] | @tsv'
+          done > artifacts.tsv
+          python - <<'PY'
+          import json, os, pathlib
+          out = pathlib.Path("results/ruggieri_regenerated")
+          rows = [l.split("\t") for l in pathlib.Path("artifacts.tsv").read_text().splitlines() if l]
+          arts = {r[1]: {"id": int(r[0]), "bytes": int(r[2]), "digest": r[3], "expires_at": r[4]} for r in rows}
+          cases = json.loads(os.environ["CASES"])
+          per_case, missing = {}, []
+          for c in cases:
+              key = f"{c['cohort']}_{c['case']}"
+              names = {d: f"{c['prefix']}-{c['cohort']}-{c['case']}-{d}" for d in ("forward", "reverse")}
+              names["record"] = f"regen-record-{c['cohort']}-{c['case']}"
+              entry = {k: arts.get(v) for k, v in names.items()}
+              rec = out / "records" / f"{key}.json"
+              entry["record_complete_both_directions"] = False
+              if rec.exists():
+                  r = json.loads(rec.read_text())
+                  entry["record_complete_both_directions"] = bool(
+                      r.get("forward", {}).get("complete") and r.get("reverse", {}).get("complete"))
+              missing += [f"{key}:{k}" for k in ("forward", "reverse", "record") if entry[k] is None]
+              per_case[key] = entry
+          manifest = {
+              "amendment": "docs/ruggieri_code_check_amendment_1.md",
+              "workflow": "ruggieri-fields-regenerate.yml",
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "source_sha": os.environ["GITHUB_SHA"],
+              "commits": {"lung": os.environ["LUNG_COMMIT"], "abdomen_liver": os.environ["ABL_COMMIT"]},
+              "cases": per_case,
+              "missing": missing,
+              "forward_fields_available": sum(1 for e in per_case.values() if e["forward"]),
+          }
+          (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+          print(f"forward fields {manifest['forward_fields_available']}/98, missing {len(missing)}")
+          PY
+      - name: Push manifest, records and provenance to a branch
+        run: |
+          set -euo pipefail
+          branch="ruggieri-regenerated-${{ github.run_id }}-${{ github.run_attempt }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results/ruggieri_regenerated
+          git commit -m "Ruggieri check regenerated inputs from run ${{ github.run_id }}"
+          git push origin "$branch"

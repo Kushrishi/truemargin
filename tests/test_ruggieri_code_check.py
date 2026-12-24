@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import ast
+import copy
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -149,3 +151,71 @@ def test_their_commit_is_pinned_everywhere() -> None:
     assert commit in (ROOT / ".github" / "ruggieri_their_env.sh").read_text()
     assert commit in (ROOT / ".github" / "workflows" / "ruggieri-code-check.yml").read_text()
     assert commit in (ROOT / "docs" / "ruggieri_code_check_protocol.md").read_text()
+
+
+def test_amended_grade_ignores_stored_gap_only() -> None:
+    assert check.case_grade(_case(drift=0.02), amended=True) == "matches"
+    assert check.case_grade(_case(drift=None), amended=True) == "matches"
+    assert check.case_grade(_case(0.5, 0.011, drift=0.0), amended=True) == "material"
+    assert check.case_grade(_case(0.002, 0.0005), amended=True) == "small_differences"
+
+
+def _stored(cohort: str, case: str) -> dict:
+    return json.loads((check.RECORDS[cohort] / f"{cohort}_{case}.json").read_text())
+
+
+def test_reproduction_label(tmp_path: Path) -> None:
+    record = _stored("ldq", "case1")
+    (tmp_path / "ldq_case1.json").write_text(json.dumps(record))
+    same = check.reproduction("ldq", "case1", None, tmp_path)
+    assert same["full_record"] and not same["material"]
+    assert same["max_member_mean_displacement_gap_mm"] == 0.0
+    assert same["readings"]["primary"]["error_mm"]["max_abs_gap"] == 0.0
+    shifted = copy.deepcopy(record)
+    shifted["forward"]["member_mean_displacement_mm"][3] += 0.06
+    (tmp_path / "ldq_case1.json").write_text(json.dumps(shifted))
+    assert check.reproduction("ldq", "case1", None, tmp_path)["material"]
+    missing = check.reproduction("ldq", "case2", None, tmp_path)
+    assert not missing["regenerated_record"] and missing["material"]
+
+
+def test_amended_compare_equals_original_on_identical_inputs(tmp_path: Path) -> None:
+    """If regeneration and our map reproduce exactly, the amended compare must equal the
+    original compare on the same cases; a case without a full record is left out."""
+    cases = [k for k in check.original_cases() if k[0] == "ldq"][:7]
+    regen = tmp_path / "regen"
+    regen.mkdir()
+    found = {}
+    for cohort, case in cases:
+        record = _stored(cohort, case)
+        if case == cases[-1][1]:
+            record["reverse"]["complete"] = False
+        (regen / f"{cohort}_{case}.json").write_text(json.dumps(record))
+        sig = json.loads((check.ORIGINAL / "sigma_h" / f"{cohort}_{case}.json").read_text())
+        found[(cohort, case)] = {
+            "ours_at_landmarks": sig["sigma_h"],
+            "theirs_at_landmarks": sig["sigma_h"],
+        }
+    out = tmp_path / "out"
+    out.mkdir()
+    s = check.amended_compares(found, regen, True, out)
+    assert s["cases_in_regenerated_compares"] == 6
+    assert s["left_out"] == [f"{cases[-1][0]}_{cases[-1][1]}"]
+    block = json.loads((out / "head_to_head_amendment_1_ldq.json").read_text())
+    assert block["regenerated_ours"] == block["original_same_cases"]
+    assert block["regenerated_theirs"] == block["original_same_cases"]
+    assert block["original_same_cases"]["readings"]
+
+
+def test_regeneration_uses_the_original_commits() -> None:
+    wf = (ROOT / ".github" / "workflows" / "ruggieri-fields-regenerate.yml").read_text()
+    doc = (ROOT / "docs" / "ruggieri_code_check_amendment_1.md").read_text()
+    for commit in (
+        "59acefb89cb48a186249f83d2c2f5c990775c66c",
+        "f59324d989f360c143758877cfefd109cb9cda1a",
+    ):
+        assert commit in wf
+        assert commit[:7] in doc
+    assert "retention-days: 7" not in wf
+    check_wf = (ROOT / ".github" / "workflows" / "ruggieri-code-check.yml").read_text()
+    assert "49253592803" not in check_wf and "fields_run" in check_wf
