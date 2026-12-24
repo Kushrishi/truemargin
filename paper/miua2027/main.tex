@@ -26,37 +26,26 @@
 \maketitle
 
 \begin{abstract}
-Deformable registration is usually used without an error bar. A common workaround
-runs several registrations and reads their disagreement as uncertainty. We ask
-three questions against annotated landmarks in six open CT sets, with a seventh
-held back as a fresh test and a brain MRI set used for one comparison, and for each pre-specified test we committed its
-protocol and code before its errors were computed; five of these tests used data not examined before, and later analyses are labelled
-exploratory. The signals are published ones: the elastix ensemble is the one behind
-Sokooti et al.'s stdT feature. (1) Does disagreement rank real error within a scan?
-Yes, but not perfectly: the median within-case Spearman correlation was \DlRho{} on
-DIR-Lab expert landmarks (mean error \DlTre\,mm) and, on Lung-DIR-QA (elastix mean error \TreElxLdqMean\,mm),
-\ElxLdqRho{} with elastix and \UgiLdqRho{} with uniGradICON, positive in every
-case, and lower in the most accurate cases. A resampling-only control on abdomen
-gave most of the signal, so what we show is that these methods answer unstably
-where they are wrong, not that the offsets matter. (2) Does it beat the round-trip
-(inverse-consistency) error, and at what cost? With elastix, no difference was shown on five cohorts
-(\ElxLdqIceDiff, 95\% CI \ElxLdqIceLo{} to \ElxLdqIceHi{} on Lung-DIR-QA); this is
-not a proof of equivalence. With uniGradICON, disagreement ranked better
-(+\UgiLdqIceDiff, \UgiLdqIceLo{} to \UgiLdqIceHi). One forward--reverse pair ranked
-its own error within a pre-set margin of 0.10 of nine-member disagreement
-(+\RtpPrimDiff, \RtpPrimLo{} to \RtpPrimHi). That pair's own alignment was less accurate. A rank average of the two signals, fixed in advance, beat the
-round trip on \CpdCases{} unseen COPDgene cases by the frozen bootstrap rule
-(sign test $p=\CpdIceSignP$), but on a second fresh test, \LtCases{} accurately
-registered Lung250M-4B pairs, it was not shown to beat disagreement alone
-(\LtOneDiff, \LtOneLo{} to \LtOneHi) or the round trip (+\LtTwoDiff, \LtTwoLo{}
-to \LtTwoHi). (3) Do error bars hold on new data? Ranking
-carried over to abdominal and liver CT, which were poorly registered, and held on
-held-out cases at better settings with re-used landmarks (liver \LgRho, \LgPos{} of
-\LgCases, \LgGood{} within 3\,mm; abdomen \AhRho, \AhPos{} of \AhCases, \AhGood{}
-within 3\,mm, second method tried, 12 pairs shared with liver), but a 90\% radius fitted on lung covered only
-\AbdCovMean{} and \AhCov{} of abdominal and \LgCov{} of better-aligned liver
-landmark errors per case.
-
+Deformable registration usually comes without an error bar; a common workaround
+reads the disagreement of several registrations, a published signal, as
+uncertainty. We test it against annotated landmarks in six open CT sets, a
+held-back seventh and a brain MRI set. Each pre-specified test had its protocol
+and code committed before its errors were computed; five used data not examined
+before. (1) Does disagreement rank real error within a scan? The median
+within-case Spearman correlation was \DlRho{} on DIR-Lab expert landmarks and, on
+Lung-DIR-QA, \ElxLdqRho{} with elastix and \UgiLdqRho{} with uniGradICON, positive in
+every case but lower in the most accurate cases. A resampling-only control kept
+most of the signal, so we show instability under small perturbations. (2) Does it beat the round-trip (inverse-consistency) error? With
+elastix no difference was shown on five cohorts, which is not equivalence; with
+uniGradICON disagreement ranked better (+\UgiLdqIceDiff, \UgiLdqIceLo{} to
+\UgiLdqIceHi). Combining the two beat the round trip on \CpdCases{} COPDgene cases by the frozen rule
+but not on a second fresh test. (3) Do error bars hold on new data? Ranking held on
+held-out liver (\LgRho, \LgPos{} of \LgCases) and abdomen (\AhRho, \AhPos{} of
+\AhCases) cases, but these re-used landmarks, shared 12 scan pairs, had only
+\LgGood{} and \AhGood{} cases within 3\,mm, and abdomen needed a second method. A
+90\% radius fitted on lung covered only \AhCov{} of abdominal and \LgCov{} of liver
+errors and is wider than registration tolerances, so disagreement can
+order a visual review but cannot certify an alignment.
 \keywords{Image registration \and Uncertainty \and Quality assurance \and Lung CT}
 \end{abstract}
 
