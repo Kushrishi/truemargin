@@ -9,6 +9,7 @@ import pytest
 
 from truemargin import abdomen_convexadam as ac
 from truemargin import elastix_backbone as eb
+from truemargin import open_abdomen
 
 
 def _runner():
@@ -28,7 +29,7 @@ def _record(directory: Path, case: str, error, spread, ice, status="complete") -
         "ice_mm": list(ice),
         "displacement_mm": [1.0] * len(error),
     }
-    names = ("primary", "sensitivity_one_based", "sensitivity_z_one_based")
+    names = open_abdomen.READINGS["abd"]  # what the scoring code writes for abdomen
     record = {"cohort": "abd", "case": case, "status": status}
     if status == "complete":
         record["readings"] = {n: {"values": values} for n in names}
