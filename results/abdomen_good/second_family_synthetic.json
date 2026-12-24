@@ -1,0 +1,67 @@
+{
+ "checks": [
+  {
+   "median_error_mm": 0.37952993129659746,
+   "setting": "convexadam-hw4",
+   "shift_voxels_xyz": [
+    9,
+    -5,
+    3
+   ]
+  },
+  {
+   "median_error_mm": 0.3794696198417108,
+   "setting": "convexadam-hw4+mask",
+   "shift_voxels_xyz": [
+    9,
+    -5,
+    3
+   ]
+  },
+  {
+   "median_error_mm": 0.38051366521330415,
+   "setting": "convexadam-hw6",
+   "shift_voxels_xyz": [
+    9,
+    -5,
+    3
+   ]
+  },
+  {
+   "median_error_mm": 0.38049361443393503,
+   "setting": "convexadam-hw6+mask",
+   "shift_voxels_xyz": [
+    9,
+    -5,
+    3
+   ]
+  },
+  {
+   "median_error_mm": 1.7812200175656467,
+   "setting": "convexadam-hw6",
+   "shift_voxels_xyz": [
+    30,
+    -9,
+    4
+   ]
+  },
+  {
+   "median_error_mm": 1.7759824800744095,
+   "setting": "convexadam-hw6+mask",
+   "shift_voxels_xyz": [
+    30,
+    -9,
+    4
+   ]
+  }
+ ],
+ "passed": true,
+ "software": {
+  "SimpleITK": "2.5.6",
+  "convexAdam": "0.2.0",
+  "nibabel": "5.5.0",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "torch": "2.12.1+cu130"
+ }
+}
