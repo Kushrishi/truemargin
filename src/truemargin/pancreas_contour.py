@@ -279,3 +279,162 @@ def read_rtstruct(path: Path) -> dict[str, list[np.ndarray]]:
             polys.append(np.array(c.ContourData, float).reshape(-1, 3))
         out[names[roi.ReferencedROINumber]] = polys
     return out
+
+
+# ------------------------------------------------- development registration (section 4)
+
+GRID_MM = 2.0
+POINT_AREA_MM2 = 4.0  # one point per 2 mm grid cell in a 2 mm thick band
+VOI_MASK_MARGIN_MM = 20.0  # candidate 2: fixed mask = reconstruction and VOI + 2 cm
+
+
+@dataclass(frozen=True)
+class AnalysisGrid:
+    """2 mm grid aligned with the planning-CT axes, origin 0 mm at CT index ``lo``.
+
+    A point ``p`` (mm, x first) on this grid sits at CT index ``lo + p / ct_spacing``.
+    The planning CT must have an axis-aligned direction (checked by ``make_grid``).
+    """
+
+    lo: np.ndarray  # CT continuous index (i, j, k) of analysis voxel 0
+    ct_spacing: np.ndarray  # (i, j, k) mm
+    shape: tuple[int, int, int]  # (z, y, x)
+
+    def ct_index(self, points_mm: np.ndarray) -> np.ndarray:
+        return self.lo + np.asarray(points_mm, float) / self.ct_spacing
+
+    def voxel_mm(self) -> np.ndarray:
+        """Physical (x, y, z) mm of every analysis voxel, shape (z, y, x, 3)."""
+        nz, ny, nx = self.shape
+        zz, yy, xx = np.meshgrid(
+            np.arange(nz) * GRID_MM, np.arange(ny) * GRID_MM, np.arange(nx) * GRID_MM, indexing="ij"
+        )
+        return np.stack([xx, yy, zz], axis=-1)
+
+
+def make_grid(ct: Geometry, region: np.ndarray) -> AnalysisGrid:
+    """Analysis grid covering the bounding box of ``region`` (a CT-grid mask)."""
+    if not np.allclose(np.abs(ct.direction), np.eye(3), atol=1e-6):
+        raise ValueError("planning CT direction is not axis-aligned")
+    if not np.allclose(ct.direction, np.eye(3), atol=1e-6):
+        raise ValueError("planning CT axes are flipped; not handled")
+    kk, jj, ii = np.nonzero(region)
+    lo = np.array([ii.min(), jj.min(), kk.min()], float)
+    hi = np.array([ii.max(), jj.max(), kk.max()], float)
+    extent_mm = (hi - lo) * ct.spacing
+    n = np.floor(extent_mm / GRID_MM).astype(int) + 1
+    return AnalysisGrid(lo=lo, ct_spacing=np.asarray(ct.spacing, float), shape=(n[2], n[1], n[0]))
+
+
+def sample_ct(volume_kji: np.ndarray, grid: AnalysisGrid, points_mm: np.ndarray, order: int = 1):
+    """Sample a CT-grid array at analysis-frame points (n, 3); outside = nan."""
+    idx = grid.ct_index(points_mm)
+    coords = np.stack([idx[:, 2], idx[:, 1], idx[:, 0]])
+    return ndimage.map_coordinates(
+        np.asarray(volume_kji, np.float32), coords, order=order, mode="constant", cval=np.nan
+    )
+
+
+def resample_to_grid(volume_kji: np.ndarray, grid: AnalysisGrid, order: int = 1) -> np.ndarray:
+    pts = grid.voxel_mm().reshape(-1, 3)
+    return sample_ct(volume_kji, grid, pts, order).reshape(grid.shape)
+
+
+def signed_distance(mask: np.ndarray, sampling: Sequence[float]) -> np.ndarray:
+    """Signed distance (mm) to the mask surface, positive outside."""
+    if not mask.any():
+        return np.full(mask.shape, np.inf, np.float32)
+    out = ndimage.distance_transform_edt(~mask, sampling=sampling)
+    inn = ndimage.distance_transform_edt(mask, sampling=sampling)
+    return (out - inn).astype(np.float32)
+
+
+def surface_points(sdf_grid: np.ndarray, band_mm: float = GRID_MM / 2) -> np.ndarray:
+    """Points (mm, x first) on the zero level of a signed distance sampled on the
+    analysis grid: voxels with |sdf| < band, projected along the gradient."""
+    g = np.stack(np.gradient(sdf_grid, GRID_MM), axis=-1)  # (z, y, x, [dz, dy, dx])
+    sel = np.isfinite(sdf_grid) & (np.abs(sdf_grid) < band_mm)
+    zz, yy, xx = np.nonzero(sel)
+    s = sdf_grid[sel]
+    grad = g[sel][:, ::-1]  # to (dx, dy, dz)
+    norm2 = np.maximum(np.sum(grad * grad, axis=1), 1e-6)
+    base = np.column_stack([xx, yy, zz]).astype(float) * GRID_MM
+    return base - (s / norm2)[:, None] * grad
+
+
+def propagated_points(
+    sdf_moving_ct: np.ndarray, grid: AnalysisGrid, field: np.ndarray | None
+) -> np.ndarray:
+    """Points of the moving (planning) contour carried to the fixed grid.
+
+    ``field`` is (3, z, y, x) mm, x first, mapping fixed point p to moving p + u(p);
+    ``None`` means rigid alignment as released (u = 0).
+    """
+    vox = grid.voxel_mm()
+    moved = vox if field is None else vox + np.moveaxis(field, 0, -1)
+    warped = sample_ct(sdf_moving_ct, grid, moved.reshape(-1, 3)).reshape(grid.shape)
+    return surface_points(warped)
+
+
+@dataclass(frozen=True)
+class PairMaps:
+    """CT-grid maps for one organ of one CBCT pair (protocol section 3)."""
+
+    target_distance: np.ndarray  # mm to the trimmed manual CBCT surface of this organ
+    voi_depth: np.ndarray  # mm inside the VOI (0 outside)
+    other_distance: np.ndarray  # mm to the other organ's manual CBCT contour
+    fov: np.ndarray  # inside the CBCT reconstruction (bool)
+
+
+def pair_maps(
+    manual: np.ndarray, manual_other: np.ndarray, voi: np.ndarray, fov: np.ndarray, sampling
+) -> PairMaps:
+    depth = depth_inside(voi, sampling)
+    d_other = distance_to(manual_other, sampling)
+    keep = (depth >= TRIM_MM) & (d_other >= TRIM_MM)
+    target = boundary(manual) & keep
+    return PairMaps(
+        target_distance=distance_to(target, sampling).astype(np.float32),
+        voi_depth=depth.astype(np.float32),
+        other_distance=d_other.astype(np.float32),
+        fov=fov,
+    )
+
+
+def score_points(
+    points_mm: np.ndarray, maps: PairMaps, grid: AnalysisGrid, t_mm: float, scale: float = 1.0
+) -> dict[str, np.ndarray]:
+    """Distances and the scored flag for propagated points (section 3 and 6).
+
+    ``scale`` is 1 for the primary and 1.5 for the 1.5T sensitivity.
+    """
+    limit = scale * t_mm + TRIM_MM
+    depth = sample_ct(maps.voi_depth, grid, points_mm)
+    other = sample_ct(maps.other_distance, grid, points_mm)
+    fov = sample_ct(maps.fov.astype(np.float32), grid, points_mm, order=0)
+    dist = sample_ct(maps.target_distance, grid, points_mm)
+    scored = (
+        np.isfinite(dist)
+        & (np.nan_to_num(depth) >= limit)
+        & (np.nan_to_num(other) > limit)
+        & (np.nan_to_num(fov) > 0.5)
+    )
+    return {"distance_mm": dist, "scored": scored, "miss": scored & (dist > scale * t_mm)}
+
+
+def stratum_eligible(miss: np.ndarray, scored: np.ndarray) -> bool:
+    """At least 1 cm2 of missed and of non-missed scored area (section 6)."""
+    n_miss = int((miss & scored).sum())
+    n_ok = int((~miss & scored).sum())
+    return min(n_miss, n_ok) * POINT_AREA_MM2 >= 100.0
+
+
+def weighted_auroc(score: np.ndarray, positive: np.ndarray) -> float:
+    """AUROC with ties counted one half (equal point weights = equal area)."""
+    pos, neg = score[positive], score[~positive]
+    if pos.size == 0 or neg.size == 0:
+        return float("nan")
+    from scipy.stats import rankdata
+
+    r = rankdata(np.concatenate([pos, neg]))
+    return float((r[: pos.size].sum() - pos.size * (pos.size + 1) / 2) / (pos.size * neg.size))
