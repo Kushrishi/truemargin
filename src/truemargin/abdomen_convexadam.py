@@ -132,6 +132,39 @@ def select(errors: Mapping[str, Sequence[float | None]], lung_median: float) -> 
 TEST_SETTING = Setting(4, False)  # chosen in results/abdomen_good/second_family.json
 TEST_ALPHA = 0.025
 TEST_MAX_MISSING = 1
+# "offset" is the planned ensemble. The others are controls (plan, "Blur control").
+ARMS = ("offset", "blur", "whole_voxel")
+BLUR_SHARE = 0.5
+
+
+def member_image(
+    moving_zyx: np.ndarray, offset_mm: np.ndarray, spacing_xyz: Sequence[float], arm: str
+) -> tuple[np.ndarray, np.ndarray]:
+    """One member's moving image and the shift (mm) to take out of its field."""
+    if arm == "offset":
+        return shift_image(moving_zyx, offset_mm, spacing_xyz), offset_mm
+    if arm == "blur":  # there and back: interpolated twice, not displaced
+        there = shift_image(moving_zyx, offset_mm, spacing_xyz)
+        return shift_image(there, -offset_mm, spacing_xyz), np.zeros(3)
+    if arm == "whole_voxel":  # displaced, not interpolated
+        spacing = np.asarray(spacing_xyz, dtype=np.float64)
+        whole = np.round(offset_mm / spacing) * spacing
+        return shift_image(moving_zyx, whole, spacing_xyz), whole
+    raise ValueError(f"unknown arm {arm!r}")
+
+
+def blur_decision(rhos: Mapping[str, Mapping[str, float]]) -> dict[str, Any]:
+    """The rule fixed in the plan before the control ran: arm -> case -> rho."""
+    shared = sorted(set(rhos["offset"]) & set(rhos["blur"]))
+    planned = float(np.median([rhos["offset"][c] for c in shared]))
+    blur = float(np.median([rhos["blur"][c] for c in shared]))
+    if planned <= 0 or blur >= planned:
+        outcome = "stop and ask"
+    elif blur >= BLUR_SHARE * planned:
+        outcome = "offset-and-resampling ensemble"
+    else:
+        outcome = "offset ensemble"
+    return {"cases": len(shared), "median_rho": {"offset": planned, "blur": blur}, "rule": outcome}
 
 
 def shift_image(volume_zyx: np.ndarray, offset_xyz: np.ndarray, spacing_xyz: Any) -> np.ndarray:
@@ -150,6 +183,7 @@ def run_ensemble(
     spacing_xyz: Sequence[float],
     diagonal_mm: float,
     offsets_mm: np.ndarray,
+    arm: str = "offset",
 ) -> dict[str, Any]:
     """One member per offset, as in the elastix ensemble; any failed member fails the case.
 
@@ -158,7 +192,7 @@ def run_ensemble(
     """
     kept, reasons = [], []
     for offset in offsets_mm:
-        shifted = shift_image(moving_zyx, offset, spacing_xyz)
+        shifted, moved = member_image(moving_zyx, offset, spacing_xyz, arm)
         try:
             field = register(convex_adam_pt, fixed_zyx, shifted, spacing_xyz, TEST_SETTING)
         except Exception as exc:
@@ -166,7 +200,7 @@ def run_ensemble(
                 raise
             reasons.append(f"registration_exception:{type(exc).__name__}:{exc}")
             continue
-        field = field - np.asarray(offset, dtype=np.float64).reshape(3, 1, 1, 1)
+        field = field - np.asarray(moved, dtype=np.float64).reshape(3, 1, 1, 1)
         reason = ensemble.validate_member_field(
             field, expected_shape=(3, *fixed_zyx.shape), crop_diagonal_mm=diagonal_mm
         )
@@ -189,3 +223,12 @@ def verdict(h1: Mapping[str, Any]) -> str:
     if h1["median_rho"] <= 0 or h1["positive_cases"] <= expected // 2:
         return "fail"
     return "not established"
+
+
+def heldout_label(median_error_mm: float | None, lung_median_mm: float) -> str:
+    """The registration label the held-out cases themselves support."""
+    if median_error_mm is None:
+        return "not available"
+    if median_error_mm > (1.0 - ag.MIN_GAIN) * lung_median_mm:
+        return "better on the tuning cases, not supported on the held-out cases"
+    return "better, not yet good"

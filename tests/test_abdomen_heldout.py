@@ -116,6 +116,7 @@ def test_pass_fail_and_not_established(tmp_path):
     h1 = good["H1_disagreement_ranks_error"]
     assert h1["verdict"] == "pass" and h1["cases"] == 15
     assert good["registration_label"] == "better, not yet good"
+    assert h1["alpha"] == ac.TEST_ALPHA
     json.dumps(good, allow_nan=False)
     _made_up(tmp_path / "b", runner, -1.0)
     bad = runner.analyse(tmp_path / "b/new", tmp_path / "b/old", expected)
@@ -125,6 +126,32 @@ def test_pass_fail_and_not_established(tmp_path):
     missing = runner.analyse(tmp_path / "a/new", tmp_path / "a/old", expected)
     h1 = missing["H1_disagreement_ranks_error"]
     assert h1["verdict"] == "not established" and not h1["passed"]
+
+
+def test_blur_arm_is_not_displaced_and_whole_voxel_arm_is_not_blurred():
+    image = np.random.default_rng(4).random((20, 20, 20))
+    inner = (slice(4, 16),) * 3
+    for offset in eb.OFFSETS_MM:
+        blurred, moved = ac.member_image(image, offset, (2.0,) * 3, "blur")
+        assert not moved.any() and blurred[inner].std() < image[inner].std()
+        whole, moved = ac.member_image(image, offset, (2.0,) * 3, "whole_voxel")
+        x, y, z = (moved / 2.0).astype(int)
+        assert np.allclose(whole[inner], np.roll(image, (z, y, x), (0, 1, 2))[inner])
+
+
+def test_blur_rule():
+    def rule(offset, blur):
+        return ac.blur_decision({"offset": {"a": offset}, "blur": {"a": blur}})["rule"]
+
+    assert rule(0.6, 0.29) == "offset ensemble"
+    assert rule(0.6, 0.3) == "offset-and-resampling ensemble"
+    assert rule(0.6, 0.6) == rule(-0.1, -0.5) == "stop and ask"
+
+
+def test_label_follows_the_held_out_error():
+    assert ac.heldout_label(6.61, 9.454) == "better, not yet good"
+    assert ac.heldout_label(2.0, 9.454) == "better, not yet good"
+    assert "not supported" in ac.heldout_label(6.63, 9.454)
 
 
 def test_thirteen_of_fifteen_positive_is_needed():

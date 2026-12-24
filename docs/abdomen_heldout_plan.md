@@ -7,7 +7,10 @@ question once.
 
 **Registration label: "better, not yet good".** The chosen setting reached 3.85 mm on
 the tuning half: 59% below the lung setting, above the 3.0 mm bar. Every sentence about
-this result carries that label, whatever error the held-out cases show.
+this result carries that label and says that 3.85 mm is optimistic, because twelve settings
+were compared on those cases. If the held-out median error is above 6.62 mm (the
+tuning bar), the label is not supported there, and the result says "better on the tuning
+cases, not on the held-out cases" instead. The code sets this from the held-out error.
 
 ## What has been seen before
 
@@ -18,10 +21,14 @@ this result carries that label, whatever error the held-out cases show.
   a median rho of 0.67 over the cases that completed.
 * **No held-out abdomen case was used** in step 1, in choosing ConvexAdam or in choosing
   its setting. The split was fixed by patient on 2026-12-18.
-* The 15 cases are 15 different patients. Twelve of them are also in the liver test half,
-  whose result is known (`docs/abdomen_good_step2_result.md`). The two organs are
-  therefore not independent evidence.
+* The 15 cases are 15 different patients. **Twelve of them are the same CT scan pairs as
+  liver test cases** (`ABD_TO_LIVER`), whose result is known
+  (`docs/abdomen_good_step2_result.md`). Only cases 2, 23 and 26 are not. Landmarks and
+  registrations differ, the scans do not. Abdomen is never presented as independent of
+  liver, or as a second confirmation.
 * ConvexAdam is the second method tried on abdomen. The first failed its gate.
+* So a pass is expected rather than surprising: with worse registrations, 25 of 27
+  abdomen cases were positive.
 
 So the evidence level is: re-used test landmarks, new registrations, method and setting
 chosen on other patients.
@@ -36,13 +43,44 @@ chosen on other patients.
   afterwards. Mean field and spread use the unchanged code.
 * **One difference from elastix.** ConvexAdam has no image origin, so the shift is made by
   linear resampling. That blurs each member slightly differently, and some of the spread
-  will come from it.
+  will come from it. See "Blur control".
 * Forward and reverse, then the unchanged scoring code. 270 registrations.
 
 **Checked before freezing, on tuning cases 1 and 7, reading no landmark**
 (`results/abdomen_good/heldout/check.json`): all members completed, the median spread is
 0.67 and 0.69 mm, and it changes by about 0.001 mm when the whole ensemble is run again.
 The spread is not repeat noise from the graphics card.
+
+**Memory.** One random volume the size of the largest held-out case, taken from image
+headers only, runs before freezing (`results/abdomen_good/heldout/memory.json`).
+
+## Blur control, on the 15 tuning cases
+
+*Added on 2026-12-23 after a separate statistics review, and committed before the control
+ran.* The offsets are fractions of a voxel on this grid, so every member is blurred by a
+different amount and none is unblurred. Spread caused by blur could rank error for a
+reason that has nothing to do with registration.
+
+Three forward ensembles run on the tuning cases and are scored on their landmarks:
+
+* **offset:** the planned ensemble;
+* **blur:** the image is shifted by each offset and back again. It is not displaced but is
+  interpolated twice, so this overstates the blur in the planned ensemble;
+* **whole voxel:** the offsets rounded to whole voxels, displaced but not blurred. For
+  information only.
+
+The rule, fixed now, compares median rho across the cases both arms complete:
+
+* **blur below half of offset:** the method is called an "offset ensemble";
+* **blur at least half of offset:** it is called an "offset-and-resampling ensemble" in
+  every claim, and the blur arm also runs on the held-out cases as a fixed secondary;
+* **blur equal to or above offset, or offset at or below 0:** the held-out run waits, and
+  this plan is reconsidered first.
+
+The planned ensemble stays the main test in the first two branches, whichever arm ranks
+best. No arm is chosen for its rho.
+
+**Result:** not run yet.
 
 ## Main test (H1)
 
@@ -66,7 +104,8 @@ above 0, and two or more unassessable cases whatever the others show.
 **Error rate.** The first plan has one family of two organ tests, at 0.05 in total. Liver
 was tested at 0.025 and passed (p = 0.00002). Abdomen is tested at the other 0.025, so the
 family stays at or under 0.05 even without Holm's step. Holm would now allow 0.05 for
-abdomen; the stricter value is kept. Choosing a second method does not add to this,
+abdomen. The stricter value is kept because abdomen was closed in Amendment 2 of the
+first plan and reopened after a failed method. Choosing a second method does not add to this,
 because it was chosen on other patients. No other test here can support a pass.
 
 **Power.** If each case is independently positive with probability q, the chance of 13 or
@@ -101,17 +140,23 @@ evidence of no effect.
 
 * **H2:** rho now minus rho at the lung setting on the same cases. "Holds up" needs the
   95% interval of the median difference above -0.15. Case 26 did not complete at the lung
-  setting, so this has at most 14 cases.
+  setting, so this has at most 14 cases. The method, the use of masks and the way members
+  are shifted all change at once, so H2 cannot be read as "the ranking holds up when
+  registration improves". It only says whether this whole pipeline ranks about as well as
+  the earlier one.
 * **H3:** the combined score (weight 0.4) against disagreement and against the round-trip
   check.
 * Rho in cases at or under 3 mm; the review budget; coverage of the lung-fitted 90%
   radius; error before and after; the share of landmarks under 1.5 mm; the two other
   landmark readings; every case listed.
+* H2 and the cases at or under 3 mm are reported beside H1, not after it, because a pass
+  on H1 alone would say little that is new.
 
 ## What is reported in each branch
 
 * **Pass:** "On 15 held-out abdomen cases with better, not yet good, registrations,
-  disagreement ranked landmark error." With the evidence level above.
+  disagreement ranked landmark error." With the evidence level above, the label rule and
+  the shared scans.
 * **Fail:** disagreement did not rank error on abdomen with this method. The earlier
   lung-setting result is then reported next to it, not instead of it.
 * **Not established:** said in those words, with the count and the interval.

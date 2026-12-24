@@ -1,10 +1,14 @@
 """Run ``docs/abdomen_heldout_plan.md``: the ConvexAdam ensemble on held-out abdomen cases.
 
     python scripts/abdomen_heldout_test.py check --root ROOT --step1-root STEP1
+    python scripts/abdomen_heldout_test.py memory --root ROOT --step1-root STEP1
+    python scripts/abdomen_heldout_test.py control --root ROOT --step1-root STEP1 --out OUT
     python scripts/abdomen_heldout_test.py run --root ROOT --step1-root STEP1
     python scripts/abdomen_heldout_test.py analyze --root ROOT --out OUT
 
 ``check`` uses two tuning cases, runs the ensemble twice and reads no landmark.
+``memory`` runs one member on random numbers the size of the largest held-out case.
+``control`` is the blur control on the 15 tuning cases; it reads their landmarks.
 ``run`` refuses to start unless the checkout is clean and its commit is on
 ``origin/main``. It registers and scores the 15 held-out cases and prints no error and
 no ranking. ``analyze`` applies the frozen tests once every job has ended. The scoring
@@ -31,9 +35,11 @@ import abdomen_second_family as family  # noqa: E402
 
 from truemargin import abdomen_convexadam as ac  # noqa: E402
 from truemargin import elastix_backbone as eb  # noqa: E402
+from truemargin import open_lung  # noqa: E402
 
 COHORT = "abd"
 DIRECTIONS = ("forward", "reverse")
+SPACING = (2.0, 2.0, 2.0)
 PLAN = "docs/abdomen_heldout_plan.md"
 
 
@@ -170,16 +176,126 @@ def check(root: Path, step1_root: Path) -> dict[str, Any]:
     return result
 
 
+def largest_grid() -> tuple[str, list[int]]:
+    """Largest held-out grid, from the image geometry in the earlier public records."""
+    sizes = {}
+    for case in heldout_cases():
+        record = json.loads((step2.OLD_RECORDS / f"{COHORT}_{case}.json").read_text("utf-8"))
+        sizes[case] = record["grid_geometry"]["size_xyz"]
+    case = max(sizes, key=lambda c: int(np.prod(sizes[c])))
+    return case, sizes[case]
+
+
+def memory(root: Path) -> dict[str, Any]:
+    import torch
+
+    case, size = largest_grid()
+    rng = np.random.default_rng(ac.SEED)
+    fixed, moving = (rng.standard_normal(size[::-1]) for _ in range(2))
+    result = ac.run_ensemble(family._method(), fixed, moving, SPACING, 1e4, eb.OFFSETS_MM[:2])
+    row = {
+        "largest_case": case,
+        "grid_size_xyz": size,
+        "complete": result["complete"],
+        "graphics_peak_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2),
+        "graphics_total_gb": round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2),
+    }
+    family._write(root / "memory.json", row)
+    return row
+
+
+def landmark_values(prepared: dict[str, Any], result: dict[str, Any]) -> dict[str, list[float]]:
+    """Error and spread at the primary landmarks, through the scoring code's own function."""
+    grid, loaded = prepared["grid"], prepared["loaded"]
+    points = open_lung.source_to_grid(loaded["fixed_points"]["primary"], grid)
+    inside = open_lung.landmarks_inside(points, grid)
+    outcome = open_lung.landmark_outcomes(
+        u_mean=result["u_mean"].astype(np.float64),
+        sigma=result["sigma"].astype(np.float64),
+        fixed_points_grid=points[inside],
+        moving_points_source=loaded["moving_points"]["primary"][inside],
+        grid=grid,
+        translation_xyz=prepared["translation"],
+    )
+    return {k: [float(v) for v in outcome[k]] for k in ("error_mm", "spread_mm")}
+
+
+def control(root: Path, step1_root: Path, out: Path) -> dict[str, Any]:
+    """Planned ensemble against a blur-only one, tuning cases, forward only."""
+    from truemargin import combined_ranker as cr
+
+    commit = subprocess.run(
+        ["git", "-C", str(HERE.parent), "describe", "--always", "--dirty"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if commit.endswith("-dirty"):
+        raise SystemExit("commit the decision rule before running the control")
+    rhos: dict[str, dict[str, float]] = {arm: {} for arm in ac.ARMS}
+    rows = []
+    for case in family.tuning_cases():
+        prepared = family._prepare(step1_root, case, root / f"work/control-{case}")
+        for arm in ac.ARMS:
+            result = ac.run_ensemble(
+                family._method(),
+                prepared["fixed_zyx"],
+                prepared["moving_zyx"],
+                prepared["spacing"],
+                prepared["diagonal"],
+                eb.OFFSETS_MM,
+                arm,
+            )
+            row: dict[str, Any] = {"case": case, "arm": arm, "reasons": result["member_reasons"]}
+            if result["complete"]:
+                values = landmark_values(prepared, result)
+                error, spread = (np.asarray(values[k]) for k in ("error_mm", "spread_mm"))
+                rho = float(cr.case_rho(error, spread))
+                row.update(
+                    values,
+                    rho=rho if np.isfinite(rho) else None,
+                    mean_error_mm=float(error.mean()),
+                    median_spread_mm=float(np.median(result["sigma"])),
+                )
+                if np.isfinite(rho):
+                    rhos[arm][case] = rho
+            rows.append(row)
+        print(f"CONTROL {case} done", flush=True)
+    summary = {
+        arm: {
+            "cases": len(values),
+            "median_rho": float(np.median(list(values.values()))),
+            "median_rho_95": step2.interval(np.asarray(list(values.values()))),
+            "positive_cases": sum(v > 0 for v in values.values()),
+        }
+        for arm, values in rhos.items()
+    }
+    result = {
+        "plan": PLAN,
+        "code": commit,
+        "software": family._software(),
+        "decision": ac.blur_decision(rhos),
+        "arms": summary,
+        "records": rows,
+    }
+    family._write(out, result)
+    return result
+
+
 def analyse(records: Path, old_records: Path, expected: list[str]) -> dict[str, Any]:
     step2.COHORT = COHORT
     result = step2.analyse(records, old_records, expected)
     h1 = result["H1_disagreement_ranks_error"]
     h1["passed"] = bool(h1["passed"] and len(h1["not_assessable"]) <= ac.TEST_MAX_MISSING)
     h1["verdict"] = ac.verdict(h1)
+    if h1["cases"] and h1["alpha"] != ac.TEST_ALPHA:
+        raise RuntimeError("the shared test code uses another threshold than the plan")
+    lung = json.loads(family.STEP1.read_text("utf-8"))[COHORT]["lung_setting_median_mm"]
+    after = result.get("secondary", {}).get("median_case_mean_error_mm", {}).get("after")
     result.update(
         protocol=PLAN,
         setting=ac.TEST_SETTING.name,
-        registration_label="better, not yet good",
+        registration_label=ac.heldout_label(after, lung),
         evidence="re-used test landmarks, new registrations, method chosen on other patients",
     )
     return result
@@ -203,7 +319,7 @@ def analyze(root: Path, out: Path) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("check", "run", "one", "analyze"))
+    parser.add_argument("action", choices=("check", "memory", "control", "run", "one", "analyze"))
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--step1-root", type=Path)
     parser.add_argument("--step", choices=(*DIRECTIONS, "score"))
@@ -221,6 +337,15 @@ def main(argv: list[str] | None = None) -> int:
     step1_root = args.step1_root.resolve()
     if args.action == "check":
         print(json.dumps(check(root, step1_root), indent=1))
+        return 0
+    if args.action == "memory":
+        print(json.dumps(memory(root), indent=1))
+        return 0
+    if args.action == "control":
+        if args.out is None:
+            parser.error("--out is needed")
+        result = control(root, step1_root, args.out)
+        print(json.dumps({k: result[k] for k in ("decision", "arms")}, indent=1))
         return 0
     if args.action == "run":
         return run(root, step1_root)
