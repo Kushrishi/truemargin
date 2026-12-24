@@ -1052,6 +1052,20 @@ SPEC += [
 ]
 
 
+# Perturbation-source control (truemargin PR 226): docs/perturbation_source_protocol.md.
+PSC = "results/perturbation_source/compare.json"
+SPEC += [
+    ("PsCases", PSC, "cases_analysed", "int"),
+    ("PsOffDiff", PSC, "primary.offset_only.median_difference", ".3f"),
+    ("PsOffLo", PSC, "primary.offset_only.interval_97_5.0", ".3f"),
+    ("PsOffHi", PSC, "primary.offset_only.interval_97_5.1", ".3f"),
+    ("PsSeedDiff", PSC, "primary.seed_only.median_difference", ".3f"),
+    ("PsSeedLo", PSC, "primary.seed_only.interval_97_5.0", ".3f"),
+    ("PsSeedHi", PSC, "primary.seed_only.interval_97_5.1", ".3f"),
+    ("PsReproCases", PSC, "reproduction_summary.cases_checked", "int"),
+]
+
+
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
         return node[int(key)] if isinstance(node, list) else node[key]
