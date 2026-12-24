@@ -7,6 +7,7 @@ every patient having a value.
 Comparator rule: paired per-patient difference ~ Normal(delta, sd); "beats" if the
 97.5% interval of the median difference is entirely above 0.
 """
+
 import numpy as np
 
 SEED, SIMS, B = 20261224, 1000, 2000
