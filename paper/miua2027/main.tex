@@ -100,10 +100,10 @@ score within each case or calibrate on held-out cases.
 \emph{Closed-form error bars.} Ruggieri et al.~\cite{ruggieri2026closedform}
 fit one scale to a closed-form map built from an image residual and Jacobian
 deviation, on four open CT landmark sets and four engines, including elastix and
-uniGradICON. Their abstract reports better held-out likelihood than a constant in 13 of 16
-dataset--engine pairs and Spearman correlations with landmark error from
-\CalRefRhoLo{} to \CalRefRhoHi; we read the abstract and the public code; the full text is
-paywalled and was not read.
+uniGradICON. They report better held-out likelihood than a constant in 13 of 16
+dataset--engine pairs and Spearman correlations of \CalRefRhoLo{} to
+\CalRefRhoHi{} over pooled landmarks, none within a case; they state that the bar
+gives the overall size of the error, not which regions are unreliable.
 \emph{Perturbation of pretrained networks.} uniGradICON~\cite{tian2024unigradicon}
 registers many anatomies without retraining. Tian et al.~\cite{tian2025equivariance}
 estimate its uncertainty under input perturbations, scored against synthetic
@@ -523,14 +523,14 @@ closed-form error bar of~\cite{ruggieri2026closedform} from its public code
 ran it on our elastix fields and landmarks, with its calibration (one scalar,
 five folds by patient) applied to every error bar, under a protocol frozen before
 the run (2{,}000 bootstrap replicates). On Lung-DIR-QA landmarks with
-error up to 10\,mm (\RgLdqCases{} cases), LECE was \RgLdqSigLece\,mm for the
+error up to 10\,mm (\RgLdqCases{} cases; they drop whole cases instead), LECE was \RgLdqSigLece\,mm for the
 closed form and \RgLdqSpreadLece\,mm for disagreement (disagreement minus closed
 form \RgLdqDiff{} [\RgLdqLo, \RgLdqHi], not established); a calibrated constant
 had \RgLdqConstLece\,mm, lower than both. On abdomen (\RgAbdDiff{}
 [\RgAbdLo, \RgAbdHi]) and liver (\RgLivDiff{} [\RgLivLo, \RgLivHi]) the closed
-form had the lower LECE. Disagreement ranked landmark error better (median
-within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung), a
-descriptive comparison: no test of ranking was fixed for it. LECE
+form had the lower LECE. Disagreement ranked landmarks within each case better
+(median within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung),
+a property their paper does not claim for its bar; descriptive, no test was fixed. LECE
 rewards an error bar that varies little, so we read it with ranking; all of this is
 against an unvalidated reimplementation. On width (exploratory), scaled to cover 90\%,
 disagreement needed narrower radii (median \RwSpread{} against \RwSig\,mm; constant
