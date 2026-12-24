@@ -29,6 +29,8 @@ MAX_LOST = 3
 BOOTSTRAP_SEED = 20261224
 REPLICATES = 10_000
 NO_DISAGREEMENT_MM = 0.01
+REPRODUCTION_TOLERANCE_MM = 0.05
+EXPECTED_JOBS = 29 * len(ARMS)
 
 
 def frozen_cases() -> list[str]:
@@ -85,6 +87,8 @@ def case_values(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "rho_own_error": own,
         "d_seed": rho["seed_only"] - rho["planned"],
         "d_offset": rho["offset_only"] - rho["planned"],
+        "d_seed_own": own["seed_only"] - own["planned"],
+        "d_offset_own": own["offset_only"] - own["planned"],
         "median_spread_mm": {arm: float(np.nanmedian(spread[arm])) for arm in ARMS},
         "spread_vs_planned_rho": {arm: spearman(spread[arm], spread["planned"]) for arm in SINGLE},
         "median_error_mm": {
@@ -127,24 +131,26 @@ def compare(cases_dir: Path, cases: list[str] | None = None) -> dict[str, Any]:
         "bootstrap": {"seed": BOOTSTRAP_SEED, "replicates": REPLICATES},
         "per_case": per_case,
         "reproduction_of_saved_ensemble": reproduction,
+        "reproduction_summary": reproduction_summary(reproduction),
     }
+    if out["reproduction_summary"]["reproduced"] is False and reproduction:
+        out["reproduction_note"] = (
+            "Rerun planned arm differs from the saved ensemble beyond tolerance: the "
+            "comparison uses the rerun; report its median rho beside the saved 0.61 and "
+            "raise it for the main lung result."
+        )
     if len(lost) > MAX_LOST:
         out["primary"] = {arm: {"verdict": "not_established_cases_lost"} for arm in SINGLE}
         out["overall"] = "not_established"
         return out
     names = sorted(per_case)
     primary: dict[str, Any] = {}
+    sensitivity: dict[str, Any] = {}
     for arm, key in (("seed_only", "d_seed"), ("offset_only", "d_offset")):
-        d = np.asarray([per_case[c][key] for c in names])
-        ci975 = interval(d, 0.975)
-        primary[arm] = {
-            "median_difference": float(np.median(d)),
-            "interval_97_5": ci975,
-            "interval_95": interval(d, 0.95),
-            "cases_arm_higher": int(np.sum(d > 0)),
-            "verdict": verdict(*ci975),
-        }
+        primary[arm] = _difference(np.asarray([per_case[c][key] for c in names]))
+        sensitivity[arm] = _difference(np.asarray([per_case[c][key + "_own"] for c in names]))
     out["primary"] = primary
+    out["sensitivity_own_error"] = sensitivity
     gap = np.asarray([per_case[c]["d_seed"] - per_case[c]["d_offset"] for c in names])
     out["secondary"] = {
         "median_rho": {
@@ -171,20 +177,55 @@ def compare(cases_dir: Path, cases: list[str] | None = None) -> dict[str, Any]:
     out["no_disagreement_flag"] = {
         arm: out["secondary"]["median_spread_mm"][arm] < NO_DISAGREEMENT_MM for arm in SINGLE
     }
-    out["overall"] = overall(primary["seed_only"]["verdict"], primary["offset_only"]["verdict"])
+    agree = all(primary[a]["verdict"] == sensitivity[a]["verdict"] for a in SINGLE)
+    out["primary_and_sensitivity_agree"] = agree
+    out["overall"] = (
+        overall(primary["seed_only"]["verdict"], primary["offset_only"]["verdict"])
+        if agree
+        else "targets_disagree_no_mechanism_claim"
+    )
     return out
+
+
+def _difference(d: np.ndarray) -> dict[str, Any]:
+    ci975 = interval(d, 0.975)
+    return {
+        "median_difference": float(np.median(d)),
+        "interval_97_5": ci975,
+        "interval_95": interval(d, 0.95),
+        "cases_arm_higher": int(np.sum(d > 0)),
+        "verdict": verdict(*ci975),
+    }
+
+
+def reproduction_summary(per_case: dict[str, Any]) -> dict[str, Any]:
+    """Planned rerun against the saved ensemble, with the round-trip tolerance."""
+    gaps = {c: v.get("max_member_mean_displacement_gap_mm") for c, v in per_case.items()}
+    failed = sorted(c for c, g in gaps.items() if g is None or not g <= REPRODUCTION_TOLERANCE_MM)
+    finite = [g for g in gaps.values() if g is not None and np.isfinite(g)]
+    return {
+        "tolerance_mm": REPRODUCTION_TOLERANCE_MM,
+        "cases_checked": len(gaps),
+        "cases_outside_tolerance": failed,
+        "largest_gap_mm": float(max(finite)) if finite else None,
+        "reproduced": bool(gaps) and not failed,
+    }
 
 
 def overall(seed: str, offset: str) -> str:
     """Which paper sentence applies (protocol, 'What the paper will say')."""
     good = {"ranks_about_as_well", "ranks_better"}
     if seed in good and offset in good:
-        return "either_alone_ranks_about_as_well"
+        return "neither_alone_shown_worse"
+    if seed in good and offset == "ranks_worse":
+        return "mainly_seed"
+    if offset in good and seed == "ranks_worse":
+        return "mainly_offset"
     if seed in good:
-        return "seed_alone_ranks_about_as_well"
+        return "seed_about_as_well_offset_not_established"
     if offset in good:
-        return "offset_alone_ranks_about_as_well"
-    if "ranks_worse" in (seed, offset) and "not_established" not in (seed, offset):
+        return "offset_about_as_well_seed_not_established"
+    if seed == "ranks_worse" and offset == "ranks_worse":
         return "each_alone_ranks_worse"
     return "not_established"
 
@@ -193,8 +234,21 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--final",
+        action="store_true",
+        help="last attempt: compare even if some jobs left no record (they count as lost)",
+    )
     args = parser.parse_args(argv)
+    if args.out.exists():
+        raise SystemExit(f"{args.out} exists; a frozen comparison is never overwritten")
+    records = len(list(args.cases.glob("ldq_case*_*.json")))
+    if records < EXPECTED_JOBS and not args.final:
+        raise SystemExit(
+            f"{records} of {EXPECTED_JOBS} job records; rerun the missing jobs once first"
+        )
     result = compare(args.cases)
+    result["job_records"] = records
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
         json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"

@@ -1,6 +1,10 @@
 # Which perturbation makes the elastix disagreement? Protocol
 
 Written on 2026-12-24 and frozen when it is merged. Nothing below has been run.
+Revised before freezing after an internal review
+(`truemargin/perturbation-source-plan-review-2026-12-24.md` in the project files):
+member 0, the offset limit, lost jobs, outcome wording, an own-error sensitivity,
+the reproduction tolerance and what the test can detect.
 No seed-only or offset-only registration has been computed on any case.
 
 ## Question
@@ -12,10 +16,11 @@ points drawn anew at every iteration, so the seed changes which image points dri
 optimiser. No run so far separates the two. Is the within-case ranking of landmark
 error carried by the offset, by the seed, or by either one alone?
 
-Known limit: shifting the moving image's origin changes both where the optimiser
-starts and where the moving image is interpolated. On abdomen, a blur-only control
-showed the interpolation part alone already ranks error (0.56 against 0.63). This
-study does not split the offset arm further; "offset" below means both together.
+The offset moves the moving image's origin before registration
+(`elastix_backbone.register_member`); the image is not resampled first, and elastix
+interpolates the moving image at sub-voxel positions in every arm. So the offset arm
+is a change of starting point. The abdomen blur-only result came from ConvexAdam
+members that resample the image and does not carry over to this question.
 
 ## Evidence level
 
@@ -39,6 +44,9 @@ other data.
 * Kybic (IEEE TIP 2010) resamples the image points of the similarity measure by
   bootstrap. That is close to varying the sampler seed.
 
+Sokooti perturbs every B-spline coefficient, not one global translation, so our
+offset arm is related to `stdT` but is not the same perturbation.
+
 We found no study that compares seed-only and offset-only ensembles on expert
 landmarks. That is not proof none exists, so the paper will not call this new.
 
@@ -56,17 +64,30 @@ Each case and arm is its own job (87 jobs), because one planned ensemble took up
 | `seed_only` | 0 | `RANDOM_SEED_BASE + k` |
 | `offset_only` | `OFFSETS_MM[k]` | `RANDOM_SEED_BASE` |
 
-That is 27 registrations per case and 783 in all. Member 0 is the same in all three
-arms by construction. `planned` is rerun rather than read from the saved records, so
+That is 27 registrations per case and 783 in all. `OFFSETS_MM[0]` is not zero, so
+`planned` and `offset_only` share member 0 exactly, while `seed_only` shares no member
+with `planned`. This slightly favours `offset_only` on the common target and is
+reported as a limit. `planned` is rerun rather than read from the saved records, so
 the three arms come from one workflow run with one pinned install.
-Whether the rerun matches the saved ensemble is reported (largest difference in
-member mean displacement, and the median landmark spread difference) but is not a gate.
-Exact reproduction of all nine members was never checked before.
+Exact reproduction of all nine members was never checked before. The rerun counts as
+reproduced when every member's mean displacement is within 0.05 mm of the saved record
+in every case (the round-trip study's tolerance); the landmark spread gaps are
+reported beside it. If it is not reproduced, the comparison still uses the rerun (all
+arms from one run), the rerun's median rho is reported beside the saved 0.61, and the
+mismatch is raised at once as a reproducibility question for the paper's main lung
+result, not only for this study.
 
 A member that raises an error or fails the ensemble's member rule makes that arm
-incomplete for the case; it is not retried or replaced. A case enters the comparison
-only if all three arms are complete. If more than 3 of the 29 cases drop out, no
-verdict is drawn and the result is "not established".
+incomplete for the case; it is not retried or replaced. A job that ends with no record
+at all (a refused download, a runner shutdown, the time limit) is different: it says
+nothing about the registration. Such a job tries once more inside the job after ten
+minutes if its first attempt left no record, and failed jobs get one unchanged rerun
+of the workflow's failed jobs. These retries depend only on whether a record exists,
+never on any value. The comparison runs only when all 87 jobs have succeeded, or on
+that one rerun, where a job still without a record counts its case as lost. It never
+overwrites an existing comparison. A case enters the comparison only if all three
+arms are complete. If more than 3 of the 29 cases drop out, no verdict is drawn and
+the result is "not established".
 
 ## Signals and target
 
@@ -76,8 +97,11 @@ Per landmark, primary landmark reading, from the unchanged `score_case` code:
 * one common target: the error under the `planned` arm's mean field.
 
 The common target keeps the comparison about the signal: all three spreads rank the
-same errors. Each arm's spread against its own mean field's error is reported as a
-secondary result.
+same errors. It favours `planned`: its mean field carries both sources of variation
+and its spread measures both, while each single arm measures one. D below is
+therefore expected at or below zero, "ranks better" is unlikely, and "about as well"
+is tested against that handicap. Each arm's spread against its own mean field's error
+is a fixed sensitivity analysis under the same rule (below).
 
 Within-case Spearman rho of each spread with the target, on landmarks where both are
 finite, with `open_lung.case_metrics`. If an arm's spread is the same for every
@@ -101,6 +125,19 @@ For each arm, in this order:
 * **ranks worse:** upper end below −0.10;
 * **not established:** anything else.
 
+Sensitivity, fixed now: the same differences and the same verdict function, with each
+arm's spread against its own mean field's error. If the primary and sensitivity
+verdicts differ for either arm, both are reported and no claim is made about which
+perturbation carries the ranking.
+
+What the test can detect (the internal review's sketch from the 29 saved paired differences in
+`results/round_trip_pair/compare.json`, recentred, 97.5% interval): with case-to-case
+scatter like round trip minus disagreement, "about as well" is reached 98%, 96%, 77%
+and 19% of the time for a true median D of 0, −0.03, −0.05 and −0.08; with scatter
+like the single pair minus disagreement, 66%, 23%, 21% and 5%. "Worse" needs a true D
+near −0.15 (47 to 60%) or −0.20 (98%). A true deficit between −0.05 and −0.15 will
+mostly end "not established".
+
 Also reported, with no verdict: the median over cases of each arm's median landmark
 spread (how large each perturbation's disagreement is; an arm under 0.01 mm is
 flagged as giving almost no disagreement); the within-case Spearman
@@ -111,22 +148,27 @@ between each single-source spread and the planned spread; D_seed − D_offset wi
 
 Every sentence carries "on Lung-DIR-QA development cases, elastix only".
 
-* **Both rank about as well:** "Disagreement from random-seed changes alone, or from
-  start-offset changes alone, ranked landmark error about as well as both together.
-  The ranking does not depend on which small perturbation is used." The method is
-  then described as a perturbation ensemble, and nothing implies the offsets matter.
-  This supports the reading that the method gives unstable answers where it is
-  wrong, under small perturbations generally.
-* **Only seed_only ranks about as well:** "Varying the random seed alone ranked error
-  about as well as the full ensemble; varying the start offset alone was [worse /
-  not established]." The method is described as mainly a sampling-variation ensemble,
-  and Kybic (2010) is cited as the nearest prior idea.
-* **Only offset_only ranks about as well:** the mirror sentence. The method is
-  described as mainly a start-offset ensemble, close to Sokooti's `stdT`.
-* **Both rank worse:** "Each perturbation alone ranked error worse than both
-  together." The two sources are named together as the method.
-* **One ranks worse and the other is not established:** the worse arm is reported in
+* **Both rank about as well** (`neither_alone_shown_worse`): "Neither random-seed
+  changes alone nor start-offset changes alone were shown to rank landmark error
+  worse than both together by more than 0.10." The method is described as a
+  perturbation ensemble, and nothing implies the offsets matter. This is consistent
+  with the reading that the method gives unstable answers where it is wrong, for these
+  two perturbations.
+* **Seed about as well, offset worse** (`mainly_seed`): "Varying the random seed alone
+  ranked error about as well as the full ensemble; varying the start offset alone
+  ranked it worse." Only then is the method described as mainly a sampling-variation
+  ensemble, with Kybic (2010) as the nearest prior idea.
+* **Offset about as well, seed worse** (`mainly_offset`): the mirror sentence; the
+  method is described as mainly a start-offset ensemble, related to Sokooti's `stdT`.
+* **One about as well, the other not established**: "Varying the [seed / offset] alone
+  ranked error about as well as the full ensemble; for the [offset / seed] alone this
+  was not established." No sentence says which source carries the ranking.
+* **Both rank worse** (`each_alone_ranks_worse`): "Each perturbation alone ranked
+  error worse than both together." The two sources are named together as the method.
+* **One ranks worse and the other is not established**: the worse arm is reported in
   those words; no sentence says the other source carries the ranking.
+* **Primary and sensitivity disagree** (`targets_disagree_no_mechanism_claim`): both
+  sets of verdicts are reported; no claim about which perturbation matters.
 * **Not established** (for an arm, or because more than 3 cases dropped out): said in
   those words, with the interval. No claim is made about which perturbation matters.
 
@@ -140,7 +182,8 @@ earlier lung results are not replaced.
 On public-repo GitHub Actions, like the earlier Lung-DIR-QA elastix and round-trip
 studies, because the data are open and those runs completed there.
 `.github/workflows/perturbation-source-study.yml` runs only on a push of that file to
-branch `perturbation-source-study`, or by hand. Per-case records go to
+branch `perturbation-source-study`, or by hand, and refuses to start unless this
+protocol and its code match `main`. Per-case records go to
 `results/perturbation_source/cases`, and the comparison to
 `results/perturbation_source/compare.json` (`scripts/perturbation_source_compare.py`),
 committed to that branch. The `overall` field of `compare.json` names which outcome

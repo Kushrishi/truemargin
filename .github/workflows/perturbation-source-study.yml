@@ -5,8 +5,11 @@ name: TrueMargin perturbation source study
 # this file to branch perturbation-source-study, or by hand from that branch. Each
 # Lung-DIR-QA case and arm runs one nine-member forward ensemble in its own job (a
 # planned ensemble took up to 3.1 h on these runners, so three arms do not fit one
-# job). The last job runs the frozen comparison and commits the records to the
-# same branch.
+# job). The matrix job refuses to start unless the protocol and code match main.
+# A job whose first attempt leaves no record (a refused download) tries once more
+# after ten minutes; a failed member is never retried. The comparison runs only
+# when all 87 jobs succeeded, or on the one allowed rerun of failed jobs (attempt
+# 2), where missing records count as lost cases. It never overwrites a comparison.
 
 on:
   push:
@@ -29,6 +32,14 @@ jobs:
       cases: ${{ steps.build.outputs.cases }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Protocol and code must be merged
+        run: |
+          git fetch -q origin main
+          git diff --exit-code origin/main HEAD -- docs/perturbation_source_protocol.md \
+            scripts/perturbation_source_case.py scripts/perturbation_source_compare.py \
+            .github/workflows/perturbation-source-study.yml
       - id: build
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
@@ -65,9 +76,20 @@ jobs:
       - name: Synthetic and comparison checks
         run: pytest -q --no-cov -W ignore tests/test_open_lung_elastix.py tests/test_perturbation_source.py
       - name: Nine-member forward ensemble for this arm, scored
+        shell: bash
         run: |
-          python scripts/perturbation_source_case.py run --case "${{ matrix.case }}" \
-            --arm "${{ matrix.arm }}" --out arm-records --workdir "$RUNNER_TEMP/open-lung"
+          set -uo pipefail
+          run() {
+            python scripts/perturbation_source_case.py run --case "${{ matrix.case }}" \
+              --arm "${{ matrix.arm }}" --out arm-records --workdir "$RUNNER_TEMP/open-lung"
+          }
+          record="arm-records/ldq_${{ matrix.case }}_${{ matrix.arm }}.json"
+          run && exit 0
+          if [ -f "$record" ]; then exit 1; fi
+          echo "no record on the first attempt; one more try in 10 minutes"
+          rm -rf "$RUNNER_TEMP/open-lung"
+          sleep 600
+          run
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: perturbation-source-${{ matrix.case }}-${{ matrix.arm }}
@@ -78,7 +100,7 @@ jobs:
 
   aggregate:
     needs: arm
-    if: ${{ always() }}
+    if: ${{ always() && (needs.arm.result == 'success' || github.run_attempt > 1) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -94,14 +116,19 @@ jobs:
           pattern: perturbation-source-*
           path: arm-records
           merge-multiple: true
+        continue-on-error: true
       - name: Frozen comparison
         shell: bash
         run: |
           set -euo pipefail
           out=results/perturbation_source
+          if [ -e "$out/compare.json" ]; then echo "comparison already exists"; exit 1; fi
           mkdir -p "$out/cases"
-          cp arm-records/*.json "$out/cases/"
-          python scripts/perturbation_source_compare.py --cases "$out/cases" --out "$out/compare.json"
+          cp arm-records/*.json "$out/cases/" || true
+          final=""
+          if [ "${{ github.run_attempt }}" -gt 1 ]; then final="--final"; fi
+          python scripts/perturbation_source_compare.py --cases "$out/cases" \
+            --out "$out/compare.json" $final
           printf '{\n  "workflow": "perturbation-source-study.yml",\n  "run_id": "%s",\n  "run_attempt": "%s",\n  "source_sha": "%s"\n}\n' \
             "${{ github.run_id }}" "${{ github.run_attempt }}" "${{ github.sha }}" > "$out/RUN.json"
       - name: Commit to this branch

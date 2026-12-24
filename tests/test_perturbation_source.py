@@ -34,17 +34,22 @@ def test_verdict_rule() -> None:
 
 
 def test_overall_wording() -> None:
-    assert compare.overall("ranks_about_as_well", "ranks_better") == (
-        "either_alone_ranks_about_as_well"
-    )
-    assert compare.overall("ranks_about_as_well", "ranks_worse") == (
-        "seed_alone_ranks_about_as_well"
-    )
-    assert compare.overall("not_established", "ranks_better") == (
-        "offset_alone_ranks_about_as_well"
-    )
-    assert compare.overall("ranks_worse", "ranks_worse") == "each_alone_ranks_worse"
-    assert compare.overall("ranks_worse", "not_established") == "not_established"
+    good, worse, unclear = "ranks_about_as_well", "ranks_worse", "not_established"
+    assert compare.overall(good, "ranks_better") == "neither_alone_shown_worse"
+    assert compare.overall(good, worse) == "mainly_seed"
+    assert compare.overall(worse, "ranks_better") == "mainly_offset"
+    assert compare.overall(good, unclear) == "seed_about_as_well_offset_not_established"
+    assert compare.overall(unclear, good) == "offset_about_as_well_seed_not_established"
+    assert compare.overall(worse, worse) == "each_alone_ranks_worse"
+    assert compare.overall(worse, unclear) == "not_established"
+
+
+def test_reproduction_summary_uses_tolerance() -> None:
+    ok = {"case1": {"max_member_mean_displacement_gap_mm": 0.05}}
+    assert compare.reproduction_summary(ok)["reproduced"] is True
+    bad = dict(ok, case2={"max_member_mean_displacement_gap_mm": 0.051})
+    out = compare.reproduction_summary(bad)
+    assert out["reproduced"] is False and out["cases_outside_tolerance"] == ["case2"]
 
 
 def test_member_plans_change_one_thing() -> None:
@@ -120,7 +125,8 @@ def test_identical_arms_rank_about_as_well(tmp_path: Path) -> None:
     for arm in ("seed_only", "offset_only"):
         assert result["primary"][arm]["median_difference"] == 0.0
         assert result["primary"][arm]["verdict"] == "ranks_about_as_well"
-    assert result["overall"] == "either_alone_ranks_about_as_well"
+    assert result["overall"] == "neither_alone_shown_worse"
+    assert result["primary_and_sensitivity_agree"] is True
 
 
 def test_random_spread_ranks_worse(tmp_path: Path) -> None:
@@ -128,7 +134,8 @@ def test_random_spread_ranks_worse(tmp_path: Path) -> None:
     result = compare.compare(tmp_path)
     assert result["primary"]["offset_only"]["verdict"] == "ranks_worse"
     assert result["primary"]["seed_only"]["verdict"] == "ranks_about_as_well"
-    assert result["overall"] == "seed_alone_ranks_about_as_well"
+    assert result["sensitivity_own_error"]["offset_only"]["verdict"] == "ranks_worse"
+    assert result["overall"] == "mainly_seed"
 
 
 def test_too_many_lost_cases_is_not_established(tmp_path: Path) -> None:
@@ -180,3 +187,17 @@ def test_score_arm_leaves_shared_record_alone() -> None:
     assert out["primary"]["spread_mm"] == [0.5]
     assert "readings" not in prepared["record"]
     assert seen["reverse"]["complete"] is False
+
+
+def test_main_refuses_partial_data_and_overwrite(tmp_path: Path) -> None:
+    cases = tmp_path / "cases"
+    cases.mkdir()
+    _stand_in(cases, {})
+    next(cases.glob("*_planned.json")).unlink()
+    out = tmp_path / "compare.json"
+    with pytest.raises(SystemExit, match="86 of 87"):
+        compare.main(["--cases", str(cases), "--out", str(out)])
+    assert compare.main(["--cases", str(cases), "--out", str(out), "--final"]) == 0
+    assert len(json.loads(out.read_text())["cases_lost"]) == 1
+    with pytest.raises(SystemExit, match="never overwritten"):
+        compare.main(["--cases", str(cases), "--out", str(out), "--final"])
