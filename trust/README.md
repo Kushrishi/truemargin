@@ -230,7 +230,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## On the same registrations, is disagreement better calibrated than the newest closed-form error bar (Ruggieri et al. 2026)?
 
-**Criterion not met.** No. Scored their way on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks better (correlation 0.62 against 0.21 on lung; descriptive, no test was set for ranking).
+**Criterion not met.** No. Scored with their calibration measure on lung CT, the two were not separable, and on abdomen and liver their error bar had the lower calibration error. A constant error bar beat both on lung. Disagreement ranked the worse landmarks within each case better, a use their paper does not claim (correlation 0.62 against 0.21 on lung; descriptive, no test was set for ranking).
 
 | | |
 | --- | --- |
