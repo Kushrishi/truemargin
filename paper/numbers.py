@@ -1024,6 +1024,8 @@ _BL = "by_set.Lung-DIR-QA (elastix)"
 _NG = "heldout_without_10mm_or_more"
 _NGL = f"{_NG}.Held-out liver (elastix, own setting)"
 _NGA = f"{_NG}.Held-out abdomen (ConvexAdam)"
+_OSL = "heldout_other_signals.Held-out liver (elastix, own setting)"
+_OSA = "heldout_other_signals.Held-out abdomen (ConvexAdam)"
 SPEC += [
     ("BandUnderCases", BND, f"{_BP}.under_2mm.cases", "int"),
     ("BandUnderPos", BND, f"{_BP}.under_2mm.positive_cases", "int"),
@@ -1040,6 +1042,13 @@ SPEC += [
     ("NoGrossAbdRho", BND, f"{_NGA}.median_rho", ".2f"),
     ("NoGrossAbdLo", BND, f"{_NGA}.median_rho_95.0", ".2f"),
     ("NoGrossAbdHi", BND, f"{_NGA}.median_rho_95.1", ".2f"),
+    ("OsLivResDiff", BND, f"{_OSL}.spread_minus_residual.median", ".2f"),
+    ("OsLivResLo", BND, f"{_OSL}.spread_minus_residual.median_95.0", ".2f"),
+    ("OsLivResHi", BND, f"{_OSL}.spread_minus_residual.median_95.1", ".2f"),
+    ("OsAbdResDiff", BND, f"{_OSA}.spread_minus_residual.median", ".2f"),
+    ("OsAbdResLo", BND, f"{_OSA}.spread_minus_residual.median_95.0", ".2f"),
+    ("OsAbdResHi", BND, f"{_OSA}.spread_minus_residual.median_95.1", ".2f"),
+    ("OsAbdResRho", BND, f"{_OSA}.residual.median_rho", ".2f"),
 ]
 
 

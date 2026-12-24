@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -60,6 +61,36 @@ def _bands(rows: list[tuple[str, float, float]]) -> dict:
     return out
 
 
+SIGNALS = ("spread_mm", "ice_mm", "residual", "displacement_mm", "jacobian_deviation")
+HELDOUT_CASES = {
+    "Held-out liver (elastix, own setting)": "results/abdomen_good/step2/cases",
+    "Held-out abdomen (ConvexAdam)": "results/abdomen_good/heldout/cases",
+}
+
+
+def _other_signals(rel: str) -> dict:
+    """Within-case Spearman of each recorded signal against landmark error."""
+    rhos: dict[str, dict[str, float]] = {s: {} for s in SIGNALS}
+    for path in sorted((ROOT / rel).glob("*.json")):
+        values = json.loads(path.read_text(encoding="utf-8"))["readings"]["primary"]["values"]
+        for sig in SIGNALS:
+            if values.get(sig) is not None:
+                rhos[sig][path.stem] = float(spearmanr(values[sig], values["error_mm"])[0])
+    out: dict = {}
+    for sig in SIGNALS:
+        out[sig] = {"cases": len(rhos[sig]), "median_rho": statistics.median(rhos[sig].values())}
+    for sig in ("residual", "displacement_mm", "jacobian_deviation"):
+        common = sorted(set(rhos["spread_mm"]) & set(rhos[sig]))
+        diffs = [rhos["spread_mm"][c] - rhos[sig][c] for c in common]
+        out[f"spread_minus_{sig}"] = {
+            "cases": len(diffs),
+            "median": statistics.median(diffs),
+            "median_95": _median_ci(diffs),
+            "spread_higher": sum(d > 0 for d in diffs),
+        }
+    return out
+
+
 def build() -> dict:
     sets: dict[str, list[tuple[str, float, float]]] = {}
     for c in cohorts():
@@ -85,6 +116,9 @@ def build() -> dict:
             "median_rho": statistics.median(kept),
             "median_rho_95": _median_ci(kept),
         }
+    result["heldout_other_signals"] = {
+        name: _other_signals(rel) for name, rel in HELDOUT_CASES.items()
+    }
     return result
 
 

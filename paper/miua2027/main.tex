@@ -87,8 +87,7 @@ was not designed on. (iii) For Q3, error bars tested on held-out cases, another
 body region and a published closed-form error bar~\cite{ruggieri2026closedform}.
 (iv) Every pre-specified test was committed before its errors were computed,
 five of them on data not examined before (the daggered rows of
-Table~\ref{tab:prereg}, which lists every test with its outcome, failures included). This is an
-independent evaluation of published signals: perturbation spread goes back to Hub
+Table~\ref{tab:prereg}, which lists every test with its outcome, failures included). This is an independent evaluation of published signals: perturbation spread goes back to Hub
 et al.~\cite{hub2009stochastic}, our elastix ensemble is Sokooti et al.'s stdT
 feature~\cite{sokooti2016forest} and our uniGradICON ensemble a narrower version of
 Tian et al.'s translation family~\cite{tian2025equivariance}; none is claimed as new.
@@ -371,8 +370,8 @@ Elastix & L250M (\LtCases) & \LtSpreadRho{} & \LtIceRho & -- & -- & -- & -- \\
 \includegraphics[width=\linewidth]{miua_case_panels.pdf}
 \caption{Every assessable case. (a) Within-case Spearman correlation of
 disagreement with landmark error minus that of the round trip (ICE); bars: median
-of paired differences, as in the text. Blue: elastix; orange: uniGradICON. (b) Post hoc: disagreement's correlation against the case's mean landmark
-error. Correlations stay mostly positive in accurate cases but are lower there.}
+of paired differences. Blue: elastix; orange: uniGradICON. (b) Post hoc: disagreement's correlation against the case's mean
+error; mostly positive, lower in accurate cases.}
 \label{fig:panels}
 \end{figure}
 
@@ -381,8 +380,8 @@ error. Correlations stay mostly positive in accurate cases but are lower there.}
 \includegraphics[width=\linewidth]{miua_ct_slice.pdf}
 \caption{One coronal slice of the Lung-DIR-QA case with the median disagreement
 correlation (case 24, $\rho = 0.61$), chosen before the figure was made. (a)
-Nine-member elastix disagreement inside the lungs. (b) Real error under the
-ensemble mean at the same landmarks, those within 4\,mm of the slice (open circles
+Nine-member elastix disagreement inside the lungs. (b) Error of the
+ensemble mean at landmarks within 4\,mm of the slice (open circles
 in a; errors above 10\,mm shown at 10). Squares: blind spots by the frozen rule
 (error in the case's top quarter, disagreement in its bottom quarter).}
 \label{fig:ct}
@@ -418,10 +417,11 @@ seen); its members are shifted by resampling, an offset-and-resampling ensemble.
 (97.5\% interval \AhRhoLo--\AhRhoHi), positive in \AhPos{} of \AhCases{} ($p$~\AhP).
 Twelve are the liver cases' scan pairs, so this does not confirm liver independently. Median case error
 fell from \AhErrInit{} to \AhErr\,mm; only \AhGood{} cases reached 3\,mm, and three
-failed badly. Dropping cases above 10\,mm (post hoc) raised the medians (liver
+failed badly. Post hoc, dropping cases above 10\,mm raised the medians (liver
 \NoGrossLivRho{} [\NoGrossLivLo, \NoGrossLivHi], abdomen \NoGrossAbdRho{}
-[\NoGrossAbdLo, \NoGrossAbdHi]), so gross failures do not drive the result, though
-they count as positive in the sign tests. Resampling without any shift already ranked error at
+[\NoGrossAbdLo, \NoGrossAbdHi]), and disagreement beat the image residual (liver
++\OsLivResDiff{} [\OsLivResLo, \OsLivResHi]; abdomen, residual \OsAbdResRho,
++\OsAbdResDiff{} [\OsAbdResLo, \OsAbdResHi]). Resampling without any shift already ranked error at
 \AhBlurRho{} (\AhBlurPos{} of \AhCases), and the planned ensemble ranked better by
 \AhBlurDiff{} [\AhBlurLo, \AhBlurHi]. Ranking was not shown to be as good as with
 the lung setting (\AhTwoDiff{} [\AhTwoLo, \AhTwoHi], margin $-0.15$, \AhTwoCases{}
@@ -512,8 +512,8 @@ worst case \AbdCovMin, median radius \AbdRadius\,mm), against \AbdConstCovMean{}
 a lung-fitted constant: it under-covers there. On liver the mean held (\LivCovMean,
 \LivCovLo--\LivCovHi; worst case \LivCovMin), but at the better liver setting it
 covered \LgCov{} (\LgCovLo--\LgCovHi; worst case \LgCovMin, median radius
-\LgRadius\,mm), and \AhCov{} on held-out abdomen with ConvexAdam: under-covering. Calibrated within organ, a quintile-conditional radius was \AbdSharpRatio{} the
-size of a constant one on abdomen and \LivSharpRatio{} on liver (no gain). Learned bars showed no gain on DIR-Lab.
+\LgRadius\,mm), and \AhCov{} on held-out abdomen with ConvexAdam: under-covering. Learned bars showed no gain on DIR-Lab. Calibrated within organ, a quintile-conditional radius was \AbdSharpRatio{} the
+size of a constant one on abdomen and \LivSharpRatio{} on liver (no gain).
 
 \emph{Scaled error bars (exploratory, defined after the ranking results).} On
 Lung-DIR-QA cases with RMS error up to 10\,mm, the disagreement bar had lower LECE
@@ -544,16 +544,14 @@ reversed (\RwPopiSpread{} against \RwPopiSig\,mm).
 
 \section{Discussion}
 \emph{Q1.} Disagreement within a perturbation ensemble ranked where a registration
-is wrong, for a classical and a foundation-model backbone, on expert-placed as well as
-registration-assisted landmarks, and on hard abdominal and liver alignments. Blind spots remained, and correlations were lower in
-the most accurate cases. On abdomen, resampling alone gave most of the signal, so
-the evidence is that these methods answer unstably where they are wrong under small
-perturbations, not that offsets matter; on lung, offset and seed were not separated.
+is wrong, for two backbones, on expert-placed and registration-assisted landmarks, and on
+hard abdominal and liver alignments. Blind spots remained, and correlations were lower in
+the most accurate cases. Resampling alone gave most of the abdomen signal and offset and seed were not
+separated on lung, so what is shown is instability under small perturbations.
 
 \emph{Q2.} With classical registration no difference from the mean-field round
 trip was shown on five cohorts (not equivalence); with uniGradICON, disagreement
-ranked better. One forward--reverse pair ranked its own, slightly worse alignment's
-error, so it does not stand in for the ensemble. Adding the round trip doubles the
+ranked better. A single forward--reverse pair does not stand in for the ensemble. Adding the round trip doubles the
 registrations and was never shown to add to disagreement alone.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A lung-fitted radius over-covered on DIR-Lab and under-covered on abdomen and
@@ -562,7 +560,7 @@ better-aligned liver, and its median width (\LgRadius--\ElxLdqRadius\,mm) exceed
 The supported use is ordering a visual review, at nine registrations; reviewing the
 top 10\% of landmarks caught only \RbSpread{} (lung) and \LgRbSpread{} (liver) of errors above 3\,mm.
 \emph{Multiplicity.} Table~\ref{tab:prereg} is uncorrected; the Q1 rankings
-($p<0.001$) survive any correction, the COPDgene and BraTS-Reg rows would not.
+($p<0.001$) would survive correction, the COPDgene and BraTS-Reg rows not.
 
 \emph{Limitations.} A 2\,mm grid for CT. Landmark error includes annotation error, which we did not
 subtract: 0.5--1.1\,mm between repeat observers on POPI, DIR-Lab and
@@ -579,16 +577,13 @@ clinical endpoint.
 
 \section{Conclusion}
 Disagreement within small-perturbation ensembles, a published signal, ranked
-real landmark error within lung, abdominal and liver CT, less well in the most
-accurate cases; which perturbation matters was not settled. It was not shown to differ from the round trip with classical registration and
+real landmark error within lung, abdominal and liver CT, less well in accurate cases. It was not shown to differ from the round trip with classical registration and
 ranked better with uniGradICON; their rank average never beat it. A
 lung-fitted radius did not cover abdominal or better-aligned liver error.
 
 \emph{Reproducibility.} Every result number is a macro written by one script
-from per-landmark records, and a test fails if any is stale; Software versions, seeds and parameter-file hashes are stored with
-each record. Code, records and dated protocols are in the anonymised supplement; the
-public repository, with server-recorded commit times, will be linked in the final
-version. All landmark datasets are open.
+from per-landmark records (with versions, seeds and hashes); a test fails if any is stale. Code, records and dated protocols are in the anonymised supplement; the repository, with server-recorded commit
+times, will be linked later. All landmark data are open.
 
 \emph{Use of generative AI.} Claude (Anthropic) assisted with writing and
 debugging code and with editing the text. The author designed the study, checked
