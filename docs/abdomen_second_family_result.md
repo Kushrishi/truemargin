@@ -29,8 +29,8 @@ search, no masks. It passes the unchanged 30% rule and misses the 3.0 mm bar.
 * Organ masks made ConvexAdam worse in all 15 cases.
 
 **Repeats are close but not identical.** Two runs of the chosen setting differ by a
-median of 0.01 mm or less, and by up to 1.7 mm at single points. This comes from the
-graphics card. Elastix runs were identical.
+median of 0.01 mm or less, and by up to 1.7 mm at single points, probably because of
+how the graphics card orders its sums. Elastix runs were identical.
 
 ## What this does and does not show
 
