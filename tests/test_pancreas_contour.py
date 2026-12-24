@@ -135,3 +135,74 @@ def test_reconstruction_mask_finds_border_padding_only():
     fov, frac = pc.reconstruction_mask(img)
     assert fov[5, 20, 20] and not fov[0, 0, 0]
     assert abs(frac - outside.mean()) < 1e-6
+
+
+def _ct(shape=(40, 50, 50), spacing=(1.5, 1.5, 3.0)):
+    return pc.Geometry(
+        origin=np.zeros(3), direction=np.eye(3), spacing=np.array(spacing), shape=shape
+    )
+
+
+def _ct_ball(g, centre_mm, r):
+    zz, yy, xx = np.indices(g.shape)
+    pts = np.stack([xx * g.spacing[0], yy * g.spacing[1], zz * g.spacing[2]], -1)
+    return np.linalg.norm(pts - np.asarray(centre_mm), axis=-1) <= r
+
+
+def test_propagated_points_lie_on_surface_and_follow_field():
+    g = _ct()
+    ball = _ct_ball(g, (37.5, 37.5, 60.0), 15.0)
+    grid = pc.make_grid(g, np.ones(g.shape, bool))
+    sdf = pc.signed_distance(ball, g.sampling)
+    pts = pc.propagated_points(sdf, grid, None)
+    centre = np.array([37.5, 37.5, 60.0])  # analysis frame = CT frame here (lo = 0)
+    r = np.linalg.norm(pts - centre, axis=1)
+    assert pts.shape[0] > 200 and abs(np.median(r) - 15.0) < 1.0
+    field = np.zeros((3, *grid.shape))
+    field[0] = 4.0  # fixed p maps to moving p + 4 mm in x: contour appears 4 mm lower in x
+    moved = pc.propagated_points(sdf, grid, field)
+    r2 = np.linalg.norm(moved - (centre - [4.0, 0, 0]), axis=1)
+    assert abs(np.median(r2) - 15.0) < 1.0
+
+
+def test_score_points_rigid_identity_has_no_misses():
+    g = _ct()
+    organ = _ct_ball(g, (37.5, 37.5, 60.0), 15.0)
+    voi = _ct_ball(g, (37.5, 37.5, 60.0), 34.0)
+    fov = np.ones(g.shape, bool)
+    maps = pc.pair_maps(organ, np.zeros(g.shape, bool), voi, fov, g.sampling)
+    grid = pc.make_grid(g, np.ones(g.shape, bool))
+    pts = pc.propagated_points(pc.signed_distance(organ, g.sampling), grid, None)
+    s = pc.score_points(pts, maps, grid, t_mm=5.5)
+    assert s["scored"].sum() > 100
+    assert s["miss"].sum() == 0
+    assert np.nanmedian(s["distance_mm"][s["scored"]]) < 1.6
+
+
+def test_score_points_flags_large_shift_as_miss():
+    g = _ct()
+    organ = _ct_ball(g, (37.5, 37.5, 60.0), 12.0)
+    moving = _ct_ball(g, (37.5 + 9.0, 37.5, 60.0), 12.0)
+    voi = _ct_ball(g, (37.5, 37.5, 60.0), 40.0)
+    maps = pc.pair_maps(organ, np.zeros(g.shape, bool), voi, np.ones(g.shape, bool), g.sampling)
+    grid = pc.make_grid(g, np.ones(g.shape, bool))
+    pts = pc.propagated_points(pc.signed_distance(moving, g.sampling), grid, None)
+    s = pc.score_points(pts, maps, grid, t_mm=5.5)
+    assert s["miss"].sum() > 0 and (~s["miss"] & s["scored"]).sum() > 0
+
+
+def test_weighted_auroc_and_ties():
+    score = np.array([1.0, 2.0, 3.0, 4.0])
+    assert pc.weighted_auroc(score, np.array([False, False, True, True])) == 1.0
+    assert pc.weighted_auroc(np.ones(4), np.array([False, True, False, True])) == 0.5
+    assert np.isnan(pc.weighted_auroc(score, np.zeros(4, bool)))
+
+
+def test_stratum_eligibility_needs_one_cm2_each():
+    scored = np.ones(60, bool)
+    miss = np.zeros(60, bool)
+    miss[:25] = True
+    assert pc.stratum_eligible(miss, scored)
+    miss[:] = False
+    miss[:24] = True
+    assert not pc.stratum_eligible(miss, scored)
