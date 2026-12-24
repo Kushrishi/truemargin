@@ -53,7 +53,8 @@ POPI = "cohorts.popi.primary.summary"
 # (macro name, file, dotted path, format). A path element that is an integer
 # indexes a list. Format "int" prints an integer with a thousands separator,
 # "p" prints a one-sided p value, "%" prints a fraction as a percentage with
-# one decimal, otherwise it is a Python format spec.
+# one decimal ("%0" with none), "len" prints the length of a list, otherwise
+# it is a Python format spec.
 SPEC: list[tuple[str, str, str, str]] = [
     # Baseline, Lung-DIR-QA
     ("BaseLdqCases", BASE, f"{LDQ}.assessable_cases", "int"),
@@ -922,6 +923,63 @@ SPEC += [
 ]
 
 
+# Abdomen and liver at their own elastix settings (docs/abdomen_good_registration_protocol.md):
+# step 1 chose a setting on tuning cases; step 2 tested liver on held-out cases.
+AG1 = "results/abdomen_good/step1.json"
+LG2 = "results/abdomen_good/step2.json"
+_H1 = "H1_disagreement_ranks_error"
+_H2 = "H2_new_minus_lung_setting"
+_H3S = "H3_combined_minus_disagreement"
+_H3I = "H3_combined_minus_round_trip"
+_LS = "secondary"
+SPEC += [
+    ("AgAbdBest", AG1, "abd.medians.par0011+affine", ".2f"),
+    ("AgAbdLung", AG1, "abd.lung_setting_median_mm", ".2f"),
+    ("AgAbdCases", AG1, "abd.cases", "int"),
+    ("AgLivBest", AG1, "liv.medians.par0011+affine+mask", ".2f"),
+    ("AgLivCases", AG1, "liv.cases", "int"),
+    ("LgCases", LG2, f"{_H1}.cases", "int"),
+    ("LgRho", LG2, f"{_H1}.median_rho", ".2f"),
+    ("LgRhoLo", LG2, f"{_H1}.median_rho_97_5.0", ".2f"),
+    ("LgRhoHi", LG2, f"{_H1}.median_rho_97_5.1", ".2f"),
+    ("LgPos", LG2, f"{_H1}.positive_cases", "int"),
+    ("LgP", LG2, f"{_H1}.sign_test_two_sided_p", "pv"),
+    ("LgNotAssessable", LG2, f"{_H1}.not_assessable", "len"),
+    ("LgPatients", LG2, "H1_by_patient_sensitivity.patients", "int"),
+    ("LgPatRho", LG2, "H1_by_patient_sensitivity.median_rho", ".2f"),
+    ("LgPatLo", LG2, "H1_by_patient_sensitivity.median_rho_95.0", ".2f"),
+    ("LgPatHi", LG2, "H1_by_patient_sensitivity.median_rho_95.1", ".2f"),
+    ("LgOneRho", LG2, "H1_other_readings.sensitivity_one_based.median_rho", ".2f"),
+    ("LgZRho", LG2, "H1_other_readings.sensitivity_z_one_based.median_rho", ".2f"),
+    ("LgTwoDiff", LG2, f"{_H2}.median_difference", ".2f"),
+    ("LgTwoLo", LG2, f"{_H2}.median_difference_95.0", ".2f"),
+    ("LgTwoHi", LG2, f"{_H2}.median_difference_95.1", ".2f"),
+    ("LgTwoPos", LG2, f"{_H2}.positive_cases", "int"),
+    ("LgTwoP", LG2, f"{_H2}.sign_test_two_sided_p", "pv"),
+    ("LgThreeCases", LG2, f"{_H3S}.cases", "int"),
+    ("LgThreeSDiff", LG2, f"{_H3S}.median_difference", ".2f"),
+    ("LgThreeSLo", LG2, f"{_H3S}.median_difference_95.0", ".2f"),
+    ("LgThreeSHi", LG2, f"{_H3S}.median_difference_95.1", ".2f"),
+    ("LgThreeIDiff", LG2, f"{_H3I}.median_difference", ".2f"),
+    ("LgThreeILo", LG2, f"{_H3I}.median_difference_95.0", ".2f"),
+    ("LgThreeIHi", LG2, f"{_H3I}.median_difference_95.1", ".2f"),
+    ("LgErr", LG2, f"{_LS}.median_case_mean_error_mm.after", ".2f"),
+    ("LgErrInit", LG2, f"{_LS}.median_case_mean_error_mm.before", ".1f"),
+    ("LgGood", LG2, f"{_LS}.rho_in_cases_at_or_under_3mm.cases", "len"),
+    ("LgGoodRho", LG2, f"{_LS}.rho_in_cases_at_or_under_3mm.median_rho", ".2f"),
+    ("LgGoodLo", LG2, f"{_LS}.rho_in_cases_at_or_under_3mm.median_rho_95.0", ".2f"),
+    ("LgGoodHi", LG2, f"{_LS}.rho_in_cases_at_or_under_3mm.median_rho_95.1", ".2f"),
+    ("LgRbSpread", LG2, f"{_LS}.review_budget.median_caught.spread", "%0"),
+    ("LgRbIce", LG2, f"{_LS}.review_budget.median_caught.ice", "%0"),
+    ("LgRbComb", LG2, f"{_LS}.review_budget.median_caught.combined", "%0"),
+    ("LgCov", LG2, f"{_LS}.lung_fitted_90_radius.mean_case_coverage", "%"),
+    ("LgCovLo", LG2, f"{_LS}.lung_fitted_90_radius.mean_case_coverage_ci95.0", "%"),
+    ("LgCovHi", LG2, f"{_LS}.lung_fitted_90_radius.mean_case_coverage_ci95.1", "%"),
+    ("LgCovMin", LG2, f"{_LS}.lung_fitted_90_radius.min_case_coverage", "%"),
+    ("LgRadius", LG2, f"{_LS}.lung_fitted_90_radius.median_case_radius_mm", ".1f"),
+]
+
+
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
         return node[int(key)] if isinstance(node, list) else node[key]
@@ -932,6 +990,10 @@ def lookup(data: Any, path: str) -> Any:
 def fmt(value: Any, spec: str) -> str:
     if value is None:
         raise ValueError("value is missing")
+    if spec == "len":
+        return f"{len(value):,}".replace(",", "{,}")
+    if spec == "%0":
+        return f"{100 * value:.0f}\\%"
     if spec == "int":
         return f"{int(value):,}".replace(",", "{,}")
     if spec == "p":

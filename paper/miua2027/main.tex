@@ -48,9 +48,10 @@ round trip on \CpdCases{} unseen COPDgene cases by the frozen bootstrap rule
 registered Lung250M-4B pairs, it was not shown to beat disagreement alone
 (\LtOneDiff, \LtOneLo{} to \LtOneHi) or the round trip (+\LtTwoDiff, \LtTwoLo{}
 to \LtTwoHi). (3) Do error bars hold on new data? Ranking
-carried over to abdominal and liver CT, which were poorly registered, but a 90\%
-radius fitted on lung covered only \AbdCovMean{} of abdominal landmark errors
-per case.
+carried over to abdominal and liver CT, which were poorly registered, and held on
+\LgCases{} held-out liver cases at a better liver setting (\LgRho, positive in
+\LgPos), but a 90\% radius fitted on lung covered only \AbdCovMean{} of abdominal
+and, at that liver setting, \LgCov{} of liver landmark errors per case.
 
 \keywords{Image registration \and Uncertainty \and Quality assurance \and Lung CT}
 \end{abstract}
@@ -69,9 +70,7 @@ how far it is from the truth~\cite{luo2019applicability}. Whether it does is an
 empirical question. The most recent work on pretrained networks answered it against
 synthetic deformations and reference registrations~\cite{tian2025equivariance}, and
 evaluation without true correspondences remains an open problem~\cite{chen2025survey}.
-A signal that ranks error well on average can still fail on individual scans, so we
-score every signal within each case and report the spread of case results, not one
-pooled figure. We organise the study around three questions. \textbf{Q1:} does
+We score every signal within each case, not pooled. We organise the study around three questions. \textbf{Q1:} does
 disagreement rank real landmark error within a scan? \textbf{Q2:} when does it
 rank error better than the round-trip error, and what does each cost? \textbf{Q3:}
 do error bars built from it hold on data they were not fitted on?
@@ -91,12 +90,7 @@ evaluation study: every signal is already published, and none is claimed as new.
 
 \section{Related Work}
 \emph{Reviews.} Bierbrier et al.~\cite{bierbrier2022review} classify methods that
-estimate registration error and confidence, and a recent survey names evaluation of
-registration uncertainty without true correspondences as an open
-problem~\cite{chen2025survey}. Luo et al.~\cite{luo2019applicability} separate
-transformation uncertainty from label uncertainty and argue that using the first as
-a proxy for the second can mislead; we measure that link directly
-against landmark error.
+estimate registration error and confidence.
 \emph{Trained error predictors.} Regression forests on registration features,
 including random-initialization ensemble spread, predicted chest-CT error with
 mean absolute errors of about 1--2\,mm~\cite{sokooti2016forest,sokooti2019forest};
@@ -265,6 +259,7 @@ Elastix offsets & LDQ (\ElxLdqCases) & Same & \ElxLdqRho & \SgElxRankK/\SgElxRan
 uniGradICON & LDQ (\UgiLdqCases) & Same & \UgiLdqRho & \SgUgiRankK/\SgUgiRankN, \SgUgiRankP \\
 DIR-Lab expert$^\dagger$ & 4DCT (\DlCases) & Same & \DlRho & \SgDlRankK/\SgDlRankN, \SgDlRankP \\
 Abdomen, liver$^\dagger$ & \AbdCases, \LivCases & Same & \AbdRho, \LivRho & \SgAbdRankK/\SgAbdRankN, \SgAbdRankP; \SgLivRankK/\SgLivRankN, \SgLivRankP \\
+Liver, own setting & Held-out liver (\LgCases), re-used landmarks & Same & \LgRho{} [\LgRhoLo, \LgRhoHi] & \LgPos/\LgCases, \LgP \\
 Equi\-variance~\cite{tian2025equivariance} & LDQ (\EqCases), uniGradICON & B-spline family against offsets & n.e.; translation family ranked better & \SgEqBsplK/\SgEqBsplN, \SgEqBsplP \\
 Size-matched & Abd., liver (\SmCases), uniGradICON & Translation against offsets, 50 each & n.e.: \SmDiff{} [\SmLo, \SmHi] & \SgSmK/\SgSmN, \SgSmP \\
 Equal cost$^\dagger$ & BraTS-Reg MRI (\BrCases), uniGradICON & Combined against translation, 9 each & n.e.: \BrDiff{} [\BrLo, \BrHi] & \BrBetter/\BrCases, \BrP \\
@@ -278,7 +273,7 @@ Combined score$^\dagger$ & COPDgene (\CpdCases) & Combined beats ICE & Yes: +\Cp
 Lung250M-4B$^\dagger$ & 15 pairs & Combined beats dis.\ (H1) & No: \LtOneDiff{} [\LtOneLo, \LtOneHi]; against ICE n.e. & \LtOneBetter/\LtCases, \LtOneP \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Q3: do error bars hold on new data?}} \\
-Radius transfer$^\dagger$ & Abd., liver & Lung 90\% radius covers & Abdomen under-covers; liver holds & -- \\
+Radius transfer$^\dagger$ & Abd., liver & Lung 90\% radius covers & Abdomen under-covers; liver holds (\LgCov{} at own setting) & -- \\
 Learned radius$^\dagger$ & Abd., liver & Sharper than a constant radius & Abdomen \AbdSharpRatio$\times$; liver none & \SgSharpAbdK/\SgSharpAbdN, \SgSharpAbdP; \SgSharpLivK/\SgSharpLivN, \SgSharpLivP \\
 Closed form~\cite{ruggieri2026closedform} & LDQ (\RgLdqCases), abd., liver & LECE, dis.\ against closed form & Lung n.e.; closed form lower on abd., liver & -- (pooled) \\
 \bottomrule
@@ -414,6 +409,20 @@ disagreement ranked error on abdomen (\AbdRho, positive in \AbdPos{} of
 the other two readings). These alignments were poor (Table~\ref{tab:tre}), so this
 shows ranking on hard registrations, not on clinical-quality ones.
 
+\emph{Better liver alignment.} A further frozen test chose one of eight elastix
+settings per organ on tuning patients, by landmark error alone. Liver reached
+\AgLivBest\,mm median case error; abdomen reached \AgAbdBest\,mm against
+\AgAbdLung\,mm for the lung setting, short of the 3\,mm or 30\% gain required, so
+it stopped. On \LgCases{} held-out liver cases (\LgPatients{} patients; new
+registrations, re-used landmarks; median error \LgErrInit{} to \LgErr\,mm), disagreement
+ranked error with median \LgRho{} (97.5\% interval \LgRhoLo--\LgRhoHi), positive in
+\LgPos{} of \LgCases{} (two-sided sign test $p$~\LgP; an unassessable case would
+count as not positive; none was). Per patient, reported beside the rule: \LgPatRho{}
+[\LgPatLo, \LgPatHi]. Only \LgGood{} cases reached 3\,mm (median \LgGoodRho{}
+[\LgGoodLo, \LgGoodHi] there); some failed grossly. Against the lung setting,
+ranking held up by the frozen margin of $-0.15$ (\LgTwoDiff{} [\LgTwoLo, \LgTwoHi];
+$p=\LgTwoP$), without a shown gain.
+
 \emph{Against perturbation ensembles.} On uniGradICON we also ran the two
 families of Tian et al.~\cite{tian2025equivariance} with 50 members each, frozen
 before the run. On Lung-DIR-QA (\EqCases{} cases) the translation family ranked
@@ -438,7 +447,10 @@ With elastix, no difference between disagreement and ICE was established on
 Lung-DIR-QA (\ElxLdqIceDiff, \ElxLdqIceLo{} to \ElxLdqIceHi), POPI, DIR-Lab
 (\DlIceDiff{} [\DlIceLo, \DlIceHi]), abdomen (\AbdIceDiff{} [\AbdIceLo,
 \AbdIceHi]) or liver; the point estimates fell on both sides of zero
-(Fig.~\ref{fig:panels}a). With uniGradICON, disagreement ranked better on
+(Fig.~\ref{fig:panels}a). On \LgThreeCases{} held-out liver cases, the combined score was not shown to
+beat disagreement (+\LgThreeSDiff{} [\LgThreeSLo, \LgThreeSHi]) or ICE
+(+\LgThreeIDiff{} [\LgThreeILo, \LgThreeIHi]); reviewing each signal's top 10\% of landmarks caught a median \LgRbSpread, \LgRbIce{}
+and \LgRbComb{} of errors above 3\,mm, no difference shown. With uniGradICON, disagreement ranked better on
 Lung-DIR-QA (+\UgiLdqIceDiff, \UgiLdqIceLo{} to \UgiLdqIceHi; \SgUgiIceK{} of
 \SgUgiIceN{} cases). The risk--coverage measure agreed: median nAURC for ICE was
 \ElxLdqIceNaurc{} with elastix and \UgiLdqIceNaurc{} with uniGradICON, against
@@ -460,11 +472,7 @@ nine ranked theirs. The pair is not a cheaper error bar for the ensemble's align
 against the ensemble's error the ensemble round trip beat the pair
 (\RtpAvgDiff{} [\RtpAvgLo, \RtpAvgHi]), and the single registration was a little
 less accurate (median case error \RtpErrPair{} against \RtpErrEns\,mm) with more
-blind spots (\RtpBlindPair{} against \RtpBlindSpread). As an operational reading
-of the margin (post hoc), when the 10\% of landmarks with the highest signal in
-each case are reviewed, the pair caught a median \RbPair{} of the landmarks with
-error above 3\,mm, against \RbSpread{} for disagreement (paired difference
-\RbDiff{} percentage points [\RbLo, \RbHi]). These cases were used before, so this is development evidence for a new
+blind spots (\RtpBlindPair{} against \RtpBlindSpread). These cases were used before, so this is development evidence for a new
 question.
 
 \emph{Learned combination.} On held-out Lung-DIR-QA cases, a forest given all five
@@ -497,10 +505,9 @@ better in \LtOneBetter{} of \LtCases{}) or than the round trip (H2: \LtTwoDiff{}
 [\LtTwoLo, \LtTwoHi], \LtTwoBetter{} of \LtCases); median correlations were
 \LtCombRho, \LtSpreadRho{} and \LtIceRho{} (combined, disagreement, ICE). The
 COPDgene gain over the round trip therefore did not repeat. The secondary review
-budget, frozen after the landmark file was opened for the loader check but before
-any error was computed, was not met either: in the 10\% of landmarks each signal
-ranked highest, the combined score caught a median \LtRbComb{} of errors above
-3\,mm against \LtRbIce{} for ICE (\LtSOneDiff{} percentage points
+budget (top 10\%, errors above 3\,mm; frozen after the landmark file was opened,
+before any error was computed) was not met either: \LtRbComb{} caught against
+\LtRbIce{} for ICE (\LtSOneDiff{} percentage points
 [\LtSOneLo, \LtSOneHi]; disagreement minus ICE \LtSTwoDiff{} [\LtSTwoLo,
 \LtSTwoHi]).
 
@@ -516,45 +523,24 @@ radius covered \DlCovMean{} per case on DIR-Lab (\DlCovLo--\DlCovHi; worst
 \DlCovMin), over-covering, and \AbdCovMean{} on abdomen (\AbdCovLo--\AbdCovHi;
 worst case \AbdCovMin, median radius \AbdRadius\,mm), against \AbdConstCovMean{} for
 a lung-fitted constant: it under-covers there. On liver the mean held (\LivCovMean,
-\LivCovLo--\LivCovHi; worst case \LivCovMin). Calibrated within each organ,
+\LivCovLo--\LivCovHi; worst case \LivCovMin), but at the better liver setting it
+covered \LgCov{} (\LgCovLo--\LgCovHi; worst case \LgCovMin, median radius
+\LgRadius\,mm): under-covering. Calibrated within each organ,
 leaving each case out, at matched coverage the quintile-conditional disagreement
 radius was \AbdSharpRatio{} times the size of a constant radius on abdomen and
 \LivSharpRatio{} on liver (no gain). The learned bar, error predictor and closure
 test showed no gain on DIR-Lab.
 
-\begin{table}[t]
-\centering
-\caption{Exploratory scaled error bars: held-out LECE (mm, lower is better), mean
-held-out log-likelihood per landmark, cases where the likelihood beats a constant
-error bar, and within-case median Spearman. Lung-DIR-QA cases with RMS error up to
-10\,mm. Defined after the ranking results were known.}
-\label{tab:errorbar}
-\small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{llrrrr}
-\toprule
-Backbone & Error bar & LECE & Log-lik. & Beats const. & Spearman \\
-\midrule
-Elastix (\CalElxLdqCases) & Disagreement & \CalElxLdqSpreadLece & \CalElxLdqSpreadLl & \CalElxLdqSpreadBetter & \CalElxLdqSpreadRho \\
- & Round trip (ICE) & \CalElxLdqRtLece & \CalElxLdqRtLl & \CalElxLdqRtBetter & \CalElxLdqRtRho \\
- & Constant & \CalElxLdqConstLece & \CalElxLdqConstLl & -- & -- \\
-uniGradICON (\CalUgiLdqCases) & Disagreement & \CalUgiLdqSpreadLece & \CalUgiLdqSpreadLl & \CalUgiLdqSpreadBetter & \CalUgiLdqSpreadRho \\
- & Round trip (ICE) & \CalUgiLdqRtLece & \CalUgiLdqRtLl & \CalUgiLdqRtBetter & \CalUgiLdqRtRho \\
- & Constant & \CalUgiLdqConstLece & \CalUgiLdqConstLl & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \emph{Scaled error bars (exploratory).} On the 10\,mm subset the disagreement error
 bar had lower LECE than a constant (\CalElxLdqSpreadLece{} against
 \CalElxLdqConstLece\,mm with elastix, \CalUgiLdqSpreadLece{} against
-\CalUgiLdqConstLece\,mm with uniGradICON; Table~\ref{tab:errorbar}); on all cases
+\CalUgiLdqConstLece\,mm with uniGradICON; Lung-DIR-QA cases with RMS error up to 10\,mm, defined after the ranking results); on all cases
 the constant's LECE was \CalElxAllConstLece{} and \CalUgiAllConstLece\,mm. Held-out likelihood separated the error bars more clearly: the
 disagreement error bar beat a constant in \CalElxAllSpreadBetter{} of
 \CalElxAllCases{} (elastix) and \CalUgiAllSpreadBetter{} of \CalUgiAllCases{}
 (uniGradICON) cases, and in \CalElxLdqSpreadBetter{} of \CalElxLdqCases{} and
 \CalUgiLdqSpreadBetter{} of \CalUgiLdqCases{} on the subset. The round-trip error
-bar was poorly calibrated with elastix but had the lowest LECE with uniGradICON.
+bar was poorly calibrated with elastix (LECE \CalElxLdqRtLece\,mm) but had the lowest LECE with uniGradICON (\CalUgiLdqRtLece\,mm).
 
 \emph{Same cases as the closed-form error bar.} We reimplemented the
 closed-form error bar of~\cite{ruggieri2026closedform} from its public code and
@@ -567,10 +553,11 @@ form \RgLdqDiff{} [\RgLdqLo, \RgLdqHi], not established); a calibrated constant
 had \RgLdqConstLece\,mm, lower than both. On abdomen (\RgAbdDiff{}
 [\RgAbdLo, \RgAbdHi]) and liver (\RgLivDiff{} [\RgLivLo, \RgLivHi]) the closed
 form had the lower LECE. Disagreement ranked landmark error better (median
-within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung). LECE
+within-case Spearman \RgLdqSpreadRho{} against \RgLdqSigRho{} on lung), a
+descriptive comparison: no test of ranking was fixed for it. LECE
 rewards an error bar that varies little, which is why a constant does so well;
 we therefore read it together with ranking. On calibration (LECE) our error bar is second to
-the closed form; on ranking (Spearman), first. On width (exploratory, same lung
+the closed form; on ranking (Spearman), first, descriptively. On width (exploratory, same lung
 cases), with each bar scaled to cover 90\% of landmark errors, disagreement needed
 narrower radii (median case width \RwSpread{} against \RwSig\,mm; constant
 \RwConst; ratio \RwRatio{} [\RwLo, \RwHi], narrower in \RwBetter{} of \RwCases),
@@ -581,27 +568,22 @@ reversed (\RwPopiSpread{} against \RwPopiSig\,mm).
 \emph{Q1.} Disagreement within an offset ensemble ranked where a registration is
 wrong, for a classical and a foundation-model backbone, on expert-placed as well as
 registration-assisted landmarks, and on hard abdominal and liver alignments. The
-correlations were about 0.6 on lung, not 1, and blind spots remained. Luo et
-al.~\cite{luo2019applicability} caution that transformation uncertainty is a poor
-stand-in for the uncertainty a user acts on; our results agree in part.
+correlations were about 0.6 on lung, not 1, and blind spots remained.
 
 \emph{Q2.} For classical registration, no difference from the round trip of the
 mean fields was shown on five cohorts. That is not equivalence: no equivalence
 margin was set for those tests, and their intervals allow small differences either
-way. With uniGradICON, disagreement ranked better. A possible reason, not tested
-here, is that uniGradICON is trained for inverse consistency and returns both
-directions in one pass, so its round trip is small wherever it is confident. We
-do not extend this to deep registration models in general. On cost, one
+way. With uniGradICON, disagreement ranked better. On cost, one
 forward--reverse pair flagged its own error within the margin of nine-member
 disagreement, but it does not stand in for the ensemble: it checks a different,
 slightly worse alignment. With elastix, adding the round trip, which doubles the
-registrations, was not shown to add to disagreement alone. After two pre-set
-tests without a gain over disagreement, and with no new data or method in hand,
-we stop testing the combined score and state this as a limit. Disagreement costs
+registrations, was not shown to add to disagreement alone in three pre-set tests,
+so we stop testing the combined score and state this as a limit. Disagreement costs
 nine registrations per case; with uniGradICON this was about 30\,s each on a CPU.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A radius
-fitted on lung over-covered on DIR-Lab and under-covered on abdomen, so an error
+fitted on lung over-covered on DIR-Lab and under-covered on abdomen and on
+better-aligned liver, so an error
 radius needs calibration on the body region and registration it is used for.
 
 \emph{Limitations.} A 2\,mm grid for CT. Landmark error includes annotation error, which we did not
@@ -612,7 +594,7 @@ registration-assisted sets~\cite{criscuolo2024ldq,criscuolo2025abdomenpaper,zhan
 registration-assisted, which may favour signals tied to the registration's own
 image match; DIR-Lab, COPDgene and Lung250M-4B landmarks are expert-placed but
 only 34 cases.
-Abdomen, liver and COPDgene alignments were poor (Lung250M-4B's were not), and detecting relative error in
+Abdomen, liver and COPDgene alignments were poor (Lung250M-4B's were not; at its own setting about half the held-out liver cases were), and the liver test re-used landmarks from earlier tests. Detecting relative error in
 a poor alignment is not the same as finding the errors that matter in a good one.
 At most six POPI cases; cases lost to runner limits; an exploratory error-bar
 analysis defined after the ranking results; the closed-form comparator
@@ -626,7 +608,7 @@ Ensemble disagreement ranked real landmark error within lung, abdominal and live
 CT. It was not shown to differ from the round-trip error with classical
 registration, and ranked better with uniGradICON. A fixed rank average of the two
 never beat disagreement alone. Ranking carried over to other body regions; a
-lung-fitted error radius did not cover abdominal error.
+lung-fitted error radius did not cover abdominal or better-aligned liver error.
 
 \emph{Reproducibility.} Every result number in the text and tables is a macro
 written by one script from per-landmark records, and a test fails if any is stale;
