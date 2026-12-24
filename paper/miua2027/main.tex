@@ -79,7 +79,7 @@ five of them on data not examined before (the daggered rows of
 Table~\ref{tab:prereg}, which lists every test with its outcome, failures included). This is an independent evaluation of published signals: perturbation spread goes back to Hub
 et al.~\cite{hub2009stochastic}, our elastix ensemble is Sokooti et al.'s stdT
 feature~\cite{sokooti2016forest} and our uniGradICON ensemble a narrower version of
-Tian et al.'s translation family~\cite{tian2025equivariance}; none is claimed as new.
+Tian et al.'s translation family~\cite{tian2025equivariance}; none is claimed as new, nor is scoring such signals against landmark error~\cite{vickress2017dose,juancruz2021metrics}.
 
 \section{Related Work}
 \emph{Reviews.} Bierbrier et al.~\cite{bierbrier2022review} classify methods that
@@ -90,6 +90,13 @@ mean absolute errors of about 1--2\,mm~\cite{sokooti2016forest,sokooti2019forest
 a CNN predicted lung registration error, including on POPI~\cite{eppenhof2018error}.
 Both were evaluated on accurate registrations and we did not run them; Sokooti
 et al.\ used the same elastix parameter file, including on DIR-Lab.
+\emph{Consistency metrics in radiotherapy.} On DIR-Lab, which we also use,
+Vickress et al.~\cite{vickress2017dose} set a sphere at each landmark with radius
+from ICE, transitivity or the distance discordance metric (DDM, the scatter of
+points across several scans of one patient~\cite{saleh2014ddm}); DDM came closest
+to the true error in dose inclusion (86\% against 97\%). DDM also predicted
+thoracic 4DCT landmark error better than ICE and transitivity~\cite{juancruz2021metrics}.
+Both abstracts (full texts not read) are silent on within-case scoring.
 \emph{Closed-form error bars.} Ruggieri et al.~\cite{ruggieri2026closedform}
 fit one scale to a closed-form map built from an image residual and Jacobian
 deviation, on four open CT landmark sets and four engines, including elastix and
