@@ -1,0 +1,155 @@
+{
+  "protocol": "docs/pancreas_contour_protocol.md section 4, feasibility gate",
+  "code_commit": "4cc55a29a95e333858e9f33aefd803f0f0ec2de2",
+  "full_output_sha256": "3e26c2127429d5e84d8017c0c50f679132e82b53f3ab0b26cb7e09e54e3f6de2",
+  "note": "Values rounded as reported from the desktop run; the full-precision file is kept there. CT_2 = first CBCT by date, CT_3 = second.",
+  "rule": "at least 8 of 10 development patients with >= 500 mm2 scored area in at least one organ, rigid alignment as released",
+  "rows": [
+    {
+      "patient": "Pancreas-CT-CB_003",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.8577,
+      "small_bowel_mm2": 0.0,
+      "stomach_duodenum_mm2": 2155.5
+    },
+    {
+      "patient": "Pancreas-CT-CB_003",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.8558,
+      "small_bowel_mm2": 0.0,
+      "stomach_duodenum_mm2": 2155.5
+    },
+    {
+      "patient": "Pancreas-CT-CB_006",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.9432,
+      "small_bowel_mm2": 4640.0,
+      "stomach_duodenum_mm2": 4962.3
+    },
+    {
+      "patient": "Pancreas-CT-CB_006",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9434,
+      "small_bowel_mm2": 4693.7,
+      "stomach_duodenum_mm2": 5016.0
+    },
+    {
+      "patient": "Pancreas-CT-CB_012",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.9201,
+      "small_bowel_mm2": 884.0,
+      "stomach_duodenum_mm2": 7333.3
+    },
+    {
+      "patient": "Pancreas-CT-CB_012",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9207,
+      "small_bowel_mm2": 1233.6,
+      "stomach_duodenum_mm2": 7520.7
+    },
+    {
+      "patient": "Pancreas-CT-CB_013",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.9314,
+      "small_bowel_mm2": 2076.5,
+      "stomach_duodenum_mm2": 5272.8
+    },
+    {
+      "patient": "Pancreas-CT-CB_013",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9314,
+      "small_bowel_mm2": 1615.1,
+      "stomach_duodenum_mm2": 5303.5
+    },
+    {
+      "patient": "Pancreas-CT-CB_015",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.94,
+      "small_bowel_mm2": 3404.3,
+      "stomach_duodenum_mm2": 2545.8
+    },
+    {
+      "patient": "Pancreas-CT-CB_015",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9403,
+      "small_bowel_mm2": 3451.9,
+      "stomach_duodenum_mm2": 2557.2
+    },
+    {
+      "patient": "Pancreas-CT-CB_021",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9128,
+      "small_bowel_mm2": 1585.2,
+      "stomach_duodenum_mm2": 3665.4
+    },
+    {
+      "patient": "Pancreas-CT-CB_021",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.9136,
+      "small_bowel_mm2": 1585.2,
+      "stomach_duodenum_mm2": 3665.4
+    },
+    {
+      "patient": "Pancreas-CT-CB_025",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.8973,
+      "small_bowel_mm2": 2793.4,
+      "stomach_duodenum_mm2": 12910.7
+    },
+    {
+      "patient": "Pancreas-CT-CB_025",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.8977,
+      "small_bowel_mm2": 2793.4,
+      "stomach_duodenum_mm2": 12910.7
+    },
+    {
+      "patient": "Pancreas-CT-CB_030",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.9178,
+      "small_bowel_mm2": 1522.4,
+      "stomach_duodenum_mm2": 6624.0
+    },
+    {
+      "patient": "Pancreas-CT-CB_030",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.9154,
+      "small_bowel_mm2": 1649.0,
+      "stomach_duodenum_mm2": 6662.0
+    },
+    {
+      "patient": "Pancreas-CT-CB_035",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.8085,
+      "small_bowel_mm2": 1994.2,
+      "stomach_duodenum_mm2": 6576.9
+    },
+    {
+      "patient": "Pancreas-CT-CB_035",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.8122,
+      "small_bowel_mm2": 2470.0,
+      "stomach_duodenum_mm2": 6290.1
+    },
+    {
+      "patient": "Pancreas-CT-CB_036",
+      "cbct": "2021-10-15_CT_2",
+      "padding_fraction": 0.8317,
+      "small_bowel_mm2": 2232.8,
+      "stomach_duodenum_mm2": 6469.5
+    },
+    {
+      "patient": "Pancreas-CT-CB_036",
+      "cbct": "2021-10-15_CT_3",
+      "padding_fraction": 0.8302,
+      "small_bowel_mm2": 1901.5,
+      "stomach_duodenum_mm2": 7142.8
+    }
+  ],
+  "patients_feasible": 10,
+  "gate_met": true,
+  "observations": [
+    "Patient 003 has no scored small-bowel area on either CBCT; its strata can only come from stomach-duodenum.",
+    "Areas are a coarse boundary-voxel count for this gate, not a surface metric."
+  ]
+}
