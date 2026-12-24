@@ -1017,6 +1017,32 @@ SPEC += [
 ]
 
 
+# Exploratory, post hoc (internal review, 24 Dec 2026): paper/miua2027/accuracy_bands.py.
+BND = "results/exploratory/accuracy_bands.json"
+_BP = "pooled_case_analyses"
+_BL = "by_set.Lung-DIR-QA (elastix)"
+_NG = "heldout_without_10mm_or_more"
+_NGL = f"{_NG}.Held-out liver (elastix, own setting)"
+_NGA = f"{_NG}.Held-out abdomen (ConvexAdam)"
+SPEC += [
+    ("BandUnderCases", BND, f"{_BP}.under_2mm.cases", "int"),
+    ("BandUnderPos", BND, f"{_BP}.under_2mm.positive_cases", "int"),
+    ("BandUnderRho", BND, f"{_BP}.under_2mm.median_rho", ".2f"),
+    ("BandMidRho", BND, f"{_BP}.2_to_5mm.median_rho", ".2f"),
+    ("BandLdqUnderCases", BND, f"{_BL}.under_2mm.cases", "int"),
+    ("BandLdqUnderRho", BND, f"{_BL}.under_2mm.median_rho", ".2f"),
+    ("BandLdqMidRho", BND, f"{_BL}.2_to_5mm.median_rho", ".2f"),
+    ("NoGrossLivCases", BND, f"{_NGL}.cases", "int"),
+    ("NoGrossLivRho", BND, f"{_NGL}.median_rho", ".2f"),
+    ("NoGrossLivLo", BND, f"{_NGL}.median_rho_95.0", ".2f"),
+    ("NoGrossLivHi", BND, f"{_NGL}.median_rho_95.1", ".2f"),
+    ("NoGrossAbdCases", BND, f"{_NGA}.cases", "int"),
+    ("NoGrossAbdRho", BND, f"{_NGA}.median_rho", ".2f"),
+    ("NoGrossAbdLo", BND, f"{_NGA}.median_rho_95.0", ".2f"),
+    ("NoGrossAbdHi", BND, f"{_NGA}.median_rho_95.1", ".2f"),
+]
+
+
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
         return node[int(key)] if isinstance(node, list) else node[key]
