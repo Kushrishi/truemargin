@@ -178,16 +178,42 @@ def run(case: str, arm: str, out: Path, workdir: Path) -> dict[str, Any]:
     return record
 
 
+def cache(cases: list[str], out: Path, pause_s: float = 60.0) -> list[str]:
+    """Fetch each needed Lung-DIR-QA file once, one at a time, with pauses (run notes).
+
+    Infrastructure only: the files are the same archive members every job reads, and
+    each job still checks their SHA-256 against the saved ensemble record."""
+    runner = _runner()
+    out.mkdir(parents=True, exist_ok=True)
+    names = []
+    for case in cases:
+        if case not in open_lung.LDQ_CASES:
+            raise SystemExit(f"{case!r} is not a Lung-DIR-QA case")
+        for k in ("1", "2"):
+            for name in (f"{case}_image{k}.nii", f"{case}_landmarks{k}.txt"):
+                if not (out / name).exists():
+                    (out / name).write_bytes(runner._ldq_member(name))
+                    time.sleep(pause_s)
+                names.append(name)
+    return names
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=("run",))
-    parser.add_argument("--case", required=True)
-    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("command", choices=("run", "cache"))
+    parser.add_argument("--case", required=True, help="one case, or for cache a comma list")
+    parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, default=Path("open_lung_work"))
     args = parser.parse_args(argv)
+    if args.command == "cache":
+        names = cache(args.case.split(","), args.out)
+        print(f"LDQ_CACHE files={len(names)}")
+        return 0
+    if args.arm is None:
+        parser.error("--arm is required for run")
     if args.case not in open_lung.LDQ_CASES:
         parser.error(f"{args.case!r} is not a Lung-DIR-QA case")
     args.workdir.mkdir(parents=True, exist_ok=True)
