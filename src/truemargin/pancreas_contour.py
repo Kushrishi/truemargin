@@ -227,6 +227,43 @@ def read_image_geometry(folder: Path) -> Geometry:
     )
 
 
+def read_image_array(folder: Path) -> np.ndarray:
+    """Stored values (rescaled to HU) of a DICOM series as a (k, j, i) array, in
+    the same slice order as ``read_image_geometry``. Requires pydicom."""
+    import pydicom  # noqa: PLC0415
+
+    ds = [pydicom.dcmread(p) for p in sorted(Path(folder).glob("*.dcm"))]
+    iop = np.array(ds[0].ImageOrientationPatient, float)
+    normal = np.cross(iop[:3], iop[3:])
+    ds.sort(key=lambda d: float(np.dot(np.array(d.ImagePositionPatient, float), normal)))
+    return np.stack(
+        [
+            d.pixel_array.astype(np.float32) * float(getattr(d, "RescaleSlope", 1))
+            + float(getattr(d, "RescaleIntercept", 0))
+            for d in ds
+        ]
+    )
+
+
+def reconstruction_mask(image: np.ndarray) -> tuple[np.ndarray, float]:
+    """Voxels inside the CBCT reconstruction of a resampled CBCT.
+
+    Padding outside the reconstruction is taken as voxels holding exactly the
+    image minimum that are connected (6-neighbour) to the volume border. Returns
+    the mask and the padding fraction; with no such padding every voxel counts.
+    """
+    pad = image == image.min()
+    labels, _ = ndimage.label(pad)
+    border = np.unique(
+        np.concatenate(
+            [labels[[0, -1]].ravel(), labels[:, [0, -1]].ravel(), labels[:, :, [0, -1]].ravel()]
+        )
+    )
+    border = border[border > 0]
+    padding = np.isin(labels, border)
+    return ~padding, float(padding.mean())
+
+
 def read_rtstruct(path: Path) -> dict[str, list[np.ndarray]]:
     """ROI name -> list of (n, 3) closed planar contours in patient mm."""
     import pydicom  # noqa: PLC0415

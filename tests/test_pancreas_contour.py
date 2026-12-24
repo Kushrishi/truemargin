@@ -124,3 +124,14 @@ def test_scored_area_shrinks_with_t():
     a12 = pc.scored_area_mm2(organ, other, roi, 12.0, s)
     assert a5 > a12 > 0
     assert pc.scored_area_mm2(organ, other, roi, 14.0, s) == 0
+
+
+def test_reconstruction_mask_finds_border_padding_only():
+    img = np.random.default_rng(0).normal(-900, 30, (10, 40, 40)).astype(np.float32)
+    zz, yy, xx = np.indices(img.shape)
+    outside = (yy - 20) ** 2 + (xx - 20) ** 2 > 15**2
+    img[outside] = -3024
+    img[5, 20, 20] = -3024  # an inside voxel at the minimum value is kept
+    fov, frac = pc.reconstruction_mask(img)
+    assert fov[5, 20, 20] and not fov[0, 0, 0]
+    assert abs(frac - outside.mean()) < 1e-6
