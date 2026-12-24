@@ -1,0 +1,88 @@
+{
+ "case": "case8",
+ "cohort": "abd",
+ "complete": true,
+ "direction": "reverse",
+ "files_sha256": {
+  "nifti_format/case8_img1.nii.gz": "76bcd9a88b00aff974cbbdd66419dc92b993ba96b8c6eb49d800ec44c85194b4",
+  "nifti_format/case8_img2.nii.gz": "d71a6f906ff5c7df4c0fd9dce65be1ca61d637a12c41a9b76db828e01a1ccee9",
+  "nifti_format/case8_landmarks1.txt": "4b9d67effec06aca363067e1ba631f067a47a72bcd380bc8b3ebbabb24a8fea3",
+  "nifti_format/case8_landmarks2.txt": "dbef34b4bad4de5bcb3d21f488443e08a3aa3ccc2ab3cd1e85ec6f584e7b4aa3"
+ },
+ "grid_size_xyz": [
+  200,
+  200,
+  128
+ ],
+ "member_reasons": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok"
+ ],
+ "name": "convexadam_mind_offset_ensemble",
+ "offsets_mm": [
+  [
+   0.34022595073877326,
+   1.6200566324707486,
+   -0.1754693961950493
+  ],
+  [
+   -1.2309358733238014,
+   0.2670505684983224,
+   -0.26161473132706625
+  ],
+  [
+   0.9196340303688766,
+   -0.9138704109812883,
+   -1.7763767470296452
+  ],
+  [
+   0.6115963948447734,
+   -1.4373484104900762,
+   -0.9749557536477895
+  ],
+  [
+   -1.5900047222619418,
+   1.3253935193518633,
+   -0.7105440367536797
+  ],
+  [
+   -0.2544110711613077,
+   1.7208714427438618,
+   1.4268492003530828
+  ],
+  [
+   -0.25945728441106164,
+   1.475313009319501,
+   -1.1160549141241622
+  ],
+  [
+   0.4463135782390566,
+   0.12468280453901626,
+   1.014699017317552
+  ],
+  [
+   -1.510159096837342,
+   0.9450357148984705,
+   1.8898293903017986
+  ]
+ ],
+ "seconds": 12.0,
+ "setting": "convexadam-hw4",
+ "software": {
+  "SimpleITK": "2.5.6",
+  "convexAdam": "0.2.0",
+  "nibabel": "5.5.0",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "torch": "2.12.1+cu130"
+ },
+ "version": "0.2.0",
+ "wheel_sha256": "7744b4f85e0636e640b9d06f9b2dd8857500ad8a96c6657afc8e82df47ce7db8"
+}
