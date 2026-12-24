@@ -201,3 +201,12 @@ def test_main_refuses_partial_data_and_overwrite(tmp_path: Path) -> None:
     assert len(json.loads(out.read_text())["cases_lost"]) == 1
     with pytest.raises(SystemExit, match="never overwritten"):
         compare.main(["--cases", str(cases), "--out", str(out), "--final"])
+
+
+def test_real_runner_has_the_calls_used() -> None:
+    """The case script must call functions that exist on the real runner module."""
+    case = _module("perturbation_source_case")
+    runner = case._runner()
+    assert callable(runner.prepare_case) and callable(runner.score_case)
+    source = (ROOT / "scripts" / "perturbation_source_case.py").read_text(encoding="utf-8")
+    assert "runner.RUNNER" not in source

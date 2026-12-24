@@ -5,6 +5,11 @@ Revised before freezing after an internal review
 (`truemargin/perturbation-source-plan-review-2026-12-24.md` in the project files):
 member 0, the offset limit, lost jobs, outcome wording, an own-error sensitivity,
 the reproduction tolerance and what the test can detect.
+
+Correction on 2026-12-24, before any value existed: the first run (51513690679)
+stopped in every job before loading a case, because the runner called
+`prepare_case` under the wrong name. Only that call was fixed; nothing in this
+protocol changed, and the study was started again from the fixed commit.
 No seed-only or offset-only registration has been computed on any case.
 
 ## Question

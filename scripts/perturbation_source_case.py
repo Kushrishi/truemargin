@@ -147,7 +147,7 @@ def run(case: str, arm: str, out: Path, workdir: Path) -> dict[str, Any]:
     if old.get("status") != "complete":
         raise SystemExit(f"{case} has no complete ensemble record; not in the frozen set")
     runner = _runner()
-    prepared = runner.RUNNER.prepare_case("ldq", case, workdir)
+    prepared = runner.prepare_case("ldq", case, workdir)
     if prepared["record"]["files_sha256"] != old["files_sha256"]:
         raise RuntimeError("source files differ from the ensemble record")
     stages = [eb.fetch_parameter_file(workdir / "Par0049_stdT-advanced.txt")]
