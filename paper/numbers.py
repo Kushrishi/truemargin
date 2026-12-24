@@ -980,6 +980,43 @@ SPEC += [
 ]
 
 
+# Abdomen held-out test with ConvexAdam (docs/abdomen_heldout_plan.md).
+AH = "results/abdomen_good/heldout.json"
+_AH1 = "H1_disagreement_ranks_error"
+_AH2 = "H2_new_minus_lung_setting"
+_ABL = "blur_only_secondary"
+SPEC += [
+    ("AhCases", AH, f"{_AH1}.cases", "int"),
+    ("AhRho", AH, f"{_AH1}.median_rho", ".2f"),
+    ("AhRhoLo", AH, f"{_AH1}.median_rho_97_5.0", ".2f"),
+    ("AhRhoHi", AH, f"{_AH1}.median_rho_97_5.1", ".2f"),
+    ("AhPos", AH, f"{_AH1}.positive_cases", "int"),
+    ("AhP", AH, f"{_AH1}.sign_test_two_sided_p", "pv"),
+    ("AhTwoCases", AH, f"{_AH2}.cases", "int"),
+    ("AhTwoDiff", AH, f"{_AH2}.median_difference", ".2f"),
+    ("AhTwoLo", AH, f"{_AH2}.median_difference_95.0", ".3f"),
+    ("AhTwoHi", AH, f"{_AH2}.median_difference_95.1", ".2f"),
+    ("AhThreeSDiff", AH, "H3_combined_minus_disagreement.median_difference", ".2f"),
+    ("AhThreeSLo", AH, "H3_combined_minus_disagreement.median_difference_95.0", ".2f"),
+    ("AhThreeSHi", AH, "H3_combined_minus_disagreement.median_difference_95.1", ".2f"),
+    ("AhThreeIDiff", AH, "H3_combined_minus_round_trip.median_difference", ".2f"),
+    ("AhThreeILo", AH, "H3_combined_minus_round_trip.median_difference_95.0", ".2f"),
+    ("AhThreeIHi", AH, "H3_combined_minus_round_trip.median_difference_95.1", ".2f"),
+    ("AhThreeIPos", AH, "H3_combined_minus_round_trip.positive_cases", "int"),
+    ("AhErr", AH, "secondary.median_case_mean_error_mm.after", ".2f"),
+    ("AhErrInit", AH, "secondary.median_case_mean_error_mm.before", ".1f"),
+    ("AhGood", AH, "secondary.rho_in_cases_at_or_under_3mm.cases", "len"),
+    ("AhCov", AH, "secondary.lung_fitted_90_radius.mean_case_coverage", "%"),
+    ("AhCovLo", AH, "secondary.lung_fitted_90_radius.mean_case_coverage_ci95.0", "%"),
+    ("AhCovHi", AH, "secondary.lung_fitted_90_radius.mean_case_coverage_ci95.1", "%"),
+    ("AhBlurRho", AH, f"{_ABL}.median_rho", ".2f"),
+    ("AhBlurPos", AH, f"{_ABL}.positive_cases", "int"),
+    ("AhBlurDiff", AH, f"{_ABL}.planned_minus_blur.median_difference", ".2f"),
+    ("AhBlurLo", AH, f"{_ABL}.planned_minus_blur.median_difference_95.0", ".2f"),
+    ("AhBlurHi", AH, f"{_ABL}.planned_minus_blur.median_difference_95.1", ".2f"),
+]
+
+
 def lookup(data: Any, path: str) -> Any:
     def step(node: Any, key: str) -> Any:
         return node[int(key)] if isinstance(node, list) else node[key]

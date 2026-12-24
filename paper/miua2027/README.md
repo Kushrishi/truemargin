@@ -25,3 +25,4 @@ python paper/miua2027/make_figures.py
 python paper/miua2027/make_ct_figure.py
 cd paper/miua2027 && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
+- 24 Dec (later): the held-out abdomen test (ConvexAdam, docs/abdomen_heldout_result.md) went in. To stay at 15 pages, the exploratory scaled-error-bar results were cut to two sentences and several Methods and Discussion passages were shortened. The abdomen blur control is stated as a limit: on lung and liver, which part of the ensemble drives the spread was not separated.
