@@ -43,6 +43,8 @@ def test_paper_number_formats() -> None:
     assert numbers.fmt(1.9e-9, "p") == "$<0.0001$"
     assert numbers.fmt(0.9789, "%") == "97.9\\%"
     assert numbers.fmt(36941, "int") == "36{,}941"
+    assert numbers.fmt(["a", "b"], "len") == "2"
+    assert numbers.fmt(0.318, "%0") == "32\\%"
 
 
 def test_macro_names_are_letters_only() -> None:
