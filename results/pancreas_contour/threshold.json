@@ -1,0 +1,17 @@
+{
+  "frozen": "2026-12-24, before any test-patient download and before the feasibility gate (protocol section 3, steps 1-2)",
+  "protocol": "docs/pancreas_contour_protocol.md section 5",
+  "code_commit": "22f458bb5b02885a8f453170cf36a450177b2710",
+  "full_output_sha256": "af2cdc4524d143498ef74dad5355b65ec3a954bfbcb61e51819a7db6beefe292",
+  "full_output_note": "scripts/pancreas_contour_t.py output on the 10 development patients, run on the Vancouver desktop; the full file (with per-input SHA-256) is kept there and in private project files. Data are not redistributed here.",
+  "rule": "T = max(equal-weight mean of per-patient 95th percentiles, 5 mm), per organ",
+  "per_patient_p95_mm": {
+    "small_bowel": {"003": 2.87, "006": 13.34, "012": 3.24, "013": 6.8, "015": 2.61, "021": 3.98, "025": 4.46, "030": 10.71, "035": 6.41, "036": 3.37},
+    "stomach_duodenum": {"003": 4.89, "006": 2.98, "012": 4.63, "013": 4.55, "015": 3.28, "021": 5.8, "025": 15.1, "030": 3.24, "035": 3.98, "036": 5.97}
+  },
+  "T_mm": {
+    "small_bowel": 5.779463177150952,
+    "stomach_duodenum": 5.440957189740023
+  },
+  "note": "Per-patient values are rounded as printed; T is from the unrounded values. Each organ's T sits above the 5 mm floor because of one patient (006 for small bowel, 025 for stomach-duodenum). The frozen rule is applied unchanged."
+}
