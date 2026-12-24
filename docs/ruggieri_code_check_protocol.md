@@ -5,6 +5,10 @@ merged. Kush approved running their released implementation on 24 Dec 2026. Revi
 before freezing after an internal review
 (`truemargin/ruggieri-code-check-plan-review-2026-12-24.md` in the project files).
 
+Amended on 2026-12-24 by `docs/ruggieri_code_check_amendment_1.md` (the saved fields
+had expired; the inputs are regenerated with the original study code). The text below
+is unchanged.
+
 ## Question
 
 `src/truemargin/ruggieri_sigma.py` reimplements the error bar of Ruggieri, Bianchi,

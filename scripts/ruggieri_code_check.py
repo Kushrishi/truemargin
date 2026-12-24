@@ -133,6 +133,26 @@ def landmark_metrics(ours: np.ndarray, theirs: np.ndarray) -> dict[str, Any]:
     return {"max_abs_difference": float(gap.max()), "spearman_ours_theirs": rho}
 
 
+def _gap_stats(a: np.ndarray, b: np.ndarray) -> dict[str, Any]:
+    """Largest and median absolute gap and Spearman between two landmark vectors."""
+    from scipy.stats import spearmanr
+
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    ok = np.isfinite(a) & np.isfinite(b)
+    if not ok.any():
+        return {"max_abs_gap": None, "median_abs_gap": None, "spearman": None, "n": 0}
+    gap = np.abs(a[ok] - b[ok])
+    rho = None
+    if ok.sum() >= 3 and np.ptp(a[ok]) > 0 and np.ptp(b[ok]) > 0:
+        rho = float(spearmanr(a[ok], b[ok]).statistic)
+    return {
+        "max_abs_gap": float(gap.max()),
+        "median_abs_gap": float(np.median(gap)),
+        "spearman": rho,
+        "n": int(ok.sum()),
+    }
+
+
 def case_check(inputs_path: Path, theirs_path: Path, out: Path) -> dict[str, Any]:
     data, theirs = np.load(inputs_path), np.load(theirs_path)
     meta = json.loads(str(data["meta"]))
@@ -178,17 +198,26 @@ def case_check(inputs_path: Path, theirs_path: Path, out: Path) -> dict[str, Any
             if saved is None or len(saved) != len(ours_v)
             else float(np.max(np.abs(np.asarray(saved) - ours_v)))
         )
+        # Amendment 1: stored versus this run's sigma_h, reported, never graded.
+        entry["ours_vs_original_run"] = (
+            None
+            if saved is None or len(saved) != len(ours_v)
+            else _gap_stats(np.asarray(saved, dtype=float), ours_v)
+        )
         result["readings"][reading] = entry
         result["theirs_at_landmarks"][reading] = [round(float(v), 6) for v in theirs_v]
+        result.setdefault("ours_at_landmarks", {})[reading] = [round(float(v), 6) for v in ours_v]
     path.write_text(json.dumps(result, sort_keys=True) + "\n", encoding="utf-8")
     return result
 
 
-def case_grade(check: dict[str, Any]) -> str:
+def case_grade(check: dict[str, Any], amended: bool = False) -> str:
     """matches / small_differences / material / their_error for one case (protocol).
 
     "Small differences" looks at the landmark values, which are what the head-to-head
-    used; the map difference is reported beside it."""
+    used; the map difference is reported beside it. Under Amendment 1 (regenerated
+    fields) the stored-versus-rebuild condition is dropped from the grade and reported
+    as reproduction instead."""
     if "their_error" in check:
         return "their_error"
     masks = check["fixed_body_masks_identical"] and check["moving_body_masks_identical"]
@@ -196,6 +225,8 @@ def case_grade(check: dict[str, Any]) -> str:
     worst = max([v["max_abs_difference"] for v in lm] + [0.0])
     drift = [v.get("ours_vs_original_run_max_gap") for v in lm]
     worst_drift = max([np.inf if d is None else d for d in drift] + [0.0])
+    if amended:
+        worst_drift = 0.0
     rhos = [v["spearman_ours_theirs"] for v in lm if v["spearman_ours_theirs"] is not None]
     if (
         masks
@@ -329,7 +360,140 @@ def calibration_check(theirs: dict[str, Any], only: str | None = None) -> dict[s
     return out
 
 
-def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]:
+REPRO_DISPLACEMENT_MM = 0.05  # Amendment 1: seed-versus-offset plan's tolerance
+REPRO_MIN_SPEARMAN = 0.99
+
+
+def _full_record(record: dict[str, Any] | None) -> bool:
+    return bool(
+        record
+        and record.get("forward", {}).get("complete")
+        and record.get("reverse", {}).get("complete")
+    )
+
+
+def reproduction(cohort: str, case: str, check: dict[str, Any] | None, regenerated: Path):
+    """Amendment 1: stored versus regenerated, per case. A label only; nothing depends on it."""
+    name = f"{cohort}_{case}.json"
+    stored = json.loads((RECORDS[cohort] / name).read_text(encoding="utf-8"))
+    path = regenerated / name
+    regen = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    out: dict[str, Any] = {
+        "regenerated_record": regen is not None,
+        "full_record": _full_record(regen),
+    }
+    if regen is not None and regen.get("forward", {}).get("complete"):
+        a = np.asarray(stored["forward"]["member_mean_displacement_mm"], dtype=float)
+        b = np.asarray(
+            [np.nan if v is None else v for v in regen["forward"]["member_mean_displacement_mm"]],
+            dtype=float,
+        )
+        out["max_member_mean_displacement_gap_mm"] = (
+            float(np.nanmax(np.abs(a - b))) if a.shape == b.shape else None
+        )
+        readings = {}
+        for reading, block in stored.get("readings", {}).items():
+            new = regen.get("readings", {}).get(reading)
+            if new is None:
+                continue
+            entry = {}
+            for key in ("error_mm", "spread_mm"):
+                x = [np.nan if v is None else v for v in block["values"][key]]
+                y = [np.nan if v is None else v for v in new["values"][key]]
+                entry[key] = _gap_stats(x, y) if len(x) == len(y) else None
+            if check and "readings" in check and reading in check["readings"]:
+                entry["sigma_h"] = check["readings"][reading].get("ours_vs_original_run")
+            readings[reading] = entry
+        out["readings"] = readings
+    rhos = [
+        v[k]["spearman"]
+        for v in out.get("readings", {}).values()
+        for k in ("sigma_h", "error_mm")
+        if v.get(k) and v[k]["spearman"] is not None
+    ]
+    disp = out.get("max_member_mean_displacement_gap_mm")
+    out["material"] = bool(
+        disp is None or disp > REPRO_DISPLACEMENT_MM or any(r < REPRO_MIN_SPEARMAN for r in rhos)
+    )
+    return out
+
+
+def _sigma_dir(cases: dict[tuple[str, str], list | dict], folder: Path, method: str) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    for (cohort, case), values in cases.items():
+        original = json.loads((ORIGINAL / "sigma_h" / f"{cohort}_{case}.json").read_text())
+        original["method"] = method
+        if values is not None:
+            original["sigma_h"] = values
+        (folder / f"{cohort}_{case}.json").write_text(
+            json.dumps(original, sort_keys=True) + "\n", encoding="utf-8"
+        )
+    return folder
+
+
+def _records_dir(cases: list[tuple[str, str]], source: dict[str, Path], folder: Path) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    for cohort, case in cases:
+        name = f"{cohort}_{case}.json"
+        (folder / name).write_text((source[cohort] / name).read_text(encoding="utf-8"))
+    return folder
+
+
+def amended_compares(found, regenerated: Path, rerun_theirs: bool, out: Path) -> dict[str, Any]:
+    """Amendment 1, Change 3: frozen compare on regenerated records (always ours; theirs if
+    the grade calls for it), and the original restricted to the same cases."""
+    h2h = _h2h()
+    work = out / "_work"
+    full = sorted(
+        k
+        for k in found
+        if _full_record(
+            json.loads((regenerated / f"{k[0]}_{k[1]}.json").read_text())
+            if (regenerated / f"{k[0]}_{k[1]}.json").exists()
+            else None
+        )
+        and "ours_at_landmarks" in found[k]
+    )
+    ours = _sigma_dir(
+        {k: found[k]["ours_at_landmarks"] for k in full},
+        work / "sigma_ours_regenerated",
+        "Ruggieri et al. 2026 sigma_body_local (our reimplementation, regenerated fields)",
+    )
+    theirs = (
+        _sigma_dir(
+            {k: found[k]["theirs_at_landmarks"] for k in full},
+            work / "sigma_theirs_regenerated",
+            "Ruggieri et al. 2026 sigma_body_local (their code v1.0.0, regenerated fields)",
+        )
+        if rerun_theirs
+        else None
+    )
+    stored_sigma = _sigma_dir({k: None for k in full}, work / "sigma_stored_same_cases", "stored")
+    stored_records = _records_dir(full, RECORDS, work / "records_stored_same_cases")
+    regen_records = _records_dir(full, {c: regenerated for c in RECORDS}, work / "records_regen")
+    left_out = sorted(f"{c}_{k}" for c, k in found if (c, k) not in full)
+    summary: dict[str, Any] = {"cases_in_regenerated_compares": len(full), "left_out": left_out}
+    for cohort in sorted({c for c, _ in found}):
+        n = sum(1 for c, _ in full if c == cohort)
+        block = {"cases": n}
+        block["regenerated_ours"] = h2h.compare(regen_records, ours, cohort, ["all"])
+        block["original_same_cases"] = h2h.compare(stored_records, stored_sigma, cohort, ["all"])
+        if theirs is not None:
+            block["regenerated_theirs"] = h2h.compare(regen_records, theirs, cohort, ["all"])
+        (out / f"head_to_head_amendment_1_{cohort}.json").write_text(
+            json.dumps(block, indent=1, sort_keys=True, allow_nan=False) + "\n"
+        )
+        summary[cohort] = {"cases": n, "file": f"head_to_head_amendment_1_{cohort}.json"}
+    import shutil
+
+    shutil.rmtree(work)
+    return summary
+
+
+def summary(
+    checks: Path, calibration_theirs: Path, out: Path, regenerated: Path | None = None
+) -> dict[str, Any]:
+    amended = regenerated is not None
     out.mkdir(parents=True, exist_ok=True)
     if (out / "summary.json").exists():
         raise SystemExit("summary exists; a frozen check is never overwritten")
@@ -339,7 +503,7 @@ def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]
         path = checks / f"{cohort}_{case}.json"
         if path.exists():
             found[(cohort, case)] = json.loads(path.read_text(encoding="utf-8"))
-    grades = {f"{c}_{k}": case_grade(v) for (c, k), v in found.items()}
+    grades = {f"{c}_{k}": case_grade(v, amended) for (c, k), v in found.items()}
     unchecked = sorted(
         f"{c}_{k}"
         for c, k in planned
@@ -411,6 +575,28 @@ def summary(checks: Path, calibration_theirs: Path, out: Path) -> dict[str, Any]
     (out / "summary.json").write_text(
         json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
     )
+    if amended:
+        result["amendment"] = "docs/ruggieri_code_check_amendment_1.md"
+        repro = {f"{c}_{k}": reproduction(c, k, found.get((c, k)), regenerated) for c, k in planned}
+        result["reproduction"] = {
+            "rule": "material if member mean displacement gap > 0.05 mm or a stored-vs-"
+            "regenerated Spearman (sigma_h, error) < 0.99; a label only",
+            "material_cases": sorted(k for k, v in repro.items() if v["material"]),
+            "cases_without_full_regenerated_record": sorted(
+                k for k, v in repro.items() if not v["full_record"]
+            ),
+        }
+        (out / "reproduction.json").write_text(
+            json.dumps(repro, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+        )
+        result["amended_compares"] = amended_compares(
+            found, regenerated, result["rerun_with_their_values"], out
+        )
+        (out / "summary.json").write_text(
+            json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+        return result
     if result["rerun_with_their_values"]:
         their_sigma = out / "sigma_h_their_code"
         their_sigma.mkdir(exist_ok=True)
@@ -454,6 +640,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--checks", type=Path, required=True)
     s.add_argument("--calibration-theirs", type=Path, required=True)
     s.add_argument("--out", type=Path, required=True)
+    s.add_argument(
+        "--regenerated-records",
+        type=Path,
+        default=None,
+        help="Amendment 1: records rescored from the regenerated registrations",
+    )
     a = parser.parse_args(argv)
     if a.action == "inputs":
         a.workdir.mkdir(parents=True, exist_ok=True)
@@ -463,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
     elif a.action == "export-calibration":
         export_calibration(a.out)
     else:
-        result = summary(a.checks, a.calibration_theirs, a.out)
+        result = summary(a.checks, a.calibration_theirs, a.out, a.regenerated_records)
         print(f"RUGGIERI_CODE_CHECK outcome={result['outcome']}")
     return 0
 
