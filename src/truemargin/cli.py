@@ -38,6 +38,13 @@ CHECKS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
         ("results/open_lung/summary.json", "--check", "--no-figure"),
     ),
     ("open-lung-tre", "scripts/open_lung_tre_summary.py", "main", ("--check",)),
+    (
+        "open-lung-learned",
+        "scripts/open_lung_learned_table.py",
+        "main",
+        ("results/open_lung_learned", "--check"),
+    ),
+    ("heldout-results", "scripts/check_heldout_results.py", "main", ()),
 )
 
 

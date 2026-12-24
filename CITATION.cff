@@ -9,5 +9,5 @@ authors:
     orcid: "https://orcid.org/0009-0005-5799-1268"
 repository-code: "https://github.com/Kushrishi/truemargin"
 url: "https://kushrishi.com"
-abstract: "Research software and studies testing whether disagreement between several image registrations shows where an alignment of two medical scans is wrong, on prostate MRI with known deformations and on lung CT with expert-marked landmarks."
+abstract: "Research software and studies testing whether disagreement between several image registrations shows where an alignment of two medical scans is wrong, on prostate MRI with known deformations, on lung, abdominal and liver CT with annotated landmarks, and on brain MRI pairs."
 license: MIT
