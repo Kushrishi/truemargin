@@ -168,7 +168,7 @@ evidence of no effect.
   check.
 * Rho in cases at or under 3 mm; the review budget; coverage of the lung-fitted 90%
   radius; error before and after; the share of landmarks under 1.5 mm; the two other
-  landmark readings; every case listed.
+  landmark readings (dropped in Amendment 1); every case listed.
 * H2 and the cases at or under 3 mm are reported beside H1, not after it, because a pass
   on H1 alone would say little that is new.
 
@@ -190,3 +190,15 @@ on these cases for this question, and the abdomen investigation ends.
 
 `run` refuses to start before this is merged and prints no error or ranking. `analyze`
 refuses to start until every job has ended, and refuses to overwrite its result.
+
+## Amendment 1 (2026-12-23): abdomen has one landmark reading
+
+Written after all 60 jobs had ended (no failures) and before any held-out outcome was
+seen. `analyze` stopped with an error before it printed or wrote a result. It asked for
+the two extra landmark readings that liver has. Abdomen was only ever scored with the
+primary reading, because the earlier protocol found no doubt about it
+(`docs/abdomen_liver_elastix_protocol.md`). Naming two extra readings in this plan was a
+mistake, and the made-up test records had them, so the tests missed it.
+
+`analyze` now uses the readings that exist for abdomen. The registrations, the scores, H1
+and its rule, and every other planned result are unchanged.

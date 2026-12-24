@@ -35,7 +35,7 @@ import abdomen_second_family as family  # noqa: E402
 
 from truemargin import abdomen_convexadam as ac  # noqa: E402
 from truemargin import elastix_backbone as eb  # noqa: E402
-from truemargin import open_lung  # noqa: E402
+from truemargin import open_abdomen, open_lung  # noqa: E402
 
 COHORT = "abd"
 DIRECTIONS = ("forward", "reverse")
@@ -338,6 +338,7 @@ def analyse(
     records: Path, old_records: Path, expected: list[str], blur: Path | None = None
 ) -> dict[str, Any]:
     step2.COHORT = COHORT
+    step2.READINGS = tuple(open_abdomen.READINGS[COHORT])  # abdomen has one reading
     result = step2.analyse(records, old_records, expected)
     h1 = result["H1_disagreement_ranks_error"]
     h1["passed"] = bool(h1["passed"] and len(h1["not_assessable"]) <= ac.TEST_MAX_MISSING)
