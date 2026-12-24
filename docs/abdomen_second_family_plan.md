@@ -1,8 +1,9 @@
 # Abdomen: one more registration method, then stop
 
 Drafted on 2026-12-22 and completed on 2026-12-23. It freezes when it is merged,
-and nothing below runs on a patient image before that. ConvexAdam has not been
-installed or run at the time of writing.
+and nothing below runs on a patient image before that. The package was installed on
+2026-12-23, after this plan and its runner were written, and has run only on the
+synthetic images in step 1 of "Order of work".
 
 ## What already failed
 
@@ -71,7 +72,9 @@ field is cut back afterwards. Without this the package stretches its field sligh
    60 mm, different on each axis. Every setting must recover its shifts with a median
    error of at most 2 mm (one voxel). This catches swapped axes, signs and units. If
    it fails, the runner is corrected in a dated amendment before any patient image is
-   used.
+   used. **Passed on 2026-12-23** on the first run: 0.38 mm for all four settings on
+   the small shift, and 1.78 mm for the two wide-search settings on the 60 mm shift,
+   which is close to the limit (`results/abdomen_good/second_family_synthetic.json`).
 2. **Merge.** The runner refuses to start unless its commit is on `main` and the
    synthetic check has passed.
 3. **Register.** 15 cases x 4 settings, forward, no offset: 60 registrations. The four
