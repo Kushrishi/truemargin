@@ -70,6 +70,8 @@ python scripts/verify_m6_phase_b_result.py results/m6_phase_b
 python scripts/ranking_metrics.py . --check
 python scripts/open_lung_report.py results/open_lung/summary.json --check --no-figure
 python scripts/open_lung_tre_summary.py --check
+python scripts/open_lung_learned_table.py results/open_lung_learned --check
+python scripts/check_heldout_results.py   # held-out liver and abdomen, from the saved case records
 ```
 
 To run the test suite as CI does, install the OpenSlide system library ([setup](docs/reproduction.md)), then:
