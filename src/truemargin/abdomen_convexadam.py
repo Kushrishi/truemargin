@@ -16,6 +16,7 @@ from typing import Any
 import numpy as np
 
 from truemargin import abdomen_good as ag
+from truemargin import ensemble
 
 VERSION = "0.2.0"
 WHEEL_SHA256 = "7744b4f85e0636e640b9d06f9b2dd8857500ad8a96c6657afc8e82df47ce7db8"
@@ -124,3 +125,67 @@ def select(errors: Mapping[str, Sequence[float | None]], lung_median: float) -> 
         "gain_over_lung_setting": None if median is None else 1.0 - median / lung_median,
         "outcome": ag.step1_outcome(median, lung_median),
     }
+
+
+# --- held-out test (docs/abdomen_heldout_plan.md) -----------------------------------
+
+TEST_SETTING = Setting(4, False)  # chosen in results/abdomen_good/second_family.json
+TEST_ALPHA = 0.025
+TEST_MAX_MISSING = 1
+
+
+def shift_image(volume_zyx: np.ndarray, offset_xyz: np.ndarray, spacing_xyz: Any) -> np.ndarray:
+    """The image moved by ``offset_xyz`` mm: the result at p is the input at p - offset."""
+    from scipy import ndimage
+
+    voxels = np.asarray(offset_xyz, dtype=np.float64) / np.asarray(spacing_xyz, dtype=np.float64)
+    moved = ndimage.shift(volume_zyx, voxels[::-1], order=1, mode="nearest", prefilter=False)
+    return np.asarray(moved, dtype=np.float64)
+
+
+def run_ensemble(
+    convex_adam_pt: Callable[..., np.ndarray],
+    fixed_zyx: np.ndarray,
+    moving_zyx: np.ndarray,
+    spacing_xyz: Sequence[float],
+    diagonal_mm: float,
+    offsets_mm: np.ndarray,
+) -> dict[str, Any]:
+    """One member per offset, as in the elastix ensemble; any failed member fails the case.
+
+    ConvexAdam has no image origin, so the moving image is shifted by resampling and
+    the offset is taken out of the field afterwards.
+    """
+    kept, reasons = [], []
+    for offset in offsets_mm:
+        shifted = shift_image(moving_zyx, offset, spacing_xyz)
+        try:
+            field = register(convex_adam_pt, fixed_zyx, shifted, spacing_xyz, TEST_SETTING)
+        except Exception as exc:
+            if type(exc).__name__ == "OutOfMemoryError":
+                raise
+            reasons.append(f"registration_exception:{type(exc).__name__}:{exc}")
+            continue
+        field = field - np.asarray(offset, dtype=np.float64).reshape(3, 1, 1, 1)
+        reason = ensemble.validate_member_field(
+            field, expected_shape=(3, *fixed_zyx.shape), crop_diagonal_mm=diagonal_mm
+        )
+        reasons.append(reason or "ok")
+        if reason is None:
+            kept.append(field.astype(np.float32))
+    result: dict[str, Any] = {"member_reasons": reasons, "complete": len(kept) == len(offsets_mm)}
+    if result["complete"]:
+        result["u_mean"], result["sigma"] = ensemble.summarize_fields_blockwise(kept)
+    return result
+
+
+def verdict(h1: Mapping[str, Any]) -> str:
+    """'pass', 'fail' or 'not established' for the main test, as the plan fixes them."""
+    expected = h1["cases"] + len(h1["not_assessable"])
+    if len(h1["not_assessable"]) > TEST_MAX_MISSING:
+        return "not established"
+    if h1["passed"]:
+        return "pass"
+    if h1["median_rho"] <= 0 or h1["positive_cases"] <= expected // 2:
+        return "fail"
+    return "not established"
