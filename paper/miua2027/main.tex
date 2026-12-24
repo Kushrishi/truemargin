@@ -163,8 +163,8 @@ setting (Par0011 with an affine stage and a fixed-image lung mask).
 offsets applied as content translations; one network call gives both directions,
 about 30\,s per member on a CPU. We call these nine-member ensembles
 \emph{perturbation ensembles}: elastix members change offset and sampler seed
-together, uniGradICON members are resampled, and no arm on lung or liver separates
-these effects.
+together, uniGradICON members are resampled; a development control on lung varies
+each elastix source alone (Sect.~\ref{sec:discussion}).
 
 \subsection{Signals and Error}
 At each landmark: \emph{disagreement}, the per-axis root-mean-square deviation of
@@ -542,17 +542,19 @@ disagreement needed narrower radii (median \RwSpread{} against \RwSig\,mm; const
 still about a centimetre; on \RwPopiCases{} well-registered POPI cases the order
 reversed (\RwPopiSpread{} against \RwPopiSig\,mm).
 
-\section{Discussion}
-\emph{Q1.} Disagreement within a perturbation ensemble ranked where a registration
-is wrong, for two backbones, on expert-placed and registration-assisted landmarks, and on
-hard abdominal and liver alignments. Blind spots remained, and correlations were lower in
-the most accurate cases. Resampling alone gave most of the abdomen signal and offset and seed were not
-separated on lung, so what is shown is instability under small perturbations.
+\section{Discussion}\label{sec:discussion}
+\emph{Q1.} Disagreement ranked where a registration is wrong for two backbones, on both
+landmark types and on hard abdominal and liver alignments. Blind spots remained, and correlations were lower in
+accurate cases. Resampling alone gave most of the abdomen signal. On Lung-DIR-QA development
+cases, elastix only, varying the start offset alone ranked error about as well as the
+full ensemble (\PsOffDiff{} [\PsOffLo, \PsOffHi]); for the
+random seed alone this was not established (\PsSeedDiff{} [\PsSeedLo, \PsSeedHi]).
+What is shown is instability under small perturbations.
 
 \emph{Q2.} With classical registration no difference from the mean-field round
 trip was shown on five cohorts (not equivalence); with uniGradICON, disagreement
-ranked better. A single forward--reverse pair does not stand in for the ensemble. Adding the round trip doubles the
-registrations and was never shown to add to disagreement alone.
+ranked better. One forward--reverse pair does not stand in for the ensemble, and adding the round
+trip (twice the registrations) was never shown to add to disagreement alone.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A lung-fitted radius over-covered on DIR-Lab and under-covered on abdomen and
 better-aligned liver, and its median width (\LgRadius--\ElxLdqRadius\,mm) exceeds the
@@ -578,12 +580,12 @@ clinical endpoint.
 \section{Conclusion}
 Disagreement within small-perturbation ensembles, a published signal, ranked
 real landmark error within lung, abdominal and liver CT, less well in accurate cases. It was not shown to differ from the round trip with classical registration and
-ranked better with uniGradICON; their rank average never beat it. A
-lung-fitted radius did not cover abdominal or better-aligned liver error.
+ranked better with uniGradICON; a lung-fitted radius did not transfer.
 
-\emph{Reproducibility.} Every result number is a macro written by one script
-from per-landmark records (with versions, seeds and hashes); a test fails if any is stale. Code, records and dated protocols are in the anonymised supplement; the repository, with server-recorded commit
-times, will be linked later. All landmark data are open.
+\emph{Reproducibility.} Every number is a macro written by one script from
+per-landmark records, and a test fails if any is stale; rerunning all \PsReproCases{}
+Lung-DIR-QA elastix ensembles reproduced them exactly. Code, records and dated
+protocols are in the anonymised supplement; all landmark data are open.
 
 \emph{Use of generative AI.} Claude (Anthropic) assisted with writing and
 debugging code and with editing the text. The author designed the study, checked
