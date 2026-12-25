@@ -183,7 +183,10 @@ the same as the runner. The Actions runner pool mixes CPUs with and without AVX-
 between Actions case jobs. It is far below the 0.001 grade tolerance. The offline
 script therefore pins both sides to the AVX2 path (numpy as above, torch with
 `ATEN_CPU_CAPABILITY=avx2`). The phantom reference hashes must come from an Actions
-run on a CPU without AVX-512, and the run's CPU is recorded with them.
+run on a CPU without AVX-512, and the run's CPU is recorded with them. Reference: job
+159979249460 (commit e423aea, EPYC 7763): their sigma 9dce0038…, our sigma_h 1f305b2d….
+A later run on an EPYC 9V74 (job for commit 9397113) gave the same sigma from their code
+and 2c810708… for ours, which confirms that the difference comes from the runner CPU.
 
 If either fails, no offline case runs, and this is reported. No check output is read
 before both pass. Both implementations run on the same machine on the same arrays in
