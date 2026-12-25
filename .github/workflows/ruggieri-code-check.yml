@@ -8,6 +8,8 @@ name: TrueMargin check of the Ruggieri reimplementation against their code
 # released code (v1.0.0, commit 796f2f6d) in its own environment, and compares. The
 # summary job checks the calibration functions and pushes the records to a results
 # branch. On pull requests, one job runs both on a made-up phantom (code path only).
+# Amendment 2 (docs/ruggieri_code_check_amendment_2.md): the cases in
+# results/ruggieri_code_check_offline/OFFLINE_CASES.json and the summary run off Actions.
 
 on:
   workflow_dispatch:
@@ -47,6 +49,20 @@ jobs:
         run: bash .github/ruggieri_their_env.sh "${{ steps.theirs.outputs.python-path }}"
       - name: Their sigma on a made-up phantom
         run: their-env/bin/python scripts/ruggieri_code_check_theirs.py synthetic --repo dir-uncertainty --out synthetic.npz
+      - id: ours
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Environment record and phantom hashes (Amendment 2)
+        run: |
+          "${{ steps.ours.outputs.python-path }}" -m venv ours-env
+          ours-env/bin/python -m pip install -q --upgrade pip
+          ours-env/bin/python -m pip install -q -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+          their-env/bin/python -VV; ours-env/bin/python -VV; nproc; lscpu | grep "Model name"
+          their-env/bin/python scripts/ruggieri_code_check_offline_hash.py theirs synthetic.npz
+          ours-env/bin/python scripts/ruggieri_code_check_offline_hash.py ours synthetic.npz
+          echo "--- their pip freeze"; their-env/bin/python -m pip freeze
+          echo "--- our pip freeze"; ours-env/bin/python -m pip freeze
 
   matrix:
     if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -64,7 +80,11 @@ jobs:
           git diff --exit-code origin/main HEAD -- docs/ruggieri_code_check_protocol.md \
             docs/ruggieri_code_check_amendment_1.md .github/workflows/ruggieri-fields-regenerate.yml \
             scripts/ruggieri_code_check.py scripts/ruggieri_code_check_theirs.py \
-            .github/ruggieri_their_env.sh .github/workflows/ruggieri-code-check.yml
+            .github/ruggieri_their_env.sh .github/workflows/ruggieri-code-check.yml \
+            docs/ruggieri_code_check_amendment_2.md scripts/ruggieri_code_check_offline.sh \
+            scripts/ruggieri_code_check_offline_hash.py \
+            results/ruggieri_code_check_offline/OFFLINE_CASES.json
+          test "${{ github.ref }}" = refs/heads/main
       - name: The fields run is the one regeneration run, finished, and its artifacts exist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,6 +97,22 @@ jobs:
           gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" \
             --jq '"status=\(.status) conclusion=\(.conclusion) branch=\(.head_branch)"' | tee run.txt
           grep -q "status=completed" run.txt
+          # Amendment 2: one dispatch of this workflow only; the regeneration run has had at
+          # most its one rerun attempt; the public fields of Lung-DIR-QA 1 to 17 are gone.
+          # 51596860156 is the cancelled dispatch of 24 Dec (Amendment 1, Why): no result.
+          # a refused dispatch (its case jobs never started) does not count
+          for r in $(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-code-check.yml/runs?event=workflow_dispatch&per_page=100" \
+            --jq '.workflow_runs[] | select(.id != ${{ github.run_id }} and .id != 51596860156) | .id'); do
+            ran=$(gh api "repos/${{ github.repository }}/actions/runs/$r/jobs?filter=all&per_page=100" \
+              --jq '[.jobs[] | select((.name | startswith("case")) and .conclusion != "skipped" and .started_at != null)] | length')
+            test "$ran" = 0 || { echo "dispatch $r already ran case jobs"; exit 1; }
+          done
+          test "$(gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" --jq .run_attempt)" -le 2
+          left=$(for p in 1 2 3 4 5 6; do
+            gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}/artifacts?per_page=100&page=$p" \
+              --jq '.artifacts[] | select(.name | test("^elx-fields-ldq-case([1-9]|1[0-7])-")) | .name'
+          done | wc -l)
+          test "$left" = 0 || { echo "$left public Lung-DIR-QA 1-17 field artifacts remain"; exit 1; }
           for p in 1 2 3 4 5 6; do
             gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}/artifacts?per_page=100&page=$p" \
               --jq '.artifacts[] | select(.expired == false) | [.name, .expires_at] | @tsv'
@@ -87,9 +123,13 @@ jobs:
           names = {r[0]: r[1] for r in rows}
           soon = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=3)
           late = [n for n, e in names.items() if datetime.datetime.fromisoformat(e.replace("Z", "+00:00")) < soon]
+          offline = {(c["cohort"], c["case"]) for c in json.loads(pathlib.Path(
+              "results/ruggieri_code_check_offline/OFFLINE_CASES.json").read_text())["cases"]}
           need = []
           for path in sorted(pathlib.Path("results/ruggieri_head_to_head/sigma_h").glob("*.json")):
               r = json.loads(path.read_text())
+              if (r["cohort"], r["case"]) in offline:
+                  continue  # Amendment 2: checked off Actions from private copies
               prefix = "elx-fields" if r["cohort"] in ("ldq", "popi") else "abl-fields"
               need += [f"{prefix}-{r['cohort']}-{r['case']}-forward", f"regen-record-{r['cohort']}-{r['case']}"]
           missing = [n for n in need if n not in names]
@@ -107,13 +147,19 @@ jobs:
                      "popi": ("results/open_lung_elastix/cases", "${{ env.FIELDS_RUN }}", "elx-fields"),
                      "abd": ("results/abdomen_liver_elastix/cases", "${{ env.FIELDS_RUN }}", "abl-fields"),
                      "liv": ("results/abdomen_liver_elastix/cases", "${{ env.FIELDS_RUN }}", "abl-fields")}
-          rows = []
+          offline = {(c["cohort"], c["case"]) for c in json.loads(pathlib.Path(
+              "results/ruggieri_code_check_offline/OFFLINE_CASES.json").read_text())["cases"]}
+          rows, left_out = [], 0
           for path in sorted(pathlib.Path("results/ruggieri_head_to_head/sigma_h").glob("*.json")):
               r = json.loads(path.read_text())
+              if (r["cohort"], r["case"]) in offline:
+                  left_out += 1  # Amendment 2: checked off Actions from private copies
+                  continue
               folder, run, prefix = folders[r["cohort"]]
               rows.append({"cohort": r["cohort"], "case": r["case"], "folder": folder,
                            "run": run, "prefix": prefix})
-          assert len(rows) == 98, len(rows)
+          assert left_out == len(offline), (left_out, len(offline))
+          assert len(rows) + left_out == 98, len(rows)
           print("cases=" + json.dumps(rows))
           PY
 
@@ -161,6 +207,14 @@ jobs:
           their-env/bin/python scripts/ruggieri_code_check_theirs.py sigma --repo dir-uncertainty \
             --inputs "$RUNNER_TEMP/check/${{ matrix.cohort }}_${{ matrix.case }}_inputs.npz" \
             --out "$RUNNER_TEMP/check/${{ matrix.cohort }}_${{ matrix.case }}_theirs.npz"
+      - name: Environment record (Amendment 2)
+        run: |
+          mkdir -p checks
+          {
+            "${{ steps.ours.outputs.python-path }}" -VV; their-env/bin/python -VV; nproc; lscpu | grep "Model name"
+            echo "--- our pip freeze"; "${{ steps.ours.outputs.python-path }}" -m pip freeze
+            echo "--- their pip freeze"; their-env/bin/python -m pip freeze
+          } > "checks/env_${{ matrix.cohort }}_${{ matrix.case }}.txt"
       - name: Compare
         run: |
           "${{ steps.ours.outputs.python-path }}" scripts/ruggieri_code_check.py case \
@@ -177,7 +231,9 @@ jobs:
 
   summary:
     needs: case
-    if: ${{ always() && github.event_name == 'workflow_dispatch' && (needs.case.result == 'success' || github.run_attempt > 1) }}
+    # Amendment 2: the one summary runs off Actions, over this run's case artifacts and
+    # the offline cases (scripts/ruggieri_code_check_offline.sh), so it never runs here.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:

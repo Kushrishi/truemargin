@@ -1,0 +1,90 @@
+{
+ "amendment": "docs/ruggieri_code_check_amendment_2.md",
+ "cases": [
+  {
+   "cohort": "ldq",
+   "case": "case1",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case2",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case3",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case4",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case5",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case6",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case7",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case8",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case9",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case10",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case11",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case12",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case13",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case14",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case15",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case16",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case17",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  }
+ ]
+}
