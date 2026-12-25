@@ -57,8 +57,8 @@ deleted before the GitHub rerun is scored.
 * The one allowed retry (Amendment 1, Order step 2) is a desktop continuation. It covers
   exactly the register jobs that ended without output in that attempt, by cohort, case
   and direction. The list is written from the run's job list into
-  `results/ruggieri_regenerated_desktop/RETRY_LIST.json` before the first retry job
-  starts. Each job is tried once. A job that fails again ends as failed. It is not
+  `results/ruggieri_regenerated_desktop/RETRY_LIST.json` (`{"jobs": [{"cohort", "case",
+  "direction"}]}`) before the first retry job starts. Each job is tried once. A job that fails again ends as failed. It is not
   tried a third time. "Tried" means the register command ran to its end, with or without
   output. A run cut off by the machine (power, Windows or WSL restart, a pause that is
   killed) before the command ends is not a try, and is restarted from nothing. The log
@@ -121,7 +121,8 @@ before merging.
 * The Actions check (`ruggieri-code-check.yml`, dispatched once from `main` with
   `fields_run=51627151279`) runs the case jobs for every other case, unchanged. Its
   matrix leaves out the offline set. It runs no summary. Its gate now also refuses to
-  start unless it is the workflow's only dispatch (apart from the cancelled 51596860156),
+  start unless it is the workflow's only dispatch whose case jobs started (apart from
+  the cancelled 51596860156; a refused dispatch does not count),
   run 51627151279 is still at attempt 1, and branch
   `ruggieri-regenerated-51627151279-desktop` exists, so it starts only after the retry.
   Each case job also writes an environment record (`python -VV`, CPU, both `pip
@@ -162,7 +163,9 @@ before merging.
 Before any offline case runs:
 
 1. Both environments are built with pip constraints taken from an Actions case job's
-   environment record. Their `pip freeze` must then equal that record exactly.
+   environment record. Their `pip freeze` must then equal that record exactly, and
+   the Python version numbers must match. All case jobs' records must agree, apart
+   from the CPU line.
    `ruggieri_their_env.sh` pins only direct dependencies, so this also fixes the
    indirect ones. The container has 4 cores, like the runners, and no thread setting is
    changed on either side.

@@ -100,9 +100,13 @@ jobs:
           # Amendment 2: one dispatch of this workflow only; the regeneration run was never
           # re-run on GitHub; the desktop retry has finished and pushed its manifest.
           # 51596860156 is the cancelled dispatch of 24 Dec (Amendment 1, Why): no result.
-          others=$(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-code-check.yml/runs?event=workflow_dispatch&per_page=100" \
-            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and .id != 51596860156) | .id] | length')
-          test "$others" = 0
+          # a refused dispatch (its case jobs never started) does not count
+          for r in $(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-code-check.yml/runs?event=workflow_dispatch&per_page=100" \
+            --jq '.workflow_runs[] | select(.id != ${{ github.run_id }} and .id != 51596860156) | .id'); do
+            ran=$(gh api "repos/${{ github.repository }}/actions/runs/$r/jobs?filter=all&per_page=100" \
+              --jq '[.jobs[] | select((.name | startswith("case")) and .conclusion != "skipped" and .started_at != null)] | length')
+            test "$ran" = 0 || { echo "dispatch $r already ran case jobs"; exit 1; }
+          done
           test "$(gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" --jq .run_attempt)" = 1
           gh api "repos/${{ github.repository }}/branches/ruggieri-regenerated-${{ env.FIELDS_RUN }}-desktop" --jq .name
           for p in 1 2 3 4 5 6; do
