@@ -5,7 +5,7 @@
 # SHA-256-checked copies. Run in this order, from a clean checkout of the Actions
 # check run's commit (<run> = that run's id):
 #
-#   env       <run> <python3.12.14> <python3.11.x> <dir of the run's env_*.txt records>
+#   env       <run> <python3.12.14> <python3.11.x>
 #   synthetic <run> <phantom hashes printed by the pull-request run, as one JSON file>
 #   fields    <run> <private copy of run 51627151279> <desktop retry outputs> <out fields dir>
 #   records   <run> <private copy of run 51627151279> <desktop retry outputs> <RETRY_LIST.json> <out records dir>
@@ -43,6 +43,7 @@ at_run_commit() {
 
 # the offline set must be Lung-DIR-QA 1 to 17 plus every forward entry of RETRY_LIST
 offline_rule() {
+  retry_from_branch "$1"
   python3 - "$OFFLINE" "$1" <<'PY'
 import json, sys
 offline = {c["cohort"] + "_" + c["case"] for c in json.load(open(sys.argv[1]))["cases"]}
@@ -55,6 +56,30 @@ PY
 
 offline_keys() {
   python3 -c 'import json,sys; [print(c["cohort"]+"_"+c["case"]) for c in json.load(open(sys.argv[1]))["cases"]]' "$OFFLINE"
+}
+
+DESK_BRANCH=ruggieri-regenerated-$FIELDS_RUN-desktop
+
+# the RETRY_LIST passed in must be the one pushed with the desktop manifest
+retry_from_branch() {
+  git fetch -q origin "$DESK_BRANCH"
+  diff <(git show "origin/$DESK_BRANCH:results/ruggieri_regenerated_desktop/RETRY_LIST.json") "$1"
+}
+
+# fetch_checks <run> <dest>: the run's ruggieri-check-* artifacts, each zip checked
+# against GitHub's digest, unzipped into <dest>
+fetch_checks() {
+  local run=$1 dest=$2 p id name digest
+  rm -rf "$dest" "$dest-zips"; mkdir -p "$dest" "$dest-zips"
+  for p in 1 2; do
+    gh api "repos/$REPO/actions/runs/$run/artifacts?per_page=100&page=$p" \
+      --jq '.artifacts[] | select(.name | startswith("ruggieri-check-")) | [.id, .name, .digest] | @tsv'
+  done > "$dest-zips/list.tsv"
+  while IFS=$'\t' read -r id name digest; do
+    gh api "repos/$REPO/actions/artifacts/$id/zip" > "$dest-zips/$name.zip"
+    test "sha256:$(sha256sum "$dest-zips/$name.zip" | cut -d' ' -f1)" = "$digest"
+    unzip -q -o "$dest-zips/$name.zip" -d "$dest" </dev/null
+  done < "$dest-zips/list.tsv"
 }
 
 prefix_of() { case "$1" in ldq|popi) echo elx-fields ;; *) echo abl-fields ;; esac; }
@@ -77,8 +102,9 @@ freeze_part() {  # <record> <our|their>
 
 case "$mode" in
   env)
-    run=$1; py312=$2; py311=$3; records=$4
+    run=$1; py312=$2; py311=$3
     at_run_commit "$run"
+    fetch_checks "$run" env-records; records=env-records
     test "$(nproc)" = 4   # the runners have 4 cores; thread defaults then match
     first=$(ls "$records"/env_*.txt | head -1)
     for r in "$records"/env_*.txt; do diff <(record_part "$first") <(record_part "$r"); done
@@ -149,10 +175,13 @@ case "$mode" in
     done
     test "$(ls "$out"/*.json | wc -l)" = 98
     want=$(python3 -c 'import json,sys; print(" ".join(sorted({j["cohort"]+"_"+j["case"] for j in json.load(open(sys.argv[1]))["jobs"]})))' "$retry")
-    got=$(cd "$desk" && ls ./*.record.sha256 2>/dev/null | sed 's#^\./##; s#\.record\.sha256$##' | sort | tr '\n' ' ' | sed 's/ $//')
+    got=$(cd "$desk" && { ls ./*.record.sha256 2>/dev/null || true; } | sed 's#^\./##; s#\.record\.sha256$##' | sort | tr '\n' ' ' | sed 's/ $//')
     test "$got" = "$want" || { echo "STOP: desktop records ($got) are not the retried cases ($want)"; exit 1; }
     for key in $want; do
       (cd "$desk" && grep '\.json$' "$key.record.sha256" | sha256sum -c --quiet)
+      # and it is the record pushed with the desktop manifest
+      test "$(sha256sum < "$desk/$key.json")" = \
+        "$(git show "origin/$DESK_BRANCH:results/ruggieri_regenerated_desktop/records/$key.json" | sha256sum)"
       cp "$desk/$key.json" "$out/$key.json"   # the retry's record replaces the first pass
     done
     (cd "$out" && sha256sum ./*.json) > "$out.sha256"
@@ -224,16 +253,8 @@ PY
     IFS=$'\t' read -r status branch attempt < run.tsv
     test "$status" = completed && test "$branch" = main && test "$attempt" -le 2
     test "$(gh api "repos/$REPO/actions/runs/$FIELDS_RUN" --jq .run_attempt)" = 1
-    rm -rf checks actions-zips; mkdir -p checks actions-zips "$out/cases"
-    for p in 1 2; do
-      gh api "repos/$REPO/actions/runs/$run/artifacts?per_page=100&page=$p" \
-        --jq '.artifacts[] | select(.name | startswith("ruggieri-check-")) | [.id, .name, .digest] | @tsv'
-    done > actions.tsv
-    while IFS=$'\t' read -r id name digest; do
-      gh api "repos/$REPO/actions/artifacts/$id/zip" > "actions-zips/$name.zip"
-      test "sha256:$(sha256sum "actions-zips/$name.zip" | cut -d' ' -f1)" = "$digest"
-      unzip -q -o "actions-zips/$name.zip" -d checks </dev/null
-    done < actions.tsv
+    fetch_checks "$run" checks
+    mkdir -p "$out/cases"
     python3 - "$OFFLINE" "$saved" <<'PY'
 import json, pathlib, sys
 offline = {c["cohort"] + "_" + c["case"] for c in json.load(open(sys.argv[1]))["cases"]}
