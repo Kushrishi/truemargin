@@ -90,13 +90,12 @@ mean absolute errors of about 1--2\,mm~\cite{sokooti2016forest,sokooti2019forest
 a CNN predicted lung registration error, including on POPI~\cite{eppenhof2018error}.
 Both were evaluated on accurate registrations and we did not run them; Sokooti
 et al.\ used the same elastix parameter file, including on DIR-Lab.
-\emph{Consistency metrics in radiotherapy.} On DIR-Lab, which we also use,
-Vickress et al.~\cite{vickress2017dose} regressed landmark error, pooled over all
-3{,}000 landmarks, on ICE, transitivity and the distance discordance metric (the
-scatter of points through a patient's other scans~\cite{saleh2014ddm}), and used
-each fit as a sphere radius; the true dose lay in the sphere's dose range for
-86--88\% of landmarks with each signal (97\% with the true error). They did not
-score within each case or calibrate on held-out cases.
+\emph{Consistency metrics in radiotherapy.} On DIR-Lab, Vickress et
+al.~\cite{vickress2017dose} fitted landmark error, pooled over 3{,}000 landmarks, to
+ICE, transitivity and the distance discordance metric (scatter across a patient's
+other scans~\cite{saleh2014ddm}) and used each fit as a sphere radius; the true
+dose fell in its dose range for 86--88\% of landmarks. Nothing was scored within a
+case or calibrated on held-out cases.
 \emph{Closed-form error bars.} Ruggieri et al.~\cite{ruggieri2026closedform}
 fit one scale to a closed-form map built from an image residual and Jacobian
 deviation, on four open CT landmark sets and four engines, including elastix and
@@ -116,7 +115,8 @@ distribution, judged against sampled transformations, not annotated anatomy.
 displacement intervals from a trained network, and Jonkers et
 al.~\cite{jonkers2026landmark} conformal landmark regions; our radius bounds the
 3-D landmark error of an unchanged registration.
-\emph{Benchmarks} (Learn2Reg~\cite{hering2023learn2reg}, EMPIRE10~\cite{murphy2011empire10}, DIR-Lab~\cite{castillo2009dirlab}) rank accuracy, not error prediction.
+An image-residual conformal bound~\cite{tanimoto2026conformal} had a median
+within-case Spearman of 0.29 with Abdominal-DIR-QA landmark error (exploratory). Benchmarks~\cite{hering2023learn2reg} rank accuracy, not error prediction.
 
 \section{Methods}
 \subsection{Data}
