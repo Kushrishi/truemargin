@@ -52,7 +52,7 @@ jobs:
         case: ${{ fromJSON(needs.matrix.outputs.cases) }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - name: Install pinned runtime
@@ -66,7 +66,7 @@ jobs:
         run: |
           python scripts/round_trip_pair_case.py pair --case "${{ matrix.case }}" \
             --out pair-records --workdir "$RUNNER_TEMP/open-lung"
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: round-trip-pair-${{ matrix.case }}
           path: pair-records/
@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - name: Install pinned runtime
@@ -91,7 +91,7 @@ jobs:
         run: |
           python scripts/round_trip_pair_case.py figure --case case24 \
             --out figure-data --workdir "$RUNNER_TEMP/open-lung"
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: round-trip-figure
           path: figure-data/
@@ -107,16 +107,16 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12.14"
       - run: python -m pip install -c requirements-m6.txt -e .
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: round-trip-pair-case*
           path: pair-records
           merge-multiple: true
-      - uses: actions/download-artifact@v8.0.1
+      - uses: actions/download-artifact@v8.0.2
         continue-on-error: true
         with:
           name: round-trip-figure
