@@ -76,8 +76,8 @@ was not designed on. (iii) For Q3, error bars tested on held-out cases, another
 body region and a published closed-form error bar~\cite{ruggieri2026closedform}.
 (iv) Every pre-specified test was committed before its errors were computed,
 five of them on data not examined before (the daggered rows of
-Table~\ref{tab:prereg}, which lists every test with its outcome, failures included). This is an independent evaluation of published signals: perturbation spread goes back to Hub
-et al.~\cite{hub2009stochastic}, our elastix ensemble is Sokooti et al.'s stdT
+Table~\ref{tab:prereg}, which lists every test with its outcome, failures included). This is an independent evaluation of published signals: the spread of repeated registrations from perturbed starts goes back to Hub
+and Karger~\cite{hub2013demons}, our elastix ensemble is Sokooti et al.'s stdT
 feature~\cite{sokooti2016forest} and our uniGradICON ensemble a narrower version of
 Tian et al.'s translation family~\cite{tian2025equivariance}; none is claimed as new, nor is scoring such signals against landmark error~\cite{vickress2017dose,juancruz2021metrics}.
 
@@ -109,8 +109,8 @@ registers many anatomies without retraining. Tian et al.~\cite{tian2025equivaria
 estimate its uncertainty under input perturbations, scored against synthetic
 deformations and reference registrations. Contrastive Discrepancy~\cite{li2026contrastive} scores a whole
 registration by how far the results for a moving image and a scaled copy disagree,
-to pick hyperparameters per case. Its public code uses DIR-Lab and ten of our
-Lung250M-4B test pairs; we did not compare it. Rivetti et al.~\cite{rivetti2024uncertainty} predict a Gaussian displacement
+to pick hyperparameters per case; we read its abstract only and did not compare
+it. Rivetti et al.~\cite{rivetti2024uncertainty} predict a Gaussian displacement
 distribution, judged against sampled transformations, not annotated anatomy.
 \emph{Conformal bounds.} CONReg~\cite{conreg2026} calibrates per-voxel
 displacement intervals from a trained network, and Jonkers et
