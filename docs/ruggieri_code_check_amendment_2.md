@@ -5,7 +5,8 @@ is merged before any code-check result exists. It amends
 `docs/ruggieri_code_check_protocol.md` (PR 223) and
 `docs/ruggieri_code_check_amendment_1.md` (PR 231). Everything not named here stays as
 frozen. The change is only where files are kept, which machine runs 17 case checks and
-the summary, and when public fields are deleted. The method, data, cases, thresholds,
+the summary, which attempt's copy of an identical record is read, and when public
+fields are deleted. The method, data, cases, thresholds,
 grades, coverage floors, outcomes and paper sentence are unchanged. A separate AI
 session in this project read the first draft (PR 249) and its fixes. That reading is
 internal, not an outside review.
@@ -24,7 +25,8 @@ artifacts of this public repository (run 51627151279). This amendment ends that.
 As frozen, the code check's case jobs download each forward field from that run's
 artifacts. So, without this amendment, the fields of cases 1 to 17 could be deleted
 only after the check's case jobs had run, which is after the one rerun. That rerun
-waits for the POPI host and may not happen before late January 2027.
+waits for the POPI host and may not happen before late January 2027. Deleting them
+without a change would leave the check unfinished.
 
 ## What was tried first, and failed
 
@@ -36,24 +38,41 @@ Lung-DIR-QA case 25 and liver case 1 were identical. Abdomen case 30 was not. So
 retry stays a GitHub rerun, as Amendment 1 says, and this version has no desktop step.
 The run notes (PR 250) record the failure.
 
-## Change 1: when public fields are deleted
+## Change 1: which public fields are deleted, and when
 
-* Every artifact of run 51627151279 is copied to private project storage after its last
-  attempt ends. Each zip is checked against GitHub's SHA-256 digest, and each file
-  against the job's own `.sha256`. The 30 field artifacts of cases 1 to 17 present on
-  25 Dec also have a second private copy, outside the shared folder, checked the same
-  way (30 of 30 matched).
-* The one GitHub rerun (Amendment 1, Order step 2) is unchanged. It registers the failed
-  jobs again, among them EMPIRE10 cases 3, 4, 5 and 15. Its register jobs upload their
-  fields as public artifacts. That can't be avoided, because a rerun uses the original
-  run's workflow file, and the rerun's score jobs read those artifacts.
-* To keep that exposure short, the fields of cases 1 to 17
-  (`elx-fields-ldq-case{1..17}-{forward,reverse}`) are deleted as soon as the rerun's
-  manifest job ends and the private copy is refreshed and checked. For cases 3, 4, 5
-  and 15 they are then public only for the length of the rerun. Fields missing because
-  a registration failed are skipped.
-* If Kush decides there will be no rerun, the deletion happens as soon as this amendment
-  is merged and the private copy is checked.
+* Attempt 1 of run 51627151279 ended on 25 Dec at 10:12 UTC. All 426 of its artifacts
+  are in private project storage, and each zip matches GitHub's SHA-256 digest. The 30
+  field artifacts of cases 1 to 17 also have a second private copy outside the shared
+  folder, and all 30 match. These public fields cover all 17 cases: 13 in both
+  directions, and cases 3, 15 (forward only) and 4, 5 (reverse only).
+* Attempt 1's manifest (branch `ruggieri-regenerated-51627151279-1`) marks 28 cases as
+  not complete in both directions. Their register or score jobs failed, mostly on
+  Zenodo 403s and the POPI host, and they are the cases the one GitHub rerun
+  (Amendment 1, Order step 2, unchanged) completes. The rerun's score jobs read each
+  case's fields from the run's artifacts. Of the cases 1 to 17 fields, they still need
+  the 8 artifacts of the incomplete cases among them: ldq case10 and case11 in both
+  directions, case3 and case15 forward, and case4 and case5 reverse.
+* As soon as this amendment is merged, the other 22 public field artifacts of cases 1 to
+  17 are deleted. The list, with artifact ids and digests, is fixed in
+  `results/ruggieri_code_check_offline/DELETE_KEEP.tsv` and was checked independently.
+* The 8 kept artifacts, and the fields the rerun uploads for cases 1 to 17 (cases 3, 4,
+  5 and 15, which EMPIRE10 rules cover too), are deleted as soon as the rerun's manifest
+  job ends and a private copy of the rerun's artifacts has been checked. A rerun uses
+  the original run's workflow file, so its uploads can't be kept private.
+* Fixed end date: if the rerun has not completed by 22 Jan 2027 (UTC), the remaining
+  public fields of cases 1 to 17 are deleted that day anyway. The check is then run and
+  reported under its existing rules, with the cases that lack a complete field or record
+  counted as unchecked. The GitHub limit for a rerun, about 23 Jan, would end the wait
+  at about the same time.
+* Where each record comes from, fixed now from attempt 1's manifest: the 70 cases that
+  attempt 1 left complete in both directions use attempt 1's record, from the checked
+  private copy. The 28 others use the rerun's record. This is needed because the rerun
+  re-scores every case, and for a case whose fields were deleted it would overwrite a
+  good record with an incomplete one. As frozen, the 70 complete cases would have used
+  the rerun's re-score. That is the same frozen score code on the same fields, so the
+  two can differ only in the last bits from the runner's CPU (see below). The same rule
+  picks each offline case's forward field: attempt 1's, if attempt 1 made it, else the
+  rerun's.
 * From now on, no Lung-DIR-QA scan or field goes into a public artifact.
 * Records, provenance and checksums contain no pixels and no coordinates, so they stay.
   Per-landmark values also stay public, as `results/open_lung_elastix/cases` already
@@ -102,7 +121,8 @@ The run notes (PR 250) record the failure.
     with failures counted as unchecked.
 
   It downloads the Actions case artifacts itself and checks their digests. Its records
-  are the 98 records of run 51627151279's last attempt, from the checked private copy.
+  come from attempt 1 or the rerun as fixed in Change 1, from the checked private
+  copies.
   It writes the same files, pushes them to
   `ruggieri-code-check-results-<actions run id>-offline`, and records every input's
   SHA-256 in `inputs.sha256`.
@@ -146,10 +166,11 @@ with the same code and pinned environments."
 
 ## Running
 
-    # 1. Kush chooses this amendment; it is merged
+    # 1. Kush chooses this amendment; it is merged; the 22 DELETE rows are deleted
     # 2. when the POPI host answers: the one GitHub rerun of run 51627151279 (Amendment 1)
-    # 3. after its manifest job: refresh and check the private copy, then delete
-    #    elx-fields-ldq-case{1..17}-{forward,reverse} of run 51627151279
+    # 3. after its manifest job (or on 22 Jan 2027 at the latest): copy and check the
+    #    rerun's artifacts privately, then delete every remaining public field artifact
+    #    of Lung-DIR-QA 1 to 17
     # 4. from main: ruggieri-code-check.yml, fields_run=51627151279 (the other 81 cases)
     # 5. in the container, scripts/ruggieri_code_check_offline.sh:
     #    env, synthetic, fields, records, cases (then cases --rerun-failed once), summary

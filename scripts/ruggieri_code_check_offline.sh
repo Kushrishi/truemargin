@@ -7,14 +7,16 @@
 #
 #   env       <run> <python3.12.14> <python3.11.x>
 #   synthetic <run> <phantom hashes printed by the pull-request run, as one JSON file>
-#   fields    <run> <private copy of run 51627151279> <out fields dir>
-#   records   <run> <private copy of run 51627151279> <out records dir>
+#   fields    <run> <attempt-1 copy> <attempt-2 copy or -> <out fields dir>
+#   records   <run> <attempt-1 copy> <attempt-2 copy or -> <out records dir>
 #   cases     <run> <fields dir> <saved outputs dir> [--rerun-failed]
 #   summary   <run> <saved outputs dir> <records dir> <fields dir>
 #
-# The private copy holds the run's artifact zips and VERIFY.tsv (name, OK, sha256:digest),
-# checked against GitHub's digests after the run's last attempt ended and before any
-# public field was deleted.
+# Each private copy holds the artifact zips of run 51627151279 and VERIFY.tsv (name, OK,
+# sha256:digest), checked against GitHub's digests: one made after attempt 1 and before
+# any public field was deleted, one made after the rerun (attempt 2), if there is one.
+# Which attempt a case's field and record come from is read from the attempt-1 manifest
+# on branch ruggieri-regenerated-51627151279-1 (Amendment 2, Change 1).
 set -euo pipefail
 # The Actions runner pool mixes CPUs with and without AVX-512 (EPYC 7763 has none; EPYC
 # 9V45/9V74 and Xeon 8573C have it), and numpy picks its SIMD path by CPU, so the last
@@ -74,6 +76,15 @@ fetch_checks() {
   done < "$dest-zips/list.tsv"
 }
 
+# attempt_of <key> <forward|record>: 1 if attempt 1 left it complete, else 2
+attempt_of() {
+  git fetch -q origin "refs/heads/ruggieri-regenerated-$FIELDS_RUN-1:refs/remotes/origin/ruggieri-regenerated-$FIELDS_RUN-1"
+  git show "origin/ruggieri-regenerated-$FIELDS_RUN-1:results/ruggieri_regenerated/MANIFEST.json" \
+    | python3 -c 'import json,sys; c=json.load(sys.stdin)["cases"][sys.argv[1]]
+ok = c["record_complete_both_directions"] if sys.argv[2] == "record" else c["forward"] is not None
+print(1 if ok else 2)' "$1" "$2"
+}
+
 prefix_of() { case "$1" in ldq|popi) echo elx-fields ;; *) echo abl-fields ;; esac; }
 folder_of() { case "$1" in ldq|popi) echo results/open_lung_elastix/cases ;; *) echo results/abdomen_liver_elastix/cases ;; esac; }
 
@@ -127,14 +138,15 @@ case "$mode" in
     echo "PHANTOM MATCH"
     ;;
   fields)
-    run=$1; priv=$2; out=$3
+    run=$1; a1=$2; a2=$3; out=$4
     at_run_commit "$run"
     offline_rule
     mkdir -p "$out"; : > "$out/SHA256SUMS"
     for key in $(offline_keys); do
       cohort=${key%%_*}; case=${key#*_}
       prefix=$(prefix_of "$cohort"); f="${key}_forward"
-      if [ -s "$priv/$prefix-$cohort-$case-forward.zip" ]; then
+      if [ "$(attempt_of "$key" forward)" = 1 ]; then priv=$a1; else priv=$a2; fi
+      if [ "$priv" != - ] && [ -s "$priv/$prefix-$cohort-$case-forward.zip" ]; then
         tmp=$(mktemp -d)
         verify_zip "$priv" "$prefix-$cohort-$case-forward" "$tmp/f"
         verify_zip "$priv" "regen-prov-$cohort-$case-forward" "$tmp/p"
@@ -148,20 +160,22 @@ case "$mode" in
     done
     ;;
   records)
-    run=$1; priv=$2; out=$3
+    run=$1; a1=$2; a2=$3; out=$4
     at_run_commit "$run"
     mkdir -p "$out"
     test -z "$(ls -A "$out")"
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-    for z in "$priv"/regen-record-*.zip; do
-      name=$(basename "$z" .zip)
+    for path in results/ruggieri_head_to_head/sigma_h/*.json; do
+      key=$(basename "$path" .json); cohort=${key%%_*}; case=${key#*_}
+      if [ "$(attempt_of "$key" record)" = 1 ]; then priv=$a1; else priv=$a2; fi
+      name="regen-record-$cohort-$case"
+      if [ "$priv" = - ] || [ ! -s "$priv/$name.zip" ]; then echo "$key: no record"; continue; fi
       verify_zip "$priv" "$name" "$tmp/$name"
       # the score step's .record.sha256 also lists itself (made before it was written),
       # so only its .json lines are checked
       (cd "$tmp/$name" && grep '\.json$' ./*.record.sha256 | sha256sum -c --quiet)
-      cp "$tmp/$name"/*.json "$out/"
+      cp "$tmp/$name/$key.json" "$out/"
     done
-    test "$(ls "$out"/*.json | wc -l)" = 98
     (cd "$out" && sha256sum ./*.json) > "$out.sha256"
     ;;
   _one_case)   # internal: one case, as its own process, so every failure stops it
