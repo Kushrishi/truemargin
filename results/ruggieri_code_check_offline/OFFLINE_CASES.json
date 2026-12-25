@@ -1,0 +1,146 @@
+{
+ "amendment": "docs/ruggieri_code_check_amendment_2.md",
+ "status": "DRAFT: rechecked against run 51627151279's final job list before merge",
+ "cases": [
+  {
+   "cohort": "ldq",
+   "case": "case1",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case2",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case3",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case4",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case5",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case6",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case7",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case8",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case9",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case10",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case11",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case12",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case13",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case14",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case15",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case16",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "ldq",
+   "case": "case17",
+   "why": "EMPIRE10-derived (Lung-DIR-QA 1-17)"
+  },
+  {
+   "cohort": "abd",
+   "case": "case25",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "abd",
+   "case": "case3",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "abd",
+   "case": "case9",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "liv",
+   "case": "case12",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "liv",
+   "case": "case26",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "liv",
+   "case": "case4",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "popi",
+   "case": "bl",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "popi",
+   "case": "dx",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "popi",
+   "case": "gt",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "popi",
+   "case": "mm2",
+   "why": "forward field from the desktop retry"
+  },
+  {
+   "cohort": "popi",
+   "case": "ng",
+   "why": "forward field from the desktop retry"
+  }
+ ]
+}
