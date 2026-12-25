@@ -15,6 +15,8 @@ was not measured. Any later look at it is exploratory and does not change this r
 Consequence (as fixed in the plan and the draft Amendment 2): the desktop continuation is
 dropped and Amendment 2 is withdrawn unmerged (truemargin PR 249 closed). Nothing is
 deleted now. The one allowed retry stays a GitHub "re-run failed jobs" of run 51627151279,
-still held until the POPI host answers. The public Lung-DIR-QA fields for cases 1 to 17 are
-deleted as soon as that rerun's score and manifest jobs have finished, from verified private
-copies (project files, plus a second copy on the desktop, 30/30 digests OK).
+still held until the POPI host answers. The frozen code check also reads the forward
+fields from the run's artifacts, so the public Lung-DIR-QA fields for cases 1 to 17 can
+only be deleted, without a further amendment, once the code check's case jobs have
+finished. Verified private copies exist (project files, plus a second copy on the desktop,
+30/30 digests OK).
