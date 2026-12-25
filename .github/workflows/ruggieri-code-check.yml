@@ -48,11 +48,21 @@ jobs:
       - name: Their code and pinned environment
         run: bash .github/ruggieri_their_env.sh "${{ steps.theirs.outputs.python-path }}"
       - name: Their sigma on a made-up phantom
+        run: their-env/bin/python scripts/ruggieri_code_check_theirs.py synthetic --repo dir-uncertainty --out synthetic.npz
+      - id: ours
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12.14"
+      - name: Environment record and phantom hashes (Amendment 2)
         run: |
-          their-env/bin/python scripts/ruggieri_code_check_theirs.py synthetic --repo dir-uncertainty --out synthetic.npz
-          "${{ steps.theirs.outputs.python-path }}" --version
-          their-env/bin/python scripts/ruggieri_code_check_offline_hash.py synthetic.npz
-          their-env/bin/python -m pip freeze
+          "${{ steps.ours.outputs.python-path }}" -m venv ours-env
+          ours-env/bin/python -m pip install -q --upgrade pip
+          ours-env/bin/python -m pip install -q -c requirements-m6.txt -e . "SimpleITK==2.5.6" "remotezip==0.12.3"
+          their-env/bin/python -VV; ours-env/bin/python -VV; nproc; lscpu | grep "Model name"
+          their-env/bin/python scripts/ruggieri_code_check_offline_hash.py theirs synthetic.npz
+          ours-env/bin/python scripts/ruggieri_code_check_offline_hash.py ours synthetic.npz
+          echo "--- their pip freeze"; their-env/bin/python -m pip freeze
+          echo "--- our pip freeze"; ours-env/bin/python -m pip freeze
 
   matrix:
     if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -70,7 +80,11 @@ jobs:
           git diff --exit-code origin/main HEAD -- docs/ruggieri_code_check_protocol.md \
             docs/ruggieri_code_check_amendment_1.md .github/workflows/ruggieri-fields-regenerate.yml \
             scripts/ruggieri_code_check.py scripts/ruggieri_code_check_theirs.py \
-            .github/ruggieri_their_env.sh .github/workflows/ruggieri-code-check.yml
+            .github/ruggieri_their_env.sh .github/workflows/ruggieri-code-check.yml \
+            docs/ruggieri_code_check_amendment_2.md scripts/ruggieri_code_check_offline.sh \
+            scripts/ruggieri_code_check_offline_hash.py \
+            results/ruggieri_code_check_offline/OFFLINE_CASES.json
+          test "${{ github.ref }}" = refs/heads/main
       - name: The fields run is the one regeneration run, finished, and its artifacts exist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,6 +97,14 @@ jobs:
           gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" \
             --jq '"status=\(.status) conclusion=\(.conclusion) branch=\(.head_branch)"' | tee run.txt
           grep -q "status=completed" run.txt
+          # Amendment 2: one dispatch of this workflow only; the regeneration run was never
+          # re-run on GitHub; the desktop retry has finished and pushed its manifest.
+          # 51596860156 is the cancelled dispatch of 24 Dec (Amendment 1, Why): no result.
+          others=$(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-code-check.yml/runs?event=workflow_dispatch&per_page=100" \
+            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and .id != 51596860156) | .id] | length')
+          test "$others" = 0
+          test "$(gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" --jq .run_attempt)" = 1
+          gh api "repos/${{ github.repository }}/branches/ruggieri-regenerated-${{ env.FIELDS_RUN }}-desktop" --jq .name
           for p in 1 2 3 4 5 6; do
             gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}/artifacts?per_page=100&page=$p" \
               --jq '.artifacts[] | select(.expired == false) | [.name, .expires_at] | @tsv'
@@ -177,6 +199,14 @@ jobs:
           their-env/bin/python scripts/ruggieri_code_check_theirs.py sigma --repo dir-uncertainty \
             --inputs "$RUNNER_TEMP/check/${{ matrix.cohort }}_${{ matrix.case }}_inputs.npz" \
             --out "$RUNNER_TEMP/check/${{ matrix.cohort }}_${{ matrix.case }}_theirs.npz"
+      - name: Environment record (Amendment 2)
+        run: |
+          mkdir -p checks
+          {
+            "${{ steps.ours.outputs.python-path }}" -VV; their-env/bin/python -VV; nproc; lscpu | grep "Model name"
+            echo "--- our pip freeze"; "${{ steps.ours.outputs.python-path }}" -m pip freeze
+            echo "--- their pip freeze"; their-env/bin/python -m pip freeze
+          } > "checks/env_${{ matrix.cohort }}_${{ matrix.case }}.txt"
       - name: Compare
         run: |
           "${{ steps.ours.outputs.python-path }}" scripts/ruggieri_code_check.py case \
