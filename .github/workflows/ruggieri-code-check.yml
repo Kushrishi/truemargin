@@ -97,8 +97,8 @@ jobs:
           gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" \
             --jq '"status=\(.status) conclusion=\(.conclusion) branch=\(.head_branch)"' | tee run.txt
           grep -q "status=completed" run.txt
-          # Amendment 2: one dispatch of this workflow only; the regeneration run was never
-          # re-run on GitHub; the desktop retry has finished and pushed its manifest.
+          # Amendment 2: one dispatch of this workflow only; the regeneration run has had at
+          # most its one rerun attempt; the public fields of Lung-DIR-QA 1 to 17 are gone.
           # 51596860156 is the cancelled dispatch of 24 Dec (Amendment 1, Why): no result.
           # a refused dispatch (its case jobs never started) does not count
           for r in $(gh api "repos/${{ github.repository }}/actions/workflows/ruggieri-code-check.yml/runs?event=workflow_dispatch&per_page=100" \
@@ -107,8 +107,12 @@ jobs:
               --jq '[.jobs[] | select((.name | startswith("case")) and .conclusion != "skipped" and .started_at != null)] | length')
             test "$ran" = 0 || { echo "dispatch $r already ran case jobs"; exit 1; }
           done
-          test "$(gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" --jq .run_attempt)" = 1
-          gh api "repos/${{ github.repository }}/branches/ruggieri-regenerated-${{ env.FIELDS_RUN }}-desktop" --jq .name
+          test "$(gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}" --jq .run_attempt)" -le 2
+          left=$(for p in 1 2 3 4 5 6; do
+            gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}/artifacts?per_page=100&page=$p" \
+              --jq '.artifacts[] | select(.name | test("^elx-fields-ldq-case([1-9]|1[0-7])-")) | .name'
+          done | wc -l)
+          test "$left" = 0 || { echo "$left public Lung-DIR-QA 1-17 field artifacts remain"; exit 1; }
           for p in 1 2 3 4 5 6; do
             gh api "repos/${{ github.repository }}/actions/runs/${{ env.FIELDS_RUN }}/artifacts?per_page=100&page=$p" \
               --jq '.artifacts[] | select(.expired == false) | [.name, .expires_at] | @tsv'

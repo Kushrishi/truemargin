@@ -7,16 +7,14 @@
 #
 #   env       <run> <python3.12.14> <python3.11.x>
 #   synthetic <run> <phantom hashes printed by the pull-request run, as one JSON file>
-#   fields    <run> <private copy of run 51627151279> <desktop retry outputs> <out fields dir>
-#   records   <run> <private copy of run 51627151279> <desktop retry outputs> <RETRY_LIST.json> <out records dir>
-#   cases     <run> <fields dir> <saved outputs dir> <RETRY_LIST.json> [--rerun-failed]
-#   summary   <run> <saved outputs dir> <records dir> <fields dir> <RETRY_LIST.json>
+#   fields    <run> <private copy of run 51627151279> <out fields dir>
+#   records   <run> <private copy of run 51627151279> <out records dir>
+#   cases     <run> <fields dir> <saved outputs dir> [--rerun-failed]
+#   summary   <run> <saved outputs dir> <records dir> <fields dir>
 #
 # The private copy holds the run's artifact zips and VERIFY.tsv (name, OK, sha256:digest),
-# checked against GitHub's digests and refreshed after the first attempt ended. The
-# desktop retry outputs folder holds only what the retried register and score steps
-# wrote, with their .sha256 files. Keep any other copies, such as the private forward
-# fields used to score a retried reverse, in a different folder.
+# checked against GitHub's digests after the run's last attempt ended and before any
+# public field was deleted.
 set -euo pipefail
 # The Actions runner pool mixes CPUs with and without AVX-512 (EPYC 7763 has none; EPYC
 # 9V45/9V74 and Xeon 8573C have it), and numpy picks its SIMD path by CPU, so the last
@@ -47,29 +45,17 @@ at_run_commit() {
   git diff --quiet origin/main HEAD -- $FROZEN
 }
 
-# the offline set must be Lung-DIR-QA 1 to 17 plus every forward entry of RETRY_LIST
+# the offline set must be exactly Lung-DIR-QA 1 to 17
 offline_rule() {
-  retry_from_branch "$1"
-  python3 - "$OFFLINE" "$1" <<'PY'
+  python3 - "$OFFLINE" <<'PY'
 import json, sys
 offline = {c["cohort"] + "_" + c["case"] for c in json.load(open(sys.argv[1]))["cases"]}
-retry = json.load(open(sys.argv[2]))["jobs"]
-want = {f"ldq_case{i}" for i in range(1, 18)}
-want |= {j["cohort"] + "_" + j["case"] for j in retry if j["direction"] == "forward"}
-assert offline == want, f"OFFLINE_CASES differs from the rule: {sorted(offline ^ want)}"
+assert offline == {f"ldq_case{i}" for i in range(1, 18)}, f"OFFLINE_CASES: {sorted(offline)}"
 PY
 }
 
 offline_keys() {
   python3 -c 'import json,sys; [print(c["cohort"]+"_"+c["case"]) for c in json.load(open(sys.argv[1]))["cases"]]' "$OFFLINE"
-}
-
-DESK_BRANCH=ruggieri-regenerated-$FIELDS_RUN-desktop
-
-# the RETRY_LIST passed in must be the one pushed with the desktop manifest
-retry_from_branch() {
-  git fetch -q origin "$DESK_BRANCH"
-  diff <(git show "origin/$DESK_BRANCH:results/ruggieri_regenerated_desktop/RETRY_LIST.json") "$1"
 }
 
 # fetch_checks <run> <dest>: the run's ruggieri-check-* artifacts, each zip checked
@@ -141,17 +127,14 @@ case "$mode" in
     echo "PHANTOM MATCH"
     ;;
   fields)
-    run=$1; priv=$2; desk=$3; out=$4
+    run=$1; priv=$2; out=$3
     at_run_commit "$run"
+    offline_rule
     mkdir -p "$out"; : > "$out/SHA256SUMS"
     for key in $(offline_keys); do
       cohort=${key%%_*}; case=${key#*_}
       prefix=$(prefix_of "$cohort"); f="${key}_forward"
-      if [ -s "$desk/$f.npz" ]; then
-        (cd "$desk" && grep -E " ($f\.npz|$f\.json)$" "$f.sha256" | sha256sum -c --quiet)
-        cp "$desk/$f.npz" "$desk/$f.json" "$out/"
-        grep -E " ($f\.npz|$f\.json)$" "$desk/$f.sha256" >> "$out/SHA256SUMS"
-      elif [ -s "$priv/$prefix-$cohort-$case-forward.zip" ]; then
+      if [ -s "$priv/$prefix-$cohort-$case-forward.zip" ]; then
         tmp=$(mktemp -d)
         verify_zip "$priv" "$prefix-$cohort-$case-forward" "$tmp/f"
         verify_zip "$priv" "regen-prov-$cohort-$case-forward" "$tmp/p"
@@ -165,9 +148,8 @@ case "$mode" in
     done
     ;;
   records)
-    run=$1; priv=$2; desk=$3; retry=$4; out=$5
+    run=$1; priv=$2; out=$3
     at_run_commit "$run"
-    offline_rule "$retry"
     mkdir -p "$out"
     test -z "$(ls -A "$out")"
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -180,16 +162,6 @@ case "$mode" in
       cp "$tmp/$name"/*.json "$out/"
     done
     test "$(ls "$out"/*.json | wc -l)" = 98
-    want=$(python3 -c 'import json,sys; print(" ".join(sorted({j["cohort"]+"_"+j["case"] for j in json.load(open(sys.argv[1]))["jobs"]})))' "$retry")
-    got=$(cd "$desk" && { ls ./*.record.sha256 2>/dev/null || true; } | sed 's#^\./##; s#\.record\.sha256$##' | sort | tr '\n' ' ' | sed 's/ $//')
-    test "$got" = "$want" || { echo "STOP: desktop records ($got) are not the retried cases ($want)"; exit 1; }
-    for key in $want; do
-      (cd "$desk" && grep '\.json$' "$key.record.sha256" | sha256sum -c --quiet)
-      # and it is the record pushed with the desktop manifest
-      test "$(sha256sum < "$desk/$key.json")" = \
-        "$(git show "origin/$DESK_BRANCH:results/ruggieri_regenerated_desktop/records/$key.json" | sha256sum)"
-      cp "$desk/$key.json" "$out/$key.json"   # the retry's record replaces the first pass
-    done
     (cd "$out" && sha256sum ./*.json) > "$out.sha256"
     ;;
   _one_case)   # internal: one case, as its own process, so every failure stops it
@@ -210,9 +182,9 @@ case "$mode" in
     mv "$saved/${key}.json.part" "$saved/${key}.json"
     ;;
   cases)
-    run=$1; fields=$2; saved=$3; retry=$4; rerun=${5:-}
+    run=$1; fields=$2; saved=$3; rerun=${4:-}
     at_run_commit "$run"
-    offline_rule "$retry"
+    offline_rule
     test "$(cat env.ok)" = "$(git rev-parse HEAD)" && test "$(cat phantom.ok)" = "$(git rev-parse HEAD)"
     mkdir -p "$saved"
     for key in $(offline_keys); do
@@ -233,13 +205,13 @@ case "$mode" in
     done
     ;;
   summary)
-    run=$1; saved=$2; records=$3; fields=$4; retry=$5
+    run=$1; saved=$2; records=$3; fields=$4
     at_run_commit "$run"
-    offline_rule "$retry"
+    offline_rule
     out=results/ruggieri_code_check
     test ! -e "$out/summary.json"
     # the Actions check: the only dispatch whose case jobs started (besides the cancelled
-    # one), completed, at most one re-run attempt; regeneration never re-run
+    # one), completed, at most one re-run attempt; regeneration at most its one rerun
     python3 - "$REPO" "$run" "$CANCELLED" <<'PY'
 import json, subprocess, sys
 repo, run, cancelled = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
@@ -258,7 +230,7 @@ PY
     gh api "repos/$REPO/actions/runs/$run" --jq '[.status, .head_branch, .run_attempt] | @tsv' > run.tsv
     IFS=$'\t' read -r status branch attempt < run.tsv
     test "$status" = completed && test "$branch" = main && test "$attempt" -le 2
-    test "$(gh api "repos/$REPO/actions/runs/$FIELDS_RUN" --jq .run_attempt)" = 1
+    test "$(gh api "repos/$REPO/actions/runs/$FIELDS_RUN" --jq .run_attempt)" -le 2
     fetch_checks "$run" checks
     mkdir -p "$out/cases"
     python3 - "$OFFLINE" "$saved" <<'PY'
@@ -287,7 +259,7 @@ PY
     cp checks/*.json "$out/cases/"
     cp "$OFFLINE" "$out/OFFLINE_CASES.json"
     { (cd checks && sha256sum ./*.json); (cd "$records" && sha256sum ./*.json)
-      sha256sum "$OFFLINE" "$fields/SHA256SUMS" "$retry"; } > "$out/inputs.sha256"
+      sha256sum "$OFFLINE" "$fields/SHA256SUMS"; } > "$out/inputs.sha256"
     printf '{\n  "workflow": "ruggieri-code-check.yml + scripts/ruggieri_code_check_offline.sh",\n  "amendment": "docs/ruggieri_code_check_amendment_2.md",\n  "actions_run_id": "%s",\n  "actions_run_attempt": "%s",\n  "source_sha": "%s",\n  "their_commit": "796f2f6d8012ea13ab0aedb4f8ad7d4e8cea3a21",\n  "fields_run": "%s",\n  "machine": "%s",\n  "inputs_sha256_file_sha256": "%s"\n}\n' \
       "$run" "$attempt" "$(git rev-parse HEAD)" "$FIELDS_RUN" "$(uname -srm)" \
       "$(sha256sum "$out/inputs.sha256" | cut -d' ' -f1)" > "$out/RUN.json"
