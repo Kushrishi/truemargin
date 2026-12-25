@@ -18,6 +18,12 @@
 # wrote, with their .sha256 files. Keep any other copies, such as the private forward
 # fields used to score a retried reverse, in a different folder.
 set -euo pipefail
+# The Actions runner pool mixes CPUs with and without AVX-512 (EPYC 7763 has none; EPYC
+# 9V45/9V74 and Xeon 8573C have it), and numpy picks its SIMD path by CPU, so the last
+# bits of our sigma_h differ between runners. Offline, both sides are pinned to the
+# AVX2 (X86_V3) path, as on an EPYC 7763 runner; the phantom test checks this.
+export NPY_DISABLE_CPU_FEATURES="AVX512_SPR AVX512_ICL X86_V4"
+export ATEN_CPU_CAPABILITY=avx2
 REPO=Kushrishi/truemargin
 FIELDS_RUN=51627151279
 CANCELLED=51596860156   # the 24 Dec dispatch with no result (Amendment 1, Why)

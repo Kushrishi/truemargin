@@ -134,7 +134,7 @@ before merging.
   with the same scripts at the same commit of `main`. It uses the same pinned
   environments: Python 3.12.14 with `requirements-m6.txt`, and Python 3.11.x with
   `.github/ruggieri_their_env.sh`, where x is the patch version that Actions'
-  `setup-python "3.11"` resolves, as recorded by the Actions run. Its forward field
+  `setup-python "3.11"` resolves, as recorded by the Actions run (3.11.18 on 25 Dec). Its forward field
   comes from the private copy, which must match its recorded SHA-256 or the case stops.
   Each case's output json is saved to private project storage as soon as it is written.
   A case that fails is logged as failed and the next case runs. Failed cases get one
@@ -172,6 +172,18 @@ Before any offline case runs:
 2. The container runs the frozen synthetic job, which is their sigma on the made-up
    phantom, and our `sigma_h` on the same phantom. Every array must be byte-identical
    to the hashes printed by this amendment's pull-request run on Actions.
+
+Found while drafting (25 Dec, phantom only): our `sigma_h` on the phantom is not
+bit-identical across CPUs. With the same `pip freeze`, the pull-request run on an AMD EPYC
+7763 runner (no AVX-512) gave SHA-256 1f305b2d…, and this container (Intel Xeon with
+AVX-512) gave 2c810708…. With numpy's AVX-512 paths turned off
+(`NPY_DISABLE_CPU_FEATURES="AVX512_SPR AVX512_ICL X86_V4"`), the container gave 1f305b2d…,
+the same as the runner. The Actions runner pool mixes CPUs with and without AVX-512
+(see the provenance of run 51627151279), so this last-bit difference already exists
+between Actions case jobs. It is far below the 0.001 grade tolerance. The offline
+script therefore pins both sides to the AVX2 path (numpy as above, torch with
+`ATEN_CPU_CAPABILITY=avx2`). The phantom reference hashes must come from an Actions
+run on a CPU without AVX-512, and the run's CPU is recorded with them.
 
 If either fails, no offline case runs, and this is reported. No check output is read
 before both pass. Both implementations run on the same machine on the same arrays in
