@@ -58,7 +58,7 @@ conversion, per-member field publication and bounded field-cache calculations
 are implemented. Runtime feasibility and independently recoverable fields remain
 prerequisites; these modules do not constitute a completed external evaluation.
 [Current status](../research/STATE.md) records where this work stopped; the
-[roadmap](../research/ROADMAP.md) preserves the conditional study plan.
+retired [roadmap](../research/ROADMAP.md) links to the last version of the conditional study plan.
 
 ## Module boundaries
 

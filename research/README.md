@@ -24,5 +24,5 @@ These labels remain in filenames and result records so existing links and verifi
 | M6 Phase B | Evaluation on 30 separate anatomies with fixed thresholds |
 
 The [decision log](DECISION_LOG.md) records method selection and amendments. The
-[older status snapshot](STATUS.md) predates the completed results. Frozen protocols
+[older status snapshot](STATUS.md) is retired; it predates the completed results. Frozen protocols
 and copies within result bundles remain unchanged.
