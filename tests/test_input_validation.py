@@ -65,3 +65,18 @@ def test_displacement_error_names_the_shapes():
     # Broadcasting that worked before still works.
     out = calibration.displacement_error(np.ones((2, 4, 4)), np.zeros((2, 1, 1)))
     np.testing.assert_allclose(out, np.sqrt(2.0))
+
+
+@pytest.mark.parametrize("flat", ["fixed", "moving"])
+def test_constant_image_is_explained(flat):
+    images = {name: np.random.default_rng(0).random((16, 16)) for name in ("fixed", "moving")}
+    images[flat] = np.zeros((16, 16))
+    with pytest.raises(ValueError, match=f"{flat} has the same value everywhere"):
+        registration.baseline_bspline_registration(**images, mesh_size=3, max_iterations=2)
+
+
+def test_simpleitk_image_is_explained():
+    sitk = pytest.importorskip("SimpleITK")
+    image = sitk.GetImageFromArray(np.random.default_rng(0).random((16, 16)))
+    with pytest.raises(ValueError, match="GetArrayFromImage"):
+        registration.validate_image_pair(image, image)

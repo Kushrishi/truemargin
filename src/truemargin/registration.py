@@ -30,6 +30,12 @@ def validate_image_pair(
     and only finite values. ``spacing``, when given, needs one finite, positive
     value per image dimension. Valid inputs are not changed or copied.
     """
+    for name, image in (("fixed", fixed), ("moving", moving)):
+        if hasattr(image, "GetSpacing"):
+            raise ValueError(
+                f"{name} is a SimpleITK image; pass sitk.GetArrayFromImage(image) "
+                "and spacing=image.GetSpacing()"
+            )
     fixed_ndim = np.ndim(fixed)
     moving_ndim = np.ndim(moving)
     if fixed_ndim not in (2, 3):
@@ -171,6 +177,9 @@ def baseline_bspline_registration(
             dimensions, or a setting is out of range.
     """
     validate_image_pair(fixed, moving, spacing)
+    for name, image in (("fixed", fixed), ("moving", moving)):
+        if np.ptp(image) == 0:
+            raise ValueError(f"{name} has the same value everywhere, so there is nothing to align")
     if metric_bins < 2:
         raise ValueError("metric_bins must be at least 2")
     if not np.isfinite(gradient_convergence_tolerance) or gradient_convergence_tolerance <= 0:

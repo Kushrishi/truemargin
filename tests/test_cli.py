@@ -208,3 +208,9 @@ def test_open_lung_report_warns_when_check_ignores_figure(tmp_path, capsys, monk
     assert "--figure is ignored with --check" in captured.err
     assert captured.out.startswith("OK ")
     assert not figure.exists()
+
+
+def test_quick_start_shows_every_saved_result_check():
+    page = (ROOT / "docs" / "guide" / "quickstart.md").read_text(encoding="utf-8")
+    assert f"{len(cli.CHECKS)} of {len(cli.CHECKS)} checks passed" in page
+    assert page.count("\nOK   ") == len(cli.CHECKS)
