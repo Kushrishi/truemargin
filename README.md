@@ -14,7 +14,7 @@ Image registration software aligns two medical scans but gives no error bar. Tru
 
 *How well each sign ranked landmark error within one lung CT case (Spearman correlation), 29 Lung-DIR-QA cases. [Result](docs/open_lung_elastix_result.md).*
 
-## Quick start
+## Try it
 
 One command, on Python 3.12 to 3.14:
 
