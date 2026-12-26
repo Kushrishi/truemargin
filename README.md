@@ -10,9 +10,9 @@ Image registration software aligns two medical scans but gives no error bar. Tru
 
 [Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Reproduce](docs/reproduction.md)
 
-![A coronal CT slice of both lungs. 70 dots mark the measured error at landmarks near the slice, larger and more orange where the error is larger; blue shading marks where several alignments disagree; 2 squares mark where the error was large but the warning was low.](docs/assets/overview.png)
+![Lung CT, case 24: dots show error at landmarks, blue the warning, squares the large errors it missed.](docs/assets/overview.png)
 
-*One lung CT (Lung-DIR-QA case 24, a TCGA-LUSC scan, CC BY 3.0), picked by a set rule as the case with the middle result of the 29: dots are measured error at 70 landmarks, blue is the warning, squares are large errors it missed. The same picture leads the [write-up](https://kushrishi.com/research/truemargin).*
+*Lung-DIR-QA case 24 (TCGA-LUSC, CC BY 3.0), the middle result of the 29 by a set rule.*
 
 ## Try it
 
