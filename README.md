@@ -10,9 +10,9 @@ Image registration software aligns two medical scans but gives no error bar. Tru
 
 [Study write-up](https://kushrishi.com/research/truemargin) · [How far to trust this](trust/README.md) · [Reproduce](docs/reproduction.md)
 
-![Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.](docs/assets/overview.png)
+![A coronal CT slice of both lungs. 70 dots mark the measured error at landmarks near the slice, larger and more orange where the error is larger; blue shading marks where several alignments disagree; 2 squares mark where the error was large but the warning was low.](docs/assets/overview.png)
 
-*Spearman correlation with landmark error within each case: [29 Lung-DIR-QA cases](docs/open_lung_elastix_result.md) and [9 DIR-Lab cases](docs/dirlab_elastix_result.md).*
+*One lung CT (Lung-DIR-QA case 24, a TCGA-LUSC scan, CC BY 3.0), picked by a set rule as the case with the middle result of the 29: dots are measured error at 70 landmarks, blue is the warning, squares are large errors it missed. The same picture leads the [write-up](https://kushrishi.com/research/truemargin).*
 
 ## Try it
 
@@ -28,6 +28,10 @@ The demo registers a warped image with nine registration settings and reports ho
 The [user guide](docs/guide/index.md) has a Python tutorial whose output is tested, the full command line and the API reference. `mkdocs serve` shows it as a site.
 
 ## Results
+
+![Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.](docs/assets/result-chart.png)
+
+*Spearman correlation with landmark error within each case: [29 Lung-DIR-QA cases](docs/open_lung_elastix_result.md) and [9 DIR-Lab cases](docs/dirlab_elastix_result.md).*
 
 | Question | Data | Result (95% interval) | Evidence |
 | --- | --- | --- | --- |
