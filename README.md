@@ -12,7 +12,7 @@ Image registration software aligns two medical scans but gives no error bar. Tru
 
 ![Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.](docs/assets/overview.png)
 
-*How well each sign ranked landmark error within one lung CT case (Spearman correlation), 29 Lung-DIR-QA cases ([result](docs/open_lung_elastix_result.md)) and 9 DIR-Lab cases ([result](docs/dirlab_elastix_result.md)).*
+*Spearman correlation with landmark error within each case: [29 Lung-DIR-QA cases](docs/open_lung_elastix_result.md) and [9 DIR-Lab cases](docs/dirlab_elastix_result.md).*
 
 ## Try it
 
