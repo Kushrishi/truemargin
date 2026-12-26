@@ -31,12 +31,14 @@ def test_family_matches_table_one():
 def test_multiplicity_up_to_date():
     module = _module()
     import json
+
     expected = json.dumps(module.summary(), indent=2) + "\n"
     assert module.OUT.read_text() == expected
 
 
 def test_brats_counts_match_frozen_compare():
     import json
+
     module = _module()
     counts = module.brats_ties()
     compare = json.loads((module.ROOT / "results/bratsreg_equal_cost/compare.json").read_text())
@@ -44,4 +46,6 @@ def test_brats_counts_match_frozen_compare():
     assert counts["wins"] == h1["second_better_cases"]
     assert counts["wins"] + counts["losses"] + counts["ties"] == h1["cases"]
     from scipy.stats import binomtest
-    assert abs(binomtest(counts["wins"], counts["untied"]).pvalue - h1["sign_test_two_sided_p"]) < 1e-12
+
+    recomputed = binomtest(counts["wins"], counts["untied"]).pvalue
+    assert abs(recomputed - h1["sign_test_two_sided_p"]) < 1e-12

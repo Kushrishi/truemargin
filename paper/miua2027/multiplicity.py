@@ -33,14 +33,23 @@ FAMILY: list[tuple[str, str, str]] = [
     ("Q1 DIR-Lab expert", SENSITIVITY, "sign_tests.dl_rank.p"),
     ("Q1 abdomen", SENSITIVITY, "sign_tests.abd_rank.p"),
     ("Q1 liver", SENSITIVITY, "sign_tests.liv_rank.p"),
-    ("Q1 held-out liver, own setting", "results/abdomen_good/step2.json",
-     "H1_disagreement_ranks_error.sign_test_two_sided_p"),
-    ("Q1 held-out abdomen, ConvexAdam", "results/abdomen_good/heldout.json",
-     "H1_disagreement_ranks_error.sign_test_two_sided_p"),
+    (
+        "Q1 held-out liver, own setting",
+        "results/abdomen_good/step2.json",
+        "H1_disagreement_ranks_error.sign_test_two_sided_p",
+    ),
+    (
+        "Q1 held-out abdomen, ConvexAdam",
+        "results/abdomen_good/heldout.json",
+        "H1_disagreement_ranks_error.sign_test_two_sided_p",
+    ),
     ("Q1 equivariance, B-spline against offsets", SENSITIVITY, "sign_tests.eq_bspline.p"),
     ("Q1 size-matched", SENSITIVITY, "sign_tests.size_matched.p"),
-    ("Q1 BraTS-Reg equal cost", "results/bratsreg_equal_cost/compare.json",
-     "readings.physical.ranking.H1.sign_test_two_sided_p"),
+    (
+        "Q1 BraTS-Reg equal cost",
+        "results/bratsreg_equal_cost/compare.json",
+        "readings.physical.ranking.H1.sign_test_two_sided_p",
+    ),
     ("Q2 elastix against ICE, LDQ", SENSITIVITY, "sign_tests.elx_ice.p"),
     ("Q2 uniGradICON against ICE, LDQ", SENSITIVITY, "sign_tests.ugi_ice.p"),
     ("Q2 DIR-Lab against ICE", SENSITIVITY, "sign_tests.dl_ice.p"),
@@ -48,8 +57,11 @@ FAMILY: list[tuple[str, str, str]] = [
     ("Q2 forest, elastix", SENSITIVITY, "sign_tests.forest_elx.p"),
     ("Q2 forest, uniGradICON", SENSITIVITY, "sign_tests.forest_ugi.p"),
     ("Q2 COPDgene combined against ICE", SENSITIVITY, "sign_tests.copd_ice.p"),
-    ("Q2 Lung250M-4B combined against disagreement", "results/breathhold/lung250.json",
-     "combined_minus_spread.sign_test_two_sided_p"),
+    (
+        "Q2 Lung250M-4B combined against disagreement",
+        "results/breathhold/lung250.json",
+        "combined_minus_spread.sign_test_two_sided_p",
+    ),
     ("Q3 learned radius, abdomen", SENSITIVITY, "sign_tests.sharp_abd.p"),
     ("Q3 learned radius, liver", SENSITIVITY, "sign_tests.sharp_liv.p"),
 ]
@@ -104,13 +116,16 @@ def summary() -> dict:
             cache[path] = json.loads((ROOT / path).read_text())
         rows.append({"test": name, "source": f"{path}: {key}", "p": _get(cache[path], key)})
     adjusted = holm([r["p"] for r in rows])
-    for r, a in zip(rows, adjusted):
+    for r, a in zip(rows, adjusted, strict=True):
         r["holm_p"] = a
         r["below_alpha"] = a < ALPHA
     by_name = {r["test"]: r for r in rows}
     q1 = [r for r in rows if r["test"].startswith("Q1")]
     return {
-        "note": "Post hoc, exploratory. Holm over every sign test in Table 1 of the MIUA draft; frozen verdicts unchanged.",
+        "note": (
+            "Post hoc, exploratory. Holm over every sign test in Table 1 of the MIUA draft; "
+            "frozen verdicts unchanged."
+        ),
         "alpha": ALPHA,
         "tests": len(rows),
         "below_alpha": sum(r["below_alpha"] for r in rows),
