@@ -1,0 +1,167 @@
+{
+  "note": "Post hoc, exploratory. Holm over every sign test in Table 1 of the MIUA draft; frozen verdicts unchanged.",
+  "alpha": 0.05,
+  "tests": 21,
+  "below_alpha": 10,
+  "q1_tests": 11,
+  "q1_below_alpha": 7,
+  "dirlab_rank_holm_p": 0.046875,
+  "base_rank_holm_p": 0.057451672852039344,
+  "brats_holm_p": 0.38471500325522023,
+  "copd_holm_p": 0.8886343203485014,
+  "brats_h1_counts": {
+    "wins": 80,
+    "losses": 55,
+    "ties": 5,
+    "untied": 135
+  },
+  "rows": [
+    {
+      "test": "Q1 hyperparameter ensemble, LDQ",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.base_rank.p",
+      "p": 0.005222879350185395,
+      "holm_p": 0.057451672852039344,
+      "below_alpha": false
+    },
+    {
+      "test": "Q1 elastix offsets, LDQ",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.elx_rank.p",
+      "p": 3.725290298461914e-09,
+      "holm_p": 7.450580596923828e-08,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 uniGradICON, LDQ",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.ugi_rank.p",
+      "p": 1.862645149230957e-09,
+      "holm_p": 3.91155481338501e-08,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 DIR-Lab expert",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.dl_rank.p",
+      "p": 0.00390625,
+      "holm_p": 0.046875,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 abdomen",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.abd_rank.p",
+      "p": 5.647540092468262e-06,
+      "holm_p": 0.00010730326175689697,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 liver",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.liv_rank.p",
+      "p": 4.12575900554657e-05,
+      "holm_p": 0.0007013790309429169,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 held-out liver, own setting",
+      "source": "results/abdomen_good/step2.json: H1_disagreement_ranks_error.sign_test_two_sided_p",
+      "p": 2.09808349609375e-05,
+      "holm_p": 0.000377655029296875,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 held-out abdomen, ConvexAdam",
+      "source": "results/abdomen_good/heldout.json: H1_disagreement_ranks_error.sign_test_two_sided_p",
+      "p": 0.0009765625,
+      "holm_p": 0.0146484375,
+      "below_alpha": true
+    },
+    {
+      "test": "Q1 equivariance, B-spline against offsets",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.eq_bspline.p",
+      "p": 0.09873714670538905,
+      "holm_p": 0.8886343203485014,
+      "below_alpha": false
+    },
+    {
+      "test": "Q1 size-matched",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.size_matched.p",
+      "p": 0.22840022535329702,
+      "holm_p": 1.0,
+      "below_alpha": false
+    },
+    {
+      "test": "Q1 BraTS-Reg equal cost",
+      "source": "results/bratsreg_equal_cost/compare.json: readings.physical.ranking.H1.sign_test_two_sided_p",
+      "p": 0.038471500325522025,
+      "holm_p": 0.38471500325522023,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 elastix against ICE, LDQ",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.elx_ice.p",
+      "p": 0.26493089646101,
+      "holm_p": 1.0,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 uniGradICON against ICE, LDQ",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.ugi_ice.p",
+      "p": 0.0014309063553810122,
+      "holm_p": 0.02003268897533417,
+      "below_alpha": true
+    },
+    {
+      "test": "Q2 DIR-Lab against ICE",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.dl_ice.p",
+      "p": 0.5078125,
+      "holm_p": 1.0,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 single pair",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.pair.p",
+      "p": 0.45825831964612007,
+      "holm_p": 1.0,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 forest, elastix",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.forest_elx.p",
+      "p": 0.0001220703125,
+      "holm_p": 0.001953125,
+      "below_alpha": true
+    },
+    {
+      "test": "Q2 forest, uniGradICON",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.forest_ugi.p",
+      "p": 0.11846923828124999,
+      "holm_p": 0.8886343203485014,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 COPDgene combined against ICE",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.copd_ice.p",
+      "p": 0.109375,
+      "holm_p": 0.8886343203485014,
+      "below_alpha": false
+    },
+    {
+      "test": "Q2 Lung250M-4B combined against disagreement",
+      "source": "results/breathhold/lung250.json: combined_minus_spread.sign_test_two_sided_p",
+      "p": 0.6072387695312499,
+      "holm_p": 1.0,
+      "below_alpha": false
+    },
+    {
+      "test": "Q3 learned radius, abdomen",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.sharp_abd.p",
+      "p": 0.0015137195587158203,
+      "holm_p": 0.02003268897533417,
+      "below_alpha": true
+    },
+    {
+      "test": "Q3 learned radius, liver",
+      "source": "results/paper_sensitivity/summary.json: sign_tests.sharp_liv.p",
+      "p": 1.0,
+      "holm_p": 1.0,
+      "below_alpha": false
+    }
+  ]
+}
