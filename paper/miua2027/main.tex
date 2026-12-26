@@ -250,7 +250,7 @@ Liver, own setting & Held-out liver (\LgCases), re-used landmarks & Same & \LgRh
 Abdomen, ConvexAdam & Held-out abd.\ (\AhCases), re-used landmarks & Same & \AhRho{} [\AhRhoLo, \AhRhoHi] & \AhPos/\AhCases, \AhP \\
 Equi\-variance~\cite{tian2025equivariance} & LDQ (\EqCases), uniGradICON & B-spline family against offsets & n.e.; translation family ranked better & \SgEqBsplK/\SgEqBsplN, \SgEqBsplP \\
 Size-matched & Abd., liver (\SmCases), uniGradICON & Translation against offsets, 50 each & n.e.: \SmDiff{} [\SmLo, \SmHi] & \SgSmK/\SgSmN, \SgSmP \\
-Equal cost$^\dagger$ & BraTS-Reg MRI (\BrCases), uniGradICON & Combined against translation, 9 each & n.e.: \BrDiff{} [\BrLo, \BrHi] & \BrBetter/\BrCases, \BrP \\
+Equal cost$^\dagger$ & BraTS-Reg MRI (\BrCases), uniGradICON & Combined against translation, 9 each & n.e.: \BrDiff{} [\BrLo, \BrHi] & \BrBetter/\BrUntied{} (\BrTies{} ties), \BrP \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Q2: disagreement or the round trip (ICE), and at what cost?}} \\
 Elastix, uniGradICON & LDQ (\ElxLdqCases, \UgiLdqCases) & Dis.\ against ICE & Elastix n.e.; uniGradICON dis.\ better & \SgElxIceK/\SgElxIceN, \SgElxIceP; \SgUgiIceK/\SgUgiIceN, \SgUgiIceP \\
@@ -436,8 +436,8 @@ configurations as shipped kept the same order (\SmShipDiff{}
 [\SmShipLo, \SmShipHi]). In a third frozen test, on \BrCases{} BraTS-Reg brain MRI
 pairs (\BrErr\,mm median case error, \BrErrInit\,mm before), nine uniGradICON
 calls each, our combined score and the translation family
-showed no difference at equal cost (\BrDiff{} [\BrLo, \BrHi], ours better in
-\BrBetter{} cases; underpowered: few landmarks per pair).
+showed no difference at equal cost (\BrDiff{} [\BrLo, \BrHi], lower end exactly 0; ours better in
+\BrBetter{}, worse in \BrLosses{}, tied in \BrTies; underpowered).
 
 \subsection{Q2: Disagreement or the round trip, and at what cost?}
 With elastix, no difference between disagreement and ICE was established on
@@ -454,8 +454,8 @@ Lung-DIR-QA (+\UgiLdqIceDiff, \UgiLdqIceLo{} to \UgiLdqIceHi; \SgUgiIceK{} of
 \SgUgiIceN{} cases). The risk--coverage measure agreed: median nAURC for ICE was
 \ElxLdqIceNaurc{} with elastix and \UgiLdqIceNaurc{} with uniGradICON, against
 \ElxLdqNaurc{} and \UgiLdqNaurc{} for disagreement. In this comparison ICE is the round trip of
-the mean forward and mean reverse fields, so it costs nine reverse registrations
-on top of the nine forward ones.
+the mean forward and mean reverse fields, so it costs nine extra reverse registrations
+with elastix and none with uniGradICON, whose calls give both directions.
 
 \emph{One forward--reverse pair.} In a test frozen before any pair value existed,
 member 0 of the elastix ensemble was rerun once in each direction on the
@@ -507,9 +507,9 @@ radius covered \DlCovMean{} per case on DIR-Lab (\DlCovLo--\DlCovHi; worst
 worst \AbdCovMin, median radius \AbdRadius\,mm), against \AbdConstCovMean{} for
 a lung-fitted constant: it under-covers there. On liver the mean held (\LivCovMean,
 \LivCovLo--\LivCovHi; worst \LivCovMin), but at the better liver setting it
-covered \LgCov{} (\LgCovLo--\LgCovHi; worst \LgCovMin, median radius
-\LgRadius\,mm), and \AhCov{} on held-out abdomen (ConvexAdam): both under-cover. Learned bars showed no gain on DIR-Lab. Calibrated within organ, a quintile-conditional radius was \AbdSharpRatio{}$\times$
-a constant one on abdomen and \LivSharpRatio{} on liver (no gain).
+covered \LgCov{} (\LgCovLo--\LgCovHi; worst \LgCovMin, median
+\LgRadius\,mm), and \AhCov{} on held-out abdomen (ConvexAdam): both under-cover. Learned bars gave no gain on DIR-Lab. Per organ, a quintile-conditional radius was \AbdSharpRatio{}$\times$
+a constant on abdomen and \LivSharpRatio{} on liver.
 
 \emph{Scaled error bars (exploratory, defined after the ranking results).} On
 Lung-DIR-QA cases with RMS error up to 10\,mm, the disagreement bar had lower LECE
@@ -520,8 +520,8 @@ and \CalUgiAllSpreadBetter{} of \CalUgiAllCases{} cases.
 \emph{Same cases as the closed-form error bar.} We reimplemented the
 closed-form error bar of~\cite{ruggieri2026closedform} from its public code
 (checked by unit tests, not against their released output) and
-ran it on our elastix fields and landmarks, with its calibration (one scalar,
-five folds by patient) applied to every error bar, under a protocol frozen before
+ran it on our elastix fields and landmarks, with its calibration (one scalar fitted to 3-D RMS error,
+five folds by patient) applied to every error bar, so their per-direction scale does not matter, under a protocol frozen before
 the run (2{,}000 bootstrap replicates). On Lung-DIR-QA landmarks with
 error up to 10\,mm (\RgLdqCases{} cases; they drop whole cases instead), LECE was \RgLdqSigLece\,mm for the
 closed form and \RgLdqSpreadLece\,mm for disagreement (disagreement minus closed
@@ -543,22 +543,21 @@ reversed (\RwPopiSpread{} against \RwPopiSig\,mm).
 landmark types and on hard abdominal and liver alignments. Blind spots remained, and correlations were lower in
 accurate cases. Resampling alone gave most of the abdomen signal. On Lung-DIR-QA development
 cases, elastix only, varying the start offset alone ranked error about as well as the
-full ensemble (\PsOffDiff{} [\PsOffLo, \PsOffHi]); for the
-seed alone it was not established (\PsSeedDiff{} [\PsSeedLo, \PsSeedHi]).
-This shows instability under small perturbations.
+full ensemble, within the frozen margin of 0.10 (\PsOffDiff{}, 97.5\% interval \PsOffLo{} to \PsOffHi); for the
+random seed alone this was not established (\PsSeedDiff{} [\PsSeedLo, \PsSeedHi]). Both were a little lower:
+instability under small perturbations.
 
-\emph{Q2.} With classical registration no difference from the mean-field round
+\emph{Q2.} With elastix no difference from the mean-field round
 trip was shown on five cohorts (not equivalence); with uniGradICON, disagreement
 ranked better. One forward--reverse pair does not replace the ensemble, and adding the round
-trip (twice the registrations) was not shown to help.
+trip (twice the elastix registrations) was not shown to help.
 
 \emph{Q3.} Ranking travelled across body regions; calibration did not. A lung-fitted radius over-covered on DIR-Lab and under-covered on abdomen and
 better-aligned liver, and its median width (\LgRadius--\ElxLdqRadius\,mm) exceeds the
 2--3\,mm registration guidance, so no accept, margin or dose decision is supported.
-The supported use is ordering a visual review, at nine registrations; reviewing the
+The results support ordering a visual review, at nine registrations, but no reader workflow was tested; reviewing the
 top 10\% of landmarks caught only \RbSpread{} (lung) and \LgRbSpread{} (liver) of errors above 3\,mm.
-\emph{Multiplicity.} Table~\ref{tab:prereg} is uncorrected; the Q1 rankings
-($p<0.001$) would survive correction, the COPDgene and BraTS-Reg rows not.
+\emph{Multiplicity} (post hoc). Holm over the \MtTests{} sign tests of Table~\ref{tab:prereg} leaves \MtBelow{} below 0.05, \MtQOneBelow{} of the \MtQOneTests{} Q1 rows among them; DIR-Lab only just (\MtDlAdj), not the hyperparameter ensemble (\MtBaseAdj), COPDgene (\MtCopdAdj) or BraTS-Reg (\MtBrAdj). Frozen verdicts are unchanged.
 
 \emph{Limitations.} A 2\,mm grid for CT. Landmark error includes annotation error, which we did not
 subtract: 0.5--1.1\,mm between repeat observers on POPI, DIR-Lab and
@@ -570,7 +569,7 @@ image match; DIR-Lab, COPDgene and Lung250M-4B landmarks are expert-placed but
 only 34 cases.
 Abdomen, liver and COPDgene alignments were poor; the held-out liver and abdomen tests re-used landmarks and mostly the same scan pairs. At most six POPI cases; the closed-form comparator
 reimplemented from its code, not run as released; no instance optimization for
-uniGradICON; studies planned in sequence; the forest trained and tested on one dataset; no
+uniGradICON, whose abdominal training scans were not checked against ours (its COPDGene data we used with elastix only); studies planned in sequence; the forest trained and tested on one dataset; no
 clinical endpoint.
 
 \section{Conclusion}

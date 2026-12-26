@@ -1052,6 +1052,23 @@ SPEC += [
 ]
 
 
+# Post hoc Holm over Table 1's sign tests (26 Dec 2026): paper/miua2027/multiplicity.py.
+MTP = "results/exploratory/multiplicity.json"
+SPEC += [
+    ("MtTests", MTP, "tests", "int"),
+    ("MtBelow", MTP, "below_alpha", "int"),
+    ("MtQOneTests", MTP, "q1_tests", "int"),
+    ("MtQOneBelow", MTP, "q1_below_alpha", "int"),
+    ("MtDlAdj", MTP, "dirlab_rank_holm_p", ".3f"),
+    ("MtBaseAdj", MTP, "base_rank_holm_p", ".3f"),
+    ("MtBrAdj", MTP, "brats_holm_p", ".2f"),
+    ("MtCopdAdj", MTP, "copd_holm_p", ".2f"),
+    ("BrUntied", MTP, "brats_h1_counts.untied", "int"),
+    ("BrTies", MTP, "brats_h1_counts.ties", "int"),
+    ("BrLosses", MTP, "brats_h1_counts.losses", "int"),
+]
+
+
 # Perturbation-source control (truemargin PR 226): docs/perturbation_source_protocol.md.
 PSC = "results/perturbation_source/compare.json"
 SPEC += [
